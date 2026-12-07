@@ -127,6 +127,7 @@ module.exports = async function handler(req, res) {
                 const key = await fulfil(obj.id);
                 // No session id in the logs: for a day it can fetch the key.
                 console.log('[stripe-webhook] license', key ? 'ready' : 'waiting for payment', obj.metadata.plan);
+                console.log('[funnel] purchased', obj.metadata.plan, obj.metadata.claim ? 'app' : 'site');
                 break;
             }
             case 'checkout.session.async_payment_failed': {
@@ -144,7 +145,11 @@ module.exports = async function handler(req, res) {
                 break;
             }
             case 'checkout.session.expired': {
-                if (obj.metadata?.product !== 'cadence-pro' || obj.metadata.plan !== 'lifetime') break;
+                if (obj.metadata?.product !== 'cadence-pro') break;
+                // Opened and left. Whether an email was typed says how far
+                // they got; the address itself is never logged.
+                console.log('[funnel] checkout_left', obj.metadata.plan, obj.metadata.claim ? 'app' : 'site', obj.customer_details?.email ? 'email_typed' : 'no_email');
+                if (obj.metadata.plan !== 'lifetime') break;
                 const key = normalizeKey(obj.metadata.license_key);
                 if (key) await releaseFoundingHold(key);
                 break;

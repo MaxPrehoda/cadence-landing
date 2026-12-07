@@ -114,6 +114,9 @@ module.exports = async function handler(req, res) {
             // A newer founding Checkout from this visitor replaced this one.
             return res.redirect(303, `${SITE}/pricing`);
         }
+        // The funnel, in the logs: how many Checkouts open, for which plan,
+        // from the Mac app or this site. Nothing about who.
+        console.log('[funnel] checkout_opened', plan, claim ? 'app' : 'site');
         return res.redirect(303, session.url);
     } catch (e) {
         console.error('[checkout]', e.message);

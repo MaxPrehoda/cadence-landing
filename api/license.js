@@ -9,6 +9,10 @@
 //                                           402 { error: 'not_paid', plan, reason } once a license has lapsed or been revoked
 //                                           409 { error: 'device_limit', max, devices, message } when its seats are full
 //   POST /api/license  { key, device, release: true }  ->  { released }   (the Mac app, "Remove from this Mac")
+//   POST /api/license  { trial: true, device, device_name? }  ->  { key, token, plan: 'trial', ends_at, … }
+//                                           (the Mac app, the first time someone reaches for a Pro
+//                                           feature: 14 days, once per Mac, no card)
+//                                           402 { error: 'not_paid', plan: 'trial', reason: 'trial_ended' } once it is over
 //   GET  /api/license?session_id=cs_…   ->  { key, plan, email, emailed, iphone_url? }   (the welcome page after Checkout)
 //                                           202 { status: 'processing', will_email } while a bank payment clears
 //                                           410 { error: 'expired' } a day after the key was first shown
@@ -30,6 +34,8 @@ const {
     callerId,
     liveStatus,
     tokenFor,
+    startTrial,
+    allow,
     maxDevices,
     normalizeDevice,
     claimDevice,
@@ -100,11 +106,45 @@ module.exports = async function handler(req, res) {
                 ]);
                 return res.status(200).json({ ok: true });
             }
+            if (body.trial === true) {
+                // The free trial: no key to send, this Mac is given one.
+                const mac = normalizeDevice(body.device);
+                if (!mac) return res.status(422).json({ error: 'device_required' });
+                if (!(await allow('trial', callerId(req), 6, 3600))) return res.status(429).json({ error: 'slow_down' });
+                const trial = await startTrial(mac);
+                const made = trial.key && (await getLicense(trial.key));
+                // Another request is writing it this instant: the app asks again.
+                if (!made) return res.status(503).json({ error: 'unavailable' });
+                const now = await liveStatus(trial.key, made);
+                if (!now.paid) return res.status(402).json({ error: 'not_paid', plan: 'trial', reason: now.reason });
+                // The funnel, in the logs: how many trials begin. Nothing about who.
+                if (trial.started) console.log('[funnel] trial_started');
+                const answer = {
+                    key: trial.key,
+                    token: tokenFor(trial.key, made, now.until, 'trial', false),
+                    plan: 'trial',
+                    email: '',
+                    renews: now.until,
+                    cancel_at_period_end: true,
+                    ends_at: now.until,
+                    status: now.status,
+                    trial_started: Number(made.issued) || null,
+                };
+                const link = iphoneUrl();
+                if (link) answer.iphone_url = link;
+                const acct = await accountOf(made, body);
+                if (acct) answer.account = acct;
+                return res.status(200).json(answer);
+            }
             const key = normalizeKey(body.key);
             if (!key) return res.status(422).json({ error: 'invalid_key' });
             const lic = await getLicense(key);
             if (!lic) return res.status(404).json({ error: 'unknown_key' });
             const device = normalizeDevice(body.device);
+            // A trial is one Mac's: its key does nothing on another.
+            if (lic.plan === 'trial' && lic.device && device && device !== lic.device) {
+                return res.status(402).json({ error: 'not_paid', plan: 'trial', reason: 'trial_other_mac' });
+            }
 
             if (body.release === true) {
                 return res.status(200).json({ released: await releaseDevice(key, device) });

@@ -1163,3 +1163,75 @@ test('if the account store is down the license still comes back', async () => {
         globalThis.fetch = real;
     }
 });
+
+// ---- the free trial -------------------------------------------------------
+
+const DEVICE = 'mac-0123456789abcdef0123456789abcdef';
+const startTrial = (device = DEVICE, extra = {}) =>
+    call(license, { method: 'POST', body: { trial: true, device, device_name: 'Studio', ...extra }, headers: { 'x-forwarded-for': freshIp() } });
+
+test('a Mac gets 14 days of Pro with no card, and only once', async () => {
+    const logs = await captureLogs(async () => {
+        const first = await startTrial();
+        assert.equal(first.status, 200);
+        assert.equal(first.body.plan, 'trial');
+        assert.match(first.body.key, /^CAD(-[A-Z2-9]{4}){4}$/);
+        const claims = verifyToken(first.body.token);
+        assert.equal(claims.plan, 'trial');
+        // The token ends when the trial does: no grace on top.
+        assert.equal(claims.exp, first.body.ends_at);
+        assert.ok(Math.abs(first.body.ends_at - (now() + 14 * 86400)) < 5, '14 days from now');
+        assert.equal(first.body.email, '');
+        assert.equal(first.body.account, undefined, 'no email, so no account by one');
+
+        // Asking again (a reinstall, a second click) is the same trial, not a new one.
+        const again = await startTrial();
+        assert.equal(again.status, 200);
+        assert.equal(again.body.key, first.body.key);
+        assert.equal(again.body.ends_at, first.body.ends_at);
+
+        // The key refreshes like any license, from that Mac.
+        const refreshed = await activate(first.body.key, { device: DEVICE });
+        assert.equal(refreshed.status, 200);
+        assert.equal(refreshed.body.plan, 'trial');
+        assert.equal(verifyToken(refreshed.body.token).exp, first.body.ends_at);
+    });
+    assert.equal(logs.match(/\[funnel\] trial_started/g)?.length, 1, 'counted once');
+    // Nothing went to Stripe and nobody was emailed.
+    assert.equal(Object.keys(world.stripe.sessions).length, 0);
+    assert.equal(world.emails.length, 0);
+});
+
+test('a trial that is over stays over on that Mac, and a trial key does nothing on another Mac', async () => {
+    const first = await startTrial();
+    const other = await activate(first.body.key, { device: 'mac-ffffffffffffffffffffffffffffffff' });
+    assert.equal(other.status, 402);
+    assert.equal(other.body.reason, 'trial_other_mac');
+
+    world.kv.get(`lic:${first.body.key}`).set('period_end', String(now() - 60));
+    const over = await startTrial();
+    assert.equal(over.status, 402);
+    assert.deepEqual({ plan: over.body.plan, reason: over.body.reason }, { plan: 'trial', reason: 'trial_ended' });
+    const refresh = await activate(first.body.key, { device: DEVICE });
+    assert.equal(refresh.status, 402);
+    assert.equal(refresh.body.reason, 'trial_ended');
+
+    // Another Mac still has its own.
+    const second = await startTrial('mac-ffffffffffffffffffffffffffffffff');
+    assert.equal(second.status, 200);
+    assert.notEqual(second.body.key, first.body.key);
+});
+
+test('a trial needs to say which Mac it is for', async () => {
+    assert.equal((await call(license, { method: 'POST', body: { trial: true } })).status, 422);
+    assert.equal((await call(license, { method: 'POST', body: { trial: true, device: 'x' } })).status, 422);
+});
+
+test('buying during a trial gives a paid license of its own', async () => {
+    const trial = await startTrial();
+    const { key } = await buy('yearly', { email: 'sam@example.com' });
+    assert.notEqual(key, trial.body.key);
+    const paid = await activate(key, { device: DEVICE });
+    assert.equal(paid.status, 200);
+    assert.equal(paid.body.plan, 'yearly');
+});

@@ -20,6 +20,7 @@
 //   founding:holds        sorted set of keys in an open founding Checkout, scored by when the hold ends
 //   founding:sold         seats sold before founding:seats existed (never added to again)
 //   rl:<name>:<id>        request counters for rate limits
+//   trial:dev:<device>    the trial key a Mac was given (kept for good: one trial per Mac)
 
 const crypto = require('crypto');
 const mailer = require('./_email');
@@ -214,6 +215,13 @@ function notPaidReason(lic, status) {
 // Stripe says about its subscription.
 async function liveStatus(key, lic) {
     if (lic.status === 'revoked') return { paid: false, plan: lic.plan, reason: notPaidReason(lic, 'revoked') };
+    if (lic.plan === 'trial') {
+        // Nothing in Stripe: it is on until its 14 days are up, with no grace.
+        const end = Number(lic.period_end || 0);
+        return end > Math.floor(Date.now() / 1000)
+            ? { paid: true, until: end, plan: 'trial', status: 'trialing', ends: end, renewing: false }
+            : { paid: false, plan: 'trial', reason: 'trial_ended' };
+    }
     if (lic.plan === 'lifetime' || lic.plan === 'comp') {
         return { paid: true, until: null, plan: lic.plan, status: 'active', ends: null };
     }
@@ -259,8 +267,43 @@ async function liveStatus(key, lic) {
 function tokenFor(key, lic, until, plan, renewing) {
     const now = Math.floor(Date.now() / 1000);
     let exp = now + 14 * DAY;
-    if (until && !renewing) exp = Math.min(exp, until + 3 * DAY);
+    // A trial stops when it says it does; a late payment gets three days.
+    if (until && !renewing) exp = Math.min(exp, until + ((plan || lic.plan) === 'trial' ? 0 : 3 * DAY));
     return signToken({ v: 1, lid: licenseId(key), email: lic.email, plan: plan || lic.plan, iat: now, exp });
+}
+
+// ---------------------------------------------------------------------------
+// The free trial
+//
+// 14 days of Pro for one Mac, once, with no card and no Checkout. It is an
+// ordinary license (plan 'trial') that ends by itself, so the app and the
+// relay treat it like any other, and nothing about it is in Stripe. The Mac
+// is known by the device id the app already sends for seats, which survives
+// reinstalling Cadence; asking again gives the same trial back, running or
+// over. It has no email, so it joins no account by one.
+// ---------------------------------------------------------------------------
+
+const TRIAL_DAYS = 14;
+
+// -> { key, started } : `started` only for the request that began it.
+async function startTrial(device) {
+    const fresh = newKey();
+    const now = Math.floor(Date.now() / 1000);
+    const [made] = await kv([['SET', `trial:dev:${device}`, fresh, 'NX']]);
+    if (made) {
+        await setLicense(fresh, {
+            plan: 'trial',
+            status: 'trialing',
+            email: '',
+            created: new Date(now * 1000).toISOString(),
+            issued: now,
+            period_end: now + TRIAL_DAYS * DAY,
+            device,
+        });
+        return { key: fresh, started: true };
+    }
+    const [key] = await kv([['GET', `trial:dev:${device}`]]);
+    return { key: normalizeKey(key), started: false };
 }
 
 // ---------------------------------------------------------------------------
@@ -804,6 +847,8 @@ module.exports = {
     licenseId,
     liveStatus,
     tokenFor,
+    TRIAL_DAYS,
+    startTrial,
     holdFoundingSeat,
     releaseFoundingHold,
     bindFoundingHold,
