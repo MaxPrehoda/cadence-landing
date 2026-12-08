@@ -64,6 +64,8 @@ module.exports = async function handler(req, res) {
             success_url: `${SITE}/pro/welcome?session_id={CHECKOUT_SESSION_ID}`,
             cancel_url: `${SITE}/pricing`,
             allow_promotion_codes: true,
+            // Spore's account: head the page with Cadence's name and icon, not the account's.
+            branding_settings: { display_name: 'Cadence', icon: { type: 'url', url: `${SITE}/icon.png` } },
             metadata,
         };
         if (process.env.CADENCE_STRIPE_TAX === '1') params.automatic_tax = { enabled: true };
