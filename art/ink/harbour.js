@@ -55,7 +55,8 @@ module.exports = ({ makeBuilder, makeSculpt, KIT: K }) => ({
 
     // clouds
     const CLOUD = { r: [16, 17, 18, 19, 20, 21], noLine: true };
-    const skies = [[-22, 13, -50, 4.2], [-6, 17.5, -52, 2.6], [20, 12.5, -50, 4.6], [6, 19, -54, 2.2], [-1, 8.6, -55, 2.6], [34, 17, -54, 2.6]];
+    // (INK_CLOUDS=0 leaves them out: the homepage's evening picture paints its own, see clouds.js)
+    const skies = process.env.INK_CLOUDS === '0' ? [] : [[-22, 13, -50, 4.2], [-6, 17.5, -52, 2.6], [20, 12.5, -50, 4.6], [6, 19, -54, 2.2], [-1, 8.6, -55, 2.6], [34, 17, -54, 2.6]];
     for (const [cx, cy, cz, s] of skies) {
       const g = S.grp(1.0);
       for (let k = 0; k < 7; k++)

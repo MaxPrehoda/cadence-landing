@@ -1,0 +1,1 @@
+import{l as o,i}from"./event-DbZ7FkUA.js";function l(){return{get:()=>i("get_settings"),update:t=>i("update_settings",{settings:t}),onChange(t){let e=null,n=!1;return o("settings-synchronized",()=>t()).then(s=>{n?s():e=s}),()=>{n=!0,e?.()}}}}export{l as tauriSettings};

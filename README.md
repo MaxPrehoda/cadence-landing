@@ -8,7 +8,9 @@ Plain HTML, CSS and JS with no build step, deployed on Vercel.
 
 | Path | What it is |
 |---|---|
-| `index.html` | Homepage (inline styles and scripts, including the interactive Inbox demo and the iPhone waitlist form) |
+| `index.html` | Homepage (inline styles and scripts, including the live window in the hero and the iPhone waitlist form) |
+| `demo/` | The live window in the homepage hero (see below) |
+| `embed/` | The earlier Inbox demo and the recorder for the clips in `media/`; the homepage no longer uses it |
 | `site.css` | Shared design tokens, header, footer and prose styles for every other page |
 | `docs.html` + `docs/*.md` | Docs browser; pages are listed in `docs/index.json`. Each page has its own URL, `/docs/<id>` (a rewrite in `vercel.json`); a local preview uses `docs.html#/<id>` |
 | `changelog.html` | What changed in each release |
@@ -40,13 +42,35 @@ node art/ink/loop.js art/ink/lighthouse.js --w 640 --h 880 --px 2 --out build/li
 
 `loop.js` is what makes a loop close on itself: it sets every swaying leaf and grass blade to a whole number of turns per loop (and uses a private copy of ink-studio's renderer with one sway factor changed from 1.3 to 4/3 so that works out), and moves what each scene marks itself: clouds drift, flower heads nod, boats bob, the lighthouse beam makes one turn. It renders frames in parallel and writes a `meta.json` with the picture's size and where the monitor's glass sits. A loop takes a few minutes to render.
 
-The hero has two framings of the same meadow: `art/hero/wide.webp` for wide screens and `art/hero/tall.webp`, a portrait framing with the desk low and open sky above, for phones and upright tablets. `hero-anim.js` shows the right one, lays the hero out (on tall screens: whole device pixels per art pixel, the status chips stacked between the copy and the monitor, and a hero as tall as that needs) and draws the live parts on a transparent canvas over the picture at the same pixel size: the terminal on the monitor, the toolbar dots, the typing, steam, birds, butterflies and falling leaves. The status chips play the same story as the monitor's toolbar dots (`PHASES` in `hero-anim.js`: questions get answered, work finishes, new work starts); hovering a chip rings its dot on the monitor. With reduced motion the still pictures (`art/hero.png`, `art/hero-tall.png`) stay.
+The homepage's first screen is `art/evening.webp` (still: `art/evening.png`): `art/ink/dusk.js`, a sky made to sit on top of the harbour with the same camera, palette and pixel size, stacked on `art/ink/harbour.js` frame by frame, with the clouds painted over both by `art/ink/clouds.js` (change their places, sizes and shapes in its `CLOUDS` list; a full pass takes about 15 seconds). The clouds and bright stars keep to the sides because the headline sits in the middle. The stars, the Milky Way and the shooting stars are painted on the finished pixels (`marks.paint` in `dusk.js`), all in whole turns of the 12-second loop.
+
+```sh
+node art/ink/loop.js art/ink/dusk.js --w 1920 --h 820 --px 3 --out build/dusk
+INK_CLOUDS=0 node art/ink/loop.js art/ink/harbour.js --w 1920 --h 800 --px 3 --out build/harbour   # about 15 minutes
+ffmpeg -framerate 12 -i build/dusk/frame-%04d.png -framerate 12 -i build/harbour/frame-%04d.png -filter_complex "vstack,format=rgb24" -f rawvideo - \
+  | node art/ink/clouds.js \
+  | ffmpeg -y -f rawvideo -pix_fmt rgb24 -s 640x541 -framerate 12 -i - -c:v libwebp_anim -lossless 1 -compression_level 6 -loop 0 art/evening.webp
+```
+
+The meadow has two framings of the same scene: `art/hero/wide.webp` for wide screens and `art/hero/tall.webp`, a portrait framing with the desk low and open sky above, for phones and upright tablets. `hero-anim.js` shows the right one, lays the hero out (on tall screens: whole device pixels per art pixel, the status chips stacked between the copy and the monitor, and a hero as tall as that needs) and draws the live parts on a transparent canvas over the picture at the same pixel size: the terminal on the monitor, the toolbar dots, the typing, steam, birds, butterflies and falling leaves. The status chips play the same story as the monitor's toolbar dots (`PHASES` in `hero-anim.js`: questions get answered, work finishes, new work starts); hovering a chip rings its dot on the monitor. With reduced motion the still pictures (`art/hero.png`, `art/hero-tall.png`) stay.
 
 The harbour and lighthouse start as stills (`art/harbour.png`, `art/lighthouse.png`); `art-anim.js` swaps in `art/harbour.webp` and `art/lighthouse.webp` when each is about to scroll into view.
 
 `art/agents/` holds the agent logos for the "Works with" strip, the setup steps and the harbour band. Claude, Codex (OpenAI), Gemini, Cursor and Copilot are tiles built from [Simple Icons](https://simpleicons.org) (CC0); Amp, OpenCode, Grok, Pi and Omp are each project's own site icon. `art/founder.png` is Max's GitHub avatar at its native 23x23 grid (scale it by whole numbers with `image-rendering: pixelated`).
 
 The social card `art/og.png` (1200x630) is a screenshot of `art/og-card.html`. Serve the repo locally, open that page at 1200x630 and screenshot it after editing.
+
+## Homepage
+
+The homepage uses the new Cadence window's own colours, type and characters (`src/app.css` and `src/lib/characters/` in `voice-flow`). Keep it short: one window, the faces, five tiles, the price, a download button.
+
+The window in the hero is the real app on sample data, in an `<iframe>` that takes no input and starts over every 16 seconds. Phones and reduced motion get a still. Build it from a `voice-flow` checkout with its dependencies installed (the checkout is only read):
+
+```sh
+VOICE_FLOW=../voice-flow node demo/src/build.mjs
+```
+
+`demo/src/cast.mjs` swaps the app's sample projects for the bakery's online store. If the app's sample data changes, the build stops and names the swap to fix; it also fails if an internal project name is left in the output. The stills in `art/app/` are screenshots of the same window, and `iphone.webp` is the iPhone app on its own sample data.
 
 ## Waitlists
 

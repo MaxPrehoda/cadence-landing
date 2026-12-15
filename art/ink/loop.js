@@ -116,6 +116,7 @@ for (let f = +opt.from; f < +opt.to; f++) {
   }
   if (marks.frame) marks.frame(world, u, t);
   const im = R.render(world, { w: VW, h: VH, colored: true, t, ...(opt.px ? { px: +opt.px } : {}) });
+  if (marks.paint) marks.paint(im, u);                    // a scene's own finishing touches, pixel by pixel (the stars in dusk.js)
   PNG.write(path.join(OUT, `frame-${String(f).padStart(4, '0')}.png`), im.w, im.h, im.rgb);
   if (f === 0) {
     // where the monitor's glass landed: the box of pixels in its colour
