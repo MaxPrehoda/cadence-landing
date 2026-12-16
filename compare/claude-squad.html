@@ -31,7 +31,7 @@
     "description": "Cadence vs Claude Squad, compared honestly: an open-source tmux and worktree TUI against a free native Mac app with one Inbox, voice and an iPhone app.",
     "image": "https://www.cadencevoice.ai/art/og.png",
     "datePublished": "2026-10-19",
-    "dateModified": "2026-10-19",
+    "dateModified": "2026-12-15",
     "inLanguage": "en-US",
     "proficiencyLevel": "Beginner",
     "keywords": "Cadence vs Claude Squad, Claude Squad alternative, claude-squad Mac, Claude Squad tmux worktrees, manage multiple Claude Code agents",
@@ -159,7 +159,7 @@
 
     <p class="guide-dek">Claude Squad and Cadence both help you run several coding agents at once. One lives in your terminal and gives every agent its own worktree. The other lives on the edge of your Mac's screen and brings you what the agents ask.</p>
 
-    <p class="stamp">Updated <time datetime="2026-10-19">October 19, 2026</time> · Cadence Labs</p>
+    <p class="stamp">Updated <time datetime="2026-12-15">December 15, 2026</time> · Cadence Labs</p>
 
     <div class="answer panel">
         <p class="eyebrow">Short answer</p>
@@ -194,7 +194,7 @@
                 <tr><th scope="row">Price</th><td>Free at your desk. Pro $20 a month or $200 a year (answering for you, away mode, iPhone). Founding lifetime $249, first 100</td><td>Free</td></tr>
                 <tr><th scope="row">Source code</th><td>Closed</td><td>Open source, AGPL-3.0 (about 8.6k GitHub stars)</td></tr>
                 <tr><th scope="row">Install</th><td>DMG or <code>brew install --cask maxprehoda/tap/cadence</code></td><td><code>brew install claude-squad</code> or an install script. Needs tmux and the GitHub CLI</td></tr>
-                <tr><th scope="row">Agents</th><td>Claude Code hosted natively; Codex, OpenCode, Pi, Omp, Amp, Grok, Cursor, Copilot, Gemini and Aider through herdr</td><td>Claude Code by default; Codex, Gemini, Aider, OpenCode, Amp or any CLI with <code>-p</code></td></tr>
+                <tr><th scope="row">Agents</th><td>Claude Code, Codex, OpenCode, Pi, Omp, Amp, Grok, Cursor, Copilot and Gemini, in Cadence's own terminal</td><td>Claude Code by default; Codex, Gemini, Aider, OpenCode, Amp or any CLI with <code>-p</code></td></tr>
                 <tr><th scope="row">Worktrees</th><td>Automatic for Claude Code in Cadence chat mode. Terminal agents use the folder you choose</td><td>Automatic for every session</td></tr>
                 <tr><th scope="row">Review and ship</th><td>Diff and History tabs for Cadence chat agents</td><td>Diff preview per session; <kbd>s</kbd> commits and pushes the branch to GitHub</td></tr>
                 <tr><th scope="row">Knowing who is waiting</th><td>Toolbar dots over every app; questions collected in one Inbox</td><td>Its session list, inside the terminal</td></tr>
@@ -220,7 +220,7 @@
         <ul>
             <li><strong>A toolbar instead of a list you have to open.</strong> One dot per agent sits on the edge of your screen over every app: blue working, amber needs you, green done. You see an agent waiting without switching to a terminal.</li>
             <li><strong>One Inbox for every question.</strong> Questions, plan approvals and Allow/Deny requests arrive as cards with numbered options. Press <kbd>1</kbd> to <kbd>9</kbd> to answer, and <kbd>Esc</kbd> within two seconds to take it back. Finished work arrives with a short recap.</li>
-            <li><strong>Claude Code hosted natively.</strong> In Cadence chat mode, Claude Code's permission requests become real Allow/Deny cards, you see cost, and each agent gets its own worktree with Diff and History tabs. Codex, OpenCode, Gemini, Amp, Cursor, Copilot, Grok, Pi, Omp and Aider run in herdr terminals and land in the same Inbox.</li>
+            <li><strong>Claude Code hosted natively.</strong> In Cadence chat mode, Claude Code's permission requests become real Allow/Deny cards, you see cost, and each agent gets its own worktree with Diff and History tabs. Codex, OpenCode, Gemini, Amp, Cursor, Copilot, Grok, Pi and Omp run in Cadence's own terminal and land in the same Inbox.</li>
             <li><strong>Voice.</strong> Double-tap <kbd>⌥</kbd> and say what you want; <a href="/docs/talk">Talk</a> sends it to the agent already on that work or starts a new one in the right folder. Hold <kbd>⌥</kbd> to dictate into any app, transcribed on your Mac.</li>
             <li><strong>Your phone and your servers.</strong> The iPhone app, in a private TestFlight beta, answers agents from Home, widgets or Siri over an end-to-end encrypted pairing. Since 0.5.7, agents on Linux servers over SSH show up next to the ones on your Mac.</li>
         </ul>
@@ -243,7 +243,7 @@
         </ul>
 
         <h2 id="both">Using both</h2>
-        <p>They can share a Mac, but they do not plug into each other. Claude Squad runs its agents in its own tmux sessions. Cadence answers agents in <a href="/guides/herdr-mac-app">herdr</a> and its own chats. It also notices Claude Code sessions running in other terminals, so it may list Claude Squad's Claude Code agents, but it cannot type into them there. If you like Claude Squad's worktree handling and want Cadence's Inbox, the closest setup is to make worktrees yourself (<code>git worktree add ../app-search -b search</code>) and start an agent in each from Cadence's <strong>New agent</strong> view. Our guide to <a href="/guides/run-multiple-claude-code-agents">running multiple Claude Code agents</a> walks through it.</p>
+        <p>They can share a Mac, but they do not plug into each other. Claude Squad runs its agents in its own tmux sessions. Cadence answers the agents in its own terminal and chats. It also notices Claude Code sessions running in other terminals, so it may list Claude Squad's Claude Code agents, but it cannot type into them there. If you like Claude Squad's worktree handling and want Cadence's Inbox, the closest setup is to make worktrees yourself (<code>git worktree add ../app-search -b search</code>) and start an agent in each from Cadence's <strong>New agent</strong> view. Our guide to <a href="/guides/run-multiple-claude-code-agents">running multiple Claude Code agents</a> walks through it.</p>
 
         <h2 id="questions">Common questions</h2>
         <div class="qa">

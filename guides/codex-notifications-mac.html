@@ -31,7 +31,7 @@
     "description": "Get a Mac notification when Codex CLI needs approval or finishes: the built-in tui.notifications settings, a notify script, a PermissionRequest hook, and Cadence's Inbox.",
     "image": "https://www.cadencevoice.ai/art/og.png",
     "datePublished": "2026-10-19",
-    "dateModified": "2026-10-19",
+    "dateModified": "2026-12-15",
     "inLanguage": "en-US",
     "proficiencyLevel": "Beginner",
     "keywords": "Codex notifications Mac, Codex CLI notify, codex config.toml notify, Codex approval notification, tui.notifications, Codex PermissionRequest hook, Codex done notification",
@@ -119,7 +119,7 @@
             "name": "Does Cadence change my Codex config?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "No. Cadence starts Codex in a herdr terminal and reads its screen to tell when it is waiting. It does not edit ~/.codex/config.toml or hooks.json, and Codex keeps using its own sign-in."
+                "text": "No. Cadence starts Codex in its own terminal and can tell from there when it is waiting. It does not edit ~/.codex/config.toml or hooks.json, and Codex keeps using its own sign-in."
             }
         }
     ]
@@ -159,7 +159,7 @@
 
     <p class="guide-dek">Codex CLI pauses when it needs an approval and when it finishes a turn. Here is how to find out on a Mac without watching the terminal, from the settings it already has to a banner for every approval.</p>
 
-    <p class="stamp">Updated <time datetime="2026-10-19">October 19, 2026</time> · Cadence Labs</p>
+    <p class="stamp">Updated <time datetime="2026-12-15">December 15, 2026</time> · Cadence Labs</p>
 
     <div class="answer panel">
         <p class="eyebrow">Short answer</p>
@@ -266,11 +266,11 @@ osascript -e 'on run argv' \
         </ul>
 
         <h2 id="cadence">Option 4: Cadence's toolbar and Inbox</h2>
-        <p><a href="/">Cadence</a> is a free macOS app that watches your coding agents and collects what they need from you. It runs Codex in <a href="/guides/herdr-mac-app">herdr</a>, a terminal runtime that knows when an agent is working, waiting or done, so you need no notify script and no terminal setting.</p>
+        <p><a href="/">Cadence</a> is a free macOS app that watches your coding agents and collects what they need from you. It runs Codex in its own terminal, which knows when an agent is working, waiting or done, so you need no notify script and no terminal setting.</p>
         <h3>Set it up</h3>
         <ol>
             <li><a href="/download">Download Cadence</a>. Install <code>codex</code> and sign in once in a normal terminal; Cadence starts it under your own OpenAI sign-in.</li>
-            <li>Open <strong>⋯ → New agent…</strong> on the toolbar and pick <strong>Codex</strong>. If herdr is missing, the view shows the install command; run it and click <strong>I installed it</strong>.</li>
+            <li>Open <strong>⋯ → New agent…</strong> on the toolbar and pick <strong>Codex</strong>.</li>
             <li>Enter the <strong>Folder</strong> and an optional <strong>First message</strong>, then start it. Or double-tap <kbd>⌥</kbd> and say "start a Codex agent in the api folder".</li>
         </ol>
         <p>Since 0.5.6 you can also keep typing <code>codex</code> in your own terminal. Turn on <strong>Settings → Agents → Your own terminals</strong>, and <code>codex</code> started in Ghostty, iTerm, Terminal or your editor runs through Cadence. The terminal looks and works the same. It adds one line to <code>~/.zshrc</code>, and you can turn it off any time.</p>
@@ -296,7 +296,7 @@ osascript -e 'on run argv' \
         </div>
         <div class="qa">
             <h3>Does Cadence change my Codex config?</h3>
-            <p>No. Cadence starts Codex in a herdr terminal and reads its screen to tell when it is waiting. It does not edit <code>~/.codex/config.toml</code> or <code>hooks.json</code>, and Codex keeps using its own sign-in.</p>
+            <p>No. Cadence starts Codex in its own terminal and can tell from there when it is waiting. It does not edit <code>~/.codex/config.toml</code> or <code>hooks.json</code>, and Codex keeps using its own sign-in.</p>
         </div>
     </article>
 

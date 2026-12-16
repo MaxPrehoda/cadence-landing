@@ -19,17 +19,10 @@ export const edits = [
     { file: 'api/download.js', find: 'const WINDOWS_PREVIEW_TAG = null;', replace: "const WINDOWS_PREVIEW_TAG = '{{tag}}';" },
     { file: 'platform.js', find: 'const WINDOWS_PREVIEW = false;', replace: 'const WINDOWS_PREVIEW = true;' },
 
-    // ---- home page: one line in the hero and one button by the Mac download ----
-    // (the button is hidden on a PC, where the main button already says the same)
+    // ---- home page: the answer in its questions ----
     { file: 'index.html',
-      find: '<div class="fine">Free · <a href="/pricing">Pro from $20/mo</a> · No account · macOS 13+ on Apple Silicon</div>',
-      replace: '<div class="fine">Free · <a href="/pricing">Pro from $20/mo</a> · No account · macOS 13+ on Apple Silicon · <a href="/windows">Windows preview</a></div>' },
-    { file: 'index.html',
-      find: 'class="cta" style="margin-left:6px">Release notes</a>',
-      replace: 'class="cta" style="margin-left:6px">Release notes</a>\n            <span data-os-only="mac"><a href="/windows" class="cta" style="margin-left:6px">Windows preview</a></span>' },
-    { file: 'index.html',
-      find: '<p>On Windows? We\'re building it, and it isn\'t ready yet. <a href="/windows">Join the Windows waitlist</a>.</p>',
-      replace: '<p>On Windows? There is an early preview for Windows 11. It has not been tested on Windows yet. <a href="/windows">Cadence for Windows</a> says what to expect.</p>' },
+      find: `<p>Not yet. We're building it. <a href="/windows">Join the waitlist</a> and you'll get one email, the day you can download it.</p>`,
+      replace: `<p>There's an <a href="/windows">early preview</a> you can try, but it hasn't been tested yet.</p>` },
 
     // ---- FAQ ----
     { file: 'faq.html',

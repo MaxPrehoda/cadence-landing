@@ -31,7 +31,7 @@
     "description": "Cadence vs One (getone.one), compared: price, sign-in, where AI requests go, Intel support, agents, phone and servers. A getone.one alternative that is free at your desk, with no account.",
     "image": "https://www.cadencevoice.ai/art/og.png",
     "datePublished": "2026-10-19",
-    "dateModified": "2026-10-19",
+    "dateModified": "2026-12-15",
     "inLanguage": "en-US",
     "proficiencyLevel": "Beginner",
     "keywords": "Cadence vs One, getone.one alternative, One getone.one, One Mac app coding agents, getone.one pricing, agent inbox Mac",
@@ -159,7 +159,7 @@
 
     <p class="guide-dek">One, the Mac app at getone.one, and Cadence look alike at first glance: a toolbar on the edge of the screen, an Inbox you answer with number keys, and voice on a double-tap of Option. Here is where they differ, and who should pick which.</p>
 
-    <p class="stamp">Updated <time datetime="2026-10-19">October 19, 2026</time> · Cadence Labs</p>
+    <p class="stamp">Updated <time datetime="2026-12-15">December 15, 2026</time> · Cadence Labs</p>
 
     <div class="answer panel">
         <p class="eyebrow">Short answer</p>
@@ -198,8 +198,8 @@
                 <tr><th scope="row">Voice routing</th><td>Double-tap <kbd>⌥</kbd> (Talk)</td><td>Double-tap Option</td></tr>
                 <tr><th scope="row">Dictation into any app</th><td>Yes: hold <kbd>⌥</kbd></td><td>Not listed on its site</td></tr>
                 <tr><th scope="row">Inbox</th><td><kbd>1</kbd> to <kbd>9</kbd>, J/K, E, two-second undo</td><td><kbd>1</kbd> to <kbd>3</kbd>, J/K, E, two-second undo</td></tr>
-                <tr><th scope="row">Claude Code</th><td>Hosted natively (real Allow/Deny, cost, worktree diffs), or in herdr</td><td>In herdr</td></tr>
-                <tr><th scope="row">Other agents</th><td>Codex, OpenCode, Pi, Omp, Amp, Grok, Cursor, Copilot, Gemini and Aider, through herdr</td><td>Codex, OpenCode, Pi, Omp, Amp and Grok, through herdr</td></tr>
+                <tr><th scope="row">Claude Code</th><td>As a chat (real Allow/Deny, cost, worktree diffs), or in Cadence's own terminal</td><td>In herdr</td></tr>
+                <tr><th scope="row">Other agents</th><td>Codex, OpenCode, Pi, Omp, Amp, Grok, Cursor, Copilot and Gemini, in Cadence's own terminal</td><td>Codex, OpenCode, Pi, Omp, Amp and Grok, through herdr</td></tr>
                 <tr><th scope="row">Phone</th><td>iPhone app, private TestFlight beta (iOS 17 or later), with a waitlist</td><td>iPhone and iPad app, free TestFlight beta (iOS 17 or later). Browser remote at getone.one/remote for other phones</td></tr>
                 <tr><th scope="row">Linux servers</th><td>Over SSH from your Mac through herdr (since 0.5.7). The server does not connect to Cadence</td><td>Up to 8, through a connector that connects out, end-to-end encrypted. Agents stay reachable when the Mac is off</td></tr>
                 <tr><th scope="row">Source code</th><td>Closed</td><td>Closed</td></tr>
@@ -226,7 +226,7 @@
         <p>In Cadence, speech recognition runs on your Mac and audio is never uploaded. Talk routing, titles, recaps and the Director call Claude through the <code>claude</code> CLI you are already signed in to, so the request goes from your Mac to Anthropic under your own login. Cadence sends anonymous usage counts you can turn off; One's privacy policy says its app analytics go to PostHog with no opt-out in the app.</p>
         <p>The flip side: Cadence's AI features need Claude Code installed and signed in. If you only use Codex and pay for ChatGPT, One can run its routing on that subscription instead.</p>
         <h3>Claude Code and the other CLIs</h3>
-        <p>Cadence can host Claude Code itself. In Cadence chat mode, permission requests are real Allow/Deny cards, you see the cost, and each agent gets its own git worktree with Diff and History tabs. One runs Claude Code in herdr like any other CLI. Cadence also supports Cursor, Copilot, Gemini and Aider, which One's site does not list.</p>
+        <p>Cadence can host Claude Code itself. In Cadence chat mode, permission requests are real Allow/Deny cards, you see the cost, and each agent gets its own git worktree with Diff and History tabs. One runs Claude Code in herdr like any other CLI. Cadence also supports Cursor, Copilot and Gemini, which One's site does not list.</p>
         <h3>Dictation and the Director</h3>
         <p>Cadence's same key does a second job: hold <kbd>⌥</kbd> to dictate into any app, transcribed on your Mac. It also has the <a href="/docs/director">Director</a>, a Claude session that can see every agent, answer "is anything stuck?", and start, message or stop agents when you ask.</p>
         <h3>Intel Macs, phones and servers</h3>
@@ -245,7 +245,7 @@
             <li>you want no account and no daily request limit;</li>
             <li>you want your voice transcribed on your Mac and your agents' output kept off third-party servers;</li>
             <li>you use Claude Code and want real Allow/Deny cards, cost and worktree diffs;</li>
-            <li>you run Cursor, Copilot, Gemini or Aider next to Claude Code and Codex;</li>
+            <li>you run Cursor, Copilot or Gemini next to Claude Code and Codex;</li>
             <li>you also want dictation into every app.</li>
         </ul>
 
@@ -254,7 +254,7 @@
         <ol>
             <li><a href="/download">Download Cadence</a> and open it. There is nothing to sign in to.</li>
             <li>Make sure the <code>claude</code> CLI is installed and signed in; Cadence uses that login.</li>
-            <li>Open <strong>⋯ → New agent…</strong> on the toolbar, pick a CLI and a folder, and start an agent. If herdr is missing, the view shows the install command.</li>
+            <li>Open <strong>⋯ → New agent…</strong> on the toolbar, pick a CLI and a folder, and start an agent.</li>
         </ol>
 
         <h2 id="questions">Common questions</h2>

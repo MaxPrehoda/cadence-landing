@@ -31,7 +31,7 @@
     "description": "Use Claude Code and the Codex CLI on one codebase: one AGENTS.md for both, a worktree each, OpenAI's Codex plugin for Claude Code, and one Inbox for both.",
     "image": "https://www.cadencevoice.ai/art/og.png",
     "datePublished": "2026-10-14",
-    "dateModified": "2026-10-19",
+    "dateModified": "2026-12-15",
     "inLanguage": "en-US",
     "proficiencyLevel": "Beginner",
     "keywords": "use Claude Code and Codex together, Claude Code and Codex CLI, codex-plugin-cc, Codex plugin for Claude Code, Claude Code vs Codex, AGENTS.md CLAUDE.md, herdr, multiple coding agents",
@@ -159,12 +159,12 @@
 
     <p class="guide-dek">Plenty of developers keep more than one coding agent around. Here is how to run Claude Code and Codex on the same codebase without them tripping over each other, and how to keep track of both.</p>
 
-    <p class="stamp">Last updated: <time datetime="2026-10-19">October 19, 2026</time> · Cadence Labs</p>
+    <p class="stamp">Last updated: <time datetime="2026-12-15">December 15, 2026</time> · Cadence Labs</p>
 
     <div class="answer panel">
         <p class="eyebrow">Short answer</p>
         <p>Install and sign in to both CLIs, then give them the same project instructions: write them in <code>AGENTS.md</code>, which Codex reads, and import that file from <code>CLAUDE.md</code> with a line that says <code>@AGENTS.md</code>. Give each agent its own task and its own git worktree, and run them side by side in tabs, tmux, or a terminal runtime like herdr.</p>
-        <p>To have Claude Code hand work to Codex without leaving the session, install OpenAI's Codex plugin for Claude Code and use <code>/codex:review</code> or <code>/codex:rescue</code>. Cadence runs Claude Code natively and Codex through herdr, and puts both agents' questions in one Inbox.</p>
+        <p>To have Claude Code hand work to Codex without leaving the session, install OpenAI's Codex plugin for Claude Code and use <code>/codex:review</code> or <code>/codex:rescue</code>. Cadence runs both in its own terminal and puts their questions in one Inbox.</p>
     </div>
 
     <nav class="toc" aria-label="On this page">
@@ -217,7 +217,7 @@ tmux split-window -h -t work    # run codex in the new pane</code></pre>
         <h3>herdr</h3>
         <p><a href="https://herdr.dev" rel="noopener">herdr</a> is a free terminal runtime for agents. It keeps each agent's process alive after you close its window, and other tools can read an agent's screen to tell whether it is working, waiting or done, and type answers into it. Install it with:</p>
 <pre><code>curl -fsSL https://herdr.dev/install.sh | sh</code></pre>
-        <p>Cadence uses herdr for every agent that is not Claude Code.</p>
+        <p>Cadence has a terminal like this built in, so with Cadence you don't need to install one.</p>
 
         <h2 id="plugin">Or call Codex from inside Claude Code</h2>
         <p>OpenAI publishes an official plugin, <a href="https://github.com/openai/codex-plugin-cc" rel="noopener">codex-plugin-cc</a>, that lets a Claude Code session hand work to your installed Codex CLI. It reuses your Codex login and needs Node.js 18.18 or later. In Claude Code:</p>
@@ -233,11 +233,11 @@ tmux split-window -h -t work    # run codex in the new pane</code></pre>
         <p>This is the writer-and-reviewer pattern in one window: Claude Code writes, Codex reviews. It fits short handoffs. For two agents doing longer, separate work, run them side by side as above.</p>
 
         <h2 id="cadence">Both agents in one Inbox with Cadence</h2>
-        <p><a href="/">Cadence</a> is a free macOS app that puts every coding agent in one Inbox. Claude Code is hosted natively. Codex, OpenCode, Gemini, Amp, Pi, Cursor, Copilot, Grok, Aider and other CLIs run in herdr terminals.</p>
+        <p><a href="/">Cadence</a> is a free macOS app that puts every coding agent in one Inbox. Claude Code, Codex, OpenCode, Gemini, Amp, Pi, Omp, Cursor, Copilot and Grok all run in its own terminal.</p>
         <h3>Start both agents</h3>
         <ol>
             <li><a href="/download">Download Cadence</a>. The <code>claude</code> CLI should be installed and signed in, and so should <code>codex</code>.</li>
-            <li>Open <strong>⋯ → New agent…</strong> on the toolbar and pick <strong>Codex</strong>. If herdr is missing, the view shows the install command; run it and click <strong>I installed it</strong>, or <strong>Start herdr</strong> if it is installed but not running.</li>
+            <li>Open <strong>⋯ → New agent…</strong> on the toolbar and pick <strong>Codex</strong>.</li>
             <li>Enter the <strong>Folder</strong> (for example the worktree you made for it) and a <strong>First message</strong>, then start it.</li>
             <li>Do the same with <strong>Claude Code</strong>, choosing <strong>Terminal</strong> or <strong>Cadence chat</strong>.</li>
         </ol>
@@ -245,7 +245,7 @@ tmux split-window -h -t work    # run codex in the new pane</code></pre>
         <h3>What you get for each</h3>
         <p>Both agents show up as dots on the <a href="/docs/toolbar">toolbar</a> (blue working, amber needs you, green done), with a short title written from what each is doing. Codex questions land in the <a href="/docs/inbox">Inbox</a> the same way Claude Code's do when the CLI prints numbered options, and you answer with <kbd>1</kbd> to <kbd>9</kbd>.</p>
         <p>Claude Code gets more, because Cadence hosts it directly. In Cadence chat mode you get real Allow/Deny cards with your reason passed back on Deny, a git worktree per agent by default, and Diff and History tabs on the Agents board. Other CLIs keep their own interface, in Terminal, iTerm or Ghostty.</p>
-        <p>The <a href="/docs/director">Director</a> can read and message agents in herdr by name, so "what is the Codex agent doing?" works across both. Each CLI talks to its own provider under its own account; Cadence does not route that traffic through its servers. Codex or Claude Code running on a Linux server can show up next to them too; see <a href="/guides/coding-agents-on-a-server">Run Claude Code on a remote server</a>.</p>
+        <p>The <a href="/docs/director">Director</a> can read and message every agent by name, so "what is the Codex agent doing?" works across both. Each CLI talks to its own provider under its own account; Cadence does not route that traffic through its servers. Codex or Claude Code running on a Linux server can show up next to them too; see <a href="/guides/coding-agents-on-a-server">Run Claude Code on a remote server</a>.</p>
 
 
         <h2 id="questions">Common questions</h2>

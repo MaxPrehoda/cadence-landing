@@ -31,7 +31,7 @@
     "description": "What herdr is, how to run coding agents in it from the terminal, and how Cadence gives herdr a native Mac front end: a status toolbar, one Inbox, your iPhone and your servers.",
     "image": "https://www.cadencevoice.ai/art/og.png",
     "datePublished": "2026-10-19",
-    "dateModified": "2026-10-19",
+    "dateModified": "2026-12-15",
     "inLanguage": "en-US",
     "proficiencyLevel": "Beginner",
     "keywords": "herdr Mac app, herdr GUI, herdr terminal multiplexer, herdr coding agents, herdr.dev, herdr agent list, herdr Codex, herdr front end",
@@ -103,7 +103,7 @@
             "name": "Is there an official herdr Mac app?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "No. herdr is a terminal app with a socket API. Community apps such as herdrm and Herdr UI give it a native window, and Cadence uses it as the runtime for its terminal agents."
+                "text": "No. herdr is a terminal app with a socket API. Community apps such as herdrm and Herdr UI give it a native window, and Cadence runs your agents in it when it is installed."
             }
         },
         {
@@ -111,7 +111,7 @@
             "name": "Does Cadence replace herdr?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "No. Cadence runs on top of herdr. herdr keeps the agents' terminals alive and detects their state; Cadence watches that state, collects questions in one Inbox and sends your answers back. You can keep using herdr in the terminal at the same time."
+                "text": "No. If you use herdr, Cadence works on top of it: herdr keeps the agents' terminals alive and detects their state, and Cadence watches that state, collects questions in one Inbox and sends your answers back. If you don't, Cadence has its own terminal. You can keep using herdr in the terminal at the same time."
             }
         },
         {
@@ -124,10 +124,10 @@
         },
         {
             "@type": "Question",
-            "name": "Does Cadence need herdr for Claude Code?",
+            "name": "Does Cadence need herdr?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "No. Claude Code can run inside Cadence in Cadence chat mode without herdr, with real Allow/Deny cards, cost and a git worktree per agent. herdr is needed for Claude Code in Terminal mode and for every other CLI."
+                "text": "No. Without herdr, Claude Code and the other CLIs run in Cadence's own terminal. Only agents on a Linux server need it. To use Cadence's terminal on a Mac that has herdr, turn on Settings → Terminal → Use Cadence's own terminal for agents."
             }
         }
     ]
@@ -167,7 +167,7 @@
 
     <p class="guide-dek">herdr keeps your coding agents running in terminals it manages and knows when each one is working, blocked or done. Here is how to use it from the terminal, and how Cadence puts the same agents on a Mac toolbar, in one Inbox and on your phone.</p>
 
-    <p class="stamp">Updated <time datetime="2026-10-19">October 19, 2026</time> · Cadence Labs</p>
+    <p class="stamp">Updated <time datetime="2026-12-15">December 15, 2026</time> · Cadence Labs</p>
 
     <div class="answer panel">
         <p class="eyebrow">Short answer</p>
@@ -247,11 +247,11 @@ herdr agent attach reviewer              # open its terminal here</code></pre>
         <p>herdrm and Herdr UI are the closer match if you want herdr's own workspaces, tabs and panes in a Mac window. Cadence is the closer match if you want to stop watching panes at all and answer agents from wherever you are. On the phone, community apps such as <a href="https://github.com/kosumic/whip" rel="noopener">Whip</a> connect to herdr over SSH.</p>
 
         <h2 id="cadence">Cadence: a Mac front end for herdr</h2>
-        <p><a href="/">Cadence</a> is a free macOS app that talks to herdr over its socket API. It uses herdr for every agent that is not Claude Code, and for Claude Code too when you pick the Terminal mode. Because it reads the same server, agents you start in herdr yourself show up next to the ones Cadence starts.</p>
+        <p><a href="/">Cadence</a> is a free macOS app that talks to herdr over its socket API. When herdr is on your Mac, Cadence runs your agents there. Because it reads the same server, agents you start in herdr yourself show up next to the ones Cadence starts. Without herdr, Cadence uses a terminal of its own.</p>
         <h3>Set it up</h3>
         <ol>
             <li><a href="/download">Download Cadence</a> (macOS 13 or later, Apple Silicon). There is no account.</li>
-            <li>Open <strong>⋯ → New agent…</strong> on the toolbar. If herdr is missing, the view shows the install command; run it and click <strong>I installed it</strong>. If herdr is installed but its server is not running, click <strong>Start herdr</strong>.</li>
+            <li>Open <strong>⋯ → New agent…</strong> on the toolbar. If herdr's server is not running, click <strong>Start herdr</strong>.</li>
             <li>Pick a CLI (Codex, OpenCode, Pi, Omp, Amp, Grok, Cursor, Copilot, Gemini, or Claude Code in Terminal mode), a <strong>Folder</strong> and an optional <strong>First message</strong>, and start it.</li>
         </ol>
         <p>Each agent opens in a terminal window attached to its herdr pane. Pick Terminal, iTerm or Ghostty in <strong>Settings → Agents → Open Cadence's agents in</strong>. Closing the window or quitting Cadence leaves the agent running in herdr.</p>
@@ -280,19 +280,19 @@ herdr agent attach reviewer              # open its terminal here</code></pre>
         </div>
         <div class="qa">
             <h3>Is there an official herdr Mac app?</h3>
-            <p>No. herdr is a terminal app with a socket API. Community apps such as herdrm and Herdr UI give it a native window, and Cadence uses it as the runtime for its terminal agents.</p>
+            <p>No. herdr is a terminal app with a socket API. Community apps such as herdrm and Herdr UI give it a native window, and Cadence runs your agents in it when it is installed.</p>
         </div>
         <div class="qa">
             <h3>Does Cadence replace herdr?</h3>
-            <p>No. Cadence runs on top of herdr. herdr keeps the agents' terminals alive and detects their state; Cadence watches that state, collects questions in one Inbox and sends your answers back. You can keep using <code>herdr</code> in the terminal at the same time.</p>
+            <p>No. If you use herdr, Cadence works on top of it: herdr keeps the agents' terminals alive and detects their state, and Cadence watches that state, collects questions in one Inbox and sends your answers back. If you don't, Cadence has its own terminal. You can keep using <code>herdr</code> in the terminal at the same time.</p>
         </div>
         <div class="qa">
             <h3>Do agents stop if I quit Cadence?</h3>
             <p>No. The herdr server owns the processes, so closing a terminal window or quitting Cadence leaves your agents running. End an agent from the toolbar, the Inbox, or herdr itself.</p>
         </div>
         <div class="qa">
-            <h3>Does Cadence need herdr for Claude Code?</h3>
-            <p>No. Claude Code can run inside Cadence in Cadence chat mode without herdr, with real Allow/Deny cards, cost and a git worktree per agent. herdr is needed for Claude Code in Terminal mode and for every other CLI.</p>
+            <h3>Does Cadence need herdr?</h3>
+            <p>No. Without herdr, Claude Code and the other CLIs run in Cadence's own terminal. Only agents on a Linux server need it. To use Cadence's terminal on a Mac that has herdr, turn on Settings → Terminal → Use Cadence's own terminal for agents.</p>
         </div>
     </article>
 

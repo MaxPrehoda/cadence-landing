@@ -31,7 +31,7 @@
     "description": "Run Claude Code on a Linux VPS: install and sign in over SSH, keep agents running in tmux or herdr, and watch them from your Mac with herdr or Cadence.",
     "image": "https://www.cadencevoice.ai/art/og.png",
     "datePublished": "2026-10-19",
-    "dateModified": "2026-10-19",
+    "dateModified": "2026-12-15",
     "inLanguage": "en-US",
     "proficiencyLevel": "Intermediate",
     "keywords": "run Claude Code on a remote server, Claude Code VPS, manage Claude Code on a VPS from Mac, Claude Code SSH, Claude Code tmux server, herdr remote machine, herdr machine add, coding agents on a server",
@@ -167,7 +167,7 @@
 
     <p class="guide-dek">A server keeps agents working when your laptop is closed, gives them more CPU, and keeps them away from your personal files. This guide covers the whole setup: SSH, install and sign-in, keeping sessions alive, and seeing what the server's agents need from your Mac.</p>
 
-    <p class="stamp">Last updated: <time datetime="2026-10-19">October 19, 2026</time> · Cadence Labs</p>
+    <p class="stamp">Last updated: <time datetime="2026-12-15">December 15, 2026</time> · Cadence Labs</p>
 
     <div class="answer panel">
         <p class="eyebrow">Short answer</p>
@@ -257,6 +257,7 @@ herdr machine list</code></pre>
         <h2 id="cadence">6. Cadence 0.5.7: agents on other machines</h2>
         <p><a href="/">Cadence</a> is a free Mac app that puts every coding agent in one Inbox. Since version 0.5.7 that includes agents on your Linux servers, which Cadence reaches through herdr over your Mac's own SSH.</p>
         <ol>
+            <li>If herdr isn't on your Mac yet, install it with the command in step 4. Cadence runs your local agents without it, but uses it to reach a server.</li>
             <li>In Cadence, open <strong>Settings → Agents → Other machines</strong> and copy the command it shows. It already contains your Mac's SSH public key:
 <pre><code>curl -fsSL https://cadencevoice.ai/machine.sh | sh -s -- ssh-ed25519 AAAA...</code></pre></li>
             <li>Run it on the server. It installs herdr unless it is already there and adds your Mac's public key to <code>~/.ssh/authorized_keys</code>, marked <code>cadence</code>. That is all it does. Nothing on the server connects to Cadence, its relay or your phone, and no token or password is involved. You can read the <a href="/machine.sh">script</a> before you run it.</li>

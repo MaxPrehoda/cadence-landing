@@ -113,7 +113,7 @@ export const edits = [
       find: '<summary>Does my voice leave my Mac?</summary><p>No. Your Mac turns speech into text,',
       replace: '<summary>Does my voice leave my computer?</summary><p>No. Your computer turns speech into text,' },
     { file: 'index.html', needs: CORE,
-      find: '<p>There\'s an <a href="/windows">early preview</a> you can try, but it hasn\'t been tested yet.</p>',
+      find: '<p>Not yet. We\'re building it. <a href="/windows">Join the waitlist</a> and you\'ll get one email, the day you can download it.</p>',
       replace: '<p>Yes, for {{minOS}} on {{arch}}. <a href="/windows">Get Cadence for Windows</a>.</p>' },
 
     // ---------------- Pricing ----------------
@@ -204,16 +204,16 @@ export const edits = [
       find: 'This page lists what Cadence keeps on your Mac and what it sends elsewhere.',
       replace: 'This page lists what Cadence keeps on your computer and what it sends elsewhere. It says "your Mac" throughout; the same holds for a Windows PC, where the files live in `{{dataDir}}`.' },
     { file: 'docs/index.json', needs: CORE,
-      find: `          "seoTitle": "Install Cadence on your Mac \\u00b7 Cadence Docs",
+      find: `          "seoTitle": "Install Cadence on your Mac · Cadence Docs",
           "description": "Install Cadence on a Mac with Apple Silicon: requirements, the DMG or Homebrew cask, first launch, permissions, and signing in to Claude Code."
         },`,
-      replace: `          "seoTitle": "Install Cadence on your Mac \\u00b7 Cadence Docs",
+      replace: `          "seoTitle": "Install Cadence on your Mac · Cadence Docs",
           "description": "Install Cadence on a Mac with Apple Silicon: requirements, the DMG or Homebrew cask, first launch, permissions, and signing in to Claude Code."
         },
         {
           "id": "windows",
           "title": "Cadence on Windows",
-          "seoTitle": "Install Cadence on Windows \\u00b7 Cadence Docs",
+          "seoTitle": "Install Cadence on Windows · Cadence Docs",
           "description": "Cadence on {{minOS}}: requirements, the installer, first launch, key names, where files live, and what differs from the Mac."
         },` },
     { file: 'scripts/build-docs.mjs', needs: CORE,

@@ -51,7 +51,7 @@ Cadence Labs. Independent, founder-led. We publish research notes on multi-agent
 - [Guides](https://www.cadencevoice.ai/guides): practical how-tos for running coding agents on a Mac, with and without Cadence
 - [Run multiple Claude Code agents at once](https://www.cadencevoice.ai/guides/run-multiple-claude-code-agents): parallel sessions, git worktrees, tmux, knowing which agent is waiting
 - [Claude Code notifications on Mac](https://www.cadencevoice.ai/guides/claude-code-notifications-mac): terminal bell, Notification and Stop hooks with osascript, Cadence toolbar and Inbox
-- [Use Claude Code and Codex together](https://www.cadencevoice.ai/guides/claude-code-and-codex-together): shared AGENTS.md instructions, separate worktrees, herdr, one Inbox for both
+- [Use Claude Code and Codex together](https://www.cadencevoice.ai/guides/claude-code-and-codex-together): shared AGENTS.md instructions, separate worktrees, one Inbox for both
 - [Offline dictation for Mac](https://www.cadencevoice.ai/guides/offline-dictation-mac): macOS Dictation and Voice Control vs on-device models, Cadence hold-to-talk with Parakeet
 - [FAQ](https://www.cadencevoice.ai/faq): supported agents, API keys, Inbox, Talk, Director, dictation, requirements, install, privacy, troubleshooting
 - [Cadence Labs blog index](https://www.cadencevoice.ai/blog): research notes
@@ -59,7 +59,7 @@ Cadence Labs. Independent, founder-led. We publish research notes on multi-agent
 - [Scouts before editors](https://www.cadencevoice.ai/blog/scouts-before-editors): division of labor for parallel agents, read-only scouts vs a single writer, where the pattern breaks
 - [Cadence Labs: studying the UI of agency](https://www.cadencevoice.ai/blog/cadence-labs-ui-of-agency): manifesto, four open research questions, findings from the lab
 - [Dictation is the UI layer for agentic AI](https://www.cadencevoice.ai/blog/dictation-is-the-ui-layer): throughput math, why GUIs cap out, what dictation has to be to support multi-agent control
-- [Why we only ship Claude](https://www.cadencevoice.ai/blog/why-we-only-ship-claude): an earlier essay on committing to Claude; Cadence now hosts Claude Code natively and runs other CLIs through herdr
+- [Why we only ship Claude](https://www.cadencevoice.ai/blog/why-we-only-ship-claude): an earlier essay on committing to Claude; Cadence now runs Claude Code and nine other CLIs
 - [Cadence for Windows](https://www.cadencevoice.ai/windows): untested early preview; download, install steps, what is and is not in it, where to report problems
 - [Privacy Policy](https://www.cadencevoice.ai/privacy)
 - [Terms of Service](https://www.cadencevoice.ai/terms)
