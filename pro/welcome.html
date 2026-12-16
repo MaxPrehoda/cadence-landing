@@ -35,7 +35,7 @@
     </header>
 
     <main class="welcome">
-        <p class="eyebrow">Cadence Pro</p>
+        <p class="eyebrow" id="eyebrow">Cadence</p>
         <h1 class="two" id="title">Finishing up <span>your purchase…</span></h1>
         <p class="muted" id="lede">This takes a few seconds.</p>
 
@@ -46,17 +46,17 @@
             </div>
             <p class="muted" id="who"></p>
             <div class="note" id="app-ask" hidden>
-                A copy of Cadence is waiting to turn Pro on with this purchase, from a different network address
+                A copy of Cadence is waiting to turn <span data-tier>Pro</span> on with this purchase, from a different network address
                 than this browser. Did you start this purchase from Cadence on your own Mac? If someone sent you
                 the link, leave this alone and paste the key yourself.
-                <p style="margin: 12px 0 0;"><button class="cta" id="app-yes" type="button">Yes, turn Pro on in my Cadence</button></p>
+                <p style="margin: 12px 0 0;"><button class="cta" id="app-yes" type="button">Yes, turn <span data-tier>Pro</span>&nbsp;on in my Cadence</button></p>
             </div>
-            <p class="muted" id="app-done" hidden>Done. Cadence switches to Pro within a few seconds.</p>
+            <p class="muted" id="app-done" hidden>Done. Cadence switches to <span data-tier>Pro</span> within a few seconds.</p>
             <ol class="steps">
-                <li><strong>Bought from Cadence?</strong> Pro is already on. Look at Settings → Pro.</li>
+                <li><strong>Bought from Cadence?</strong> <span data-tier>Pro</span> is already on. Look at Settings → Pro.</li>
                 <li>Otherwise open Cadence, go to <strong>Settings → Pro</strong>, choose <em>I have a license key</em> and paste it.</li>
-                <li id="iphone-step" hidden><strong>iPhone app.</strong> Pro includes the Cadence iPhone app, in beta on TestFlight. <a id="iphone-link" href="/docs/iphone" rel="noopener">Get the iPhone app</a> (open the link on your iPhone), then pair it with your Mac by scanning the QR code Cadence shows.</li>
-                <li id="keep">Keep the key somewhere safe: it's how you turn Pro on, on any of your Macs.</li>
+                <li id="iphone-step" hidden><strong>iPhone app.</strong> <span data-tier>Pro</span> includes the Cadence iPhone app, in beta on TestFlight. <a id="iphone-link" href="/docs/iphone" rel="noopener">Get the iPhone app</a> (open the link on your iPhone), then pair it with your Mac by scanning the QR code Cadence shows.<span id="iphone-wifi" hidden> With Plus it works while both are on the same Wi-Fi.</span></li>
+                <li id="keep">Keep the key somewhere safe: it's how you turn <span data-tier>Pro</span> on, on any of your Macs.</li>
             </ol>
             <p style="margin-top: 28px;"><a class="cta dark" href="/download">Download Cadence</a></p>
         </div>
@@ -71,7 +71,7 @@
         </div>
 
         <div class="note" id="gone" hidden>
-            This page shows a license key right after checkout, and for a day afterwards. If Pro is already on in Cadence
+            This page shows a license key right after checkout, and for a day afterwards. If your plan is already on in Cadence
             (Settings → Pro), there's nothing more to do. Need the key again?
             <a href="/pricing#lost-key">Here's how to get it</a>.
         </div>
@@ -102,13 +102,15 @@
             function show(d) {
                 // Keep the session id out of history once the key is shown.
                 history.replaceState(null, '', '/pro/welcome');
-                $('title').innerHTML = 'Welcome to <span>Cadence Pro</span>';
-                $('lede').textContent = d.plan === 'lifetime'
-                    ? "You're one of the founding members. Thank you. Here's your license key:"
-                    : "Thank you. Here's your license key:";
+                var tier = /^plus_/.test(d.plan || '') ? 'Plus' : 'Pro';
+                document.querySelectorAll('[data-tier]').forEach(function (n) { n.textContent = tier; });
+                $('eyebrow').textContent = 'Cadence ' + tier;
+                $('iphone-wifi').hidden = tier !== 'Plus';
+                $('title').innerHTML = 'Welcome to <span>Cadence ' + tier + '</span>';
+                $('lede').textContent = "Thank you. Here's your license key:";
                 $('key').textContent = d.key;
                 if (d.email) $('who').textContent = 'Bought as ' + d.email + '.' + (d.emailed ? " We've emailed the key there too." : '');
-                if (d.emailed) $('keep').textContent = "Keep the email we just sent you: the key in it is how you turn Pro on, on any of your Macs.";
+                if (d.emailed) $('keep').textContent = "Keep the email we just sent you: the key in it is how you turn " + tier + " on, on any of your Macs.";
                 if (/^https:\/\//.test(d.iphone_url || '')) {
                     $('iphone-link').href = d.iphone_url;
                     $('iphone-step').hidden = false;

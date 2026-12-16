@@ -1,8 +1,7 @@
 // POST /api/portal  { key }  ->  { url } of a Stripe billing portal session for that license
 //
-// Cancel, change card, switch monthly/yearly and see invoices. Founding
-// seats have no subscription but still get their receipts there. POST so
-// the key never sits in a URL.
+// Cancel, change card, move between Plus and Pro or monthly and yearly, and
+// see invoices. POST so the key never sits in a URL.
 
 const { SITE, stripe, getLicense, normalizeKey, readJson } = require('./_billing');
 

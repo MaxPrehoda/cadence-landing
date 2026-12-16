@@ -1,9 +1,8 @@
-// GET /api/checkout?plan=monthly|yearly|lifetime[&claim=<32 hex>]  ->  303 to Stripe Checkout
+// GET /api/checkout?plan=plus_monthly|plus_yearly|monthly|yearly[&claim=<32 hex>]  ->  303 to Stripe Checkout
 //
 // The license key is minted here and rides in the session metadata, so the
 // first invoice can print it. Nothing is stored until the session completes
-// (see _billing.licenseFromSession), apart from a short hold on a founding
-// seat. The Mac app passes ?claim=<nonce> and polls /api/license?claim= to
+// (see _billing.licenseFromSession). The Mac app passes ?claim=<nonce> and polls /api/license?claim= to
 // pick the key up itself.
 //
 // Optional env:
@@ -12,13 +11,9 @@
 
 const {
     PLANS,
-    FOUNDING_SEATS,
     SITE,
     stripe,
     newKey,
-    holdFoundingSeat,
-    releaseFoundingHold,
-    bindFoundingHold,
     callerId,
     allow,
 } = require('./_billing');
@@ -52,14 +47,13 @@ module.exports = async function handler(req, res) {
     if (!(await allow('checkout', caller, 12, 600))) return res.redirect(303, `${SITE}/pricing?checkout=slow`);
 
     const key = newKey();
-    let held = false;
     try {
         // claim_by: the app that polls for this claim is only handed the key
         // from the address this Checkout was opened from, or once the buyer
         // says so on the welcome page ('-' when the address is unknown).
         const metadata = { product: 'cadence-pro', plan, license_key: key, claim, claim_by: claim ? caller || '-' : undefined };
         const params = {
-            mode: spec.mode,
+            mode: 'subscription',
             line_items: { 0: { price, quantity: 1 } },
             success_url: `${SITE}/pro/welcome?session_id={CHECKOUT_SESSION_ID}`,
             cancel_url: `${SITE}/pricing`,
@@ -67,35 +61,13 @@ module.exports = async function handler(req, res) {
             // Spore's account: head the page with Cadence's name and icon, not the account's.
             branding_settings: { display_name: 'Cadence', icon: { type: 'url', url: `${SITE}/icon.png` } },
             metadata,
+            subscription_data: { metadata },
         };
         if (process.env.CADENCE_STRIPE_TAX === '1') params.automatic_tax = { enabled: true };
-        if (spec.mode === 'payment') {
-            // One of the 100 seats is held while this Checkout is open, so
-            // the last seat can't be sold twice. The session is kept short
-            // so an abandoned one gives the seat back soon.
-            const hold = await holdFoundingSeat(key, caller);
-            if (!hold.ok) {
-                return res.redirect(303, `${SITE}/pricing?${hold.sold >= FOUNDING_SEATS ? 'soldout=1' : 'founding=busy'}`);
-            }
-            held = true;
-            params.expires_at = Math.floor(Date.now() / 1000) + 31 * 60;
-            params.customer_creation = 'always';
-            // Spore's account: say Cadence on the card statement.
-            params.payment_intent_data = { statement_descriptor_suffix: 'CADENCE PRO', metadata };
-            params.invoice_creation = {
-                enabled: true,
-                invoice_data: {
-                    custom_fields: { 0: { name: 'License key', value: key } },
-                    metadata,
-                },
-            };
-        } else {
-            params.subscription_data = { metadata };
-        }
 
         const version = process.env.CADENCE_STRIPE_API_VERSION || undefined;
         let session;
-        if (spec.mode === 'subscription' && firstInvoiceField) {
+        if (firstInvoiceField) {
             const withField = {
                 ...params,
                 subscription_data: {
@@ -112,17 +84,12 @@ module.exports = async function handler(req, res) {
             }
         }
         if (!session) session = await stripe('POST', 'checkout/sessions', params, { version });
-        if (held && !(await bindFoundingHold(key, session.id, caller))) {
-            // A newer founding Checkout from this visitor replaced this one.
-            return res.redirect(303, `${SITE}/pricing`);
-        }
         // The funnel, in the logs: how many Checkouts open, for which plan,
         // from the Mac app or this site. Nothing about who.
         console.log('[funnel] checkout_opened', plan, claim ? 'app' : 'site');
         return res.redirect(303, session.url);
     } catch (e) {
         console.error('[checkout]', e.message);
-        if (held) await releaseFoundingHold(key).catch(() => {});
         return res.redirect(303, `${SITE}/pricing?checkout=error`);
     }
 };

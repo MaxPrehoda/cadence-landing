@@ -4,7 +4,7 @@ Cadence is a Mac app for running coding agents like Claude Code and Codex. They 
 
 When an agent asks something or finishes, it shows up in one Inbox. Answer with one key, or by voice.
 
-Cadence is free, with no account. [Cadence Pro](/pricing) answers repeat questions for you, keeps your agents working while you're away and adds the iPhone app. It also includes [Cadence Drive](#/drive), one folder shared by every agent on every computer you've paired.
+Cadence is free, with no account. [Cadence Plus](/pricing) answers repeat questions for you, keeps your agents working while you're away and adds the iPhone app on your own Wi-Fi. Cadence Pro adds what runs on our servers: the iPhone app from anywhere, Claude Code in the cloud, linked computers and [Cadence Drive](#/drive), one folder shared by every agent on every computer you've paired.
 
 ## What it does
 

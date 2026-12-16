@@ -1,4 +1,4 @@
-// POST /api/stripe-webhook  <- Stripe events for Cadence Pro
+// POST /api/stripe-webhook  <- Stripe events for Cadence Plus and Pro
 //
 // The endpoint lives on Spore's Stripe account next to Spore's own, so it
 // sees every event there and ignores anything that isn't Cadence's
@@ -23,8 +23,6 @@ const {
     getLicense,
     setLicense,
     normalizeKey,
-    releaseFoundingHold,
-    extendFoundingHold,
     revokeLicense,
     keysForCustomer,
     licenseFromSession,
@@ -43,10 +41,6 @@ async function fulfil(sessionId) {
         if (!(await sendPurchaseEmail(key)) && (await purchaseEmailOwed(key))) {
             throw new Error('purchase email not sent yet; asking Stripe to deliver again');
         }
-    } else if (session.metadata?.plan === 'lifetime' && session.status === 'complete' && session.payment_status === 'unpaid') {
-        // A bank payment that takes days to clear keeps its founding seat.
-        const pending = normalizeKey(session.metadata.license_key);
-        if (pending) await extendFoundingHold(pending);
     }
     return key;
 }
@@ -133,10 +127,7 @@ module.exports = async function handler(req, res) {
             case 'checkout.session.async_payment_failed': {
                 // A bank debit or similar that bounced after Checkout finished.
                 if (obj.metadata?.product !== 'cadence-pro') break;
-                const key = normalizeKey(obj.metadata.license_key);
-                if (obj.metadata.plan === 'lifetime') {
-                    if (key) await releaseFoundingHold(key);
-                } else if (obj.subscription) {
+                if (obj.subscription) {
                     // Stripe leaves such a subscription active with its
                     // first invoice void. It was never paid for: end it.
                     await cancelSubscription(obj.subscription, 'first payment failed');
@@ -149,9 +140,6 @@ module.exports = async function handler(req, res) {
                 // Opened and left. Whether an email was typed says how far
                 // they got; the address itself is never logged.
                 console.log('[funnel] checkout_left', obj.metadata.plan, obj.metadata.claim ? 'app' : 'site', obj.customer_details?.email ? 'email_typed' : 'no_email');
-                if (obj.metadata.plan !== 'lifetime') break;
-                const key = normalizeKey(obj.metadata.license_key);
-                if (key) await releaseFoundingHold(key);
                 break;
             }
             case 'customer.subscription.created':
@@ -181,15 +169,7 @@ module.exports = async function handler(req, res) {
                 // Only a payment refunded in full; a partial refund changes nothing.
                 if (!obj.payment_intent || !obj.refunded) break;
                 const pi = await stripe('GET', `payment_intents/${obj.payment_intent}`);
-                if (pi.metadata?.product === 'cadence-pro') {
-                    // A refunded founding seat stops working and goes back
-                    // into the 100.
-                    if (pi.metadata.plan !== 'lifetime') break;
-                    const key = normalizeKey(pi.metadata.license_key);
-                    if (key && (await revokeLicense(key, 'refunded'))) console.log('[stripe-webhook] refunded founding seat freed');
-                    break;
-                }
-                // A subscription payment: Pro goes off when the payment for
+                // A subscription payment: the plan goes off when the payment for
                 // the period now running is refunded in full, and the
                 // subscription is ended so it isn't charged again. Refunding
                 // an older payment leaves the current, paid period alone.

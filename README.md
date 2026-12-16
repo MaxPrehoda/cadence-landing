@@ -88,9 +88,11 @@ A middle state, an untested preview download, is in `launch/windows-preview/`: `
 
 The launch copy is written but unpublished, in `launch/windows/`. `node scripts/windows-launch.mjs status` shows what is ready; it only publishes what the Windows team's parity matrix marks as run on Windows. Read `launch/windows/README.md` before touching it, and run `status` after changing any page's copy so the kit stays in step.
 
-## Cadence Pro billing
+## Cadence Plus and Pro billing
 
 `api/checkout.js`, `api/stripe-webhook.js`, `api/license.js`, `api/portal.js` and `api/resend-key.js`, with the shared logic in `api/_billing.js` and email in `api/_email.js`. `npm run test:billing` runs the whole purchase flow against in-memory Stripe, Upstash and email (no network).
+
+The four prices are `CADENCE_PRICE_PLUS_MONTHLY`, `CADENCE_PRICE_PLUS_YEARLY`, `CADENCE_PRICE_MONTHLY` and `CADENCE_PRICE_YEARLY`. A plan whose price isn't set sends its buy button back to `/pricing`.
 
 Optional settings, all off until set in the Vercel project's environment:
 

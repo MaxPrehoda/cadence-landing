@@ -76,8 +76,6 @@ const captureLogs = async (fn) => {
     return seen.join('\n');
 };
 const lic = (key) => Object.fromEntries(world.kv.get(`lic:${key}`) || []);
-const seats = () => world.kv.get('founding:seats')?.size || 0;
-const holds = () => world.kv.get('founding:holds')?.size || 0;
 
 async function buy(plan, opts = {}) {
     const { session } = await openCheckout(plan, opts);
@@ -185,11 +183,13 @@ test('with no email provider chosen nothing is sent and nothing breaks', async (
 test('Mailgun works as the other adapter', async () => {
     process.env.MAILGUN_API_KEY = 'key-x';
     process.env.MAILGUN_DOMAIN = 'mg.cadencevoice.ai';
-    const { key } = await buy('lifetime');
+    const { key } = await buy('plus_monthly');
     assert.equal(world.emails.length, 1);
     assert.equal(world.emails[0].provider, 'mailgun');
     assert.ok(world.emails[0].text.includes(key));
-    assert.match(world.emails[0].text, /founding member/);
+    assert.equal(world.emails[0].subject, 'Your Cadence Plus license key');
+    assert.match(world.emails[0].text, /Cadence Plus, monthly/);
+    assert.doesNotMatch(world.emails[0].text, /buying Cadence Pro|turn Pro on/i);
 });
 
 // ---- 2. the first invoice carries the key ---------------------------------
@@ -213,11 +213,6 @@ test('an account whose Stripe version lacks that field still gets a Checkout', a
     const b = await openCheckout('yearly');
     assert.ok(b.session);
     assert.equal(world.stripe.calls.length - before, 1, "doesn't ask again once refused");
-});
-
-test('the founding invoice prints the key as before', async () => {
-    const { session } = await openCheckout('lifetime');
-    assert.equal(session.request['invoice_creation[invoice_data][custom_fields][0][value]'], session.metadata.license_key);
 });
 
 // ---- 3. plan follows the subscription --------------------------------------
@@ -271,180 +266,44 @@ test('cancelling at period end keeps Pro and says when it ends', async () => {
     assert.deepEqual(after.body, { error: 'not_paid', plan: 'yearly', reason: 'canceled' });
 });
 
-// ---- 4. the 100 founding seats ---------------------------------------------
+// ---- 4. Plus and Pro --------------------------------------------------------
 
-test('a refunded founding seat goes back into the 100, once', async () => {
-    world.kv.set('founding:sold', '5'); // seats counted the old way
-    const { session, key } = await buy('lifetime');
-    assert.equal(seats(), 1);
-    assert.equal(holds(), 0, 'the checkout hold became a seat');
-    const charge = { id: 'ch_1', payment_intent: session.payment_intent, refunded: true };
-
-    await event('charge.refunded', charge);
-    await event('charge.refunded', charge);
-    await event('charge.refunded', charge);
-    assert.equal(seats(), 0);
-    assert.equal(world.kv.get('founding:sold'), '5', 'the old count is not touched for a new seat');
-    assert.equal(lic(key).status, 'revoked');
-    const r = await activate(key);
-    assert.equal(r.status, 402);
-    assert.equal(r.body.reason, 'refunded');
+test('Plus is bought like Pro, at its own price, and its token says Plus', async () => {
+    for (const plan of ['plus_monthly', 'plus_yearly']) {
+        const { session, key } = await buy(plan);
+        assert.equal(session.request['line_items[0][price]'], `price_${plan}`);
+        assert.equal(session.request.mode, 'subscription');
+        const r = await activate(key);
+        assert.equal(r.status, 200);
+        assert.equal(r.body.plan, plan);
+        assert.equal(verifyToken(r.body.token).plan, plan, 'the relay reads the plan from here');
+    }
 });
 
-test('a partial refund leaves the seat alone', async () => {
-    const { session, key } = await buy('lifetime');
-    await event('charge.refunded', { id: 'ch_1', payment_intent: session.payment_intent, refunded: false });
-    assert.equal(seats(), 1);
-    assert.equal((await activate(key)).status, 200);
+test('moving up to Pro in the portal, and back down, keeps the key and changes the token', async () => {
+    const { session, key } = await buy('plus_monthly');
+    const sub = world.stripe.subscriptions[session.subscription];
+    for (const plan of ['monthly', 'plus_yearly', 'yearly', 'plus_monthly']) {
+        sub.items.data[0].price.id = `price_${plan}`;
+        await event('customer.subscription.updated', sub);
+        const r = await activate(key);
+        assert.equal(r.status, 200);
+        assert.equal(verifyToken(r.body.token).plan, plan);
+    }
 });
 
-test('seats sold before this change are still counted, and refunding one frees it once', async () => {
-    world.kv.set('founding:sold', '99');
-    const old = 'CAD-AAAA-BBBB-CCCC-DDDD';
-    world.kv.set(`lic:${old}`, new Map(Object.entries({ email: 'old@example.com', plan: 'lifetime', status: 'active', session: 'cs_test_old' })));
-    world.stripe.payment_intents.pi_old = { id: 'pi_old', metadata: { product: 'cadence-pro', plan: 'lifetime', license_key: old } };
-
-    const last = await openCheckout('lifetime');
-    assert.ok(last.session, 'seat 100 can be bought');
-    const over = await openCheckout('lifetime');
-    assert.match(over.r.location, /founding=busy/, 'the 101st is refused while the 100th is in checkout');
-
-    pay(last.session);
-    await event('checkout.session.completed', last.session);
-    const gone = await openCheckout('lifetime');
-    assert.match(gone.r.location, /soldout=1/);
-
-    const charge = { id: 'ch_old', payment_intent: 'pi_old', refunded: true };
-    await event('charge.refunded', charge);
-    await event('charge.refunded', charge);
-    assert.equal(world.kv.get('founding:sold'), '98', 'freed exactly once');
-    assert.ok((await openCheckout('lifetime')).session, 'the freed seat is for sale again');
+test('founding seats are gone: the button in older copies of Cadence lands on pricing', async () => {
+    const before = world.stripe.calls.length;
+    const { r, session } = await openCheckout('lifetime', { claim: 'c'.repeat(32) });
+    assert.equal(session, null);
+    assert.match(r.location, /\/pricing$/);
+    assert.equal(world.stripe.calls.length, before);
 });
 
-test('two people cannot both be sold the last seat', async () => {
-    world.kv.set('founding:sold', '99');
-    const tries = await Promise.all(Array.from({ length: 8 }, () => openCheckout('lifetime')));
-    assert.equal(tries.filter((t) => t.session).length, 1);
-    assert.equal(holds(), 1);
-});
-
-test('an abandoned founding Checkout gives its seat back', async () => {
-    world.kv.set('founding:sold', '99');
-    const a = await openCheckout('lifetime');
-    assert.equal(a.session.request.expires_at > now() + 29 * 60, true);
-    assert.equal(a.session.request.expires_at < now() + 33 * 60, true);
-    assert.equal((await openCheckout('lifetime')).session, null);
-    a.session.status = 'expired';
-    await event('checkout.session.expired', a.session);
-    assert.ok((await openCheckout('lifetime')).session);
-});
-
-const lapse = (session) => world.kv.get('founding:holds').set(session.metadata.license_key, now() - 1);
-
-test('a hold whose Checkout ran out, and Stripe never said so, is given back', async () => {
-    world.kv.set('founding:sold', '99');
-    const a = await openCheckout('lifetime');
-    lapse(a.session);
-    a.session.status = 'expired';
-    assert.ok((await openCheckout('lifetime')).session);
-    assert.equal(holds(), 1);
-});
-
-test('a lapsed hold is kept while its Checkout can still be paid, or Stripe cannot be asked', async () => {
-    world.kv.set('founding:sold', '99');
-    const a = await openCheckout('lifetime');
-    lapse(a.session);
-    assert.match((await openCheckout('lifetime')).r.location, /founding=busy/, 'still open at Stripe');
-    assert.ok(world.kv.get('founding:holds').get(a.session.metadata.license_key) > now(), 'pushed out to when the session ends');
-
-    lapse(a.session);
-    a.session.status = 'expired';
-    world.stripe.refuse = ({ method, path }) => (method === 'GET' && path.startsWith('checkout/sessions/') ? { status: 500, message: 'down' } : null);
-    assert.match((await openCheckout('lifetime')).r.location, /founding=busy/, 'Stripe unreachable: not given away');
-    stripeUp();
-    assert.ok((await openCheckout('lifetime')).session);
-});
-
-test('the last seat is not sold twice when the first buyer paid and the webhook is late', async () => {
-    world.kv.set('founding:sold', '99');
-    const a = await openCheckout('lifetime');
-    pay(a.session); // paid at Stripe; no event has reached us
-    lapse(a.session);
-    const b = await openCheckout('lifetime');
-    assert.equal(b.session, null);
-    assert.match(b.r.location, /soldout=1/);
-    assert.equal(seats(), 1);
-    assert.equal((await activate(a.session.metadata.license_key)).status, 200, 'the paid buyer has their license');
-    await event('checkout.session.completed', a.session);
-    assert.equal(seats(), 1);
-});
-
-test('a lapsed bank-payment hold: kept while the bank is working, given back once it has failed', async () => {
-    world.kv.set('founding:sold', '99');
-    const a = await openCheckout('lifetime');
-    pay(a.session, { payment: 'unpaid' });
-    world.stripe.payment_intents[a.session.payment_intent].status = 'processing';
-    lapse(a.session);
-    assert.equal((await openCheckout('lifetime')).session, null);
-    lapse(a.session);
-    world.stripe.payment_intents[a.session.payment_intent].status = 'requires_payment_method';
-    assert.ok((await openCheckout('lifetime')).session);
-});
-
-test('a hold that never got a Checkout (the request died) is dropped once its time is up', async () => {
-    world.kv.set('founding:sold', '99');
-    world.kv.set('founding:holds', new Map([['CAD-AAAA-AAAA-AAAA-AAAA', now() - 1]]));
-    assert.ok((await openCheckout('lifetime')).session);
-});
-
-test('one visitor opening a second founding Checkout closes the first: one seat held, one payable', async () => {
-    world.kv.set('founding:sold', '98');
-    const a = await openCheckout('lifetime', { ip: '192.0.2.1' });
-    const b = await openCheckout('lifetime', { ip: '192.0.2.1' });
-    assert.ok(a.session && b.session);
-    assert.equal(a.session.status, 'expired', 'the first can no longer be paid');
-    assert.equal(b.session.status, 'open');
-    assert.equal(holds(), 1);
-    assert.ok((await openCheckout('lifetime', { ip: '192.0.2.2' })).session, 'someone else can still buy the other');
-});
-
-test('a second founding Checkout does not drop the hold of a first that was already paid', async () => {
-    world.kv.set('founding:sold', '98');
-    const a = await openCheckout('lifetime', { ip: '192.0.2.1' });
-    pay(a.session); // paid; event not here yet
-    const b = await openCheckout('lifetime', { ip: '192.0.2.1' });
-    assert.ok(b.session);
-    assert.equal(holds(), 2, 'both count until the first becomes a license');
-    assert.equal((await openCheckout('lifetime', { ip: '192.0.2.2' })).session, null);
-    await event('checkout.session.completed', a.session);
-    assert.equal(seats(), 1);
-    assert.equal(holds(), 1);
-});
-
-test('two founding Checkouts from one visitor at the same moment leave one open and one seat held', async () => {
-    const [a, b] = await Promise.all([openCheckout('lifetime', { ip: '192.0.2.9' }), openCheckout('lifetime', { ip: '192.0.2.9' })]);
-    const open = Object.values(world.stripe.sessions).filter((x) => x.status === 'open');
-    assert.equal(open.length, 1);
-    assert.equal(holds(), 1);
-    assert.equal([a, b].filter((x) => x.session && x.session.status === 'open').length, 1);
-});
-
-test('however the seats are raced for, paid seats plus open Checkouts never pass 100', async () => {
-    world.kv.set('founding:sold', '97');
-    const tries = await Promise.all(Array.from({ length: 12 }, () => openCheckout('lifetime')));
-    const got = tries.filter((t) => t.session);
-    assert.ok(got.length <= 3);
-    for (const t of got) pay(t.session);
-    await Promise.all(got.map((t) => event('checkout.session.completed', t.session)));
-    assert.ok(97 + seats() <= 100);
-    assert.ok(97 + seats() + holds() <= 100);
-});
-
-test('if Stripe will not open a founding Checkout the hold is dropped', async () => {
-    world.stripe.refuse = ({ path }) => (path === 'checkout/sessions' ? { status: 500, message: 'down' } : null);
-    const a = await openCheckout('lifetime');
-    assert.match(a.r.location, /checkout=error/);
-    assert.equal(holds(), 0);
+test('Plus is not for sale until its price is set', async () => {
+    delete process.env.CADENCE_PRICE_PLUS_MONTHLY;
+    assert.match((await openCheckout('plus_monthly')).r.location, /\/pricing$/);
+    assert.ok((await openCheckout('monthly')).session, 'Pro still is');
 });
 
 // ---- 5. disputes -------------------------------------------------------------
@@ -474,13 +333,6 @@ test('an opened dispute changes nothing; a lost one revokes the license and stop
     sub.status = 'active';
     await event('customer.subscription.updated', sub);
     assert.equal(lic(key).status, 'revoked');
-    assert.equal((await activate(key)).body.reason, 'disputed');
-});
-
-test('a lost dispute on a founding payment frees the seat', async () => {
-    const { session, key } = await buy('lifetime');
-    await event('charge.dispute.closed', { id: 'du_2', payment_intent: session.payment_intent, status: 'lost' });
-    assert.equal(seats(), 0);
     assert.equal((await activate(key)).body.reason, 'disputed');
 });
 
@@ -566,9 +418,9 @@ test('Stripe Tax is asked for only when switched on', async () => {
     assert.equal(off.session.request['automatic_tax[enabled]'], undefined);
     process.env.CADENCE_STRIPE_TAX = '1';
     const sub = await openCheckout('monthly');
-    const once = await openCheckout('lifetime');
+    const plus = await openCheckout('plus_yearly');
     assert.equal(sub.session.request['automatic_tax[enabled]'], 'true');
-    assert.equal(once.session.request['automatic_tax[enabled]'], 'true');
+    assert.equal(plus.session.request['automatic_tax[enabled]'], 'true');
 });
 
 // ---- 8. iPhone -----------------------------------------------------------------
@@ -590,38 +442,6 @@ test('the iPhone step appears only when a TestFlight link is set', async () => {
 
 // ---- 9. the clumsy and the hostile ----------------------------------------------
 
-test('a bank payment: no key until the money arrives, then the license and the email', async () => {
-    process.env.RESEND_API_KEY = 're_test';
-    const { session } = await openCheckout('lifetime');
-    const key = session.metadata.license_key;
-    pay(session, { payment: 'unpaid' });
-    await event('checkout.session.completed', session);
-    assert.equal(world.kv.get(`lic:${key}`), undefined);
-    assert.equal(world.emails.length, 0);
-    const page = await welcome(session);
-    assert.equal(page.status, 202);
-    assert.deepEqual(page.body, { status: 'processing', will_email: true });
-    assert.ok(world.kv.get('founding:holds').get(key) > now() + 9 * 86400, 'its seat is kept while the bank clears it');
-
-    session.payment_status = 'paid';
-    await event('checkout.session.async_payment_succeeded', session);
-    assert.equal((await activate(key)).status, 200);
-    assert.equal(world.emails.length, 1);
-    assert.equal(seats(), 1);
-    assert.equal(holds(), 0);
-});
-
-test('a bank payment that bounces: the founding seat comes back', async () => {
-    const { session } = await openCheckout('lifetime');
-    pay(session, { payment: 'unpaid' });
-    await event('checkout.session.completed', session);
-    assert.equal(holds(), 1);
-    await event('checkout.session.async_payment_failed', session);
-    assert.equal(holds(), 0);
-    assert.equal(seats(), 0);
-    assert.equal((await activate(session.metadata.license_key)).status, 404);
-});
-
 test('a subscription whose first bank payment bounces is ended, not left running unpaid', async () => {
     const { session } = await openCheckout('monthly');
     pay(session, { payment: 'unpaid' });
@@ -636,7 +456,7 @@ test('a subscription whose first bank payment bounces is ended, not left running
 });
 
 test('a promo code that takes the price to $0 still gets a license', async () => {
-    const { session } = await openCheckout('lifetime');
+    const { session } = await openCheckout('plus_monthly');
     pay(session, { payment: 'no_payment_required' });
     await event('checkout.session.completed', session);
     assert.equal((await activate(session.metadata.license_key)).status, 200);
@@ -653,7 +473,7 @@ test('an unfinished or expired Checkout never yields a key', async () => {
 });
 
 test('a session someone else made on the shared account is not a Cadence purchase', async () => {
-    world.stripe.sessions.cs_test_sporesession00 = { id: 'cs_test_sporesession00', mode: 'payment', status: 'complete', payment_status: 'paid', metadata: { product: 'spore', license_key: 'CAD-AAAA-BBBB-CCCC-DDDD', plan: 'lifetime' } };
+    world.stripe.sessions.cs_test_sporesession00 = { id: 'cs_test_sporesession00', mode: 'payment', status: 'complete', payment_status: 'paid', metadata: { product: 'spore', license_key: 'CAD-AAAA-BBBB-CCCC-DDDD', plan: 'monthly' } };
     assert.equal((await call(license, { query: { session_id: 'cs_test_sporesession00' } })).status, 404);
     assert.equal((await event('checkout.session.completed', world.stripe.sessions.cs_test_sporesession00)).status, 200);
     assert.equal(world.kv.get('lic:CAD-AAAA-BBBB-CCCC-DDDD'), undefined);
@@ -701,13 +521,12 @@ test('bots and floods do not open Checkouts', async () => {
     const before = world.stripe.calls.length;
     const bot = await openCheckout('yearly', { headers: { 'user-agent': 'Mozilla/5.0 (compatible; Googlebot/2.1)' } });
     assert.match(bot.r.location, /\/pricing$/);
-    const unfurl = await openCheckout('lifetime', { headers: { 'user-agent': 'Slackbot-LinkExpanding 1.0' } });
+    const unfurl = await openCheckout('plus_monthly', { headers: { 'user-agent': 'Slackbot-LinkExpanding 1.0' } });
     assert.match(unfurl.r.location, /\/pricing$/);
     for (const ua of ['WhatsApp/2.23.20.0 A', 'TelegramBot (like TwitterBot)', 'Mozilla/5.0 (compatible; Discordbot/2.0; +https://discordapp.com)']) {
         assert.match((await openCheckout('yearly', { headers: { 'user-agent': ua } })).r.location, /\/pricing$/);
     }
     assert.equal(world.stripe.calls.length, before);
-    assert.equal(holds(), 0);
     // A person in a chat app's in-app browser is a buyer.
     for (const ua of ['Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/126.0 Mobile Safari/537.36 Discord-Android/230013', 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Telegram-iOS']) {
         assert.ok((await openCheckout('yearly', { headers: { 'user-agent': ua } })).session);
@@ -1006,11 +825,11 @@ test('checkout session ids are never written to the logs', async () => {
     const ids = [];
     const logs = await captureLogs(async () => {
         const a = await buy('yearly');
-        const b = await openCheckout('lifetime');
+        const b = await openCheckout('plus_monthly');
         pay(b.session, { payment: 'unpaid' });
         await event('checkout.session.completed', b.session);
         await event('checkout.session.async_payment_failed', b.session);
-        const c = await openCheckout('lifetime');
+        const c = await openCheckout('plus_monthly');
         c.session.status = 'expired';
         await event('checkout.session.expired', c.session);
         await welcome(a.session);
@@ -1044,9 +863,9 @@ test('"send my key again" answers the same for buyers and strangers, and mails o
 test('"send my key again" finds a license bought before the email index existed', async () => {
     process.env.RESEND_API_KEY = 're_test';
     const old = 'CAD-AAAA-BBBB-CCCC-DDDD';
-    world.kv.set(`lic:${old}`, new Map(Object.entries({ email: 'early@example.com', plan: 'lifetime', status: 'active', customer: 'cus_early' })));
+    world.kv.set(`lic:${old}`, new Map(Object.entries({ email: 'early@example.com', plan: 'monthly', status: 'active', customer: 'cus_early' })));
     world.stripe.customers.cus_early = { id: 'cus_early', email: 'early@example.com' };
-    world.stripe.sessions.cs_test_early0000000 = { id: 'cs_test_early0000000', customer: 'cus_early', metadata: { product: 'cadence-pro', plan: 'lifetime', license_key: old } };
+    world.stripe.sessions.cs_test_early0000000 = { id: 'cs_test_early0000000', customer: 'cus_early', metadata: { product: 'cadence-pro', plan: 'monthly', license_key: old } };
     await call(resendKey, { method: 'POST', body: { email: 'early@example.com' } });
     assert.equal(world.emails.length, 1);
     assert.ok(world.emails[0].text.includes(old));

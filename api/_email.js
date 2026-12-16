@@ -86,11 +86,15 @@ const esc = (s) =>
     String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 const PLAN_NAMES = {
+    plus_monthly: 'Cadence Plus, monthly',
+    plus_yearly: 'Cadence Plus, yearly',
     monthly: 'Cadence Pro, monthly',
     yearly: 'Cadence Pro, yearly',
-    lifetime: 'Cadence Pro, founding member (lifetime)',
     comp: 'Cadence Pro',
 };
+
+// "Plus" or "Pro". Trials and comps are Pro.
+const tierOf = (plan) => (/^plus_/.test(plan || '') ? 'Plus' : 'Pro');
 
 function iphoneUrl() {
     const u = String(process.env.CADENCE_TESTFLIGHT_URL || '').trim();
@@ -137,11 +141,12 @@ function render(intro, sections) {
 }
 
 function howToSections(plan) {
+    const tier = tierOf(plan);
     const sections = [
         [
-            'Turn Pro on',
+            `Turn ${tier} on`,
             [
-                'Bought from inside Cadence? Pro is already on: look at Settings → Pro.',
+                `Bought from inside Cadence? ${tier} is already on: look at Settings → Pro.`,
                 'Otherwise open Cadence on your Mac, go to Settings → Pro, choose "I have a license key" and paste the key.',
                 { text: 'Download Cadence for Mac', href: `${SITE}/download` },
             ],
@@ -152,7 +157,7 @@ function howToSections(plan) {
         sections.push([
             'iPhone app',
             [
-                'Pro includes the Cadence iPhone app, in beta on TestFlight. Open this link on your iPhone to install it, then pair it with your Mac by scanning the QR code Cadence shows.',
+                `${tier} includes the Cadence iPhone app, in beta on TestFlight. Open this link on your iPhone to install it, then pair it with your Mac by scanning the QR code Cadence shows.${tier === 'Plus' ? ' It works while your iPhone and Mac are on the same Wi-Fi.' : ''}`,
                 { text: 'Get the iPhone app', href: iphone },
                 { text: 'How pairing works', href: `${SITE}/docs/iphone` },
             ],
@@ -161,9 +166,7 @@ function howToSections(plan) {
     sections.push([
         'Billing',
         [
-            plan === 'lifetime'
-                ? 'Your founding license is paid once and never renews. Your receipt is in the billing portal.'
-                : 'Change your card, switch between monthly and yearly, download invoices or cancel in the billing portal.',
+            'Change your card, move between Plus and Pro or monthly and yearly, download invoices or cancel in the billing portal.',
             'In Cadence: Settings → Pro → Manage billing. Or sign in with this email address:',
             { text: 'Open the billing portal', href: billingLogin() },
         ],
@@ -173,13 +176,12 @@ function howToSections(plan) {
 
 // The one email a buyer gets when their license is created.
 function purchaseEmail(key, lic) {
+    const tier = tierOf(lic.plan);
     const body = render(
-        lic.plan === 'lifetime'
-            ? "Thank you for becoming a founding member of Cadence Pro. Here's your license key. Keep this email: the key is how you turn Pro on."
-            : "Thank you for buying Cadence Pro. Here's your license key. Keep this email: the key is how you turn Pro on.",
+        `Thank you for buying Cadence ${tier}. Here's your license key. Keep this email: the key is how you turn ${tier} on.`,
         [['Your license key', [key, PLAN_NAMES[lic.plan] || 'Cadence Pro']], ...howToSections(lic.plan)],
     );
-    return { to: lic.email, subject: 'Your Cadence Pro license key', ...body, idempotencyKey: `cadence-purchase-${key}` };
+    return { to: lic.email, subject: `Your Cadence ${tier} license key`, ...body, idempotencyKey: `cadence-purchase-${key}` };
 }
 
 const STATE_WORDS = { revoked: 'no longer active', canceled: 'ended', unpaid: 'ended', incomplete_expired: 'ended' };
@@ -192,11 +194,11 @@ function resendEmail(email, found) {
     });
     const body = render(
         found.length === 1
-            ? "You asked for your Cadence Pro license key. Here it is."
-            : "You asked for your Cadence Pro license keys. Here they are.",
+            ? "You asked for your Cadence license key. Here it is."
+            : "You asked for your Cadence license keys. Here they are.",
         [[found.length === 1 ? 'Your license key' : 'Your license keys', lines], ...howToSections(found[0].lic.plan)],
     );
-    return { to: email, subject: 'Your Cadence Pro license key', ...body };
+    return { to: email, subject: 'Your Cadence license key', ...body };
 }
 
 // "Email me the Mac link": what a phone visitor asks for from the home page.

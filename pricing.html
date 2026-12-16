@@ -3,25 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadence pricing: free while you're watching, Pro when you're not</title>
+    <title>Cadence pricing: free, with Plus at $5 and Pro at $20</title>
 
-    <meta name="description" content="Cadence is free for dictation, every agent and the Inbox. Cadence Pro lets it work while you're away: answering for you, away mode, long runs, your iPhone and Cadence Drive. $20 a month, $200 a year, or $249 once for the first 100.">
+    <meta name="description" content="Cadence is free: unlimited agents, jobs by voice and dictation, with no account. Plus is $5 a month and works without you on your Mac. Pro is $20 a month and adds your iPhone from anywhere, the cloud and Cadence Drive.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://www.cadencevoice.ai/pricing">
     <meta name="theme-color" content="#f5f5f2">
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Cadence">
-    <meta property="og:title" content="Cadence pricing: free while you're watching, Pro when you're not">
-    <meta property="og:description" content="Free for dictation, every agent and the Inbox. Pro lets Cadence work while you're away and adds Cadence Drive. $20 a month, $200 a year, or $249 once for the first 100.">
+    <meta property="og:title" content="Cadence pricing: free, with Plus at $5 and Pro at $20">
+    <meta property="og:description" content="Unlimited agents, jobs by voice and dictation are free, with no account. Plus is $5 a month. Pro is $20 a month.">
     <meta property="og:url" content="https://www.cadencevoice.ai/pricing">
     <meta property="og:image" content="https://www.cadencevoice.ai/art/og.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Cadence pricing: free while you're watching, Pro when you're not">
-    <meta name="twitter:description" content="Free for dictation, every agent and the Inbox. Pro lets Cadence work while you're away and adds Cadence Drive. $20 a month, $200 a year, or $249 once for the first 100.">
+    <meta name="twitter:title" content="Cadence pricing: free, with Plus at $5 and Pro at $20">
+    <meta name="twitter:description" content="Unlimited agents, jobs by voice and dictation are free, with no account. Plus is $5 a month. Pro is $20 a month.">
     <meta name="twitter:image" content="https://www.cadencevoice.ai/art/og.png">
 
     <link rel="icon" type="image/png" href="/icon.png">
@@ -31,13 +31,15 @@
     {
         "@context": "https://schema.org",
         "@type": "Product",
-        "name": "Cadence Pro",
-        "description": "Cadence working while you're not watching: answering the decisions you hand over, away mode, long runs, its own long-job ideas, the iPhone app, and Cadence Drive, one end-to-end encrypted folder shared by every agent on every paired computer.",
+        "name": "Cadence",
+        "description": "One window for your coding agents, with dictation and jobs by voice. Free with no account. Plus answers repeat questions and works through your plan while you're away. Pro adds the iPhone app from anywhere, Claude Code in the cloud, and Cadence Drive, one end-to-end encrypted folder on all your computers.",
         "brand": { "@type": "Brand", "name": "Cadence" },
         "offers": [
-            { "@type": "Offer", "name": "Monthly", "price": "20.00", "priceCurrency": "USD", "url": "https://www.cadencevoice.ai/pricing" },
-            { "@type": "Offer", "name": "Yearly", "price": "200.00", "priceCurrency": "USD", "url": "https://www.cadencevoice.ai/pricing" },
-            { "@type": "Offer", "name": "Founding member (lifetime)", "price": "249.00", "priceCurrency": "USD", "url": "https://www.cadencevoice.ai/pricing" }
+            { "@type": "Offer", "name": "Free", "price": "0.00", "priceCurrency": "USD", "url": "https://www.cadencevoice.ai/pricing" },
+            { "@type": "Offer", "name": "Plus, monthly", "price": "5.00", "priceCurrency": "USD", "url": "https://www.cadencevoice.ai/pricing" },
+            { "@type": "Offer", "name": "Plus, yearly", "price": "50.00", "priceCurrency": "USD", "url": "https://www.cadencevoice.ai/pricing" },
+            { "@type": "Offer", "name": "Pro, monthly", "price": "20.00", "priceCurrency": "USD", "url": "https://www.cadencevoice.ai/pricing" },
+            { "@type": "Offer", "name": "Pro, yearly", "price": "200.00", "priceCurrency": "USD", "url": "https://www.cadencevoice.ai/pricing" }
         ]
     }
     </script>
@@ -50,29 +52,34 @@
         .pricing { max-width: 1120px; margin: 0 auto; padding: 72px 24px 0; }
         .p-head { max-width: 720px; margin-bottom: 48px; }
         .p-head .lede { color: var(--ink-2); font-size: 18px; margin: 0; }
-        .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 20px; align-items: stretch; }
-        .tier { padding: 28px; display: flex; flex-direction: column; }
-        .tier.pro { background: var(--card); border-color: #2b2b2a; box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 12px 32px rgba(0,0,0,.06); }
-        .tier h2 { font-weight: 500; font-size: 26px; margin: 0 0 4px; color: var(--ink); }
-        .tier .sub { color: var(--ink-3); font-size: 15px; margin: 0 0 20px; }
-        .tier .price { font-size: 40px; font-weight: 500; letter-spacing: -0.02em; color: var(--ink); margin: 0 0 4px; }
-        .tier .price small { font-size: 16px; color: var(--ink-3); font-weight: 400; letter-spacing: 0; }
-        .tier ul { list-style: none; margin: 20px 0 24px; padding: 0; display: flex; flex-direction: column; gap: 10px; color: var(--ink-2); font-size: 15.5px; }
+        .tiers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+        .tier { padding: 32px; display: flex; flex-direction: column; background: var(--card); }
+        .tier h2 { font-weight: 500; font-size: 26px; margin: 0; color: var(--ink); }
+        .tier .price { font-size: 56px; font-weight: 500; letter-spacing: -0.03em; line-height: 1; color: var(--ink); margin: 14px 0 12px; }
+        .tier .price small { font-size: 16px; color: var(--ink-3); font-weight: 400; letter-spacing: 0; margin-left: 4px; }
+        .tier .sub { color: var(--ink-2); font-size: 17px; margin: 0; }
+        .tier ul { list-style: none; margin: 24px 0 28px; padding: 0; display: flex; flex-direction: column; gap: 12px; color: var(--ink-2); font-size: 15.5px; }
         .tier li { padding-left: 26px; position: relative; line-height: 1.45; }
         .tier li::before { content: ""; position: absolute; left: 2px; top: 6px; width: 12px; height: 7px; border-left: 2px solid var(--green); border-bottom: 2px solid var(--green); transform: rotate(-45deg); }
         .tier li strong { color: var(--ink); font-weight: 600; }
-        .tier li code { font-family: var(--mono); font-size: .86em; background: var(--code-bg); border-radius: 4px; padding: 1px 5px; color: var(--ink); }
-        .tier .spacer { flex: 1; }
-        .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-        .plan { display: flex; flex-direction: column; gap: 2px; padding: 14px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--panel); color: var(--ink); text-decoration: none; transition: border-color .15s ease, transform .15s ease, background .15s ease; }
-        .plan:hover { border-color: #2b2b2a; background: #fff; color: var(--ink); transform: translateY(-1px); }
-        .plan.best { border-color: #2b2b2a; background: #fff; }
-        .plan .name { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
-        .plan .amt { font-size: 26px; font-weight: 500; letter-spacing: -0.01em; }
-        .plan .amt small { font-size: 14px; color: var(--ink-3); font-weight: 400; }
-        .plan .pnote { font-size: 13px; color: var(--ink-3); line-height: 1.35; }
-        .plan .go { margin-top: 10px; font-size: 14px; font-weight: 600; }
-        .plan.soldout { opacity: .5; pointer-events: none; }
+        .tier .why { margin: 0 0 26px; padding: 14px 16px; border-radius: 10px; background: var(--page); color: var(--ink-2); font-size: 15px; line-height: 1.5; }
+        .tier .why strong { color: var(--ink); font-weight: 600; }
+        .tier .buy { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+        .tier .buy .cta { height: 46px; padding: 0 20px; font-size: 16px; }
+        .tier .buy .alt { font-size: 15px; color: var(--ink-2); }
+        .tier .buy .cta.going, .tier .buy .alt.going { opacity: .6; pointer-events: none; }
+        /* Free is the plan on show: the whole width, the dark card, the biggest button. */
+        .tier.free { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 0 56px; padding: 48px 48px 0; background: #171717; border-color: #171717; overflow: hidden; }
+        .tier.free h2 { color: #fff; font-size: 30px; }
+        .tier.free .price { color: #fff; font-size: clamp(104px, 13vw, 164px); letter-spacing: -0.05em; line-height: .86; margin: 32px 0 38px -5px; }
+        .tier.free .cta { height: 58px; padding: 0 30px; font-size: 19px; border-radius: 12px; border-color: #fff; }
+        .tier.free .fine { color: #b4b4ad; }
+        .tier.free ul { margin: 4px 0 0; gap: 17px; font-size: 18px; color: #b4b4ad; }
+        .tier.free li { padding-left: 32px; line-height: 1.4; }
+        .tier.free li::before { top: 8px; border-color: #30d158; }
+        .tier.free li strong { color: #fff; }
+        .faces { grid-column: 1 / -1; display: flex; justify-content: center; align-items: flex-end; gap: clamp(10px, 5vw, 70px); margin-top: 34px; }
+        .faces .ch { flex: 0 1 120px; min-width: 0; height: auto; aspect-ratio: 1; margin-bottom: -1.5%; overflow: visible; }
         .fine { color: var(--ink-3); font-size: 14px; margin: 14px 0 0; }
         .banner { margin: 0 0 24px; }
         .faq-lite { max-width: 760px; margin: 72px 0 0; }
@@ -84,10 +91,12 @@
         .resend button.cta { font-family: var(--sans); cursor: pointer; }
         .resend button[disabled] { opacity: .6; cursor: default; }
         .resend .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-        .plan.going { opacity: .6; pointer-events: none; }
         @media (max-width: 860px) {
-            .split { grid-template-columns: minmax(0, 1fr); }
-            .plans { grid-template-columns: minmax(0, 1fr); }
+            .tiers, .tier.free { grid-template-columns: minmax(0, 1fr); }
+            .tier { padding: 26px; }
+            .tier.free { padding: 30px 26px 0; gap: 30px; }
+            .tier.free .cta { width: 100%; justify-content: center; }
+            .faces { margin-top: 0; }
         }
     </style>
     <script>
@@ -118,75 +127,77 @@
     <main class="pricing">
         <div class="p-head">
             <p class="eyebrow">Pricing</p>
-            <h1 class="two">Free while you're watching. <span>Pro when you're not.</span></h1>
-            <p class="lede">Cadence is free to use at your Mac, with as many agents as you like. Pro answers repeat questions for you, keeps your agents working while you're away, and lets you answer them from your iPhone.</p>
+            <h1 class="two">Cadence is free. <span>Pay when you want it to work without you.</span></h1>
         </div>
 
         <div class="note banner" id="msg" hidden></div>
 
-        <div class="split">
-            <section class="panel tier" aria-labelledby="free-h">
-                <h2 id="free-h">Free</h2>
-                <p class="sub">At your desk</p>
-                <p class="price">$0</p>
+        <div class="tiers">
+            <section class="panel tier free" aria-labelledby="free-h">
+                <div>
+                    <h2 id="free-h">Free</h2>
+                    <p class="price">$0</p>
+                    <a class="cta" href="/download">Download for Mac</a>
+                    <p class="fine">No account and no card. Needs Apple Silicon and macOS 13 or later.</p>
+                </div>
                 <ul>
-                    <li><strong>Dictate into any app.</strong> Your Mac turns your speech into text, so your voice never leaves it</li>
-                    <li><strong>Run as many agents as you like</strong> in one window: Claude Code, Codex and eight others</li>
+                    <li><strong>Unlimited agents</strong> in one window: Claude Code, Codex and eight others</li>
+                    <li><strong>See which one needs you</strong> and answer it with one key</li>
                     <li><strong>Double-tap Option and say what you need done.</strong> The job goes to the agent already working on it, or to a new one</li>
-                    <li><strong>See what Cadence would answer.</strong> It guesses your answer to each question, and Return uses its guess</li>
+                    <li><strong>Dictate into any app,</strong> as much as you like. Your Mac turns your speech into text, so your voice never leaves it</li>
+                    <li><strong>Suggested answers.</strong> Cadence learns what you'd say to each question, and Return sends it</li>
                 </ul>
-                <div class="spacer"></div>
-                <a class="cta" href="/download">Download for Mac</a>
-                <p class="fine">Needs Apple Silicon and macOS 13 or later. No account.</p>
+                <div class="faces" aria-hidden="true"><svg class="ch working" viewBox="0 0 24 24" aria-hidden="true"><g class="whole" fill="#3a98ff"><rect x="11.35" y="1" width="1.3" height="3.6" rx=".65"/><circle cx="12" cy="0.4" r="1.55"/><rect x="6" y="3.6" width="12" height="16.8" rx="6"/></g><g class="eyes"><circle class="eye" cx="9.6" cy="10.6" r="1.25" fill="#0b0b0c"/><circle class="eye" cx="14.4" cy="10.6" r="1.25" fill="#0b0b0c"/></g></svg><svg class="ch needs" viewBox="0 0 24 24" aria-hidden="true"><g class="whole" fill="#9c68ff"><path d="M6.9 8.2l.5-6.4 5 3zM17.1 8.2l-.5-6.4-5 3z" stroke="#9c68ff" stroke-width=".9" stroke-linejoin="round"/><rect x="6" y="3.6" width="12" height="16.8" rx="6"/></g><g class="eyes"><circle cx="9.6" cy="10.6" r="3.3" fill="#fff"/><rect x="9.13" y="8.09" width="1.64" height="2.9" rx="0.82" fill="#0b0b0c"/><circle cx="14.4" cy="10.6" r="2" fill="#fff"/><rect x="13.55" y="9.08" width="0.99" height="1.76" rx="0.5" fill="#0b0b0c"/></g><g class="ask" fill="#9c68ff"><rect x="19.3" y="1.2" width="1.7" height="4.2" rx=".85"/><circle cx="20.15" cy="7.2" r="1"/></g></svg><svg class="ch done" viewBox="0 0 24 24" aria-hidden="true"><g class="whole" fill="#ff6a5c"><path d="M4.3 11.8C4.3 2.2 19.7 2.2 19.7 11.8" fill="none" stroke="#ff6a5c" stroke-width="1.35" stroke-linecap="round"/><rect x="2.9" y="9.5" width="2.7" height="5" rx="1.3"/><rect x="18.4" y="9.5" width="2.7" height="5" rx="1.3"/><rect x="4" y="5.2" width="16" height="14.6" rx="4.6"/><rect x="7.4" y="19" width="3" height="2.5" rx="1.25"/><rect x="13.6" y="19" width="3" height="2.5" rx="1.25"/></g><g class="eyes"><path d="M7.5 12.7q1.5-2.1 3 0" fill="none" stroke="#0b0b0c" stroke-width="1.25" stroke-linecap="round"/><path d="M13.5 12.7q1.5-2.1 3 0" fill="none" stroke="#0b0b0c" stroke-width="1.25" stroke-linecap="round"/></g></svg></div>
             </section>
 
-            <section class="panel tier pro" aria-labelledby="pro-h">
-                <h2 id="pro-h">Pro</h2>
-                <p class="sub">When you're not there</p>
+            <section class="panel tier" aria-labelledby="plus-h">
+                <h2 id="plus-h">Plus</h2>
+                <p class="price">$5 <small>a month</small></p>
+                <p class="sub">Cadence works without you, on your Mac.</p>
                 <ul>
-                    <li><strong>It answers repeat questions for you.</strong> When you keep giving the same answer, Cadence offers to do it for you. Press <kbd>esc</kbd> to stop one. Things like a git push or a delete still wait for you, unless you turn on Always allow</li>
-                    <li><strong>It keeps working while you're away.</strong> Say "I'm stepping away", approve the plan, and Cadence works through it. Your phone gets at most three alerts a day</li>
-                    <li><strong>It suggests bigger jobs.</strong> Cadence reads your repos and suggests work that takes hours. One key starts a job on its own branch, and nothing is pushed until you say so</li>
-                    <li><strong>Answer your agents from your iPhone,</strong> at home or anywhere, end-to-end encrypted. The app is in private beta</li>
-                    <li><strong>One folder on all your computers.</strong> Cadence Drive keeps <code>~/Cadence Drive</code> the same on every computer and your iPhone, for you and your agents. You can see which agent wrote what, and our servers can't read your files. <a href="/drive">How it works</a></li>
+                    <li><strong>It answers repeat questions for you.</strong> When you keep giving the same answer, Cadence offers to do it for you. A git push or a delete still waits for you, unless you turn on Always allow</li>
+                    <li><strong>It keeps working while you're away.</strong> Say "I'm stepping away", approve the plan, and Cadence works through it</li>
+                    <li><strong>It suggests bigger jobs.</strong> One key starts a job on its own branch, and nothing is pushed until you say so</li>
+                    <li><strong>Answer from your iPhone on your own Wi-Fi.</strong> The app is in private beta</li>
                 </ul>
-                <div class="spacer"></div>
-                <p class="fine">Try Pro free for 14 days, with no card. The 14 days start when you first use a Pro feature, and end on their own. <a href="/download">Download for Mac</a></p>
-                <div class="plans">
-                    <a class="plan" href="/api/checkout?plan=monthly" data-plan="monthly" rel="nofollow">
-                        <span class="name">Monthly</span>
-                        <span class="amt">$20 <small>/ month</small></span>
-                        <span class="pnote">Cancel any time</span>
-                        <span class="go">Get Pro →</span>
-                    </a>
-                    <a class="plan best" href="/api/checkout?plan=yearly" data-plan="yearly" rel="nofollow">
-                        <span class="name">Yearly</span>
-                        <span class="amt">$200 <small>/ year</small></span>
-                        <span class="pnote">Two months free</span>
-                        <span class="go">Get Pro →</span>
-                    </a>
-                    <a class="plan" id="founding" href="/api/checkout?plan=lifetime" data-plan="lifetime" rel="nofollow">
-                        <span class="name">Founding</span>
-                        <span class="amt">$249 <small>once</small></span>
-                        <span class="pnote">First 100, Pro for good</span>
-                        <span class="go">Get Pro →</span>
-                    </a>
+                <div class="buy">
+                    <a class="cta" href="/api/checkout?plan=plus_monthly" data-plan="plus_monthly" rel="nofollow">Get Plus</a>
+                    <a class="alt" href="/api/checkout?plan=plus_yearly" data-plan="plus_yearly" rel="nofollow">or $50 a year, two months free</a>
                 </div>
-                <p class="fine">Checkout by Stripe. You get a license key; Cadence turns Pro on by itself if you bought from the app.</p>
+            </section>
+
+            <section class="panel tier" aria-labelledby="pro-h">
+                <h2 id="pro-h">Pro</h2>
+                <p class="price">$20 <small>a month</small></p>
+                <p class="sub">Everything in Plus, on servers we built.</p>
+                <ul>
+                    <li><strong>Your iPhone reaches your Mac from anywhere.</strong> We built a relay that passes messages between them, end-to-end encrypted. The app is in private beta</li>
+                    <li><strong>Claude Code carries on in the cloud.</strong> We start a cloud machine for your agent, and its work comes home to your Mac. It uses your own Claude plan</li>
+                    <li><strong>One folder on all your computers.</strong> Cadence Drive keeps an encrypted copy of your files on our servers, and we can't read them. <a href="/drive">How it works</a></li>
+                    <li><strong>Your computers work together.</strong> Our relay links them, so you can see and message the agents on one from another</li>
+                </ul>
+                <p class="why"><strong>Why this is $20.</strong> Free and Plus run on your Mac. Pro runs on our relay, cloud machines and storage, and we pay for those every month.</p>
+                <div class="buy">
+                    <a class="cta" href="/api/checkout?plan=monthly" data-plan="monthly" rel="nofollow">Get Pro</a>
+                    <a class="alt" href="/api/checkout?plan=yearly" data-plan="yearly" rel="nofollow">or $200 a year, two months free</a>
+                </div>
             </section>
         </div>
+        <p class="fine">Try Pro free for 14 days, with no card: <a href="/download">download Cadence</a> and use a paid feature. Cancel Plus or Pro any time. Checkout is by Stripe and gives you a license key.</p>
 
         <section class="faq-lite" aria-label="Pricing questions">
             <h3>Is there a free trial?</h3>
-            <p>Yes: 14 days of Pro, once per Mac, with no card and no sign-up. It starts by itself the first time you use a Pro feature (let Cadence answer for you, step away, or pair your iPhone) and ends by itself. Nothing is charged. Cadence goes back to Free and keeps what it learned.</p>
+            <p>Yes: 14 days of Pro, once per Mac, with no card and no sign-up. It starts by itself the first time you use a paid feature (let Cadence answer for you, step away, or pair your iPhone) and ends by itself. Nothing is charged. Cadence goes back to Free and keeps what it learned.</p>
             <h3>Do I need an account?</h3>
-            <p>No. Pro is a license key. Buy from Cadence's Settings → Pro and it turns on by itself; bought here, paste the key there.</p>
+            <p>No. Free needs nothing, and Plus and Pro are a license key. Buy from Cadence's Settings → Pro and it turns on by itself; bought here, paste the key there.</p>
+            <h3>Can I move between Plus and Pro?</h3>
+            <p>Yes, in Settings → Pro → Manage billing. Your license key stays the same.</p>
             <h3>Does Cadence Drive cost extra?</h3>
-            <p>No. <a href="/drive">Cadence Drive</a> comes with every Pro plan. It's in Cadence 0.12.0 and later: turn it on in Settings → Agents → Cadence Drive.</p>
+            <p>No. <a href="/drive">Cadence Drive</a> comes with Pro, monthly or yearly. It isn't part of Plus. It's in Cadence 0.12.0 and later: turn it on in Settings → Agents → Cadence Drive.</p>
             <h3>What do my agents cost?</h3>
-            <p>Agents use your own Claude Code plan, or whichever provider each CLI is set up with. Cadence Pro doesn't change that.</p>
+            <p>Agents use your own Claude Code plan, or whichever provider each CLI is set up with. Plus and Pro don't change that.</p>
             <h3>What happens if I stop paying?</h3>
-            <p>Cadence goes back to Free: it keeps learning and suggesting, and asks you every time. What it learned stays on your Mac, so Pro picks up where it left off.</p>
+            <p>Cadence goes back to Free: it keeps learning and suggesting, and asks you every time. What it learned stays on your Mac, so Cadence picks up where it left off if you come back.</p>
             <h3>How do I cancel or get an invoice?</h3>
             <p>Settings → Pro → Manage billing opens Stripe's billing portal, where you can cancel, change your card or plan and download invoices. No key to hand? <a href="https://billing.stripe.com/p/login/3cI3cufpn5ZHes46OwenS00" rel="nofollow">Sign in to billing</a> with the email you bought with.</p>
             <h3 id="lost-key">I lost my license key</h3>
@@ -224,12 +235,7 @@
             var q = new URLSearchParams(location.search);
             var msg = document.getElementById('msg');
             var say = function (t) { msg.textContent = t; msg.hidden = false; };
-            if (q.has('soldout')) {
-                say('All 100 founding seats are taken. Monthly and yearly are still open.');
-                document.getElementById('founding').classList.add('soldout');
-            } else if (q.get('founding') === 'busy') {
-                say('The last founding seats are in other people\'s checkouts right now. If one comes back it will be here in about half an hour. Monthly and yearly are open.');
-            } else if (q.get('checkout') === 'slow') {
+            if (q.get('checkout') === 'slow') {
                 say('Too many checkouts were opened from here in a few minutes. Wait ten minutes and try again, or email support@cadencevoice.ai.');
             } else if (q.get('checkout') === 'error') {
                 say("Checkout didn't open. Try again in a minute, or email support@cadencevoice.ai.");

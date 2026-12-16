@@ -1,24 +1,24 @@
-// Shared plumbing for Cadence Pro billing: Stripe (Spore's account, a
+// Shared plumbing for Cadence Plus and Pro billing: Stripe (Spore's account, a
 // Cadence-only restricted key), the license store in Upstash, and signed
 // license tokens. Files starting with "_" are not deployed as functions.
 //
 // A license key (CAD-XXXX-XXXX-XXXX-XXXX) is what a buyer keeps. The Mac
 // app trades it at /api/license for a short-lived token signed with
 // Ed25519; the app and the relay check that signature with the public key
-// below, so neither needs to call us to know someone has Pro.
+// below, so neither needs to call us to know someone has Pro. The plan is in
+// the token: the relay, the cloud and Cadence Drive are refused to Plus
+// (cadence-relay/lib/license.js), which covers what runs on the person's own
+// machines.
 //
 // Upstash keys:
 //   lic:<key>             hash  email, plan, customer, subscription, status, period_end, cancel_at,
-//                               created, session, seat, emailed, revoked_reason
+//                               created, session, emailed, revoked_reason
 //   lic:session:<id>      the key bought in that Checkout session
 //   lic:sub:<id>          the key a subscription belongs to
 //   lic:cust:<id>         set of keys a Stripe customer bought
 //   lic:email:<sha256>    set of keys bought with an email address ("send my key again")
 //   lic:claim:<nonce>     the key for an app that opened Checkout with ?claim= (1 day)
 //   lic:dev:<key>         hash  device id -> { n: name, t: last seen, c: first seen } (device seats)
-//   founding:seats        set of founding keys that hold one of the 100 seats
-//   founding:holds        sorted set of keys in an open founding Checkout, scored by when the hold ends
-//   founding:sold         seats sold before founding:seats existed (never added to again)
 //   rl:<name>:<id>        request counters for rate limits
 //   trial:dev:<device>    the trial key a Mac was given (kept for good: one trial per Mac)
 
@@ -26,11 +26,13 @@ const crypto = require('crypto');
 const mailer = require('./_email');
 
 const PLANS = {
-    monthly: { env: 'CADENCE_PRICE_MONTHLY', mode: 'subscription' },
-    yearly: { env: 'CADENCE_PRICE_YEARLY', mode: 'subscription' },
-    lifetime: { env: 'CADENCE_PRICE_LIFETIME', mode: 'payment' },
+    plus_monthly: { env: 'CADENCE_PRICE_PLUS_MONTHLY', tier: 'Plus' },
+    plus_yearly: { env: 'CADENCE_PRICE_PLUS_YEARLY', tier: 'Plus' },
+    monthly: { env: 'CADENCE_PRICE_MONTHLY', tier: 'Pro' },
+    yearly: { env: 'CADENCE_PRICE_YEARLY', tier: 'Pro' },
 };
-const FOUNDING_SEATS = 100;
+// "Plus" or "Pro": what to call the plan to a person. Trials and comps are Pro.
+const tierOf = (plan) => PLANS[plan]?.tier || 'Pro';
 const SITE = 'https://www.cadencevoice.ai';
 const DAY = 24 * 3600;
 // Statuses that still count as paid. past_due keeps Pro while Stripe retries the card.
@@ -112,7 +114,7 @@ function planFromSub(sub) {
     const price = sub.items?.data?.[0]?.price?.id || sub.items?.data?.[0]?.plan?.id;
     if (!price) return null;
     for (const [plan, spec] of Object.entries(PLANS)) {
-        if (spec.mode === 'subscription' && process.env[spec.env] === price) return plan;
+        if (process.env[spec.env] === price) return plan;
     }
     return null;
 }
@@ -222,7 +224,7 @@ async function liveStatus(key, lic) {
             ? { paid: true, until: end, plan: 'trial', status: 'trialing', ends: end, renewing: false }
             : { paid: false, plan: 'trial', reason: 'trial_ended' };
     }
-    if (lic.plan === 'lifetime' || lic.plan === 'comp') {
+    if (lic.plan === 'comp') {
         return { paid: true, until: null, plan: lic.plan, status: 'active', ends: null };
     }
     const now = Math.floor(Date.now() / 1000);
@@ -306,131 +308,6 @@ async function startTrial(device) {
     return { key: normalizeKey(key), started: false };
 }
 
-// ---------------------------------------------------------------------------
-// The 100 founding seats
-//
-// A seat is counted when its license is created (founding:seats, a set, so
-// counting the same key twice is impossible) and given back when that
-// license is refunded or loses a dispute. An open founding Checkout holds a
-// seat until it is paid or runs out, so two people can't both be sold the
-// last one.
-// ---------------------------------------------------------------------------
-
-const FOUNDING_HOLD = 35 * 60; // a founding Checkout session lives 31 minutes
-const FOUNDING_BANK_HOLD = 10 * DAY; // a bank payment that is still clearing
-
-// A hold whose time is up is only dropped once Stripe says its Checkout can
-// no longer be paid. One that was paid (its webhook is late or lost) becomes
-// a license here, so the seat is never sold a second time. If Stripe can't
-// be asked the hold stays.
-async function settleLapsedHolds(now) {
-    const [lapsed] = await kv([['ZRANGEBYSCORE', 'founding:holds', '-inf', now, 'LIMIT', 0, 10]]);
-    for (const key of lapsed || []) {
-        const [sessionId] = await kv([['GET', `founding:hold:${key}`]]);
-        if (!sessionId) {
-            // No Checkout was ever opened for it (the request died first).
-            await kv([['ZREM', 'founding:holds', key]]);
-            continue;
-        }
-        try {
-            const session = await stripe('GET', `checkout/sessions/${sessionId}`);
-            if (session.status === 'open') {
-                await kv([['ZADD', 'founding:holds', Number(session.expires_at || now) + 240, key]]);
-            } else if (session.status !== 'complete') {
-                await kv([['ZREM', 'founding:holds', key], ['DEL', `founding:hold:${key}`]]);
-            } else if (SETTLED.has(session.payment_status)) {
-                const made = await licenseFromSession(session);
-                if (made) await sendPurchaseEmail(made);
-            } else {
-                // A bank payment. Still clearing keeps the seat; failed gives it back.
-                const pi = session.payment_intent ? await stripe('GET', `payment_intents/${session.payment_intent}`) : null;
-                if (pi && pi.status === 'processing') await kv([['ZADD', 'founding:holds', now + FOUNDING_BANK_HOLD, key]]);
-                else await kv([['ZREM', 'founding:holds', key], ['DEL', `founding:hold:${key}`]]);
-            }
-        } catch (e) {
-            console.error('[billing] founding hold check', e.message);
-        }
-    }
-}
-
-// Closes the Checkout a hold belongs to, then drops the hold. If Stripe
-// won't close it (already paid, or unreachable) the hold stays. -> dropped?
-async function endFoundingHold(key) {
-    const [sessionId] = await kv([['GET', `founding:hold:${key}`]]);
-    if (!sessionId) return false; // its Checkout is still being opened; it checks for itself
-    try {
-        await stripe('POST', `checkout/sessions/${sessionId}/expire`);
-    } catch (e) {
-        console.error('[billing] closing an earlier founding Checkout', e.message);
-        return false;
-    }
-    await kv([['ZREM', 'founding:holds', key], ['DEL', `founding:hold:${key}`]]);
-    return true;
-}
-
-// -> { ok, sold, held }. ipId lets one visitor hold one seat at a time: a
-// second founding Checkout from the same address closes the first, so a
-// double click (or a script on one address) can't sit on several.
-async function holdFoundingSeat(key, ipId) {
-    const now = Math.floor(Date.now() / 1000);
-    await settleLapsedHolds(now);
-    if (ipId) {
-        const [prior] = await kv([
-            ['GET', `founding:ip:${ipId}`],
-            ['SET', `founding:ip:${ipId}`, key, 'EX', FOUNDING_HOLD],
-        ]);
-        if (prior && prior !== key) await endFoundingHold(prior);
-    }
-    const out = await kv([
-        ['ZADD', 'founding:holds', now + FOUNDING_HOLD, key],
-        ['ZCARD', 'founding:holds'],
-        ['SCARD', 'founding:seats'],
-        ['GET', 'founding:sold'],
-    ]);
-    const [held, seats, legacy] = out.slice(-3).map((n) => Math.max(0, Number(n || 0)));
-    const sold = seats + legacy;
-    if (sold + held > FOUNDING_SEATS) {
-        await kv([['ZREM', 'founding:holds', key]]);
-        return { ok: false, sold, held: held - 1 };
-    }
-    return { ok: true, sold, held };
-}
-
-// Remembers which Checkout a hold belongs to. -> false when a newer
-// Checkout from the same visitor took over while this one was opening: this
-// one is closed and its seat given back.
-async function bindFoundingHold(key, sessionId, ipId) {
-    await kv([['SET', `founding:hold:${key}`, sessionId, 'EX', 15 * DAY]]);
-    if (!ipId) return true;
-    const [current] = await kv([['GET', `founding:ip:${ipId}`]]);
-    if (!current || current === key) return true;
-    await endFoundingHold(key);
-    return false;
-}
-
-async function releaseFoundingHold(key) {
-    await kv([['ZREM', 'founding:holds', key]]);
-}
-
-// A founding payment that is still clearing at the bank keeps its seat.
-async function extendFoundingHold(key) {
-    await kv([['ZADD', 'founding:holds', Math.floor(Date.now() / 1000) + FOUNDING_BANK_HOLD, key]]);
-}
-
-// Gives a founding seat back. Safe to run any number of times for one key.
-async function freeFoundingSeat(key, lic) {
-    const [removed] = await kv([
-        ['SREM', 'founding:seats', key],
-        ['ZREM', 'founding:holds', key],
-    ]);
-    if (removed || lic.seat === '1') return;
-    // A seat sold before founding:seats existed was counted in founding:sold.
-    const [first] = await kv([['SET', `lic:seatfreed:${key}`, '1', 'NX']]);
-    if (first !== 'OK') return;
-    const [legacy] = await kv([['GET', 'founding:sold']]);
-    if (Number(legacy || 0) > 0) await kv([['DECR', 'founding:sold']]);
-}
-
 // Ends a license for good: 'refunded' or 'disputed'. Safe to repeat.
 async function revokeLicense(key, reason) {
     const lic = await getLicense(key);
@@ -438,7 +315,6 @@ async function revokeLicense(key, reason) {
     if (lic.status !== 'revoked') {
         await setLicense(key, { status: 'revoked', revoked_reason: reason, revoked_at: new Date().toISOString() });
     }
-    if (lic.plan === 'lifetime') await freeFoundingSeat(key, lic);
     return lic;
 }
 
@@ -691,16 +567,13 @@ async function allow(name, id, max, windowSeconds) {
 // Creating a license from a finished Checkout session (webhook and the
 // welcome page both call this, possibly at once; every write here can be
 // repeated safely, so whichever runs, and however often, the result is one
-// license, one founding seat and one email)
+// license and one email)
 // ---------------------------------------------------------------------------
 
 // 100%-off promo codes finish with no_payment_required.
-const SETTLED = new Set(['paid', 'no_payment_required']);
-
 async function licenseFromSession(session) {
     if (session.metadata?.product !== 'cadence-pro') return null;
     if (session.status !== 'complete') return null;
-    if (session.mode === 'payment' && !SETTLED.has(session.payment_status)) return null;
     let key = normalizeKey(session.metadata.license_key);
     const plan = session.metadata.plan;
     if (!key || !PLANS[plan]) return null;
@@ -737,12 +610,10 @@ async function licenseFromSession(session) {
             fields.period_end = Math.floor(Date.now() / 1000) + 31 * DAY;
         }
     }
-    if (plan === 'lifetime') fields.seat = '1';
     const cmds = [['HSET', `lic:${key}`, ...Object.entries(fields).flatMap(([k, v]) => [k, String(v)])]];
     if (session.subscription) cmds.push(['SET', `lic:sub:${session.subscription}`, key]);
     if (session.customer) cmds.push(['SADD', `lic:cust:${session.customer}`, key]);
     if (email) cmds.push(['SADD', `lic:email:${emailId(email)}`, key]);
-    if (plan === 'lifetime') cmds.push(['SADD', 'founding:seats', key], ['ZREM', 'founding:holds', key]);
     const claim = session.metadata.claim;
     if (claim && /^[0-9a-f]{32}$/.test(claim)) {
         cmds.push(['SET', `lic:claim:${claim}`, key, 'EX', DAY]);
@@ -750,12 +621,6 @@ async function licenseFromSession(session) {
         if (session.metadata.claim_by) cmds.push(['SET', `lic:claimby:${claim}`, session.metadata.claim_by, 'EX', DAY]);
     }
     await kv(cmds);
-    if (plan === 'lifetime') {
-        const [seats, legacy] = await kv([['SCARD', 'founding:seats'], ['GET', 'founding:sold']]);
-        if (Number(seats || 0) + Math.max(0, Number(legacy || 0)) > FOUNDING_SEATS) {
-            console.error('[billing] FOUNDING SEATS OVERSOLD: more than', FOUNDING_SEATS, 'paid. Refund the latest in Stripe.');
-        }
-    }
 
     // The key on later invoices too, so a buyer who loses it finds it in
     // the billing portal. (The first invoice gets it from Checkout.)
@@ -833,7 +698,7 @@ async function readJson(req) {
 module.exports = {
     PLANS,
     PAID,
-    FOUNDING_SEATS,
+    tierOf,
     SITE,
     stripe,
     verifyWebhook,
@@ -849,10 +714,6 @@ module.exports = {
     tokenFor,
     TRIAL_DAYS,
     startTrial,
-    holdFoundingSeat,
-    releaseFoundingHold,
-    bindFoundingHold,
-    extendFoundingHold,
     revokeLicense,
     keysForCustomer,
     keysForEmail,

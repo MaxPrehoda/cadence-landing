@@ -174,7 +174,8 @@ export function install() {
         STRIPE_WEBHOOK_SECRET: WEBHOOK_SECRET,
         CADENCE_PRICE_MONTHLY: 'price_monthly',
         CADENCE_PRICE_YEARLY: 'price_yearly',
-        CADENCE_PRICE_LIFETIME: 'price_lifetime',
+        CADENCE_PRICE_PLUS_MONTHLY: 'price_plus_monthly',
+        CADENCE_PRICE_PLUS_YEARLY: 'price_plus_yearly',
         CADENCE_LICENSE_SIGNING_KEY: privateKey.export({ format: 'der', type: 'pkcs8' }).toString('base64'),
     });
     for (const k of ['RESEND_API_KEY', 'MAILGUN_API_KEY', 'MAILGUN_DOMAIN', 'CADENCE_MAX_DEVICES', 'CADENCE_STRIPE_TAX', 'CADENCE_TESTFLIGHT_URL', 'CADENCE_STRIPE_API_VERSION']) delete process.env[k];

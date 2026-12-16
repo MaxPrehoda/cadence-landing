@@ -104,7 +104,7 @@
             {
                 "@type": "Question",
                 "name": "What does Cadence Drive cost?",
-                "acceptedAnswer": { "@type": "Answer", "text": "It comes with Cadence Pro at no extra charge: $20 a month, $200 a year, or $249 once for the first 100. It is in Cadence 0.12.0 and later. The iPhone app is in a TestFlight beta." }
+                "acceptedAnswer": { "@type": "Answer", "text": "It comes with Cadence Pro at no extra charge: $20 a month or $200 a year. It is in Cadence 0.12.0 and later. The iPhone app is in a TestFlight beta." }
             }
         ]
     }
@@ -610,7 +610,7 @@
             <h3>How big can files be?</h3>
             <p>Up to 512 MB each. Empty folders sync once a file is in them.</p>
             <h3>What does it cost?</h3>
-            <p>It comes with <a href="/pricing">Cadence Pro</a> at no extra charge: $20 a month, $200 a year, or $249 once for the first 100. It's in Cadence 0.12.0 and later. The iPhone app is in a TestFlight beta.</p>
+            <p>It comes with <a href="/pricing">Cadence Pro</a> at no extra charge: $20 a month or $200 a year. It's in Cadence 0.12.0 and later. The iPhone app is in a TestFlight beta.</p>
         </section>
 
         <!-- Pro -->
@@ -624,7 +624,6 @@
                 <div class="prices">
                     <a href="/pricing" data-plan="monthly"><small>Monthly</small><b>$20 <i>/ month</i></b><span>Cancel any time</span></a>
                     <a href="/pricing" data-plan="yearly" class="best"><small>Yearly</small><b>$200 <i>/ year</i></b><span>Two months free</span></a>
-                    <a href="/pricing" data-plan="lifetime"><small>Founding</small><b>$249 <i>once</i></b><span id="founding-left">First 100, Pro for good</span></a>
                 </div>
                 <div class="pro-row"><a href="/pricing" class="cta dark">See Pro plans</a><a href="/download" class="cta">Download for Mac</a><span>macOS 13+ on Apple Silicon</span></div>
             </div>
@@ -653,13 +652,6 @@
                 if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
             }), { threshold: 0.1 });
             document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-            // Founding seats: the real count, shown once at least one is gone.
-            const left = document.getElementById('founding-left');
-            if (left) fetch('/api/founding').then((r) => (r.ok ? r.json() : null)).then((d) => {
-                if (!d || typeof d.left !== 'number') return;
-                if (d.left <= 0) left.textContent = 'All ' + d.seats + ' taken';
-                else if (d.left < d.seats) left.textContent = d.left + ' of ' + d.seats + ' left';
-            }).catch(() => {});
         })();
     </script>
 </body>
