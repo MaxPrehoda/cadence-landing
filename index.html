@@ -225,6 +225,8 @@
         .plan .fine { margin-top: 14px; font-size: 15px; text-align: center; color: var(--text-2); }
         .price > .wrap > p { max-width: 620px; margin: 20px auto 0; font-size: 20px; color: var(--text-2); text-wrap: balance; }
         .plan .for { margin: -14px 0 24px; font-size: 18px; color: var(--text-2); }
+        .plan li { color: var(--text-2); } .plan li strong { color: #fff; font-weight: 600; }
+        .plan li small { margin-left: 4px; font-size: 14px; color: var(--text-2); white-space: nowrap; }
         .plan .why { margin: -8px 0 30px; padding: 16px 18px; border-radius: 14px; background: rgba(255,255,255,.06); font-size: 16px; color: var(--text-2); text-wrap: pretty; }
         /* Free is the plan on show: the whole width, bright, with the biggest button. */
         .plan.up { position: relative; grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 20px 56px; padding: 52px 52px 0; overflow: hidden; }
@@ -232,7 +234,8 @@
         .plan.up .cost { margin: 34px 0 40px -6px; font-size: clamp(96px, 12vw, 168px); line-height: .86; }
         .plan.up .btn { height: 64px; padding: 0 34px; font-size: 20px; }
         .plan.up .fine { color: #55555c; text-align: left; }
-        .plan.up ul { align-content: start; gap: 17px; margin: 6px 0 0; font-size: 20px; line-height: 1.35; }
+        .plan.up ul { align-content: start; gap: 17px; margin: 6px 0 0; gap: 18px; font-size: 19px; line-height: 1.4; color: #55555c; }
+        .plan.up li { color: #45454b; } .plan.up li strong { color: #0b0b0c; }
         .plan.up li::before { margin-top: 9px; }
         .plan.up li span { color: #55555c; }
         .plan.up .trio-free { grid-column: 1 / -1; display: flex; justify-content: center; align-items: flex-end; gap: clamp(10px, 5vw, 70px); margin-top: 22px; }
@@ -424,40 +427,50 @@
 <section class="price" id="pro">
     <div class="wrap">
         <h2>Cadence is free.</h2>
-        <p>Use it all day, with as many agents as you like. Pay when you want Cadence to keep them going without you.</p>
+        <p>Paid plans start at $5.</p>
         <div class="plans">
             <article class="plan up">
                 <div>
                     <h3>Free</h3>
                     <p class="cost">$0</p>
                     <a href="/download" class="btn">Download for Mac</a>
-                    <p class="fine">No account and no card. Needs Apple Silicon and macOS 13 or later.</p>
+                    <p class="fine">No account. Apple Silicon, macOS 13 or later.</p>
                 </div>
                 <ul>
-                    <li><div><b>Unlimited agents</b> <span>in one window, from Claude Code and Codex to eight others</span></div></li>
-                    <li><div><b>See which one needs you</b> <span>and answer it with one key</span></div></li>
-                    <li><div><b>Double-tap Option to give out a job.</b> <span>It goes to the right agent</span></div></li>
-                    <li><div><b>Dictate into any app,</b> <span>as much as you like. Your voice stays on your Mac</span></div></li>
-                    <li><div><b>Suggested answers and jobs.</b> <span>Cadence learns what you'd say, and what to do next</span></div></li>
+                    <li><div><strong>All your agents in one window.</strong> No more hunting through terminal tabs.</div></li>
+                    <li><div><strong>See who's stuck.</strong> An agent that needs an answer jumps to the top. Press one key to answer it.</div></li>
+                    <li><div><strong>Hand out work without opening a terminal.</strong> In any app, tap Option twice and say the task. Cadence gives it to the agent already on it, or starts a new one.</div></li>
+                    <li><div><strong>Talk instead of typing.</strong> Hold Option in any app and speak. The words appear at your cursor.</div></li>
+                    <li><div><strong>Cadence guesses your answer.</strong> It learns how you reply to your agents. If it's right, press Return.</div></li>
                 </ul>
                 <div class="trio-free" aria-hidden="true"><svg class="ch working" viewBox="0 0 24 24" aria-hidden="true"><g class="whole" fill="#3a98ff"><rect x="11.35" y="1" width="1.3" height="3.6" rx=".65"/><circle cx="12" cy="0.4" r="1.55"/><rect x="6" y="3.6" width="12" height="16.8" rx="6"/></g><g class="eyes"><circle class="eye" cx="9.6" cy="10.6" r="1.25" fill="#0b0b0c"/><circle class="eye" cx="14.4" cy="10.6" r="1.25" fill="#0b0b0c"/></g></svg><svg class="ch needs" viewBox="0 0 24 24" aria-hidden="true"><g class="whole" fill="#9c68ff"><path d="M6.9 8.2l.5-6.4 5 3zM17.1 8.2l-.5-6.4-5 3z" stroke="#9c68ff" stroke-width=".9" stroke-linejoin="round"/><rect x="6" y="3.6" width="12" height="16.8" rx="6"/></g><g class="eyes"><circle cx="9.6" cy="10.6" r="3.3" fill="#fff"/><rect x="9.13" y="8.09" width="1.64" height="2.9" rx="0.82" fill="#0b0b0c"/><circle cx="14.4" cy="10.6" r="2" fill="#fff"/><rect x="13.55" y="9.08" width="0.99" height="1.76" rx="0.5" fill="#0b0b0c"/></g><g class="ask" fill="#9c68ff"><rect x="19.3" y="1.2" width="1.7" height="4.2" rx=".85"/><circle cx="20.15" cy="7.2" r="1"/></g></svg><svg class="ch done" viewBox="0 0 24 24" aria-hidden="true"><g class="whole" fill="#ff6a5c"><path d="M4.3 11.8C4.3 2.2 19.7 2.2 19.7 11.8" fill="none" stroke="#ff6a5c" stroke-width="1.35" stroke-linecap="round"/><rect x="2.9" y="9.5" width="2.7" height="5" rx="1.3"/><rect x="18.4" y="9.5" width="2.7" height="5" rx="1.3"/><rect x="4" y="5.2" width="16" height="14.6" rx="4.6"/><rect x="7.4" y="19" width="3" height="2.5" rx="1.25"/><rect x="13.6" y="19" width="3" height="2.5" rx="1.25"/></g><g class="eyes"><path d="M7.5 12.7q1.5-2.1 3 0" fill="none" stroke="#0b0b0c" stroke-width="1.25" stroke-linecap="round"/><path d="M13.5 12.7q1.5-2.1 3 0" fill="none" stroke="#0b0b0c" stroke-width="1.25" stroke-linecap="round"/></g></svg></div>
             </article>
             <article class="plan">
                 <h3>Plus</h3>
                 <p class="cost">$5<small>a month</small></p>
-                <p class="for">Cadence works without you, on your Mac.</p>
-                <ul><li>Answers repeat questions for you</li><li>Works through your plan while you're away</li><li>Always allow, when you want no questions</li><li>iPhone app on your own Wi-Fi, in private beta</li></ul>
+                <p class="for">Stop babysitting your agents.</p>
+                <ul>
+                    <li><div><strong>It answers for you.</strong> You always say yes to “run the tests?” Now Cadence says it.</div></li>
+                    <li><div><strong>It works while you're out.</strong> Approve a list of tasks and leave. Cadence starts the next one as each finishes.</div></li>
+                    <li><div><strong>One switch approves everything.</strong> Every permission, plan and question, from every agent.</div></li>
+                    <li><div><strong>Answer from the couch.</strong> Your agents' questions show up on your iPhone at home. <small>private beta</small></div></li>
+                </ul>
                 <a href="/pricing" class="btn quiet" data-plan="plus_monthly">Get Plus</a>
                 <p class="fine">Or $50 a year</p>
             </article>
             <article class="plan">
                 <h3>Pro</h3>
                 <p class="cost">$20<small>a month</small></p>
-                <p class="for">Everything in Plus, on servers we built.</p>
-                <ul><li>A relay to your iPhone anywhere, in private beta</li><li>Claude Code in the cloud, from your iPhone</li><li>Cadence Drive, one folder on all your computers</li><li>See and message agents on your other computers</li></ul>
-                <p class="why">Free and Plus run on your Mac. We pay to run Pro's servers every month, so it costs more.</p>
+                <p class="for">Leave your desk. Includes everything in Plus.</p>
+                <ul>
+                    <li><div><strong>Answer from anywhere.</strong> Your agents' questions reach your iPhone on any network. <small>private beta</small></div></li>
+                    <li><div><strong>Close your laptop mid-task.</strong> Tap once on your phone and Claude Code keeps going in the cloud.</div></li>
+                    <li><div><strong>Switch computers mid-task.</strong> Type “keep going” on your other Mac. The agent there already has the notes.</div></li>
+                    <li><div><strong>Watch every computer from one.</strong> See the agents on your other machines and send them work.</div></li>
+                </ul>
+                <p class="why">Why $20? Pro runs on servers we built and pay for. Free and Plus run on your Mac.</p>
                 <a href="/download" class="btn quiet">Try Pro free for 14 days</a>
-                <p class="fine">No card needed. Or <a href="/pricing" data-plan="yearly">$200 a year</a></p>
+                <p class="fine">No card. Or <a href="/pricing" data-plan="yearly">$200 a year</a></p>
             </article>
         </div>
     </div>
