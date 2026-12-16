@@ -213,7 +213,9 @@
         .plan { display: flex; flex-direction: column; padding: 38px; border-radius: 24px; background: var(--surface); }
         .plan.up { background: #fff; color: #0b0b0c; }
         .plan h3 { font-size: 24px; letter-spacing: -0.02em; }
-        .plan .cost { margin: 10px 0 26px; font-size: clamp(54px, 6vw, 80px); font-weight: 600; line-height: 1; letter-spacing: -0.05em; }
+        .plan .cost { margin: 18px 0 26px; font-size: clamp(54px, 6vw, 80px); font-weight: 500; line-height: 1; letter-spacing: -0.04em; }
+        /* The $ is half the number's height, level with its top, so the number is what you read. */
+        .plan .cost span { font-size: .5em; font-weight: 600; line-height: 0; letter-spacing: 0; vertical-align: .64em; }
         .plan .cost small { margin-left: 8px; font-size: 18px; font-weight: 500; letter-spacing: -0.01em; }
         .plan ul { display: grid; gap: 11px; margin-bottom: 34px; font-size: 18px; }
         .plan li { display: flex; gap: 12px; }
@@ -231,7 +233,7 @@
         /* Free is the plan on show: the whole width, bright, with the biggest button. */
         .plan.up { position: relative; grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 20px 56px; padding: 52px 52px 0; overflow: hidden; }
         .plan.up h3 { font-size: 30px; }
-        .plan.up .cost { margin: 34px 0 40px -6px; font-size: clamp(96px, 12vw, 168px); line-height: .86; }
+        .plan.up .cost { margin: 34px 0 40px -3px; font-size: clamp(104px, 12vw, 168px); line-height: .86; }
         .plan.up .btn { height: 64px; padding: 0 34px; font-size: 20px; }
         .plan.up .fine { color: #55555c; text-align: left; }
         .plan.up ul { align-content: start; gap: 17px; margin: 6px 0 0; gap: 18px; font-size: 19px; line-height: 1.4; color: #55555c; }
@@ -432,7 +434,7 @@
             <article class="plan up">
                 <div>
                     <h3>Free</h3>
-                    <p class="cost">$0</p>
+                    <p class="cost"><span>$</span>0</p>
                     <a href="/download" class="btn">Download for Mac</a>
                     <p class="fine">No account. Apple Silicon, macOS 13 or later.</p>
                 </div>
@@ -447,7 +449,7 @@
             </article>
             <article class="plan">
                 <h3>Plus</h3>
-                <p class="cost">$5<small>a month</small></p>
+                <p class="cost"><span>$</span>5<small>a month</small></p>
                 <p class="for">Stop babysitting your agents.</p>
                 <ul>
                     <li><div><strong>It answers for you.</strong> You always say yes to “run the tests?” Now Cadence says it.</div></li>
@@ -460,7 +462,7 @@
             </article>
             <article class="plan">
                 <h3>Pro</h3>
-                <p class="cost">$20<small>a month</small></p>
+                <p class="cost"><span>$</span>20<small>a month</small></p>
                 <p class="for">Leave your desk. Includes everything in Plus.</p>
                 <ul>
                     <li><div><strong>Answer from anywhere.</strong> Your agents' questions reach your iPhone on any network. <small>private beta</small></div></li>

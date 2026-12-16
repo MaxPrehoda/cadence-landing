@@ -8,7 +8,7 @@
     <meta name="description" content="Cadence is free: unlimited agents, jobs by voice and dictation, with no account. Plus is $5 a month and works without you on your Mac. Pro is $20 a month and adds your iPhone from anywhere, the cloud and Cadence Drive.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://www.cadencevoice.ai/pricing">
-    <meta name="theme-color" content="#f5f5f2">
+    <meta name="theme-color" content="#0b0b0c">
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Cadence">
@@ -44,62 +44,122 @@
     }
     </script>
 
+    <link rel="preload" as="image" href="/art/evening.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/site.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
     <style>
-        .pricing { max-width: 1120px; margin: 0 auto; padding: 72px 24px 0; }
-        .p-head { max-width: 720px; margin-bottom: 48px; }
-        .p-head .lede { color: var(--ink-2); font-size: 18px; margin: 0; }
-        .tiers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-        .tier { padding: 32px; display: flex; flex-direction: column; background: var(--card); }
-        .tier h2 { font-weight: 500; font-size: 26px; margin: 0; color: var(--ink); }
-        .tier .price { font-size: 56px; font-weight: 500; letter-spacing: -0.03em; line-height: 1; color: var(--ink); margin: 14px 0 12px; }
-        .tier .price small { font-size: 16px; color: var(--ink-3); font-weight: 400; letter-spacing: 0; margin-left: 4px; }
-        .tier .sub { color: var(--ink-2); font-size: 17px; margin: 0; }
-        .tier ul { list-style: none; margin: 24px 0 28px; padding: 0; display: flex; flex-direction: column; gap: 12px; color: var(--ink-2); font-size: 16.5px; }
-        .tier li { padding-left: 26px; position: relative; line-height: 1.45; }
-        .tier li::before { content: ""; position: absolute; left: 2px; top: 7px; width: 12px; height: 7px; border-left: 2px solid var(--green); border-bottom: 2px solid var(--green); transform: rotate(-45deg); }
-        .tier li strong { color: var(--ink); font-weight: 600; }
-        .tier li small { margin-left: 4px; font-size: 13px; color: var(--ink-3); white-space: nowrap; }
-        .fine.after { font-size: 15px; color: var(--ink-2); margin-top: 20px; }
-        .tier .why { margin: 0 0 26px; padding: 14px 16px; border-radius: 10px; background: var(--page); color: var(--ink-2); font-size: 15px; line-height: 1.5; }
-        .tier .why strong { color: var(--ink); font-weight: 600; }
-        .tier .buy { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
-        .tier .buy .cta { height: 46px; padding: 0 20px; font-size: 16px; }
-        .tier .buy .alt { font-size: 15px; color: var(--ink-2); }
-        .tier .buy .cta.going, .tier .buy .alt.going { opacity: .6; pointer-events: none; }
-        /* Free is the plan on show: the whole width, the dark card, the biggest button. */
-        .tier.free { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 0 56px; padding: 48px 48px 0; background: #171717; border-color: #171717; overflow: hidden; }
-        .tier.free h2 { color: #fff; font-size: 30px; }
-        .tier.free .price { color: #fff; font-size: clamp(104px, 13vw, 164px); letter-spacing: -0.05em; line-height: .86; margin: 32px 0 38px -5px; }
-        .tier.free .cta { height: 58px; padding: 0 30px; font-size: 19px; border-radius: 12px; border-color: #fff; }
-        .tier.free .fine { color: #b4b4ad; }
-        .tier.free ul { margin: 4px 0 0; gap: 18px; font-size: 18px; color: #b4b4ad; }
-        .tier.free li { padding-left: 32px; line-height: 1.4; }
-        .tier.free li::before { top: 8px; border-color: #30d158; }
-        .tier.free li strong { color: #fff; }
-        .faces { grid-column: 1 / -1; display: flex; justify-content: center; align-items: flex-end; gap: clamp(10px, 5vw, 70px); margin-top: 34px; }
-        .faces .ch { flex: 0 1 120px; min-width: 0; height: auto; aspect-ratio: 1; margin-bottom: -1.5%; overflow: visible; }
-        .fine { color: var(--ink-3); font-size: 14px; margin: 14px 0 0; }
-        .banner { margin: 0 0 24px; }
-        .faq-lite { max-width: 760px; margin: 72px 0 0; }
-        .faq-lite h3 { font-size: 18px; font-weight: 600; color: var(--ink); margin: 28px 0 6px; }
-        .faq-lite p { color: var(--ink-2); margin: 0; }
-        .resend-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
-        .resend input[type="email"] { flex: 1; min-width: 220px; font: inherit; font-size: 16px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line-2); background: #fff; color: var(--ink); }
-        .resend input[type="email"]:focus-visible { outline: 2px solid #2b2b2a; outline-offset: 1px; }
-        .resend button.cta { font-family: var(--sans); cursor: pointer; }
-        .resend button[disabled] { opacity: .6; cursor: default; }
-        .resend .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-        @media (max-width: 860px) {
-            .tiers, .tier.free { grid-template-columns: minmax(0, 1fr); }
-            .tier { padding: 26px; }
-            .tier.free { padding: 30px 26px 0; gap: 30px; }
-            .tier.free .cta { width: 100%; justify-content: center; }
-            .faces { margin-top: 0; }
+        /* The homepage's palette, type, bar, sky and plan cards (index.html). Change them there and here together. */
+        :root { --bg: #0b0b0c; --surface: #161618; --line: rgba(255,255,255,.1); --text: #fff; --text-2: #b9b6b1; --green: #30d158; --sans: 'Inter', -apple-system, system-ui, sans-serif; --serif: 'Instrument Serif', Georgia, serif; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; background: var(--bg); color-scheme: dark; }
+        body { background: var(--bg); color: var(--text); font: 400 17px/1.5 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+        a { color: inherit; }
+        ul { list-style: none; }
+        p, li { text-wrap: pretty; }
+        [hidden] { display: none !important; }
+        :focus-visible { outline: 2px solid #8ab8ff; outline-offset: 3px; border-radius: 6px; }
+
+        .btn { display: inline-flex; align-items: center; justify-content: center; height: 56px; padding: 0 28px; border: 0; border-radius: 14px; background: #fff; color: #0b0b0c; font: 600 18px/1 var(--sans); letter-spacing: -0.01em; text-decoration: none; cursor: pointer; transition: transform .16s cubic-bezier(.23,1,.32,1), background .16s; }
+        .btn:active { transform: scale(.97); }
+        .btn.quiet { background: rgba(255,255,255,.1); color: #fff; }
+        @media (hover: hover) { .btn:hover { background: #e9e9ec; } .btn.quiet:hover { background: rgba(255,255,255,.16); } }
+        a.going { opacity: .6; pointer-events: none; }
+
+        .nav { position: fixed; inset: 0 0 auto; z-index: 20; transition: background .2s; }
+        .nav.solid { background: rgba(11,11,12,.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+        .nav-in { display: flex; align-items: center; justify-content: space-between; height: 72px; padding: 0 24px; }
+        .wordmark { font-family: var(--serif); font-size: 30px; text-decoration: none; letter-spacing: -0.01em; }
+        .nav nav { display: flex; align-items: center; gap: 26px; font-size: 16px; font-weight: 500; }
+        .nav nav a { text-decoration: none; }
+        .nav .btn { height: 42px; padding: 0 18px; font-size: 16px; border-radius: 11px; }
+
+        /* The homepage's sky, with the Free plan where the app window sits. */
+        .top { position: relative; isolation: isolate; overflow: clip; text-align: center; }
+        .top-copy { position: relative; padding: clamp(112px, 9.4vw, 170px) 24px 0; }
+        .top-copy::before { content: ''; position: absolute; inset: 0 0 -24px; z-index: -2; background: #131d4d; }
+        h1 { font-size: clamp(42px, 6.3vw, 88px); font-weight: 600; line-height: 1; letter-spacing: -0.045em; text-wrap: balance; }
+        .top-copy > p { margin: 22px auto 0; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.4; }
+        .top-copy > p.msg { max-width: 620px; padding: 16px 20px; border-radius: 14px; background: rgba(11,11,12,.88); font-size: 16px; line-height: 1.5; }
+        .sky { --w: max(100vw, 1200px); position: absolute; left: 50%; top: calc(var(--w) * -.428 - 108px); z-index: -1; width: var(--w); transform: translateX(-50%); -webkit-mask-image: linear-gradient(#000 88%, transparent); mask-image: linear-gradient(#000 88%, transparent); }
+        /* Night at the very top: the clouds there would sit behind the bar. */
+        .top::after { content: ''; position: absolute; inset: 0 0 auto; z-index: -1; height: 210px; background: linear-gradient(#131d4d 36%, transparent); }
+        .sky img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+
+        .plans { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 1200px; margin: 76px auto 0; padding: 0 24px; text-align: left; }
+        .plan { position: relative; display: flex; flex-direction: column; padding: 38px; border-radius: 24px; background: var(--surface); }
+        .plan h2 { font-size: 24px; font-weight: 600; line-height: 1.08; letter-spacing: -0.02em; }
+        .plan .cost { margin: 18px 0 26px; font-size: clamp(54px, 6vw, 80px); font-weight: 500; line-height: 1; letter-spacing: -0.04em; }
+        /* The $ is half the number's height, level with its top, so the number is what you read. */
+        .plan .cost span { font-size: .5em; font-weight: 600; line-height: 0; letter-spacing: 0; vertical-align: .64em; }
+        .plan .cost small { margin-left: 8px; font-size: 18px; font-weight: 500; letter-spacing: -0.01em; }
+        .plan .for { margin: -14px 0 24px; font-size: 18px; color: var(--text-2); }
+        .plan ul { display: grid; gap: 11px; margin-bottom: 34px; font-size: 18px; }
+        .plan li { display: flex; gap: 12px; color: var(--text-2); }
+        .plan li::before { content: ''; flex: none; width: 13px; height: 7px; margin-top: 8px; border-left: 2.5px solid var(--green); border-bottom: 2.5px solid var(--green); transform: rotate(-45deg); }
+        .plan li strong { color: #fff; font-weight: 600; }
+        .plan li small { margin-left: 4px; font-size: 14px; white-space: nowrap; }
+        .plan .why { margin: -8px 0 30px; padding: 16px 18px; border-radius: 14px; background: rgba(255,255,255,.06); font-size: 16px; color: var(--text-2); }
+        .plan .btn { margin-top: auto; }
+        .plan .fine { margin-top: 14px; font-size: 15px; text-align: center; text-wrap: balance; color: var(--text-2); }
+
+        .plan.up { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 20px 56px; padding: 52px 52px 0; background: #fff; color: #0b0b0c; overflow: hidden; }
+        .plan.up h2 { font-size: 30px; }
+        .plan.up .cost { margin: 34px 0 40px -3px; font-size: clamp(104px, 12vw, 168px); line-height: .86; }
+        .plan.up .btn { height: 64px; padding: 0 34px; background: #0b0b0c; color: #fff; font-size: 20px; }
+        @media (hover: hover) { .plan.up .btn:hover { background: #2a2a2f; } }
+        .plan.up .fine { color: #55555c; text-align: left; }
+        .plan.up ul { align-content: start; gap: 18px; margin: 6px 0 0; font-size: 19px; line-height: 1.4; }
+        .plan.up li { color: #45454b; } .plan.up li strong { color: #0b0b0c; }
+        .plan.up li::before { margin-top: 9px; border-color: #0f9d3c; }
+        .trio-free { grid-column: 1 / -1; display: flex; justify-content: center; align-items: flex-end; gap: clamp(10px, 5vw, 70px); margin-top: 22px; }
+        .trio-free .ch { flex: 0 1 132px; min-width: 0; height: auto; aspect-ratio: 1; margin-bottom: -1.6%; }
+        .ch { overflow: visible; }
+        .ch .whole, .ch .eyes, .ch .ask { transform-box: fill-box; transform-origin: 50% 100%; }
+        .ch .eye { transform-box: fill-box; transform-origin: 50% 50%; animation: blink 5.2s ease-in-out infinite; }
+        .ch.working .whole { animation: bob 1.2s ease-in-out infinite; }
+        .ch.working .eyes { animation: bob 1.2s ease-in-out infinite, look 2.6s ease-in-out infinite; }
+        .ch.needs .ask { animation: ask 1.4s ease-in-out infinite; }
+        @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+        @keyframes bob { 50% { translate: 0 -1px; } }
+        @keyframes look { 0%, 100% { transform: translateX(0); } 30% { transform: translateX(.8px); } 70% { transform: translateX(-.8px); } }
+        @keyframes ask { 50% { transform: translateY(-1px); } }
+
+        .after { max-width: 760px; margin: 34px auto 0; padding: 0 24px; text-align: center; font-size: 17px; color: var(--text-2); text-wrap: balance; }
+        .after a { color: #fff; }
+
+        .ask-us { max-width: 820px; margin: 0 auto; padding: 120px 24px 0; }
+        .ask-us details { border-bottom: 1px solid var(--line); scroll-margin-top: 96px; }
+        .ask-us summary { display: flex; justify-content: space-between; gap: 20px; padding: 24px 0; font-size: 21px; font-weight: 600; letter-spacing: -0.02em; cursor: pointer; list-style: none; }
+        .ask-us summary::-webkit-details-marker { display: none; }
+        .ask-us summary::after { content: '+'; font-weight: 400; color: var(--text-2); }
+        .ask-us details[open] summary::after { content: '–'; }
+        .ask-us details p { padding: 0 40px 26px 0; font-size: 18px; color: var(--text-2); }
+        .ask-us form p { padding-bottom: 14px; }
+        .resend-row { display: flex; gap: 8px; max-width: 560px; }
+        .resend input[type=email] { flex: 1; min-width: 0; height: 54px; padding: 0 16px; border: 1px solid rgba(255,255,255,.2); border-radius: 12px; background: var(--surface); color: #fff; font: inherit; font-size: 17px; }
+        .resend input::placeholder { color: #8d8a86; }
+        .resend .btn { height: 54px; padding: 0 20px; font-size: 17px; border-radius: 12px; }
+        .resend .btn[disabled] { opacity: .6; cursor: default; }
+        .ask-us #resend-msg { padding: 14px 40px 26px 0; font-size: 16px; }
+        .hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+        footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 40px; max-width: 1200px; margin: 110px auto 0; padding: 34px 24px 44px; font-size: 15px; color: var(--text-2); }
+        footer ul { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+        footer a { text-decoration: none; }
+        @media (hover: hover) { footer a:hover { color: #fff; } }
+
+        @media (max-width: 700px) {
+            .nav nav { gap: 18px; } .nav nav a.opt { display: none; }
+            .sky { top: calc(var(--w) * -.428 - 84px); }
+            .plans { grid-template-columns: minmax(0, 1fr); margin-top: 60px; padding: 0 12px; }
+            .plan { padding: 30px 26px 28px; }
+            .plan.up { grid-template-columns: minmax(0, 1fr); gap: 34px; padding: 34px 26px 0; } .plan.up .btn { width: 100%; } .plan.up .fine { text-align: center; } .plan.up ul { font-size: 18px; } .trio-free { margin-top: 0; }
+            .ask-us { padding-top: 90px; } .ask-us details p { padding-right: 0; }
+            .resend-row { flex-direction: column; } .resend input[type=email] { flex: none; }
+            footer { margin-top: 80px; }
         }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
     </style>
     <script>
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -113,190 +173,181 @@
     <script defer src="/platform.js"></script>
 </head>
 <body>
-    <header class="site-nav">
-        <div class="site-nav-in">
-            <a class="wordmark" href="/">Cadence</a>
-            <nav aria-label="Primary">
-                <a href="/docs.html">Docs</a>
-                <a href="/pricing" aria-current="page">Pricing</a>
-                <a href="/faq.html">FAQ</a>
-                <a href="/blog/">Writing</a>
-                <a class="cta dark" href="/download">Download</a>
-            </nav>
-        </div>
-    </header>
 
-    <main class="pricing">
-        <div class="p-head">
-            <p class="eyebrow">Pricing</p>
-            <h1 class="two">Cadence is free. <span>Paid plans start at $5.</span></h1>
-        </div>
+<header class="nav" id="nav">
+    <div class="nav-in">
+        <a href="/" class="wordmark">Cadence</a>
+        <nav aria-label="Primary">
+            <a class="opt" href="/docs.html">Docs</a>
+            <a href="/pricing" aria-current="page">Pricing</a>
+            <a href="/download" class="btn">Download</a>
+        </nav>
+    </div>
+</header>
 
-        <div class="note banner" id="msg" hidden></div>
-
-        <div class="tiers">
-            <section class="panel tier free" aria-labelledby="free-h">
-                <div>
-                    <h2 id="free-h">Free</h2>
-                    <p class="price">$0</p>
-                    <a class="cta" href="/download">Download for Mac</a>
-                    <p class="fine">No account. Apple Silicon, macOS 13 or later.</p>
-                </div>
-                <ul>
-                    <li><div><strong>All your agents in one window.</strong> No more hunting through terminal tabs.</div></li>
-                    <li><div><strong>See who's stuck.</strong> An agent that needs an answer jumps to the top. Press one key to answer it.</div></li>
-                    <li><div><strong>Hand out work without opening a terminal.</strong> In any app, tap Option twice and say the task. Cadence gives it to the agent already on it, or starts a new one.</div></li>
-                    <li><div><strong>Talk instead of typing.</strong> Hold Option in any app and speak. The words appear at your cursor.</div></li>
-                    <li><div><strong>Cadence guesses your answer.</strong> It learns how you reply to your agents. If it's right, press Return.</div></li>
-                </ul>
-                <div class="faces" aria-hidden="true"><svg class="ch working" viewBox="0 0 24 24" aria-hidden="true"><g class="whole" fill="#3a98ff"><rect x="11.35" y="1" width="1.3" height="3.6" rx=".65"/><circle cx="12" cy="0.4" r="1.55"/><rect x="6" y="3.6" width="12" height="16.8" rx="6"/></g><g class="eyes"><circle class="eye" cx="9.6" cy="10.6" r="1.25" fill="#0b0b0c"/><circle class="eye" cx="14.4" cy="10.6" r="1.25" fill="#0b0b0c"/></g></svg><svg class="ch needs" viewBox="0 0 24 24" aria-hidden="true"><g class="whole" fill="#9c68ff"><path d="M6.9 8.2l.5-6.4 5 3zM17.1 8.2l-.5-6.4-5 3z" stroke="#9c68ff" stroke-width=".9" stroke-linejoin="round"/><rect x="6" y="3.6" width="12" height="16.8" rx="6"/></g><g class="eyes"><circle cx="9.6" cy="10.6" r="3.3" fill="#fff"/><rect x="9.13" y="8.09" width="1.64" height="2.9" rx="0.82" fill="#0b0b0c"/><circle cx="14.4" cy="10.6" r="2" fill="#fff"/><rect x="13.55" y="9.08" width="0.99" height="1.76" rx="0.5" fill="#0b0b0c"/></g><g class="ask" fill="#9c68ff"><rect x="19.3" y="1.2" width="1.7" height="4.2" rx=".85"/><circle cx="20.15" cy="7.2" r="1"/></g></svg><svg class="ch done" viewBox="0 0 24 24" aria-hidden="true"><g class="whole" fill="#ff6a5c"><path d="M4.3 11.8C4.3 2.2 19.7 2.2 19.7 11.8" fill="none" stroke="#ff6a5c" stroke-width="1.35" stroke-linecap="round"/><rect x="2.9" y="9.5" width="2.7" height="5" rx="1.3"/><rect x="18.4" y="9.5" width="2.7" height="5" rx="1.3"/><rect x="4" y="5.2" width="16" height="14.6" rx="4.6"/><rect x="7.4" y="19" width="3" height="2.5" rx="1.25"/><rect x="13.6" y="19" width="3" height="2.5" rx="1.25"/></g><g class="eyes"><path d="M7.5 12.7q1.5-2.1 3 0" fill="none" stroke="#0b0b0c" stroke-width="1.25" stroke-linecap="round"/><path d="M13.5 12.7q1.5-2.1 3 0" fill="none" stroke="#0b0b0c" stroke-width="1.25" stroke-linecap="round"/></g></svg></div>
-            </section>
-
-            <section class="panel tier" aria-labelledby="plus-h">
-                <h2 id="plus-h">Plus</h2>
-                <p class="price">$5 <small>a month</small></p>
-                <p class="sub">Stop babysitting your agents.</p>
-                <ul>
-                    <li><div><strong>It answers for you.</strong> You always say yes to “run the tests?” Now Cadence says it.</div></li>
-                    <li><div><strong>It works while you're out.</strong> Approve a list of tasks and leave. Cadence starts the next one as each finishes.</div></li>
-                    <li><div><strong>One switch approves everything.</strong> Every permission, plan and question, from every agent.</div></li>
-                    <li><div><strong>Answer from the couch.</strong> Your agents' questions show up on your iPhone at home. <small>private beta</small></div></li>
-                </ul>
-                <div class="buy">
-                    <a class="cta" href="/api/checkout?plan=plus_monthly" data-plan="plus_monthly" rel="nofollow">Get Plus</a>
-                    <a class="alt" href="/api/checkout?plan=plus_yearly" data-plan="plus_yearly" rel="nofollow">or $50 a year</a>
-                </div>
-            </section>
-
-            <section class="panel tier" aria-labelledby="pro-h">
-                <h2 id="pro-h">Pro</h2>
-                <p class="price">$20 <small>a month</small></p>
-                <p class="sub">Leave your desk. Includes everything in Plus.</p>
-                <ul>
-                    <li><div><strong>Answer from anywhere.</strong> Your agents' questions reach your iPhone on any network. <small>private beta</small></div></li>
-                    <li><div><strong>Close your laptop mid-task.</strong> Tap once on your phone and Claude Code keeps going in the cloud.</div></li>
-                    <li><div><strong>Switch computers mid-task.</strong> Type “keep going” on your other Mac. The agent there already has <a href="/drive">the notes</a>.</div></li>
-                    <li><div><strong>Watch every computer from one.</strong> See the agents on your other machines and send them work.</div></li>
-                </ul>
-                <p class="why"><strong>Why $20?</strong> Pro runs on servers we built and pay for. Free and Plus run on your Mac.</p>
-                <div class="buy">
-                    <a class="cta" href="/api/checkout?plan=monthly" data-plan="monthly" rel="nofollow">Get Pro</a>
-                    <a class="alt" href="/api/checkout?plan=yearly" data-plan="yearly" rel="nofollow">or $200 a year</a>
-                </div>
-            </section>
-        </div>
-        <p class="fine after"><a href="/download">Try Pro free for 14 days.</a> No card. Cancel any time. Already have Plus? Upgrade in the app, or you'll pay for both.</p>
-
-        <section class="faq-lite" aria-label="Pricing questions">
-            <h3>Is there a free trial?</h3>
-            <p>Yes. 14 days of Pro, no card. It starts the first time you use a paid feature and stops by itself.</p>
-            <h3>Do I still pay for Claude Code?</h3>
-            <p>Yes. Cadence runs on the Claude Code, Codex or other plan you already have.</p>
-            <h3>Do I need an account?</h3>
-            <p>No. You get a license key. Buy in the app and it turns on by itself. Buy here and paste the key in Settings → Pro &amp; usage.</p>
-            <h3>How do I switch plans or cancel?</h3>
-            <p>In the app: Settings → Pro &amp; usage → Manage billing. Or <a href="https://billing.stripe.com/p/login/3cI3cufpn5ZHes46OwenS00" rel="nofollow">sign in to billing</a> with the email you bought with.</p>
-            <h3>What happens if I stop paying?</h3>
-            <p>You go back to Free. Cadence keeps what it learned about you.</p>
-            <h3 id="lost-key">I lost my license key</h3>
-            <p id="lost-plain">Email <a href="mailto:support@cadencevoice.ai">support@cadencevoice.ai</a> from the address you bought with.</p>
-            <form class="resend" id="resend" hidden novalidate>
-                <p><label for="resend-email">Enter the email you bought with. We'll send the key.</label></p>
-                <div class="resend-row">
-                    <input type="email" id="resend-email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-describedby="resend-msg">
-                    <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
-                    <button class="cta" type="submit" id="resend-go">Send my key</button>
-                </div>
-                <p class="fine" id="resend-msg" role="status" aria-live="polite"></p>
-            </form>
-        </section>
-    </main>
-
-    <footer class="site-foot">
-        <div class="site-foot-in">
-            <div class="links">
-                <a href="/docs.html">Docs</a>
-                <a href="/pricing">Pricing</a>
-                <a href="/faq.html">FAQ</a>
-                <a href="/blog/">Writing</a>
-                <a href="/changelog.html">Changelog</a>
-                <a href="/privacy.html">Privacy Policy</a>
-                <a href="/terms.html">Terms of Service</a>
-                <a href="mailto:support@cadencevoice.ai">Support</a>
+<main>
+<section class="top">
+    <div class="top-copy">
+        <h1>Cadence is free.</h1>
+        <p>Paid plans start at $5.</p>
+        <p class="msg" id="msg" role="status" hidden></p>
+    </div>
+    <div class="plans">
+        <div class="sky"><img src="/art/evening.png" alt="" width="1920" height="1623" data-loop="/art/evening.webp"></div>
+        <article class="plan up" aria-labelledby="free-h">
+            <div>
+                <h2 id="free-h">Free</h2>
+                <p class="cost"><span>$</span>0</p>
+                <a href="/download" class="btn">Download for Mac</a>
+                <p class="fine">No account. Apple Silicon, macOS 13 or later.</p>
             </div>
-            <div class="copy">&copy; 2026 Cadence Labs</div>
-        </div>
-    </footer>
+            <ul>
+                <li><div><strong>All your agents in one window.</strong> No more hunting through terminal tabs.</div></li>
+                <li><div><strong>See who's stuck.</strong> An agent that needs an answer jumps to the top. Press one key to answer it.</div></li>
+                <li><div><strong>Hand out work without opening a terminal.</strong> In any app, tap Option twice and say the task. Cadence gives it to the agent already on it, or starts a new one.</div></li>
+                <li><div><strong>Talk instead of typing.</strong> Hold Option in any app and speak. The words appear at your cursor.</div></li>
+                <li><div><strong>Cadence guesses your answer.</strong> It learns how you reply to your agents. If it's right, press Return.</div></li>
+            </ul>
+            <div class="trio-free" aria-hidden="true"><svg class="ch working" viewBox="0 0 24 24" aria-hidden="true"><g class="whole" fill="#3a98ff"><rect x="11.35" y="1" width="1.3" height="3.6" rx=".65"/><circle cx="12" cy="0.4" r="1.55"/><rect x="6" y="3.6" width="12" height="16.8" rx="6"/></g><g class="eyes"><circle class="eye" cx="9.6" cy="10.6" r="1.25" fill="#0b0b0c"/><circle class="eye" cx="14.4" cy="10.6" r="1.25" fill="#0b0b0c"/></g></svg><svg class="ch needs" viewBox="0 0 24 24" aria-hidden="true"><g class="whole" fill="#9c68ff"><path d="M6.9 8.2l.5-6.4 5 3zM17.1 8.2l-.5-6.4-5 3z" stroke="#9c68ff" stroke-width=".9" stroke-linejoin="round"/><rect x="6" y="3.6" width="12" height="16.8" rx="6"/></g><g class="eyes"><circle cx="9.6" cy="10.6" r="3.3" fill="#fff"/><rect x="9.13" y="8.09" width="1.64" height="2.9" rx="0.82" fill="#0b0b0c"/><circle cx="14.4" cy="10.6" r="2" fill="#fff"/><rect x="13.55" y="9.08" width="0.99" height="1.76" rx="0.5" fill="#0b0b0c"/></g><g class="ask" fill="#9c68ff"><rect x="19.3" y="1.2" width="1.7" height="4.2" rx=".85"/><circle cx="20.15" cy="7.2" r="1"/></g></svg><svg class="ch done" viewBox="0 0 24 24" aria-hidden="true"><g class="whole" fill="#ff6a5c"><path d="M4.3 11.8C4.3 2.2 19.7 2.2 19.7 11.8" fill="none" stroke="#ff6a5c" stroke-width="1.35" stroke-linecap="round"/><rect x="2.9" y="9.5" width="2.7" height="5" rx="1.3"/><rect x="18.4" y="9.5" width="2.7" height="5" rx="1.3"/><rect x="4" y="5.2" width="16" height="14.6" rx="4.6"/><rect x="7.4" y="19" width="3" height="2.5" rx="1.25"/><rect x="13.6" y="19" width="3" height="2.5" rx="1.25"/></g><g class="eyes"><path d="M7.5 12.7q1.5-2.1 3 0" fill="none" stroke="#0b0b0c" stroke-width="1.25" stroke-linecap="round"/><path d="M13.5 12.7q1.5-2.1 3 0" fill="none" stroke="#0b0b0c" stroke-width="1.25" stroke-linecap="round"/></g></svg></div>
+        </article>
+        <article class="plan" aria-labelledby="plus-h">
+            <h2 id="plus-h">Plus</h2>
+            <p class="cost"><span>$</span>5<small>a month</small></p>
+            <p class="for">Stop babysitting your agents.</p>
+            <ul>
+                <li><div><strong>It answers for you.</strong> You always say yes to “run the tests?” Now Cadence says it.</div></li>
+                <li><div><strong>It works while you're out.</strong> Approve a list of tasks and leave. Cadence starts the next one as each finishes.</div></li>
+                <li><div><strong>One switch approves everything.</strong> Every permission, plan and question, from every agent.</div></li>
+                <li><div><strong>Answer from the couch.</strong> Your agents' questions show up on your iPhone at home. <small>private beta</small></div></li>
+            </ul>
+            <a class="btn quiet" href="/api/checkout?plan=plus_monthly" data-plan="plus_monthly" rel="nofollow">Get Plus</a>
+            <p class="fine">Or <a href="/api/checkout?plan=plus_yearly" data-plan="plus_yearly" rel="nofollow">$50 a year</a></p>
+        </article>
+        <article class="plan" aria-labelledby="pro-h">
+            <h2 id="pro-h">Pro</h2>
+            <p class="cost"><span>$</span>20<small>a month</small></p>
+            <p class="for">Leave your desk. Includes everything in Plus.</p>
+            <ul>
+                <li><div><strong>Answer from anywhere.</strong> Your agents' questions reach your iPhone on any network. <small>private beta</small></div></li>
+                <li><div><strong>Close your laptop mid-task.</strong> Tap once on your phone and Claude Code keeps going in the cloud.</div></li>
+                <li><div><strong>Switch computers mid-task.</strong> Type “keep going” on your other Mac. The agent there already has <a href="/drive">the notes</a>.</div></li>
+                <li><div><strong>Watch every computer from one.</strong> See the agents on your other machines and send them work.</div></li>
+            </ul>
+            <p class="why">Why $20? Pro runs on servers we built and pay for. Free and Plus run on your Mac.</p>
+            <a class="btn quiet" href="/api/checkout?plan=monthly" data-plan="monthly" rel="nofollow">Get Pro</a>
+            <p class="fine">Or <a href="/api/checkout?plan=yearly" data-plan="yearly" rel="nofollow">$200 a year</a></p>
+        </article>
+    </div>
+</section>
 
-    <script>
-        (function () {
-            var q = new URLSearchParams(location.search);
-            var msg = document.getElementById('msg');
-            var say = function (t) { msg.textContent = t; msg.hidden = false; };
-            if (q.get('checkout') === 'slow') {
-                say('Too many checkouts were opened from here in a few minutes. Wait ten minutes and try again, or email support@cadencevoice.ai.');
-            } else if (q.get('checkout') === 'error') {
-                say("Checkout didn't open. Try again in a minute, or email support@cadencevoice.ai.");
-            } else if (q.has('portal')) {
-                say("We couldn't open billing for that license. Email support@cadencevoice.ai and we'll sort it out.");
+<p class="after"><a href="/download">Try Pro free for 14 days.</a> No card. Cancel any time. Already have Plus? Upgrade in the app, or you'll pay for both.</p>
+
+<section class="ask-us" id="faq" aria-label="Pricing questions">
+    <details><summary>Is there a free trial?</summary><p>Yes. 14 days of Pro, no card. It starts the first time you use a paid feature and stops by itself.</p></details>
+    <details><summary>Do I still pay for Claude Code?</summary><p>Yes. Cadence runs on the Claude Code, Codex or other plan you already have.</p></details>
+    <details><summary>Do I need an account?</summary><p>No. You get a license key. Buy in the app and it turns on by itself. Buy here and paste the key in Settings → Pro &amp; usage.</p></details>
+    <details><summary>How do I switch plans or cancel?</summary><p>In the app: Settings → Pro &amp; usage → Manage billing. Or <a href="https://billing.stripe.com/p/login/3cI3cufpn5ZHes46OwenS00" rel="nofollow">sign in to billing</a> with the email you bought with.</p></details>
+    <details><summary>What happens if I stop paying?</summary><p>You go back to Free. Cadence keeps what it learned about you.</p></details>
+    <details id="lost-key"><summary>I lost my license key</summary>
+        <p id="lost-plain">Email <a href="mailto:support@cadencevoice.ai">support@cadencevoice.ai</a> from the address you bought with.</p>
+        <form class="resend" id="resend" hidden novalidate>
+            <p><label for="resend-email">Enter the email you bought with. We'll send the key.</label></p>
+            <div class="resend-row">
+                <input type="email" id="resend-email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-describedby="resend-msg">
+                <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+                <button class="btn" type="submit" id="resend-go">Send my key</button>
+            </div>
+            <p id="resend-msg" role="status" aria-live="polite"></p>
+        </form>
+    </details>
+</section>
+</main>
+
+<footer>
+    <span>© 2026 Cadence Labs</span>
+    <ul><li><a href="/docs.html">Docs</a></li><li><a href="/drive">Drive</a></li><li><a href="/guides">Guides</a></li><li><a href="/compare">Compare</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/blog/">Writing</a></li><li><a href="/changelog.html">Changelog</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="mailto:support@cadencevoice.ai">Support</a></li></ul>
+</footer>
+
+<script>
+(() => {
+    const nav = document.getElementById('nav');
+    const set = () => nav.classList.toggle('solid', scrollY > 40);
+    addEventListener('scroll', set, { passive: true }); set();
+    // /pricing#lost-key opens its answer (the receipt page links there).
+    const open = () => { const d = location.hash === '#lost-key' && document.getElementById('lost-key'); if (d) { d.open = true; d.scrollIntoView(); } };
+    addEventListener('hashchange', open); open();
+})();
+</script>
+<script>
+    (function () {
+        var q = new URLSearchParams(location.search);
+        var msg = document.getElementById('msg');
+        var say = function (t) { msg.textContent = t; msg.hidden = false; };
+        if (q.get('checkout') === 'slow') {
+            say('Too many checkouts were opened from here in a few minutes. Wait ten minutes and try again, or email support@cadencevoice.ai.');
+        } else if (q.get('checkout') === 'error') {
+            say("Checkout didn't open. Try again in a minute, or email support@cadencevoice.ai.");
+        } else if (q.has('portal')) {
+            say("We couldn't open billing for that license. Email support@cadencevoice.ai and we'll sort it out.");
+        }
+        // A message from an earlier try shouldn't come back on reload.
+        if (!msg.hidden && history.replaceState) history.replaceState(null, '', location.pathname + location.hash);
+
+        // One Checkout per click: a double click would open two.
+        document.querySelectorAll('a[data-plan]').forEach(function (a) {
+            a.addEventListener('click', function (e) {
+                if (a.classList.contains('going')) { e.preventDefault(); return; }
+                a.classList.add('going');
+                a.setAttribute('aria-disabled', 'true');
+            });
+        });
+        // Coming back with the Back button brings the page back as it was left.
+        window.addEventListener('pageshow', function () {
+            document.querySelectorAll('a.going').forEach(function (a) {
+                a.classList.remove('going');
+                a.removeAttribute('aria-disabled');
+            });
+        });
+
+        // "Send my key again": shown only when the site can send email.
+        var form = document.getElementById('resend');
+        var out = document.getElementById('resend-msg');
+        var go = document.getElementById('resend-go');
+        var support = 'Email support@cadencevoice.ai from the address you bought with and we\'ll send it.';
+        fetch('/api/resend-key', { cache: 'no-store' })
+            .then(function (r) { return r.ok ? r.json() : {}; })
+            .then(function (d) {
+                if (!d.enabled) return;
+                form.hidden = false;
+                document.getElementById('lost-plain').hidden = true;
+            })
+            .catch(function () {});
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (go.disabled) return;
+            var email = form.email.value.trim();
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+                out.textContent = 'That doesn\'t look like an email address.';
+                form.email.focus();
+                return;
             }
-            // A message from an earlier try shouldn't come back on reload.
-            if (!msg.hidden && history.replaceState) history.replaceState(null, '', location.pathname + location.hash);
-
-            // One Checkout per click: a double click would open two.
-            document.querySelectorAll('a[data-plan]').forEach(function (a) {
-                a.addEventListener('click', function (e) {
-                    if (a.classList.contains('going')) { e.preventDefault(); return; }
-                    a.classList.add('going');
-                    a.setAttribute('aria-disabled', 'true');
-                });
-            });
-            // Coming back with the Back button brings the page back as it was left.
-            window.addEventListener('pageshow', function () {
-                document.querySelectorAll('a.going').forEach(function (a) {
-                    a.classList.remove('going');
-                    a.removeAttribute('aria-disabled');
-                });
-            });
-
-            // "Send my key again": shown only when the site can send email.
-            var form = document.getElementById('resend');
-            var out = document.getElementById('resend-msg');
-            var go = document.getElementById('resend-go');
-            var support = 'Email support@cadencevoice.ai from the address you bought with and we\'ll send it.';
-            fetch('/api/resend-key', { cache: 'no-store' })
-                .then(function (r) { return r.ok ? r.json() : {}; })
-                .then(function (d) {
-                    if (!d.enabled) return;
-                    form.hidden = false;
-                    document.getElementById('lost-plain').hidden = true;
-                })
-                .catch(function () {});
-            form.addEventListener('submit', function (e) {
-                e.preventDefault();
-                if (go.disabled) return;
-                var email = form.email.value.trim();
-                if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-                    out.textContent = 'That doesn\'t look like an email address.';
-                    form.email.focus();
-                    return;
-                }
-                go.disabled = true;
-                out.textContent = 'Sending…';
-                fetch('/api/resend-key', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email: email, company: form.company.value })
-                }).then(function (r) {
-                    if (r.ok) out.textContent = 'If a license was bought with ' + email + ', its key is on the way. Check your spam folder too. Nothing after a few minutes? ' + support;
-                    else if (r.status === 429) out.textContent = 'That\'s a lot of tries. Wait an hour, or: ' + support;
-                    else if (r.status === 422) out.textContent = 'That doesn\'t look like an email address.';
-                    else out.textContent = 'We couldn\'t send email just now. ' + support;
-                }).catch(function () {
-                    out.textContent = 'We couldn\'t reach the server. Check your connection and try again. ' + support;
-                }).then(function () { go.disabled = false; });
-            });
-        })();
-    </script>
+            go.disabled = true;
+            out.textContent = 'Sending…';
+            fetch('/api/resend-key', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: email, company: form.company.value })
+            }).then(function (r) {
+                if (r.ok) out.textContent = 'If a license was bought with ' + email + ', its key is on the way. Check your spam folder too. Nothing after a few minutes? ' + support;
+                else if (r.status === 429) out.textContent = 'That\'s a lot of tries. Wait an hour, or: ' + support;
+                else if (r.status === 422) out.textContent = 'That doesn\'t look like an email address.';
+                else out.textContent = 'We couldn\'t send email just now. ' + support;
+            }).catch(function () {
+                out.textContent = 'We couldn\'t reach the server. Check your connection and try again. ' + support;
+            }).then(function () { go.disabled = false; });
+        });
+    })();
+</script>
+<script src="/art-anim.js" defer></script>
 </body>
 </html>
