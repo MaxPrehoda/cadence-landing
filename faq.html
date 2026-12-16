@@ -38,7 +38,7 @@
                 "name": "What is Cadence?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Cadence is a native macOS control layer for AI coding agents. It sits between you and your agents so you can run many of them without keeping any of them waiting. Every question and finished task lands in one Inbox, where you answer in a keystroke or just talk. It also includes on-device dictation that types into any app."
+                    "text": "Cadence is a Mac app for running coding agents like Claude Code and Codex. They all run in one window, and you can see which are working, which need you and which are done. You can answer an agent with one key, double-tap Option to give one a job by voice, or hold Option to dictate into any app."
                 }
             },
             {
@@ -46,7 +46,7 @@
                 "name": "Which agents and CLIs does Cadence work with?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Claude Code is hosted natively, with real allow/deny approvals, cost, and worktree diffs. Other command-line agents run through herdr, an open-source terminal multiplexer: Codex, OpenCode, Pi, Amp, Grok, Cursor, Copilot, Gemini, and Aider."
+                    "text": "Claude Code, Codex, OpenCode, Pi, Omp, Amp, Grok, Cursor, Copilot and Gemini. Install the ones you use and sign in to them as usual. Cadence runs them in its own terminal, so there's nothing else to set up."
                 }
             },
             {
@@ -62,7 +62,7 @@
                 "name": "Is Cadence free?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Cadence is free for everything you do at your desk: dictation, every agent, the Inbox, Talk, and Cadence learning how you decide. Cadence Pro, for when you're not there (answering for you, away mode, long runs, its own ideas, the iPhone app and Cadence Drive), is $20 a month, $200 a year, or $249 once for the first 100 founding members. No account either way. Agents use your own Claude Code plan or whichever provider each CLI is set up with."
+                    "text": "Yes. Running as many agents as you like, giving them jobs by voice and dictating into any app are all free, with no account. Cadence Pro answers repeat questions for you, keeps your agents working while you're away, and adds the iPhone app and Cadence Drive. It's $20 a month, $200 a year, or $249 once for the first 100 people. Your agents use the accounts you're already signed in to."
                 }
             },
             {
@@ -94,7 +94,7 @@
                 "name": "What are the system requirements?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "macOS 13 (Ventura) or later on Apple Silicon. There is no Intel build. Agent features need the claude CLI installed and logged in; agents other than Claude Code also need herdr."
+                    "text": "macOS 13 (Ventura) or later on Apple Silicon. There is no Intel build. Agent features need Claude Code installed and signed in, plus any other agents you want to run."
                 }
             },
             {
@@ -215,14 +215,12 @@
                         <summary>What is Cadence?</summary>
                         <div class="answer prose">
             <p>
-                Cadence is a <strong>native macOS control layer for AI coding agents</strong>. It sits between you
-                and your agents, so you can run many of them without keeping any of them waiting.
+                Cadence is a <strong>Mac app for running coding agents</strong> like Claude Code and Codex. They all run
+                in one window, and you can see which are working, which need you and which are done.
             </p>
             <p>
-                Every question and finished task lands in one Inbox. Answer in a keystroke, or just talk.
-                A thin toolbar on the edge of your screen shows one dot per agent: blue while it works,
-                amber when it needs you, green when it's done. Cadence also does on-device dictation
-                into any app.
+                When an agent asks something, you answer it there with one key. You can also double-tap Option and say
+                what you need done, or hold Option to dictate into any app.
             </p>
                         </div>
                     </details>
@@ -230,18 +228,12 @@
                         <summary>Which agents and CLIs does it work with?</summary>
                         <div class="answer prose">
             <p>
-                <strong>Claude Code</strong> is hosted natively: real Allow/Deny approvals, cost, and worktree diffs.
+                Claude Code, Codex, OpenCode, Pi, Omp, Amp, Grok, Cursor, Copilot and Gemini. Install the ones you use
+                and sign in to them as usual. Cadence runs them in its own terminal, so there's nothing else to set up.
             </p>
             <p>
-                Other command-line agents run through <strong>herdr</strong>, an open-source terminal multiplexer:
-            </p>
-            <ul>
-                <li>Codex, OpenCode, Pi, Amp, Grok</li>
-                <li>Cursor, Copilot, Gemini, Aider</li>
-            </ul>
-            <p>
-                herdr agents open in a Cadence terminal window with tabs (<code>⌘1</code>–<code>⌘9</code>,
-                <code>⌘N</code> for a new one), and their questions still land in the Inbox.
+                If you already use <strong>herdr</strong>, Cadence keeps running your agents there until you turn on
+                "Use Cadence's own terminal for agents" in Settings → Terminal.
             </p>
                         </div>
                     </details>
@@ -263,11 +255,13 @@
                         <summary>Is Cadence free?</summary>
                         <div class="answer prose">
             <p>
-                <strong>Yes, at your desk.</strong> Dictation, every agent, the Inbox, Talk, and Cadence learning
-                how you decide are free. <a href="/pricing">Cadence Pro</a> is for when you're not there: answering
-                for you, away mode, long runs, its own ideas, the iPhone app and <a href="/drive">Cadence Drive</a>. $20 a month, $200 a year, or $249
-                once for the first 100. No account either way, and the agents you run use your own Claude Code
-                plan, or whichever provider each CLI is set up with.
+                <strong>Yes.</strong> Running as many agents as you like, giving them jobs by voice and dictating into any
+                app are all free, with no account.
+            </p>
+            <p>
+                <a href="/pricing">Cadence Pro</a> answers repeat questions for you, keeps your agents working while
+                you're away, and adds the iPhone app and <a href="/drive">Cadence Drive</a>. It's $20 a month, $200 a
+                year, or $249 once for the first 100 people. Your agents use the accounts you're already signed in to.
             </p>
                         </div>
                     </details>
@@ -293,13 +287,12 @@
                         <summary>What's Talk?</summary>
                         <div class="answer prose">
             <p>
-                Double-tap <code>⌥</code>, then say or type what you want. Cadence decides where it goes: to the
-                agent already on that work, to a new agent, or to the Director. If it can't tell, it asks.
-                You get a short receipt like "Sent to {agent}" or "Answering in Director".
+                Double-tap Option, then say or type what you need done. Cadence gives the job to the agent already
+                working on it, or starts a new one, and tells you which. If two agents fit, it asks you.
             </p>
             <p>
-                The routing runs on Claude Haiku through your own <code>claude</code> login. It looks at your
-                agents' titles and recent output, the app in front, an optional screenshot, and the folders in
+                To choose, it uses Claude Haiku through your own <code>claude</code> login. It looks at your agents'
+                titles and recent output, the app in front, a screenshot of your screen, and the folders in
                 <code>~/Developer</code>.
             </p>
                         </div>
@@ -432,12 +425,9 @@
                     <details>
                         <summary>What else do I need for the agent features?</summary>
                         <div class="answer prose">
-            <ul>
-                <li>The <code>claude</code> CLI (Claude Code), installed and logged in</li>
-                <li><strong>herdr</strong>, if you want to run agents other than Claude Code</li>
-            </ul>
             <p>
-                Dictation works without either.
+                Claude Code, installed and signed in. Cadence uses it to pick the right agent for a job and to name your
+                agents. Install any other agents you want to run. Dictation works without any of them.
             </p>
                         </div>
                     </details>
@@ -641,7 +631,7 @@
                         <div class="answer prose">
             <ul>
                 <li>Run <code>claude</code> in Terminal and make sure you're logged in</li>
-                <li>For Codex, OpenCode, and other non-Claude agents, make sure herdr is installed</li>
+                <li>For Codex, OpenCode and the others, run the agent in Terminal once and make sure it's signed in</li>
                 <li>Check your internet connection</li>
             </ul>
                         </div>

@@ -46,7 +46,7 @@ These only work when the matching Cadence window is in front.
 |---|---|
 | `⌥` (tap) or `Return` | Send |
 | `Esc` | Cancel |
-| `Return` | **Move to herdr and send**, when offered |
+| `Return` | **Move to Cadence and send**, when offered |
 
 ## Permission
 

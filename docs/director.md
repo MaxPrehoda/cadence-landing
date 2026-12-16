@@ -26,8 +26,8 @@ The Director has tools no other agent has:
 It sees agents in three places:
 
 - **Cadence chat agents.** It can read, message and stop them.
-- **Terminal agents in herdr.** It can read and message them by name, and close them.
-- **Claude Code open in another terminal app.** It can read them, but cannot message them. Use [Talk](#/talk) to move one into herdr.
+- **Terminal agents.** It can read and message them by name, and close them.
+- **Claude Code open in another terminal app.** It can read them, but cannot message them. Use [Talk](#/talk) to move one into Cadence.
 
 Looking is always allowed. Messaging, starting or stopping an agent shows up in your [Inbox](#/inbox) as a permission request unless the panel is set to **Auto**.
 

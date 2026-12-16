@@ -9,9 +9,9 @@
 For agent features you also need:
 
 - The [Claude Code](https://docs.claude.com/en/docs/claude-code) CLI (`claude`) installed and signed in. Cadence uses your existing login, so there is no separate API key to set up.
-- [herdr](https://herdr.dev) for terminal agents and for any CLI other than Claude Code. Cadence shows the install command the first time you need it.
+- Any other agents you want to run, such as Codex or Gemini, installed and signed in.
 
-Dictation works without either of these.
+Dictation works without any of these.
 
 ## Download
 

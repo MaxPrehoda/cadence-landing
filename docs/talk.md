@@ -63,9 +63,9 @@ If the router cannot reach Claude, your request goes where the last one went, or
 
 ## Claude Code open in another terminal
 
-If the right agent is a Claude Code session you started yourself in Terminal, iTerm or another app, Cadence can see it but cannot type into it. The pill says it is open in that app and offers **Move to herdr and send**.
+If the right agent is a Claude Code session you started yourself in Terminal, iTerm or another app, Cadence can see it but cannot type into it. The pill says it is open in that app and offers **Move to Cadence and send**.
 
-Press `Return` and Cadence ends that process, reopens the same conversation in herdr (`claude --resume`, keeping its model and permission flags), and sends your request there. Press `Esc` to leave it alone.
+Press `Return` and Cadence ends that process, reopens the same conversation in Cadence (`claude --resume`, keeping its model and permission flags), and sends your request there. Press `Esc` to leave it alone.
 
 ## Talk vs dictation
 

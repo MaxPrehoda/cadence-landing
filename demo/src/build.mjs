@@ -40,7 +40,9 @@ await build({
       transform(code, id) {
         const file = path.relative(VF, id.split("?")[0]);
         if (!file.startsWith("src/")) return null;
-        return recast(file, code.replaceAll("import.meta.env.DEV && location.search", "location.search"));
+        // A web page has no Mac permissions to check, so App's check always fails here: keep it out of visitors' consoles.
+        const web = code.replace('console.error("Permission check failed:", e);', "");
+        return recast(file, web.replaceAll("import.meta.env.DEV && location.search", "location.search"));
       },
     },
     svelte({ configFile: path.join(VF, "svelte.config.js"), onwarn: () => {} }),

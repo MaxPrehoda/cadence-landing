@@ -8,7 +8,7 @@ Hover the agents pill on the [toolbar](#/toolbar). Below the dots, click the put
 
 - Every agent on the toolbar that is not already in a set becomes one set, named after the folder they share.
 - Their Terminal windows close. If an agent's tab shares a window with other tabs, only that tab closes.
-- The agents keep working in herdr: same conversation, same scrollback, same state.
+- The agents keep working: same conversation, same scrollback, same state.
 
 If you already have open sets, the button reads **Put everything away** and puts those away too. With one open set and nothing else, it reads **Put away** followed by the set's name.
 
@@ -40,6 +40,6 @@ Hover a row while peeking and click the trash icon twice. The agent stops and it
 
 ## Good to know
 
-- Sets work with terminal agents, which herdr keeps alive. They are stored in `sets.json` in Cadence's data folder.
+- Sets work with terminal agents, which keep running with their windows closed. They are stored in `sets.json` in Cadence's data folder.
 - The toolbar shows up to eight dots. Putting groups away is the easiest way to keep it short.
 - macOS may ask you to let Cadence control Terminal the first time you put a set away or open one. Cadence needs that to read and restore window positions.

@@ -27,7 +27,7 @@ From top to bottom (or left to right on a top or bottom edge):
 
 When every agent is working, the dots run together into one blue bar.
 
-Clicking a dot opens the agent where it lives. A Cadence chat agent opens in the panel next to the toolbar. A terminal agent opens in a Terminal window attached to its herdr session.
+Clicking a dot opens the agent where it lives. A Cadence chat agent opens in the panel next to the toolbar. A terminal agent opens in the main window.
 
 The pill shows up to eight dots. Past that, a **+N** dot opens the full list in the panel. [Sets](#/sets) keep the pill short.
 

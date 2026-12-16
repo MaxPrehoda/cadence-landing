@@ -6,7 +6,7 @@
     <!--DOC:HEAD-->
     <title>Claude Code, Codex, Gemini and other CLIs · Cadence Docs</title>
 
-    <meta name="description" content="Cadence works on top of the coding agents you already use. Claude Code runs natively inside Cadence, and other CLIs run in terminals managed by herdr.">
+    <meta name="description" content="Cadence runs the coding agents you already use. They run in Cadence's own terminal, in the main window.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://www.cadencevoice.ai/docs/agents-and-clis">
     <meta name="theme-color" content="#f5f5f2">
@@ -14,15 +14,15 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Cadence">
     <meta property="og:title" content="Claude Code, Codex, Gemini and other CLIs · Cadence Docs">
-    <meta property="og:description" content="Cadence works on top of the coding agents you already use. Claude Code runs natively inside Cadence, and other CLIs run in terminals managed by herdr.">
+    <meta property="og:description" content="Cadence runs the coding agents you already use. They run in Cadence's own terminal, in the main window.">
     <meta property="og:url" content="https://www.cadencevoice.ai/docs/agents-and-clis">
     <meta property="og:image" content="https://www.cadencevoice.ai/art/og.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Claude Code, Codex, Gemini and other CLIs · Cadence Docs">
-    <meta name="twitter:description" content="Cadence works on top of the coding agents you already use. Claude Code runs natively inside Cadence, and other CLIs run in terminals managed by herdr.">
-    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Agents and CLIs","description":"Cadence works on top of the coding agents you already use. Claude Code runs natively inside Cadence, and other CLIs run in terminals managed by herdr.","url":"https://www.cadencevoice.ai/docs/agents-and-clis","inLanguage":"en","image":"https://www.cadencevoice.ai/art/og.png","dateModified":"2026-10-14","about":{"@type":"SoftwareApplication","name":"Cadence","operatingSystem":"macOS 13+","applicationCategory":"DeveloperApplication"},"publisher":{"@type":"Organization","name":"Cadence Labs","url":"https://www.cadencevoice.ai/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cadence","item":"https://www.cadencevoice.ai/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://www.cadencevoice.ai/docs"},{"@type":"ListItem","position":3,"name":"Agents and CLIs","item":"https://www.cadencevoice.ai/docs/agents-and-clis"}]}]</script>
+    <meta name="twitter:description" content="Cadence runs the coding agents you already use. They run in Cadence's own terminal, in the main window.">
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Agents and CLIs","description":"Cadence runs the coding agents you already use. They run in Cadence's own terminal, in the main window.","url":"https://www.cadencevoice.ai/docs/agents-and-clis","inLanguage":"en","image":"https://www.cadencevoice.ai/art/og.png","dateModified":"2026-10-14","about":{"@type":"SoftwareApplication","name":"Cadence","operatingSystem":"macOS 13+","applicationCategory":"DeveloperApplication"},"publisher":{"@type":"Organization","name":"Cadence Labs","url":"https://www.cadencevoice.ai/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cadence","item":"https://www.cadencevoice.ai/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://www.cadencevoice.ai/docs"},{"@type":"ListItem","position":3,"name":"Agents and CLIs","item":"https://www.cadencevoice.ai/docs/agents-and-clis"}]}]</script>
     <!--/DOC:HEAD-->
     <meta name="twitter:image" content="https://www.cadencevoice.ai/art/og.png">
 
@@ -396,7 +396,7 @@
             <p class="eyebrow meta-strip"><span class="dot" aria-hidden="true"></span>Cadence v<span id="ver">0.5.3</span> · Documentation</p>
             <article id="article" class="prose" data-doc="agents-and-clis"><!--DOC:ARTICLE-->
 <h1>Agents and CLIs</h1>
-<p>Cadence works on top of the coding agents you already use. Claude Code runs natively inside Cadence, and other CLIs run in terminals managed by herdr.</p>
+<p>Cadence runs the coding agents you already use. They run in Cadence&#39;s own terminal, in the main window.</p>
 <h2>Start an agent</h2>
 <p>Open <strong>New agent</strong> from any of these:</p>
 <ul>
@@ -418,17 +418,12 @@
 </thead>
 <tbody><tr>
 <td>Where it runs</td>
-<td>Claude Code&#39;s own interface in a herdr terminal</td>
-<td>A headless Claude Code session inside Cadence</td>
-</tr>
-<tr>
-<td>Needs herdr</td>
-<td>Yes</td>
-<td>No</td>
+<td>Claude Code&#39;s own interface, in Cadence&#39;s terminal</td>
+<td>A Claude Code session Cadence shows as a chat</td>
 </tr>
 <tr>
 <td>Opens in</td>
-<td>A Terminal window</td>
+<td>The main window</td>
 <td>The panel next to the toolbar</td>
 </tr>
 <tr>
@@ -451,7 +446,7 @@
 <h3>Worktrees</h3>
 <p>With <strong>Use a git worktree per agent</strong> on (<strong>Settings → Agents</strong>), each Cadence chat agent started inside a git repo works on its own branch, <code>cadence/&lt;name&gt;-&lt;id&gt;</code>, in <code>~/.cadence/worktrees/</code>. Ending an agent does not delete its branch, so you can review and merge the work afterward.</p>
 <h2>Other CLIs</h2>
-<p>These run in herdr and show up in the toolbar and Inbox like any other agent:</p>
+<p>These run in Cadence&#39;s terminal too, and show up in the toolbar and Inbox like any other agent:</p>
 <ul>
 <li>Codex</li>
 <li>OpenCode</li>
@@ -464,15 +459,12 @@
 <li>Gemini</li>
 </ul>
 <p>The CLI itself must be installed and signed in on your Mac. Cadence starts it in the folder you choose; it does not manage the CLI&#39;s own account or settings.</p>
-<h2>herdr</h2>
-<p><a target="_blank" rel="noopener" href="https://herdr.dev">herdr</a> is a free terminal runtime. Cadence uses it for terminal agents because it keeps each agent alive after you close its window, lets Cadence read the screen to tell whether an agent is working, waiting or done, and lets Cadence type answers into it.</p>
-<p>If herdr is missing, the New agent view shows the install command:</p>
-<pre><code class="language-sh">curl -fsSL https://herdr.dev/install.sh | sh
-</code></pre>
-<p>Run it, then click <strong>I installed it</strong>. If herdr is installed but not running, click <strong>Start herdr</strong>.</p>
-<p>Because herdr owns the processes, closing a terminal window or quitting Cadence does not stop your terminal agents. To stop one, end it from the toolbar or the Inbox.</p>
+<h2>Where agents run</h2>
+<p>Cadence has its own terminal, so there is nothing else to install. Your agents keep running when you close the window or quit Cadence. To stop one, end it from the toolbar or the Inbox.</p>
+<h3>If you use herdr</h3>
+<p>If <a target="_blank" rel="noopener" href="https://herdr.dev">herdr</a> is installed on your Mac, Cadence runs your agents there, in tabs of your terminal app, so the ones you already have stay in view. To use Cadence&#39;s terminal instead, turn on <strong>Settings → Terminal → Use Cadence&#39;s own terminal for agents</strong>, then reopen Cadence. Agents already running in herdr stay there, and Cadence shows one kind at a time.</p>
 <h2>Claude Code you started yourself</h2>
-<p>Cadence also notices Claude Code sessions you opened in another terminal app. They appear in the agents list, the Director can read them, and Talk can <a href="/docs/talk">move one into herdr</a> so Cadence can send it messages.</p>
+<p>Cadence also notices Claude Code sessions you opened in another terminal app. They appear in the agents list, the Director can read them, and Talk can <a href="/docs/talk">move one to Cadence</a> so Cadence can send it messages.</p>
 <h2>Titles and recaps</h2>
 <p>Every agent gets a short title of two to five words, like &quot;landing page download button&quot;, written by Claude Haiku from what the agent is doing. Titles lead the toolbar peek, the Inbox, the agents list and the terminal tabs. The agent&#39;s name stays beside it as a handle you can use with Talk.</p>
 <p>If a CLI names its own session (Claude Code sets its terminal title), Cadence uses that name instead.</p>

@@ -13,7 +13,7 @@ It is part of the [iPhone app](#/iphone), and for now it's a preview for TestFli
 
 ## What can come along
 
-- **Claude Code agents**, both the ones Cadence hosts and Claude Code running in herdr. Other CLIs stay on your Mac.
+- **Claude Code agents**, both Cadence chat and Claude Code in the terminal. Other CLIs stay on your Mac.
 - **Agents in a git repository.** An agent working outside one stays on your Mac, and the app says why.
 - **Up to 300 MB of repository and 100 MB of uncommitted changes.** A bigger repo stays on your Mac.
 - **Agents active in the last three days.** Older ones are not kept at the relay.

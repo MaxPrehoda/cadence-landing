@@ -1,6 +1,6 @@
 # Agents and CLIs
 
-Cadence works on top of the coding agents you already use. Claude Code runs natively inside Cadence, and other CLIs run in terminals managed by herdr.
+Cadence runs the coding agents you already use. They run in Cadence's own terminal, in the main window.
 
 ## Start an agent
 
@@ -20,9 +20,8 @@ When you pick **Claude Code**, choose how it runs:
 
 | | Terminal (default) | Cadence chat |
 |---|---|---|
-| Where it runs | Claude Code's own interface in a herdr terminal | A headless Claude Code session inside Cadence |
-| Needs herdr | Yes | No |
-| Opens in | A Terminal window | The panel next to the toolbar |
+| Where it runs | Claude Code's own interface, in Cadence's terminal | A Claude Code session Cadence shows as a chat |
+| Opens in | The main window | The panel next to the toolbar |
 | Permission requests | Shown in the Inbox when Claude Code prints its numbered prompt | Real Allow/Deny cards, with your reason passed back on Deny |
 | Git worktree per agent | No | Yes, by default |
 | Diff and history | In your terminal | **Diff** and **History** tabs on the Agents board |
@@ -35,7 +34,7 @@ With **Use a git worktree per agent** on (**Settings → Agents**), each Cadence
 
 ## Other CLIs
 
-These run in herdr and show up in the toolbar and Inbox like any other agent:
+These run in Cadence's terminal too, and show up in the toolbar and Inbox like any other agent:
 
 - Codex
 - OpenCode
@@ -49,23 +48,17 @@ These run in herdr and show up in the toolbar and Inbox like any other agent:
 
 The CLI itself must be installed and signed in on your Mac. Cadence starts it in the folder you choose; it does not manage the CLI's own account or settings.
 
-## herdr
+## Where agents run
 
-[herdr](https://herdr.dev) is a free terminal runtime. Cadence uses it for terminal agents because it keeps each agent alive after you close its window, lets Cadence read the screen to tell whether an agent is working, waiting or done, and lets Cadence type answers into it.
+Cadence has its own terminal, so there is nothing else to install. Your agents keep running when you close the window or quit Cadence. To stop one, end it from the toolbar or the Inbox.
 
-If herdr is missing, the New agent view shows the install command:
+### If you use herdr
 
-```sh
-curl -fsSL https://herdr.dev/install.sh | sh
-```
-
-Run it, then click **I installed it**. If herdr is installed but not running, click **Start herdr**.
-
-Because herdr owns the processes, closing a terminal window or quitting Cadence does not stop your terminal agents. To stop one, end it from the toolbar or the Inbox.
+If [herdr](https://herdr.dev) is installed on your Mac, Cadence runs your agents there, in tabs of your terminal app, so the ones you already have stay in view. To use Cadence's terminal instead, turn on **Settings → Terminal → Use Cadence's own terminal for agents**, then reopen Cadence. Agents already running in herdr stay there, and Cadence shows one kind at a time.
 
 ## Claude Code you started yourself
 
-Cadence also notices Claude Code sessions you opened in another terminal app. They appear in the agents list, the Director can read them, and Talk can [move one into herdr](#/talk) so Cadence can send it messages.
+Cadence also notices Claude Code sessions you opened in another terminal app. They appear in the agents list, the Director can read them, and Talk can [move one to Cadence](#/talk) so Cadence can send it messages.
 
 ## Titles and recaps
 

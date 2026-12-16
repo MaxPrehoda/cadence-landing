@@ -13,7 +13,7 @@ Open it with the **Inbox** button at the top of the [toolbar](#/toolbar), or the
 | **Permission** | A tool the agent wants to run, for example a shell command. | **Allow** or **Deny**. |
 | **Finished** | The agent's last message, with a one-line recap when it is long. | Reply, use a suggested reply, or clear it. |
 
-Questions from terminal agents (Codex, OpenCode and others in herdr) show up the same way when the CLI prints numbered options.
+Questions from terminal agents (Codex, OpenCode and others) show up the same way when the CLI prints numbered options.
 
 Each card shows a short thread: your last message to the agent and the agent's reply, so you have context before you answer.
 

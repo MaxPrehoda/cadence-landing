@@ -18,7 +18,7 @@ You can move it to another edge from **⋯ → Edge of the screen**.
 Click the empty dot in the agents pill, or press **⋯ → New agent…**.
 
 1. Pick **Claude Code**.
-2. Choose **Terminal** (runs in herdr) or **Cadence chat** (runs inside Cadence, no herdr needed).
+2. Choose **Terminal** (Claude Code's own interface) or **Cadence chat** (a chat Cadence draws).
 3. Enter a **Folder**, for example `~/Developer/my-app`, and an optional **First message**.
 4. Click **Start**.
 

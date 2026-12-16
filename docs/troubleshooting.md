@@ -46,7 +46,8 @@ Add it to **Settings → Commands → Vocabulary**. If one phrase is always hear
 
 ## Terminal agents or other CLIs won't start
 
-- herdr must be installed and running. The New agent view shows the install command and a **Start herdr** button when needed.
+- Run the agent in Terminal once to check it is installed and signed in.
+- If your agents run in herdr (see [Agents and CLIs](#/agents-and-clis)), herdr must be running. The New agent view has a **Start herdr** button.
 - The CLI itself (Codex, OpenCode and so on) must be installed and signed in. Try starting it once in a normal terminal.
 
 ## An agent is stuck waiting

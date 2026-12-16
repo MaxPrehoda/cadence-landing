@@ -1,10 +1,10 @@
 # Introduction
 
-Cadence is a native macOS app that sits between you and your coding agents, so you can run many of them without keeping any of them waiting.
+Cadence is a Mac app for running coding agents like Claude Code and Codex. They all run in one window, and you can see which are working, which need you and which are done.
 
-Every question and finished task lands in one Inbox. Answer in a keystroke, or just talk.
+When an agent asks something or finishes, it shows up in one Inbox. Answer with one key, or by voice.
 
-Cadence is free at your desk, with no account. [Cadence Pro](/pricing) adds what works while you're away: answering for you, away mode, long runs, its own ideas and the iPhone app. It also includes [Cadence Drive](#/drive), one folder shared by every agent on every computer you've paired.
+Cadence is free, with no account. [Cadence Pro](/pricing) answers repeat questions for you, keeps your agents working while you're away and adds the iPhone app. It also includes [Cadence Drive](#/drive), one folder shared by every agent on every computer you've paired.
 
 ## What it does
 
@@ -13,7 +13,7 @@ Cadence is free at your desk, with no account. [Cadence Pro](/pricing) adds what
 - **Talk.** Double-tap `⌥`, then say or type what you need. Cadence sends it to the agent already on that work, starts a new one, or hands a question to the Director.
 - **Triple tap.** Triple-tap `⌥` for every agent on one screen, each sized by how much it is doing, with a live summary and a message box on each. See [Triple tap](#/triple-tap).
 - **Director.** A Claude session that can see every agent and can message, start, check on and stop them for you.
-- **Any CLI.** Claude Code runs natively inside Cadence. Codex, OpenCode, Pi, Amp, Grok, Cursor, Copilot, Gemini and others run in terminals through [herdr](https://herdr.dev).
+- **Ten agents.** Claude Code, Codex, OpenCode, Pi, Omp, Amp, Grok, Cursor, Copilot and Gemini run in Cadence's own terminal.
 - **Dictation anywhere.** Hold `⌥` to type into any app. Speech recognition runs on your Mac.
 - **Cadence Drive (Pro).** One folder, `~/Cadence Drive`, the same on every paired computer and your iPhone. See which agent wrote what, and edits merge on their own.
 
