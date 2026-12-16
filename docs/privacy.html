@@ -6,23 +6,23 @@
     <!--DOC:HEAD-->
     <title>Privacy: what stays on your Mac · Cadence Docs</title>
 
-    <meta name="description" content="This page lists what Cadence keeps on your Mac and what it sends elsewhere. Short version: your voice and your dictation stay on your Mac. Agent features…">
+    <meta name="description" content="Audio from your Mac's microphone never leaves your Mac. Your agents send your work to the AI tools you already use. Here's what Cadence keeps and sends.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://www.cadencevoice.ai/docs/privacy">
-    <meta name="theme-color" content="#f5f5f2">
+    <meta name="theme-color" content="#0b0b0c">
 
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Cadence">
     <meta property="og:title" content="Privacy: what stays on your Mac · Cadence Docs">
-    <meta property="og:description" content="This page lists what Cadence keeps on your Mac and what it sends elsewhere. Short version: your voice and your dictation stay on your Mac. Agent features…">
+    <meta property="og:description" content="Audio from your Mac's microphone never leaves your Mac. Your agents send your work to the AI tools you already use. Here's what Cadence keeps and sends.">
     <meta property="og:url" content="https://www.cadencevoice.ai/docs/privacy">
     <meta property="og:image" content="https://www.cadencevoice.ai/art/og.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Privacy: what stays on your Mac · Cadence Docs">
-    <meta name="twitter:description" content="This page lists what Cadence keeps on your Mac and what it sends elsewhere. Short version: your voice and your dictation stay on your Mac. Agent features…">
-    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Privacy","description":"This page lists what Cadence keeps on your Mac and what it sends elsewhere. Short version: your voice and your dictation stay on your Mac. Agent features…","url":"https://www.cadencevoice.ai/docs/privacy","inLanguage":"en","image":"https://www.cadencevoice.ai/art/og.png","dateModified":"2026-10-14","about":{"@type":"SoftwareApplication","name":"Cadence","operatingSystem":"macOS 13+","applicationCategory":"DeveloperApplication"},"publisher":{"@type":"Organization","name":"Cadence Labs","url":"https://www.cadencevoice.ai/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cadence","item":"https://www.cadencevoice.ai/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://www.cadencevoice.ai/docs"},{"@type":"ListItem","position":3,"name":"Privacy","item":"https://www.cadencevoice.ai/docs/privacy"}]}]</script>
+    <meta name="twitter:description" content="Audio from your Mac's microphone never leaves your Mac. Your agents send your work to the AI tools you already use. Here's what Cadence keeps and sends.">
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Privacy","description":"Audio from your Mac's microphone never leaves your Mac. Your agents send your work to the AI tools you already use. Here's what Cadence keeps and sends.","url":"https://www.cadencevoice.ai/docs/privacy","inLanguage":"en","image":"https://www.cadencevoice.ai/art/og.png","dateModified":"2026-12-16","about":{"@type":"SoftwareApplication","name":"Cadence","operatingSystem":"macOS 13+","applicationCategory":"DeveloperApplication"},"publisher":{"@type":"Organization","name":"Cadence Labs","url":"https://www.cadencevoice.ai/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cadence","item":"https://www.cadencevoice.ai/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://www.cadencevoice.ai/docs"},{"@type":"ListItem","position":3,"name":"Privacy","item":"https://www.cadencevoice.ai/docs/privacy"}]}]</script>
     <!--/DOC:HEAD-->
     <meta name="twitter:image" content="https://www.cadencevoice.ai/art/og.png">
 
@@ -31,9 +31,9 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/site.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/github.min.css">
+    <script src="/site.js" defer></script>
 
     <script>
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -42,327 +42,76 @@
     <script defer src="/_vercel/insights/script.js"></script>
 
     <style>
-        :root {
-            --nav-h: 69px;
-            --sidebar-w: 248px;
-        }
+        .layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 72px; max-width: 1200px; margin: 0 auto; padding: 72px 24px 0; }
 
-        /* ---------------- layout ---------------- */
-
-        .layout {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 0 24px;
-            display: grid;
-            grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
-            gap: 56px;
-        }
-
-        /* ---------------- sidebar ---------------- */
-
-        aside.sidebar {
-            position: sticky;
-            top: var(--nav-h);
-            align-self: start;
-            max-height: calc(100vh - var(--nav-h));
-            overflow-y: auto;
-            overscroll-behavior: contain;
-            padding: 32px 12px 48px 0;
-            scrollbar-width: thin;
-            scrollbar-color: var(--line-2) transparent;
-        }
-        aside.sidebar::-webkit-scrollbar { width: 6px; }
-        aside.sidebar::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 3px; }
-
-        .search-wrap { position: relative; margin-bottom: 28px; }
-
-        .search {
-            width: 100%;
-            height: 40px;
-            background: #fff;
-            border: 1px solid var(--line-2);
-            border-radius: 8px;
-            color: var(--ink);
-            font-family: var(--sans);
-            font-size: 14px;
-            padding: 0 36px 0 12px;
-            outline: none;
-            box-shadow: 0 1px 2px rgba(0,0,0,.04);
-            transition: border-color .15s, box-shadow .15s;
-            -webkit-appearance: none;
-            appearance: none;
-        }
-        .search::placeholder { color: var(--ink-3); }
-        .search:focus { border-color: #a9a9a1; box-shadow: 0 0 0 3px rgba(23,23,23,.06); }
+        /* ---- the list of pages ---- */
+        aside.sidebar { position: sticky; top: 72px; align-self: start; max-height: calc(100vh - 72px); overflow-y: auto; overscroll-behavior: contain; padding: 48px 4px 48px; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.2) transparent; }
+        .search-wrap { position: relative; margin-bottom: 30px; }
+        .search { width: 100%; height: 44px; padding: 0 40px 0 14px; border: 1px solid rgba(255,255,255,.16); border-radius: 12px; background: var(--surface); color: #fff; font: 400 16px/1 var(--sans); -webkit-appearance: none; appearance: none; }
+        .search::placeholder { color: #8d8a86; }
         .search::-webkit-search-cancel-button { display: none; }
-
-        .search-key {
-            position: absolute;
-            right: 8px;
-            top: 50%;
-            transform: translateY(-50%);
-            font-family: var(--mono);
-            font-size: 11px;
-            line-height: 1;
-            color: var(--ink-3);
-            background: var(--panel);
-            border: 1px solid var(--line-2);
-            border-radius: 4px;
-            padding: 3px 6px;
-            pointer-events: none;
-        }
+        .search-key { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); padding: 3px 7px; border-radius: 6px; background: rgba(255,255,255,.1); color: var(--text-2); font: 500 13px/1.2 var(--sans); pointer-events: none; }
         .search:focus + .search-key, .search:not(:placeholder-shown) + .search-key { display: none; }
-
-        .toc-section { margin-bottom: 24px; }
-
-        .toc-heading {
-            font-family: var(--mono);
-            font-size: 11px;
-            font-weight: 500;
-            letter-spacing: .12em;
-            text-transform: uppercase;
-            color: var(--ink-3);
-            margin: 0 0 8px 10px;
-        }
-
-        .toc-list { list-style: none; margin: 0; padding: 0; }
-
-        .toc-link {
-            display: block;
-            padding: 6px 10px;
-            border: 1px solid transparent;
-            border-radius: 8px;
-            color: var(--ink-2);
-            font-size: 15px;
-            line-height: 1.35;
-            text-decoration: none;
-            transition: background .12s, color .12s;
-        }
-        .toc-link:hover { color: var(--ink); background: rgba(0,0,0,.03); }
-        .toc-link.active {
-            color: var(--ink);
-            font-weight: 500;
-            background: var(--panel);
-            border-color: var(--line-2);
-            box-shadow: 0 1px 2px rgba(0,0,0,.04);
-        }
+        .toc-section { margin-bottom: 26px; }
+        .toc-heading { margin: 0 0 6px 12px; font-size: 14px; font-weight: 500; color: #8d8a86; }
+        .toc-list { list-style: none; }
+        .toc-link { display: block; padding: 7px 12px; border-radius: 10px; color: var(--text-2); font-size: 16px; line-height: 1.35; text-decoration: none; transition: background .12s, color .12s; }
+        .toc-link.active { background: rgba(255,255,255,.1); color: #fff; font-weight: 500; }
         .toc-link.hidden { display: none; }
+        @media (hover: hover) { .toc-link:hover { color: #fff; } }
 
-        /* ---------------- content ---------------- */
+        /* ---- the page ---- */
+        main.content { min-width: 0; padding: 60px 0 0; }
+        .content-inner { max-width: 760px; }
+        article.prose h1 { margin: 0 0 22px; color: #fff; font-size: clamp(38px, 5vw, 60px); line-height: 1.03; letter-spacing: -0.04em; }
+        article.prose > h1 + p { margin-bottom: 26px; font-size: 21px; line-height: 1.45; }
+        article.prose h2:first-of-type { margin-top: 48px; }
+        article.prose td code, article.prose td kbd { white-space: nowrap; }
 
-        main.content { min-width: 0; padding: 48px 0 0; }
-        .content-inner { max-width: 720px; }
+        /* code colours on the dark surface */
+        .hljs-comment, .hljs-quote { color: #8d8a86; }
+        .hljs-string, .hljs-attr, .hljs-regexp { color: #8fe3a5; }
+        .hljs-keyword, .hljs-built_in, .hljs-literal, .hljs-number { color: #8ab8ff; }
 
-        .meta-strip { display: flex; align-items: center; gap: 8px; }
-        .meta-strip .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: inline-block; }
-
-        /* markdown h1 picks up the homepage two-tone heading style */
-        article.prose h1 {
-            font-weight: 400;
-            color: #3a3a37;
-            letter-spacing: -0.005em;
-            line-height: 1.12;
-            font-size: clamp(34px, 4.4vw, 46px);
-            margin: 0 0 20px;
-        }
-        article.prose > h1 + p { font-size: 18.5px; color: var(--ink-2); line-height: 1.55; }
-        article.prose h2 { scroll-margin-top: calc(var(--nav-h) + 16px); }
-        article.prose h2:first-of-type { margin-top: 40px; }
-        article.prose h3 { scroll-margin-top: calc(var(--nav-h) + 16px); }
-        article.prose h4 { color: var(--ink); font-weight: 600; font-size: 16px; margin: 24px 0 6px; }
-        article.prose ul, article.prose ol { padding-left: 22px; }
-        article.prose li::marker { color: var(--ink-3); }
-        article.prose li > ul, article.prose li > ol { margin: 4px 0 0; }
-        article.prose em { color: var(--ink); }
-        article.prose a { overflow-wrap: anywhere; }
-
-        /* inline code / kbd */
-        article.prose code { overflow-wrap: anywhere; }
-        article.prose kbd { font-size: .82em; padding: 1px 6px; box-shadow: 0 1px 0 rgba(0,0,0,.04); }
-
-        /* code blocks */
-        article.prose pre {
-            margin: 0 0 20px;
-            font-size: 14px;
-            line-height: 1.6;
-            background: #fff;
-            box-shadow: 0 1px 2px rgba(0,0,0,.04);
-        }
-        article.prose pre code, article.prose pre code.hljs {
-            background: none;
-            padding: 0;
-            font-size: inherit;
-            color: var(--ink);
-            overflow-wrap: normal;
-        }
-
-        /* callouts (markdown blockquotes) */
-        article.prose blockquote {
-            margin: 0 0 20px;
-            padding: 14px 18px;
-            background: var(--panel);
-            border: 1px solid var(--line-2);
-            border-left: 3px solid var(--blue);
-            border-radius: 8px;
-            color: var(--ink);
-        }
-        article.prose blockquote p:last-child { margin-bottom: 0; }
-
-        /* tables: wrapped by JS in .table-wrap for horizontal scroll */
-        .table-wrap {
-            margin: 0 0 24px;
-            overflow-x: auto;
-            background: #fff;
-            border: 1px solid var(--line-2);
-            border-radius: 10px;
-            box-shadow: 0 1px 2px rgba(0,0,0,.04);
-        }
-        article.prose .table-wrap table { margin: 0; font-size: 14.5px; }
-        article.prose thead th {
-            background: var(--panel);
-            font-family: var(--mono);
-            font-size: 11px;
-            font-weight: 500;
-            letter-spacing: .1em;
-            text-transform: uppercase;
-            color: var(--ink-3);
-            border-bottom: 1px solid var(--line-2);
-            white-space: nowrap;
-        }
-        article.prose th, article.prose td { padding: 10px 14px; }
-        article.prose tbody tr:last-child td { border-bottom: 0; }
-        article.prose td code { white-space: nowrap; overflow-wrap: normal; }
-
-        /* ---------------- prev / next ---------------- */
-
-        .doc-footer {
-            margin-top: 64px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-        .doc-footer a {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            padding: 16px 18px;
-            background: var(--panel);
-            border: 1px solid var(--line-2);
-            border-radius: 12px;
-            color: var(--ink);
-            font-size: 16px;
-            font-weight: 500;
-            text-decoration: none;
-            transition: border-color .15s, background .15s, transform .15s;
-        }
-        .doc-footer a:hover { background: #fff; border-color: #bdbdb5; transform: translateY(-1px); }
-        .doc-footer .lbl {
-            font-family: var(--mono);
-            font-size: 11px;
-            font-weight: 400;
-            letter-spacing: .12em;
-            text-transform: uppercase;
-            color: var(--ink-3);
-        }
-        .doc-footer .next { text-align: right; align-items: flex-end; }
+        .doc-footer { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 68px; }
+        .doc-footer a { display: flex; flex-direction: column; gap: 3px; padding: 18px 20px; border-radius: 14px; background: var(--surface); font-weight: 600; text-decoration: none; transition: background .16s; }
+        .doc-footer .lbl { color: var(--text-2); font-size: 15px; font-weight: 400; }
+        .doc-footer .next { align-items: flex-end; text-align: right; }
         .doc-footer .empty { visibility: hidden; }
+        @media (hover: hover) { .doc-footer a:hover { background: #202023; } }
 
-        /* ---------------- status ---------------- */
-
-        .doc-status { font-family: var(--mono); font-size: 13px; color: var(--ink-3); padding: 32px 0; }
-        .doc-status.error { color: #b42318; }
-
-        /* ---------------- mobile ---------------- */
+        .doc-status { padding: 32px 0; color: var(--text-2); }
+        .doc-status.error { color: #ff9388; }
 
         .mobile-bar { display: none; }
-
         @media (max-width: 920px) {
-            .layout { display: block; padding: 0 16px; }
-
-            .mobile-bar {
-                display: block;
-                position: sticky;
-                top: var(--nav-h);
-                z-index: 20;
-                margin: 0 -16px;
-                padding: 10px 16px;
-                background: rgba(245,245,242,.92);
-                backdrop-filter: blur(12px);
-                border-bottom: 1px solid var(--line);
-            }
-            .mobile-toggle {
-                width: 100%;
-                height: 42px;
-                display: flex;
-                align-items: center;
-                gap: 10px;
-                padding: 0 12px;
-                background: #fff;
-                border: 1px solid var(--line-2);
-                border-radius: 8px;
-                box-shadow: 0 1px 2px rgba(0,0,0,.04);
-                font-family: var(--sans);
-                font-size: 15px;
-                color: var(--ink);
-                cursor: pointer;
-                text-align: left;
-            }
-            .mobile-toggle .lbl {
-                font-family: var(--mono);
-                font-size: 11px;
-                letter-spacing: .12em;
-                text-transform: uppercase;
-                color: var(--ink-3);
-            }
-            .mobile-toggle .cur { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
-            .mobile-toggle .chev { width: 10px; height: 10px; border-right: 1.5px solid var(--ink-2); border-bottom: 1.5px solid var(--ink-2); transform: translateY(-2px) rotate(45deg); transition: transform .15s; }
+            .layout { display: block; }
+            .mobile-bar { display: block; position: sticky; top: 72px; z-index: 15; margin: 0 -24px; padding: 8px 24px 12px; background: rgba(11,11,12,.94); }
+            .mobile-toggle { display: flex; align-items: center; gap: 10px; width: 100%; height: 48px; padding: 0 16px; border: 0; border-radius: 12px; background: var(--surface); color: #fff; font: 500 16px/1 var(--sans); text-align: left; cursor: pointer; }
+            .mobile-toggle .lbl { color: var(--text-2); font-weight: 400; }
+            .mobile-toggle .cur { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.3; }
+            .mobile-toggle .chev { width: 9px; height: 9px; border-right: 2px solid var(--text-2); border-bottom: 2px solid var(--text-2); transform: translateY(-2px) rotate(45deg); transition: transform .15s; }
             .mobile-toggle[aria-expanded="true"] .chev { transform: translateY(2px) rotate(-135deg); }
-
-            aside.sidebar {
-                display: none;
-                position: fixed;
-                z-index: 25;
-                left: 16px;
-                right: 16px;
-                top: calc(var(--nav-h) + 69px);
-                max-height: calc(100vh - var(--nav-h) - 85px);
-                max-height: calc(100dvh - var(--nav-h) - 85px);
-                padding: 16px 12px 8px;
-                background: var(--page);
-                border: 1px solid var(--line-2);
-                border-radius: 12px;
-                box-shadow: 0 12px 32px rgba(0,0,0,.12);
-            }
+            aside.sidebar { display: none; position: fixed; z-index: 16; left: 24px; right: 24px; top: 148px; max-height: calc(100dvh - 172px); padding: 16px 12px 4px; border-radius: 16px; background: var(--raised); box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 30px 80px rgba(0,0,0,.6); }
             aside.sidebar.open { display: block; }
-
-            main.content { padding-top: 28px; }
             .search-key { display: none; }
-            article.prose .table-wrap table { font-size: 14px; }
-            article.prose th, article.prose td { padding: 9px 10px; }
-            article.prose > h1 + p { font-size: 17px; }
+            main.content { padding-top: 28px; }
+            article.prose > h1 + p { font-size: 19px; }
             .doc-footer { grid-template-columns: 1fr; }
-            .doc-footer .next { text-align: left; align-items: flex-start; }
+            .doc-footer .next { align-items: flex-start; text-align: left; }
             .doc-footer .empty { display: none; }
-        }
-
-        @media (max-width: 720px) {
-            .site-nav-in { padding: 0 16px; }
-            .site-foot-in { padding: 32px 16px 48px; }
-            .site-foot { margin-top: 64px; }
         }
     </style>
 </head>
 <body>
 
-<header class="site-nav">
-    <div class="site-nav-in">
-        <a class="wordmark" href="/">Cadence<small>Docs</small></a>
+<header class="nav" id="nav">
+    <div class="nav-in">
+        <a href="/" class="wordmark">Cadence</a>
         <nav aria-label="Primary">
-            <a href="/docs.html" aria-current="page">Docs</a>
-            <a href="/faq.html">FAQ</a>
-            <a href="/blog/">Writing</a>
-            <a href="/changelog.html">Changelog</a>
-            <a class="cta dark" href="/download">Download</a>
+            <a class="opt" href="/docs.html">Docs</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/download" class="btn">Download</a>
         </nav>
     </div>
 </header>
@@ -393,98 +142,85 @@
 
     <main class="content">
         <div class="content-inner">
-            <p class="eyebrow meta-strip"><span class="dot" aria-hidden="true"></span>Cadence v<span id="ver">0.5.3</span> · Documentation</p>
             <article id="article" class="prose" data-doc="privacy"><!--DOC:ARTICLE-->
 <h1>Privacy</h1>
-<p>This page lists what Cadence keeps on your Mac and what it sends elsewhere. Short version: your voice and your dictation stay on your Mac. Agent features use Claude through your own Claude Code login. A few optional features use your own Anthropic API key.</p>
-<p>Cadence has no account. It sends anonymous usage counts, which you can turn off (see <strong>Usage counts</strong> below). Its only other server is the iPhone relay, which stores and passes along end-to-end encrypted data it can&#39;t read, except when you <a href="/docs/cloud">continue an agent in the cloud</a>.</p>
-<h2>Stays on your Mac</h2>
+<p>Audio from your Mac&#39;s microphone never leaves your Mac. Your agents send your work to the AI tools you already use. Here&#39;s what Cadence keeps and sends.</p>
+<p>You don&#39;t make a Cadence account. Plus and Pro use a license key.</p>
+<h2>What stays on your Mac</h2>
 <ul>
-<li><strong>Microphone audio.</strong> Speech detection (Silero VAD) and transcription (Parakeet, or Whisper if you pick it) run on your Mac. Audio is never uploaded.</li>
-<li><strong>Dictation.</strong> The transcribed text is typed into your app. Your last 50 dictations are kept in your local settings file.</li>
-<li><strong>Text Polish.</strong> The local Qwen 2.5 1.5B model runs on your Mac.</li>
-<li><strong>Voice commands.</strong> Built-in and custom commands are matched locally.</li>
-<li><strong>Spoken updates.</strong> Read aloud with built-in macOS voices.</li>
-<li><strong>Notes, settings, sets and agent titles.</strong> Stored in <code>~/Library/Application Support/com.cadence.app/</code>.</li>
-<li><strong>Saved recordings.</strong> Only if you turn on <strong>Save recordings</strong>, and only in that same folder.</li>
-<li><strong>Worktrees and diffs.</strong> In your own git repositories and <code>~/.cadence/worktrees/</code>.</li>
+<li><strong>Audio from your Mac&#39;s microphone.</strong> Models on your Mac (Silero VAD, and Parakeet or Whisper) turn it into text.</li>
+<li><strong>Cleaned-up dictation.</strong> The <strong>Cleaned up</strong> style runs on your Mac. <strong>Rewritten to fit the app</strong> usually doesn&#39;t (see below).</li>
+<li><strong>Built-in voice commands</strong>, and the ones you make.</li>
+<li><strong>Your last 50 dictations</strong>, your notes and your settings.</li>
+<li><strong>Saved recordings</strong>, if you turn on <strong>Save recordings</strong>.</li>
+<li><strong>What your terminals showed</strong>, encrypted, so it can come back after a restart.</li>
+<li><strong>The record of your answers</strong> that Cadence learns from. Parts of it go to Claude when Cadence guesses an answer (see below).</li>
+<li><strong>Agents&#39; files and changes</strong>, in your own Git repositories and <code>~/.cadence/worktrees/</code>.</li>
 </ul>
-<h2>Usage counts</h2>
-<p>So we can tell whether people actually use Cadence, the app sends a few anonymous counts to <code>cadencevoice.ai</code>, recorded as Vercel Web Analytics events:</p>
+<p>Cadence&#39;s own files are in <code>~/Library/Application Support/com.cadence.app/</code>. The AI keys you add under <strong>Connections</strong> are encrypted there, with a key in your Mac&#39;s keychain. A Slack token, or a key you type under <strong>Claude Code sign-in</strong>, is in <code>settings.json</code>, a plain file that only your Mac user can read.</p>
+<p>With Pro, some things are also copied to your other computers. See <strong>Your computers and Cadence Drive</strong> below.</p>
+<h2>When the microphone is on</h2>
+<p>The mic stays open while Cadence runs, so your first word isn&#39;t cut off. Cadence holds the last half second of sound in memory and throws it away unless you press your key or start Talk. Nothing is saved unless <strong>Save recordings</strong> is on. macOS shows its microphone indicator.</p>
+<p>If you turn on <strong>Listen for &quot;Hey Cadence&quot;</strong> (off by default), your Mac transcribes everything you say to look for commands.</p>
+<h2>What goes to Claude and your other agents</h2>
+<p>These use the Claude Code login on your Mac, or the sign-in you set under <strong>Claude Code sign-in</strong>. If Claude isn&#39;t available, some of them use your Codex login instead.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Event</th>
-<th>How often</th>
-<th>Extra detail</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>App opened</td>
-<td>once a day</td>
-<td>none</td>
-</tr>
-<tr>
-<td>First launch, onboarding finished</td>
-<td>once</td>
-<td>none</td>
-</tr>
-<tr>
-<td>Dictation used</td>
-<td>at most once an hour</td>
-<td>none</td>
-</tr>
-<tr>
-<td>Talk used</td>
-<td>at most once an hour per outcome</td>
-<td>the outcome, such as <code>sent</code> or <code>started</code></td>
-</tr>
-<tr>
-<td>Inbox card answered</td>
-<td>at most once an hour per type</td>
-<td>the card type, such as <code>plan</code></td>
-</tr>
-<tr>
-<td>Agents running</td>
-<td>once a day</td>
-<td>a range, such as <code>2-3</code></td>
-</tr>
-</tbody></table></div>
-<p>Each event also carries the app version. Cadence never sends what you say, type or dictate, file or folder names, agent names, or questions and answers, and it has no install ID. Vercel counts distinct users with a hash of IP address and browser string that changes daily, and doesn&#39;t store your IP.</p>
-<p>Nothing is sent until you&#39;ve seen the notice in onboarding (or the one-time banner after updating). Turn it off any time in <strong>Settings → Updates → Share anonymous usage</strong>.</p>
-<h2>The microphone</h2>
-<p>So that your first word is not cut off, the microphone stays open while Cadence runs and the last half second of audio is held in memory. That audio is thrown away unless you press the hotkey or start Talk. It is never written to disk unless <strong>Save recordings</strong> is on. macOS shows its microphone indicator while the mic is open.</p>
-<p>With hands-free listening (off by default), everything you say is transcribed on your Mac so Cadence can look for commands. See <a href="/docs/voice-commands">Voice commands</a>.</p>
-<h2>Sent to Claude through your Claude Code login</h2>
-<p>These features call Claude using the <code>claude</code> CLI and the login you already have (or the method you picked in <strong>Settings → Agents → Claude authentication</strong>). They do not need the API key from Settings → AI.</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Feature</th>
+<th>When</th>
 <th>What is sent</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><strong>Agents</strong></td>
-<td>Whatever you send an agent, plus whatever the agent reads in your project while it works.</td>
+<td><strong>An agent works</strong></td>
+<td>What you send it, and what it reads in your project. Codex, Gemini and other agents send this to their own provider, under your account with them. If you turn on <strong>Let agents ask to see this screen</strong> (off by default), also pictures of your screen, once you approve.</td>
 </tr>
 <tr>
-<td><strong>Director</strong></td>
-<td>Your messages to it, and what it reads about your agents.</td>
+<td><strong>You message the Director</strong></td>
+<td>Your message, and what it reads about your agents.</td>
 </tr>
 <tr>
-<td><strong>Talk router</strong></td>
-<td>Your request as text; each agent&#39;s title, recap, folder, last request and latest output; your last few requests; the name of the app and window in front of you; a screenshot of the display under your pointer; folder names from <code>~/Developer</code>.</td>
+<td><strong>Cadence names an agent or sums up its work</strong></td>
+<td>That agent&#39;s request and latest output.</td>
 </tr>
 <tr>
-<td><strong>Titles and recaps</strong></td>
-<td>Recent output from each agent, to write its title and recap.</td>
+<td><strong>Cadence guesses your answer</strong></td>
+<td>The agent&#39;s question and what it wants to do, your rules, and your past answers to similar questions.</td>
+</tr>
+<tr>
+<td><strong>Cadence learns your rules</strong></td>
+<td>Your corrections in Claude Code&#39;s memory notes, and your <code>~/.claude/CLAUDE.md</code>.</td>
+</tr>
+<tr>
+<td><strong>You move windows by voice in words Cadence doesn&#39;t know</strong></td>
+<td>Your request and the titles of your open windows.</td>
+</tr>
+<tr>
+<td><strong>Cadence Drive saves a note about an agent&#39;s work</strong></td>
+<td>That agent&#39;s conversation.</td>
 </tr>
 </tbody></table></div>
-<p>Talk sends your words as text after they are transcribed on your Mac. It never sends audio.</p>
-<p>Other CLIs (Codex, OpenCode, Gemini and so on) talk to their own providers under their own accounts, just as they do outside Cadence.</p>
-<h2>Sent to Anthropic only with your API key</h2>
-<p>These are off unless you add an Anthropic API key in <strong>Settings → AI</strong>. They use your key and call Anthropic&#39;s API directly.</p>
+<h3>When you use Talk</h3>
+<p>Claude picks which agent gets your request. To do that, it gets:</p>
+<ul>
+<li>your words as text, never audio, and your last few requests</li>
+<li>each agent&#39;s name, summary, folder, last request and latest output, including Claude Code you opened outside Cadence</li>
+<li>the app and window in front, and a screenshot of the display your pointer is on</li>
+<li>the names of your project folders, including the ones in <code>~/Developer</code></li>
+<li>the names and descriptions of your Claude Code skills</li>
+<li>the names of files in Cadence Drive, if your words point to one</li>
+</ul>
+<h3>For you</h3>
+<p>Once a day, Cadence looks for up to three things worth doing next. It sends this to an AI tool you&#39;re signed in to, or one you&#39;ve connected:</p>
+<ul>
+<li>what you asked AI tools for on this Mac in the last two weeks</li>
+<li>those projects&#39; code and GitHub activity</li>
+<li>what your agents are doing on computers you&#39;ve linked</li>
+<li>answers from apps you&#39;ve connected to your AI tools (read-only)</li>
+</ul>
+<p>It first takes out anything in your requests that looks like a password or key, and it skips files like <code>.env</code>.</p>
+<h2>What goes to the AI you connect</h2>
+<p>You connect these in <strong>Settings → AI</strong>: Claude Code, Codex, an Anthropic, OpenAI, Gemini or xAI key, or Ollama.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -494,83 +230,178 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><strong>Cloud Polish</strong></td>
-<td>The transcribed text of each dictation (no audio)</td>
-<td>Only if you turn on Cloud Polish</td>
+<td><strong>Rewritten dictation</strong></td>
+<td>The text of what you said, and up to 3,000 characters from before your cursor or from the terminal pane you&#39;re in. Never audio, or what&#39;s in a password field.</td>
+<td>Only if you choose <strong>Rewritten to fit the app</strong></td>
 </tr>
 <tr>
-<td><strong>Intent Engine</strong></td>
-<td>The command you said, the active app and window title, and when relevant your selected text and clipboard</td>
-<td>When a command after the command word is not recognized</td>
+<td><strong>Smart commands</strong></td>
+<td>What you said, the app and window in front, the text you&#39;ve selected, and up to 500 characters of your clipboard</td>
+<td>When you say the wake word and a command that isn&#39;t built in. Needs an Anthropic key.</td>
 </tr>
 <tr>
 <td><strong>Spoken summaries</strong></td>
-<td>A long agent message, to summarize before reading it aloud</td>
-<td>When spoken updates are on and the message is long</td>
+<td>The agent&#39;s message</td>
+<td>When updates are read aloud and one is over about 180 words</td>
 </tr>
 </tbody></table></div>
-<h2>Other network connections</h2>
+<p>If Cadence can&#39;t read the text in a terminal pane, it takes a picture of the pane and reads it on your Mac. The picture isn&#39;t sent or saved.</p>
+<p>If one connection fails, Cadence may send the request to another one you&#39;ve connected. With an Ollama model on your own Mac, the request stays there.</p>
+<h2>Your iPhone</h2>
 <ul>
-<li><strong>Model downloads</strong> from Hugging Face, when you download a speech or polish model.</li>
-<li><strong>Update check</strong> to GitHub Releases when Cadence launches, unless you turn off <strong>Auto-check on launch</strong>.</li>
-<li><strong>Slack</strong>, only if you add a Slack bot token for the Intent Engine.</li>
-<li><strong>Browser control</strong> connects to Chrome on your own Mac (localhost), only if you set it up.</li>
+<li><strong>On the same Wi-Fi</strong>, your phone and your Mac talk directly. Only phones you&#39;ve paired can see your agents or answer them. This traffic is not encrypted, so someone on the same network could read it. Use a Wi-Fi network you trust.</li>
+<li><strong>Anywhere else</strong>, messages go through Cadence&#39;s relay, a server that passes them along. They&#39;re end-to-end encrypted with AES-256-GCM, with a key made from your pairing. The relay can&#39;t read them.</li>
+<li><strong>Notifications</strong> go through the relay and Apple, also when you&#39;re on Wi-Fi. The agent&#39;s words are encrypted. The relay and Apple see only &quot;An agent needs you&quot; or &quot;An agent finished&quot;.</li>
+<li><strong>The live status on your Lock Screen</strong> can&#39;t be encrypted. The relay and Apple see how many agents are working, waiting and done, and the name and status of one agent.</li>
 </ul>
-<h2>iPhone</h2>
-<p>The iPhone app is <a href="/docs/iphone">not available yet</a>. It is designed to connect to your Mac directly on the same Wi-Fi, or through a relay that only passes end-to-end encrypted data it cannot read. We will document it in full when it ships.</p>
+<p>If you dictate on your phone with your Mac&#39;s speech model, the audio goes to your Mac the same way. If you turn on <strong>Control this computer from my phone</strong> (off by default), so do pictures of your screen.</p>
 <h2>Continue in the cloud</h2>
-<p>While the iPhone relay is on and <strong>Continue agents in the cloud</strong> is on (the default), your Mac keeps an end-to-end encrypted copy of each Claude Code agent at the relay: the repository&#39;s current commit, uncommitted changes, the conversation, <code>~/.claude/CLAUDE.md</code>, the project&#39;s memory folder and a few Claude Code settings. Each agent is sealed with its own key derived from your pairing, so the relay can&#39;t read it.</p>
-<p>When you tap <strong>Continue in the cloud</strong> on your phone, that one agent&#39;s key goes through the relay to a private Vercel Sandbox in San Francisco, which decrypts that agent and runs it with Claude Code. During the beta, cloud turns run on Cadence&#39;s own Claude Code login. When the agent comes home, Cadence deletes the sandbox and what the cloud saved. Details are on <a href="/docs/cloud">Continue in the cloud</a>.</p>
+<p>This is off until you turn it on, and it needs Pro. While it&#39;s on:</p>
+<ul>
+<li>Your Mac keeps an encrypted copy of each Claude Code agent on Cadence&#39;s relay. The copy holds the repository&#39;s current commit, your uncommitted changes, the conversation, <code>~/.claude/CLAUDE.md</code>, the project&#39;s memory folder, a few Claude Code settings, your Git name and email, and your cloud sign-in to Claude. Each agent has its own key, made from your pairing. The relay can&#39;t read the copy.</li>
+<li>When you tap <strong>Continue in the cloud</strong> on your phone, the relay is given that one agent&#39;s key. It passes the key to a private Vercel Sandbox in San Francisco. This is the only time the relay handles a key that opens your data. The sandbox opens that agent&#39;s copy and runs it with Claude Code, on your own Claude plan. It works on the files unencrypted.</li>
+<li>When the agent comes home, Cadence deletes the sandbox and what the cloud saved.</li>
+</ul>
+<p>More in <a href="/docs/cloud">Continue in the cloud</a>.</p>
+<h2>Your computers and Cadence Drive</h2>
+<p>These need Pro. Everything here is encrypted on your computer with AES-256-GCM before it goes through the relay, and the relay can&#39;t read it.</p>
+<ul>
+<li><strong>Linked computers</strong> send each other their agents&#39; names, output and messages.</li>
+<li><strong>Cadence Drive</strong> stores your files on the relay for your other devices, with their names encrypted too.</li>
+<li><strong>Shared settings</strong> are kept on the relay and copied to your other computers: your writing styles, words, voice commands, terminal look and AI keys.</li>
+</ul>
+<p>The keys come from a secret that Cadence&#39;s license server makes, keeps and gives to your computers. The relay never gets it. Computers you link by typing a code make their own key instead.</p>
+<h2>Your plan</h2>
+<p>If you have Plus, Pro or the trial, the app checks in with <code>cadencevoice.ai</code> regularly. It sends your license key, an ID for this Mac, its name, and a scrambled ID for each paired iPhone. We keep the email you bought with. Stripe handles the payment.</p>
+<h2>Usage counts</h2>
+<p>The app sends a few anonymous counts to <code>cadencevoice.ai</code>, so we can tell whether people use Cadence. They&#39;re recorded with Vercel Web Analytics.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What is counted</th>
+<th>How often</th>
+<th>What comes with it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The app was opened</td>
+<td>Once a day</td>
+<td>Nothing</td>
+</tr>
+<tr>
+<td>First launch and setup finished</td>
+<td>Once</td>
+<td>Nothing</td>
+</tr>
+<tr>
+<td>Each step of setup</td>
+<td>Once</td>
+<td>The step, whether you did or skipped it, what you said you&#39;d use Cadence for, and that the dictation test worked</td>
+</tr>
+<tr>
+<td>Settings opened right after setup, or a search result opened there</td>
+<td>Once a section after setup. Once an hour for search.</td>
+<td>The section</td>
+</tr>
+<tr>
+<td>You dictated</td>
+<td>At most once an hour</td>
+<td>Nothing</td>
+</tr>
+<tr>
+<td>You used Talk</td>
+<td>At most once an hour per result</td>
+<td>The result, such as <code>sent</code> or <code>started</code></td>
+</tr>
+<tr>
+<td>You answered an Inbox card</td>
+<td>At most once an hour per type</td>
+<td>The type, such as <code>plan</code></td>
+</tr>
+<tr>
+<td>Agents are running</td>
+<td>Once a day</td>
+<td>A range, such as <code>2-3</code></td>
+</tr>
+</tbody></table></div>
+<p>Each count also has the app version. Cadence never sends what you say, type or dictate, file or folder names, agent names, or questions and answers. It doesn&#39;t send an ID for your install. To count people, Vercel scrambles your IP address and browser name into a code that changes every day. It doesn&#39;t store your IP.</p>
+<p>Nothing is sent until you&#39;ve seen the notice about it, at the end of setup. Turn it off in <strong>Settings → General → Send anonymous usage counts</strong>.</p>
+<h2>Other connections</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Connects to</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Hugging Face</strong></td>
+<td>You download a speech or cleanup model</td>
+</tr>
+<tr>
+<td><strong>GitHub</strong></td>
+<td>Cadence checks for updates, when it opens and every 6 hours. Turn off <strong>Check for updates automatically</strong> to stop it. Also when you open or install plugins.</td>
+</tr>
+<tr>
+<td><strong>Slack</strong></td>
+<td>You connect Slack</td>
+</tr>
+<tr>
+<td><strong>Ollama</strong></td>
+<td>You set up local models</td>
+</tr>
+<tr>
+<td><strong>Chrome on your own Mac</strong></td>
+<td>You open Chrome for Cadence</td>
+</tr>
+<tr>
+<td><strong>Servers you add over SSH</strong></td>
+<td>All the time, while they&#39;re added</td>
+</tr>
+</tbody></table></div>
+<p>Plugins made by other people can run commands on your Mac, and we don&#39;t check them. You see what a plugin can run before you install it.</p>
+<p><strong>Open a report</strong>, in <strong>Settings → About</strong>, opens a GitHub issue that anyone can read. It&#39;s filled in with your version, system and what setup found. You see it before you post it.</p>
 <h2>Permissions</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Permission</th>
-<th>Used for</th>
+<th>Why Cadence asks</th>
 </tr>
 </thead>
 <tbody><tr>
 <td><strong>Microphone</strong></td>
-<td>Dictation and Talk</td>
+<td>To hear you dictate and talk to agents</td>
 </tr>
 <tr>
 <td><strong>Accessibility</strong></td>
-<td>Typing text into other apps</td>
+<td>To type into other apps and move windows</td>
 </tr>
 <tr>
 <td><strong>Input Monitoring</strong></td>
-<td>The global hotkey</td>
+<td>To notice your key in any app</td>
 </tr>
 <tr>
 <td><strong>Screen Recording</strong></td>
-<td>Screenshots for Talk and region capture, if you use them</td>
+<td>For screenshots in Talk, pictures you attach, and showing your screen on your phone</td>
 </tr>
 <tr>
 <td><strong>Automation</strong></td>
-<td>Controlling Terminal for sets, and Mail or Messages for the Intent Engine, if you use them</td>
+<td>To control your terminal app, and Mail or Messages for smart commands</td>
 </tr>
 </tbody></table></div>
-<p>You can turn any of these off in <strong>System Settings → Privacy &amp; Security</strong>. The features that need them stop working, and the rest keep going.</p>
+<p>Turn any of them off in <strong>System Settings → Privacy &amp; Security</strong>. The features that need it stop. The rest keep working.</p>
 <h2>Questions</h2>
 <p>Email <a href="mailto:privacy@cadencevoice.ai">privacy@cadencevoice.ai</a>.</p>
             <!--/DOC:ARTICLE--></article>
-            <nav class="doc-footer" id="doc-footer" aria-label="Previous and next"><!--DOC:FOOT--><a class="prev" href="/docs/troubleshooting"><span class="lbl">← Previous</span><span>Troubleshooting</span></a><a class="next empty" href="#"></a><!--/DOC:FOOT--></nav>
+            <nav class="doc-footer" id="doc-footer" aria-label="Previous and next"><!--DOC:FOOT--><a class="prev" href="/docs/troubleshooting"><span class="lbl">Previous</span><span>Troubleshooting</span></a><a class="next empty" href="#"></a><!--/DOC:FOOT--></nav>
         </div>
     </main>
 </div>
 
-<footer class="site-foot">
-    <div class="site-foot-in">
-        <div class="links">
-            <a href="/docs.html">Docs</a>
-            <a href="/faq.html">FAQ</a>
-            <a href="/blog/">Writing</a>
-            <a href="/changelog.html">Changelog</a>
-            <a href="/privacy.html">Privacy</a>
-            <a href="/terms.html">Terms</a>
-        </div>
-        <div class="copy">© 2026 Cadence Labs</div>
-    </div>
+<footer>
+    <span>© 2026 Cadence Labs</span>
+    <ul><li><a href="/docs.html">Docs</a></li><li><a href="/drive">Drive</a></li><li><a href="/guides">Guides</a></li><li><a href="/compare">Compare</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/blog/">Writing</a></li><li><a href="/changelog.html">Changelog</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="mailto:support@cadencevoice.ai">Support</a></li></ul>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.0/marked.min.js"></script>
@@ -584,7 +415,6 @@
     const FOOTER    = document.getElementById('doc-footer');
     const SIDEBAR   = document.getElementById('sidebar');
     const MOB_TOG   = document.getElementById('mobile-toggle');
-    const VER       = document.getElementById('ver');
     const MOB_CUR   = document.getElementById('mobile-current');
 
     function setMobileOpen(open) {
@@ -685,7 +515,7 @@
         prevA.className = 'prev';
         if (prev) {
             prevA.href = docHref(prev.id);
-            prevA.innerHTML = `<span class="lbl">← Previous</span><span>${prev.title}</span>`;
+            prevA.innerHTML = `<span class="lbl">Previous</span><span>${prev.title}</span>`;
         } else {
             prevA.className = 'prev empty';
             prevA.href = '#';
@@ -696,7 +526,7 @@
         nextA.className = 'next';
         if (next) {
             nextA.href = docHref(next.id);
-            nextA.innerHTML = `<span class="lbl">Next →</span><span>${next.title}</span>`;
+            nextA.innerHTML = `<span class="lbl">Next</span><span>${next.title}</span>`;
         } else {
             nextA.className = 'next empty';
             nextA.href = '#';
@@ -750,8 +580,8 @@
             // scroll to top of article
             window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
         } catch (err) {
-            ARTICLE.innerHTML = `<div class="doc-status error">Failed to load doc: ${err.message}</div>
-                <p>If you reached this by link, try the <a href="${docHref('introduction')}">introduction</a>.</p>`;
+            ARTICLE.innerHTML = `<div class="doc-status error">This page didn't load (${err.message}).</div>
+                <p>Start from the <a href="${docHref('introduction')}">introduction</a>.</p>`;
         }
     }
 
@@ -825,12 +655,11 @@
         .then(r => r.ok ? r.json() : Promise.reject(new Error(r.statusText)))
         .then(json => {
             manifest = json;
-            if (json.version) VER.textContent = json.version;
             buildToc();
             onHashChange();
         })
         .catch(err => {
-            ARTICLE.innerHTML = `<div class="doc-status error">Failed to load docs index: ${err.message}</div>`;
+            ARTICLE.innerHTML = `<div class="doc-status error">The docs didn't load (${err.message}). Reload the page.</div>`;
         });
 })();
 </script>

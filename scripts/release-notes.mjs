@@ -110,7 +110,6 @@ function dateParts(iso) {
         ymd: `${y}-${m}-${day}`,
         long: part({ year: 'numeric', month: 'long', day: 'numeric' }),
         short: part({ year: 'numeric', month: 'short', day: 'numeric' }),
-        slash: `${y}/${m}/${day}`,
     };
 }
 
@@ -147,7 +146,7 @@ function postPage(rel, newer, older) {
     const title = `Cadence ${rel.version} release notes`;
     const desc = clip(plain(rel.dek) || `What's new in Cadence ${rel.version}, the Mac app that puts Claude Code, Codex and your other coding agents in one Inbox.`);
     const body = rel.sections.length
-        ? rel.sections.map((s, i) => `<h2><span class="section-num">§${String(i + 1).padStart(2, '0')}</span> ${s.kind}</h2>\n${s.html}`).join('\n')
+        ? rel.sections.map((s) => `<h2>${s.kind}</h2>\n${s.html}`).join('\n')
         : '<p>Details are on the <a href="' + esc(rel.githubUrl) + '" target="_blank" rel="noopener">GitHub release</a>.</p>';
     const posting = {
         '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description: desc,
@@ -168,9 +167,9 @@ function postPage(rel, newer, older) {
     };
     const link = (r) => (r.generated ? `/blog/releases/${r.slug}` : `/changelog#${r.tag}`);
     const next = [
-        newer && `<a href="${link(newer)}"><span class="arrow">→</span>Newer: Cadence ${esc(newer.version)}</a>`,
-        older && `<a href="${link(older)}"><span class="arrow">→</span>Older: Cadence ${esc(older.version)}</a>`,
-        '<a href="/changelog"><span class="arrow">→</span>Every release</a>',
+        newer && `<a href="${link(newer)}">Newer: Cadence ${esc(newer.version)}<span class="arrow" aria-hidden="true">→</span></a>`,
+        older && `<a href="${link(older)}">Older: Cadence ${esc(older.version)}<span class="arrow" aria-hidden="true">→</span></a>`,
+        '<a href="/changelog">Every release<span class="arrow" aria-hidden="true">→</span></a>',
     ].filter(Boolean).join('\n        ');
 
     return `<!DOCTYPE html>
@@ -203,7 +202,7 @@ function postPage(rel, newer, older) {
     <meta name="twitter:description" content="${esc(desc)}">
     <meta name="twitter:image" content="${SITE}/art/og.png">
 
-    <meta name="theme-color" content="#f5f5f2">
+    <meta name="theme-color" content="#0b0b0c">
     <link rel="icon" type="image/png" href="/icon.png">
 
     <script type="application/ld+json">${JSON.stringify(posting)}</script>
@@ -211,8 +210,9 @@ function postPage(rel, newer, older) {
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/site.css">
+    <script src="/site.js" defer></script>
     <link rel="stylesheet" href="/blog/blog.css">
     <script>
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -222,26 +222,21 @@ function postPage(rel, newer, older) {
 </head>
 <body>
 
-<header class="site-nav">
-    <div class="site-nav-in">
-        <a class="wordmark" href="/">Cadence</a>
+<header class="nav" id="nav">
+    <div class="nav-in">
+        <a href="/" class="wordmark">Cadence</a>
         <nav aria-label="Primary">
-            <a href="/docs.html">Docs</a>
-            <a href="/faq.html">FAQ</a>
-            <a href="/blog/" aria-current="page">Writing</a>
-            <a href="/changelog.html">Changelog</a>
-            <a class="cta dark" href="/download">Download</a>
+            <a class="opt" href="/docs.html">Docs</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/download" class="btn">Download</a>
         </nav>
     </div>
 </header>
 
 <article class="article">
-    <p class="eyebrow meta-strip"><span>Release notes</span><span class="sep">/</span><span>v${esc(rel.version)}</span><span class="sep">/</span><time datetime="${rel.date.ymd}">${rel.date.short}</time></p>
-    <h1 class="two article-title">What's new in <span>Cadence ${esc(rel.version)}.</span></h1>
-${rel.dek ? `    <p class="article-dek">${rel.dek}</p>\n` : ''}    <div class="byline">
-        <span class="author">By Cadence Labs</span> · Filed in Releases
-    </div>
-    <div class="article-body prose">
+    <p class="meta"><time datetime="${rel.date.ymd}">${rel.date.short}</time></p>
+    <h1 class="article-title">What's new in Cadence ${esc(rel.version)}</h1>
+${rel.dek ? `    <p class="article-dek">${rel.dek}</p>\n` : ''}    <div class="article-body prose">
 ${indent(body, '        ')}
     </div>
     <div class="release-get panel">
@@ -250,31 +245,19 @@ ${indent(body, '        ')}
             <p class="release-get-sub">Free for Apple Silicon Macs on macOS 13 or later. The download is always the newest version.</p>
         </div>
         <div class="release-get-links">
-            <a class="cta dark" href="/download">Download</a>
-            <a class="cta" href="${esc(rel.githubUrl)}" target="_blank" rel="noopener">v${esc(rel.version)} on GitHub</a>
+            <a class="btn" href="/download">Download</a>
+            <a class="btn quiet" href="${esc(rel.githubUrl)}" target="_blank" rel="noopener">v${esc(rel.version)} on GitHub</a>
         </div>
     </div>
-    <p class="endmark"><span class="em-glyph">§</span> END · Cadence ${esc(rel.version)} · Released ${rel.date.slash}</p>
     <div class="cross-links">
-        <div class="cross-links-label">Read next</div>
+        <div class="label">Read next</div>
         ${next}
     </div>
 </article>
 
-<footer class="site-foot">
-    <div class="site-foot-in">
-        <div class="links">
-            <a href="/">Cadence</a>
-            <a href="/docs.html">Docs</a>
-            <a href="/faq.html">FAQ</a>
-            <a href="/blog/">Writing</a>
-            <a href="/changelog.html">Changelog</a>
-            <a href="/privacy.html">Privacy</a>
-            <a href="/terms.html">Terms</a>
-            <a href="mailto:support@cadencevoice.ai">Support</a>
-        </div>
-        <div class="copy">© 2026 Cadence Labs</div>
-    </div>
+<footer>
+    <span>© 2026 Cadence Labs</span>
+    <ul><li><a href="/docs.html">Docs</a></li><li><a href="/drive">Drive</a></li><li><a href="/guides">Guides</a></li><li><a href="/compare">Compare</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/blog/">Writing</a></li><li><a href="/changelog.html">Changelog</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="mailto:support@cadencevoice.ai">Support</a></li></ul>
 </footer>
 
 </body>
@@ -301,18 +284,10 @@ ${rel.lede ? `    <p class="lede">${rel.lede}</p>\n` : ''}${indent(sections, '  
 
 function indexRow(rel) {
     return `
-<li>
-    <a href="/blog/releases/${rel.slug}" class="post-row panel">
-        <span class="post-num">v${esc(rel.version)}</span>
-        <div class="post-main">
-            <span class="post-meta"><time datetime="${rel.date.ymd}">${rel.date.short}</time><span class="sep">/</span>Release</span>
-            <h3 class="post-title">Cadence ${esc(rel.version)}</h3>
-${rel.dek ? `            <p class="post-dek">${esc(plain(rel.dek))}</p>\n` : ''}        </div>
-        <span class="post-side">
-            <span class="post-arrow" aria-hidden="true">→</span>
-        </span>
-    </a>
-</li>
+<li><a class="row-link" href="/blog/releases/${rel.slug}">
+    <h3>Cadence ${esc(rel.version)}</h3>
+${rel.dek ? `    <p>${esc(plain(rel.dek))}</p>\n` : ''}    <span class="meta"><time datetime="${rel.date.ymd}">${rel.date.short}</time></span>
+</a></li>
 `;
 }
 
@@ -361,13 +336,11 @@ for (const f of readdirSync(POSTS_DIR)) if (f.endsWith('.html') && !keep.has(f))
 
 swap('changelog.html', generated.map(changelogEntry).join(''));
 swap('blog/index.html', generated.length
-    ? `<section class="release-index" aria-labelledby="release-notes">
-    <h2 class="eyebrow" id="release-notes">Release notes</h2>
-    <ol class="post-list" aria-label="Latest releases">
-${indent(generated.slice(0, INDEX_LATEST).map(indexRow).join('').trim(), '        ')}
-    </ol>
-    <p class="release-all"><a href="/changelog">Every release →</a></p>
-</section>`
+    ? `<h2 class="deck-label" id="release-notes">New in Cadence</h2>
+<ol class="rows" aria-labelledby="release-notes">
+${indent(generated.slice(0, INDEX_LATEST).map(indexRow).join('').trim(), '    ')}
+    <li><a class="row-link" href="/changelog"><h3>Every release</h3></a></li>
+</ol>`
     : '');
 swap('sitemap.xml', generated.map(sitemapUrl).join(''));
 

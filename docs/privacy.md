@@ -1,96 +1,158 @@
 # Privacy
 
-This page lists what Cadence keeps on your Mac and what it sends elsewhere. Short version: your voice and your dictation stay on your Mac. Agent features use Claude through your own Claude Code login. A few optional features use your own Anthropic API key.
+Audio from your Mac's microphone never leaves your Mac. Your agents send your work to the AI tools you already use. Here's what Cadence keeps and sends.
 
-Cadence has no account. It sends anonymous usage counts, which you can turn off (see **Usage counts** below). Its only other server is the iPhone relay, which stores and passes along end-to-end encrypted data it can't read, except when you [continue an agent in the cloud](#/cloud).
+You don't make a Cadence account. Plus and Pro use a license key.
 
-## Stays on your Mac
+## What stays on your Mac
 
-- **Microphone audio.** Speech detection (Silero VAD) and transcription (Parakeet, or Whisper if you pick it) run on your Mac. Audio is never uploaded.
-- **Dictation.** The transcribed text is typed into your app. Your last 50 dictations are kept in your local settings file.
-- **Text Polish.** The local Qwen 2.5 1.5B model runs on your Mac.
-- **Voice commands.** Built-in and custom commands are matched locally.
-- **Spoken updates.** Read aloud with built-in macOS voices.
-- **Notes, settings, sets and agent titles.** Stored in `~/Library/Application Support/com.cadence.app/`.
-- **Saved recordings.** Only if you turn on **Save recordings**, and only in that same folder.
-- **Worktrees and diffs.** In your own git repositories and `~/.cadence/worktrees/`.
+- **Audio from your Mac's microphone.** Models on your Mac (Silero VAD, and Parakeet or Whisper) turn it into text.
+- **Cleaned-up dictation.** The **Cleaned up** style runs on your Mac. **Rewritten to fit the app** usually doesn't (see below).
+- **Built-in voice commands**, and the ones you make.
+- **Your last 50 dictations**, your notes and your settings.
+- **Saved recordings**, if you turn on **Save recordings**.
+- **What your terminals showed**, encrypted, so it can come back after a restart.
+- **The record of your answers** that Cadence learns from. Parts of it go to Claude when Cadence guesses an answer (see below).
+- **Agents' files and changes**, in your own Git repositories and `~/.cadence/worktrees/`.
 
-## Usage counts
+Cadence's own files are in `~/Library/Application Support/com.cadence.app/`. The AI keys you add under **Connections** are encrypted there, with a key in your Mac's keychain. A Slack token, or a key you type under **Claude Code sign-in**, is in `settings.json`, a plain file that only your Mac user can read.
 
-So we can tell whether people actually use Cadence, the app sends a few anonymous counts to `cadencevoice.ai`, recorded as Vercel Web Analytics events:
+With Pro, some things are also copied to your other computers. See **Your computers and Cadence Drive** below.
 
-| Event | How often | Extra detail |
-|---|---|---|
-| App opened | once a day | none |
-| First launch, onboarding finished | once | none |
-| Dictation used | at most once an hour | none |
-| Talk used | at most once an hour per outcome | the outcome, such as `sent` or `started` |
-| Inbox card answered | at most once an hour per type | the card type, such as `plan` |
-| Agents running | once a day | a range, such as `2-3` |
+## When the microphone is on
 
-Each event also carries the app version. Cadence never sends what you say, type or dictate, file or folder names, agent names, or questions and answers, and it has no install ID. Vercel counts distinct users with a hash of IP address and browser string that changes daily, and doesn't store your IP.
+The mic stays open while Cadence runs, so your first word isn't cut off. Cadence holds the last half second of sound in memory and throws it away unless you press your key or start Talk. Nothing is saved unless **Save recordings** is on. macOS shows its microphone indicator.
 
-Nothing is sent until you've seen the notice in onboarding (or the one-time banner after updating). Turn it off any time in **Settings → Updates → Share anonymous usage**.
+If you turn on **Listen for "Hey Cadence"** (off by default), your Mac transcribes everything you say to look for commands.
 
-## The microphone
+## What goes to Claude and your other agents
 
-So that your first word is not cut off, the microphone stays open while Cadence runs and the last half second of audio is held in memory. That audio is thrown away unless you press the hotkey or start Talk. It is never written to disk unless **Save recordings** is on. macOS shows its microphone indicator while the mic is open.
+These use the Claude Code login on your Mac, or the sign-in you set under **Claude Code sign-in**. If Claude isn't available, some of them use your Codex login instead.
 
-With hands-free listening (off by default), everything you say is transcribed on your Mac so Cadence can look for commands. See [Voice commands](#/voice-commands).
-
-## Sent to Claude through your Claude Code login
-
-These features call Claude using the `claude` CLI and the login you already have (or the method you picked in **Settings → Agents → Claude authentication**). They do not need the API key from Settings → AI.
-
-| Feature | What is sent |
+| When | What is sent |
 |---|---|
-| **Agents** | Whatever you send an agent, plus whatever the agent reads in your project while it works. |
-| **Director** | Your messages to it, and what it reads about your agents. |
-| **Talk router** | Your request as text; each agent's title, recap, folder, last request and latest output; your last few requests; the name of the app and window in front of you; a screenshot of the display under your pointer; folder names from `~/Developer`. |
-| **Titles and recaps** | Recent output from each agent, to write its title and recap. |
+| **An agent works** | What you send it, and what it reads in your project. Codex, Gemini and other agents send this to their own provider, under your account with them. If you turn on **Let agents ask to see this screen** (off by default), also pictures of your screen, once you approve. |
+| **You message the Director** | Your message, and what it reads about your agents. |
+| **Cadence names an agent or sums up its work** | That agent's request and latest output. |
+| **Cadence guesses your answer** | The agent's question and what it wants to do, your rules, and your past answers to similar questions. |
+| **Cadence learns your rules** | Your corrections in Claude Code's memory notes, and your `~/.claude/CLAUDE.md`. |
+| **You move windows by voice in words Cadence doesn't know** | Your request and the titles of your open windows. |
+| **Cadence Drive saves a note about an agent's work** | That agent's conversation. |
 
-Talk sends your words as text after they are transcribed on your Mac. It never sends audio.
+### When you use Talk
 
-Other CLIs (Codex, OpenCode, Gemini and so on) talk to their own providers under their own accounts, just as they do outside Cadence.
+Claude picks which agent gets your request. To do that, it gets:
 
-## Sent to Anthropic only with your API key
+- your words as text, never audio, and your last few requests
+- each agent's name, summary, folder, last request and latest output, including Claude Code you opened outside Cadence
+- the app and window in front, and a screenshot of the display your pointer is on
+- the names of your project folders, including the ones in `~/Developer`
+- the names and descriptions of your Claude Code skills
+- the names of files in Cadence Drive, if your words point to one
 
-These are off unless you add an Anthropic API key in **Settings → AI**. They use your key and call Anthropic's API directly.
+### For you
+
+Once a day, Cadence looks for up to three things worth doing next. It sends this to an AI tool you're signed in to, or one you've connected:
+
+- what you asked AI tools for on this Mac in the last two weeks
+- those projects' code and GitHub activity
+- what your agents are doing on computers you've linked
+- answers from apps you've connected to your AI tools (read-only)
+
+It first takes out anything in your requests that looks like a password or key, and it skips files like `.env`.
+
+## What goes to the AI you connect
+
+You connect these in **Settings → AI**: Claude Code, Codex, an Anthropic, OpenAI, Gemini or xAI key, or Ollama.
 
 | Feature | What is sent | When |
 |---|---|---|
-| **Cloud Polish** | The transcribed text of each dictation (no audio) | Only if you turn on Cloud Polish |
-| **Intent Engine** | The command you said, the active app and window title, and when relevant your selected text and clipboard | When a command after the command word is not recognized |
-| **Spoken summaries** | A long agent message, to summarize before reading it aloud | When spoken updates are on and the message is long |
+| **Rewritten dictation** | The text of what you said, and up to 3,000 characters from before your cursor or from the terminal pane you're in. Never audio, or what's in a password field. | Only if you choose **Rewritten to fit the app** |
+| **Smart commands** | What you said, the app and window in front, the text you've selected, and up to 500 characters of your clipboard | When you say the wake word and a command that isn't built in. Needs an Anthropic key. |
+| **Spoken summaries** | The agent's message | When updates are read aloud and one is over about 180 words |
 
-## Other network connections
+If Cadence can't read the text in a terminal pane, it takes a picture of the pane and reads it on your Mac. The picture isn't sent or saved.
 
-- **Model downloads** from Hugging Face, when you download a speech or polish model.
-- **Update check** to GitHub Releases when Cadence launches, unless you turn off **Auto-check on launch**.
-- **Slack**, only if you add a Slack bot token for the Intent Engine.
-- **Browser control** connects to Chrome on your own Mac (localhost), only if you set it up.
+If one connection fails, Cadence may send the request to another one you've connected. With an Ollama model on your own Mac, the request stays there.
 
-## iPhone
+## Your iPhone
 
-The iPhone app is [not available yet](#/iphone). It is designed to connect to your Mac directly on the same Wi-Fi, or through a relay that only passes end-to-end encrypted data it cannot read. We will document it in full when it ships.
+- **On the same Wi-Fi**, your phone and your Mac talk directly. Only phones you've paired can see your agents or answer them. This traffic is not encrypted, so someone on the same network could read it. Use a Wi-Fi network you trust.
+- **Anywhere else**, messages go through Cadence's relay, a server that passes them along. They're end-to-end encrypted with AES-256-GCM, with a key made from your pairing. The relay can't read them.
+- **Notifications** go through the relay and Apple, also when you're on Wi-Fi. The agent's words are encrypted. The relay and Apple see only "An agent needs you" or "An agent finished".
+- **The live status on your Lock Screen** can't be encrypted. The relay and Apple see how many agents are working, waiting and done, and the name and status of one agent.
+
+If you dictate on your phone with your Mac's speech model, the audio goes to your Mac the same way. If you turn on **Control this computer from my phone** (off by default), so do pictures of your screen.
 
 ## Continue in the cloud
 
-While the iPhone relay is on and **Continue agents in the cloud** is on (the default), your Mac keeps an end-to-end encrypted copy of each Claude Code agent at the relay: the repository's current commit, uncommitted changes, the conversation, `~/.claude/CLAUDE.md`, the project's memory folder and a few Claude Code settings. Each agent is sealed with its own key derived from your pairing, so the relay can't read it.
+This is off until you turn it on, and it needs Pro. While it's on:
 
-When you tap **Continue in the cloud** on your phone, that one agent's key goes through the relay to a private Vercel Sandbox in San Francisco, which decrypts that agent and runs it with Claude Code. During the beta, cloud turns run on Cadence's own Claude Code login. When the agent comes home, Cadence deletes the sandbox and what the cloud saved. Details are on [Continue in the cloud](#/cloud).
+- Your Mac keeps an encrypted copy of each Claude Code agent on Cadence's relay. The copy holds the repository's current commit, your uncommitted changes, the conversation, `~/.claude/CLAUDE.md`, the project's memory folder, a few Claude Code settings, your Git name and email, and your cloud sign-in to Claude. Each agent has its own key, made from your pairing. The relay can't read the copy.
+- When you tap **Continue in the cloud** on your phone, the relay is given that one agent's key. It passes the key to a private Vercel Sandbox in San Francisco. This is the only time the relay handles a key that opens your data. The sandbox opens that agent's copy and runs it with Claude Code, on your own Claude plan. It works on the files unencrypted.
+- When the agent comes home, Cadence deletes the sandbox and what the cloud saved.
+
+More in [Continue in the cloud](#/cloud).
+
+## Your computers and Cadence Drive
+
+These need Pro. Everything here is encrypted on your computer with AES-256-GCM before it goes through the relay, and the relay can't read it.
+
+- **Linked computers** send each other their agents' names, output and messages.
+- **Cadence Drive** stores your files on the relay for your other devices, with their names encrypted too.
+- **Shared settings** are kept on the relay and copied to your other computers: your writing styles, words, voice commands, terminal look and AI keys.
+
+The keys come from a secret that Cadence's license server makes, keeps and gives to your computers. The relay never gets it. Computers you link by typing a code make their own key instead.
+
+## Your plan
+
+If you have Plus, Pro or the trial, the app checks in with `cadencevoice.ai` regularly. It sends your license key, an ID for this Mac, its name, and a scrambled ID for each paired iPhone. We keep the email you bought with. Stripe handles the payment.
+
+## Usage counts
+
+The app sends a few anonymous counts to `cadencevoice.ai`, so we can tell whether people use Cadence. They're recorded with Vercel Web Analytics.
+
+| What is counted | How often | What comes with it |
+|---|---|---|
+| The app was opened | Once a day | Nothing |
+| First launch and setup finished | Once | Nothing |
+| Each step of setup | Once | The step, whether you did or skipped it, what you said you'd use Cadence for, and that the dictation test worked |
+| Settings opened right after setup, or a search result opened there | Once a section after setup. Once an hour for search. | The section |
+| You dictated | At most once an hour | Nothing |
+| You used Talk | At most once an hour per result | The result, such as `sent` or `started` |
+| You answered an Inbox card | At most once an hour per type | The type, such as `plan` |
+| Agents are running | Once a day | A range, such as `2-3` |
+
+Each count also has the app version. Cadence never sends what you say, type or dictate, file or folder names, agent names, or questions and answers. It doesn't send an ID for your install. To count people, Vercel scrambles your IP address and browser name into a code that changes every day. It doesn't store your IP.
+
+Nothing is sent until you've seen the notice about it, at the end of setup. Turn it off in **Settings → General → Send anonymous usage counts**.
+
+## Other connections
+
+| Connects to | When |
+|---|---|
+| **Hugging Face** | You download a speech or cleanup model |
+| **GitHub** | Cadence checks for updates, when it opens and every 6 hours. Turn off **Check for updates automatically** to stop it. Also when you open or install plugins. |
+| **Slack** | You connect Slack |
+| **Ollama** | You set up local models |
+| **Chrome on your own Mac** | You open Chrome for Cadence |
+| **Servers you add over SSH** | All the time, while they're added |
+
+Plugins made by other people can run commands on your Mac, and we don't check them. You see what a plugin can run before you install it.
+
+**Open a report**, in **Settings → About**, opens a GitHub issue that anyone can read. It's filled in with your version, system and what setup found. You see it before you post it.
 
 ## Permissions
 
-| Permission | Used for |
+| Permission | Why Cadence asks |
 |---|---|
-| **Microphone** | Dictation and Talk |
-| **Accessibility** | Typing text into other apps |
-| **Input Monitoring** | The global hotkey |
-| **Screen Recording** | Screenshots for Talk and region capture, if you use them |
-| **Automation** | Controlling Terminal for sets, and Mail or Messages for the Intent Engine, if you use them |
+| **Microphone** | To hear you dictate and talk to agents |
+| **Accessibility** | To type into other apps and move windows |
+| **Input Monitoring** | To notice your key in any app |
+| **Screen Recording** | For screenshots in Talk, pictures you attach, and showing your screen on your phone |
+| **Automation** | To control your terminal app, and Mail or Messages for smart commands |
 
-You can turn any of these off in **System Settings → Privacy & Security**. The features that need them stop working, and the rest keep going.
+Turn any of them off in **System Settings → Privacy & Security**. The features that need it stop. The rest keep working.
 
 ## Questions
 

@@ -1,143 +1,120 @@
 # Voice commands
 
-Before Cadence focused on agents, it was a voice control app for the Mac. Those features are still here. They are optional, and most people never need them.
+Hold Option and say "computer, open Safari". Cadence opens it instead of typing it. These commands control your Mac and its apps.
 
-This page covers:
+To give your agents work, use [Talk](#/talk) instead.
 
-- **Command word**: start a dictation with "computer" to run a command instead of typing.
-- **Built-in and custom commands**: open apps, search, control tabs and VS Code, take notes.
-- **Hands-free listening**: use Cadence without holding a key. Off by default.
-- **Intent Engine**: send commands Cadence does not recognize to Claude. Needs your API key.
-- **Spoken updates**: hear agents finish and ask for approval.
+## Say a command
 
-To talk to your agents, use [Talk](#/talk). It is a better fit for that than these commands.
+Hold your key, say **computer**, then the command. Without that word, Cadence types what you say.
 
-## The command word
+Change the word in **Settings → Voice commands → Wake word**. Filler is fine: "computer, could you please open up Safari" works too.
 
-Hold your hotkey and start with the command word, then say the command:
+## What you can say
 
-> Computer, open Safari
+The list is also in **Settings → Voice commands → Built-in commands**. Your Mac understands these by itself, with no AI.
 
-Without the command word, your speech is typed as normal [dictation](#/dictation). The default word is **computer**. Change it in **Settings → Commands → Wake Word**. Cadence also accepts a trailing "s", because speech models sometimes hear "computers".
-
-Built-in and custom commands are matched on your Mac, with no model call.
-
-## Built-in commands
-
-The full list is in **Settings → Commands → Built-in Commands**.
-
-**Apps**
+**Apps and search**
 
 | Say | What happens |
 |---|---|
-| "open Safari" | Launch or focus an app. "launch" and "start" also work. |
-| "switch to Slack" | Focus an app |
-| "open Chrome and Notion" | Open several apps |
-| "open work apps" | Open a named app group (see below) |
+| "open Safari" | Opens the app, or brings it forward. "launch" and "start" work too. |
+| "switch to Slack" | Brings the app forward |
+| "open Chrome and Notion" | Opens several apps |
+| "open work apps" | Opens a group you made (see below) |
+| "search for rust async patterns" | Searches Google. "google" and "look up" work too. |
 
-**Search**
-
-| Say | What happens |
-|---|---|
-| "search for rust async patterns" | Google search in your default browser. "search", "google" and "look up" also work. |
-
-**Tabs and windows**
+**Tabs**
 
 | Say | What happens |
 |---|---|
 | "new tab" | `⌘T` |
 | "close tab" | `⌘W` |
-| "close window" | `⌘⇧W` |
-| "split view" | VS Code on the left, browser on the right, with your localhost tab in front |
+| "close window" | `⇧⌘W` |
 
-**VS Code** (when it is the active app)
+**Arranging windows**
 
 | Say | What happens |
 |---|---|
-| "open terminal" | Toggle the integrated terminal |
-| "search for file parser" | Quick Open with that name |
-| "command palette" | `⌘⇧P` |
+| "Chrome on the left, Slack on the right" | Puts them side by side. Thirds, quarters and corners work too. |
+| "tile my terminals on my larger monitor" | Makes an even grid |
+| "move this to my other monitor" | Moves the window |
+| "make this a bit bigger" | Resizes it |
+| "minimize everything except Chrome" | Clears the rest |
+| "save this layout as coding" | Saves it. "open my coding layout" brings it back. |
+| "undo that" | Steps back, up to 20 changes |
+| "split view" | VS Code on the left, your browser on the right |
+
+If Cadence doesn't understand a request about windows, it asks Claude Haiku through your Claude Code login. Claude sees the titles of your open windows.
+
+**VS Code** (when it's in front)
+
+| Say | What happens |
+|---|---|
+| "open terminal" | Shows or hides the built-in terminal |
+| "search for file parser" | Finds a file by name |
+| "command palette" | `⇧⌘P` |
 | "toggle sidebar" | `⌘B` |
-| "go to line 42" | Jump to a line |
-| "close all editors" | Close every tab |
-| "split editor" | Split the editor |
-| "zen mode" | Toggle Zen mode |
-| "focus explorer" | `⌘⇧E` |
+| "go to line 42" | Jumps to the line |
+| "close all editors" | Closes every tab |
+| "split editor" | Splits the editor |
+| "zen mode" | Turns Zen mode on or off |
+| "focus explorer" | `⇧⌘E` |
 
-**Notes and other**
+**Notes and the rest**
 
 | Say | What happens |
 |---|---|
-| "take a note, call Dana about the budget" | Save a note. A sticky note pops up to confirm. |
-| "make a todo to clean my room" | Save a to-do |
-| "hide indicator" / "show indicator" | Hide or show the toolbar |
-| "stop speaking" / "be quiet" | Stop spoken updates that are playing |
+| "take a note, call Dana about the budget" | Saves a note. A sticky note confirms it. |
+| "make a todo to clean my room" | Saves a to-do |
+| "hide indicator" / "show indicator" | Hides or shows the toolbar |
+| "stop speaking" / "be quiet" | Stops Cadence talking |
 
-Notes and to-dos appear in the **Notes** tab of the main window.
+Notes and to-dos are under **Notes** in the main window.
 
-Cadence strips filler before matching, so "could you please open up Safari for me" works the same as "open Safari".
+## Make your own
 
-## Custom commands
+All three are in **Settings → Voice commands**.
 
-Add your own in **Settings → Commands → Custom Commands**:
+- **Your commands**: type what you'll say, then choose **Open an app**, **Press keys** (like `Cmd+Shift+4`) or **Type text**.
+- **App nicknames**: say "browser" and open Arc. This also fixes app names Cadence mishears.
+- **App groups**: name a group and list its apps. Then "computer, open work apps" opens them all.
 
-- **Trigger phrase**: what you say after the command word, for example "screenshot".
-- **Action type**: **Open App**, **Keyboard Shortcut** (like `Cmd+Shift+4`) or **Insert Text**.
+## Ask for anything else
 
-Click **Add Command**. Then "computer, screenshot" runs it.
+Say something that isn't on the list, and an AI works out the steps and does them. These are called **Smart commands**.
 
-## App aliases
-
-If Cadence mishears an app name, or you call an app something else, map it in **Settings → Commands → Custom App Aliases**. For example, spoken name "browser" opens "Arc".
-
-## App groups
-
-In **Settings → Commands → App Groups**, give a group a name and a comma-separated list of apps. Then "computer, open work apps" opens all of them.
-
-## Hands-free listening
-
-Cadence can also listen without a key press. When it is on, the microphone stays open and Cadence handles each thing you say as if you had held the key. If you start with "Hey Cadence" (also "Cadence," or "Okay Cadence"), that part is removed before the rest is handled.
-
-It is off by default. Turn it on with **Settings → Agents → Wake word → Enable "Hey Cadence" always-on activation**. Holding the key keeps working as usual. Treat it as experimental.
-
-Keep in mind:
-
-- Anything it hears that is not a command is typed into the focused app, like dictation.
-- The microphone stays open the whole time. Audio is processed on your Mac and is not saved unless **Save recordings** is on.
-- It uses more battery and CPU than holding a key, and it is less reliable in noisy rooms.
-
-Holding a key is the recommended way to use Cadence.
-
-## Intent Engine
-
-When a command after the command word does not match anything built in, the Intent Engine can send it to Claude Haiku, which plans a sequence of actions that Cadence then runs on your Mac. For example:
-
-- "computer, make this more formal" (rewrites the selected text)
+- "computer, make this more formal" (rewrites the text you selected)
 - "computer, translate this to French"
-- "computer, run the tests"
 - "computer, read my last three emails"
 
-The Intent Engine needs your own Anthropic API key in **Settings → AI → Anthropic API Key**. With a key, it is on by default; turn it off with **Settings → AI → Intent Engine**.
+> Smart commands run right away, without asking you first. They can run shell commands and send messages.
 
-For each request, Claude receives the words you said plus context from your Mac: the active app and window title, and, when relevant, your selected text and clipboard. It never receives audio.
+To use them, connect an Anthropic API key in **Settings → AI**. To turn them off, go to **Settings → Voice commands → Smart commands**.
 
-It can use these kinds of actions:
+Each time, the AI gets the words you said, the app and window in front, the text you've selected and up to 500 characters of your clipboard. It never gets audio.
 
-| Area | Actions |
+| What it can use | How to set it up |
 |---|---|
-| System | Open apps, files and URLs, press shortcuts, type text, read or replace the selection, read or write the clipboard, run shell commands |
-| Text | Rewrite text with an instruction |
-| Browser | Find and click elements, read the console and styles, navigate, take screenshots. Needs Chrome started with `--remote-debugging-port=9222`. Change the port in **Settings → Injection → Integrations**. |
-| Mail and Messages | Read, send, draft and reply to email in Mail; send and read iMessages. macOS asks for Automation permission the first time. |
-| Slack | Send and read messages, list channels. Needs a Slack bot token in **Settings → Injection → Integrations**. |
-| Obsidian | Create, append to and read notes. Set your vault first: "computer, set obsidian vault to ~/Documents/Vault". |
+| Your Mac: apps, files, links, shortcuts, the clipboard, shell commands | Nothing to set up |
+| Mail and Messages: read, send, draft and reply | macOS asks for permission the first time |
+| Slack: send and read messages, list channels | **Settings → Voice commands → Slack → Connect Slack**, then follow the three steps |
+| Chrome: find and click things, read the page, take screenshots | **Settings → Voice commands → Chrome → Copy the command**. Quit Chrome, then run the command in Terminal. It starts Chrome with `--remote-debugging-port=9222`. |
+| Obsidian: create, add to and read notes | Say "computer, set obsidian vault to ~/Documents/Vault" |
 
-The Intent Engine can run shell commands and send messages for you. Only turn it on if you are comfortable with that.
+## Talk without holding a key
 
-## Spoken updates
+Turn on **Settings → Voice commands → Listen for "Hey Cadence"**. Cadence then listens all the time. Your key still works.
 
-Cadence can speak when an agent finishes or asks for approval, using a built-in macOS voice. Configure it in **Settings → Agents → Text-to-speech**: on or off, **Voice**, **Rate (wpm)** (default 190) and **Output device**, for example to send agent updates to headphones.
+It's off by default, and we suggest leaving it off:
 
-Short messages are read in full. For messages over about 180 words, Cadence says the agent finished. If you have an Anthropic API key set, it reads a short summary written by Claude Haiku instead.
+- The mic stays on, and Cadence types anything that isn't a command wherever your cursor is.
+- It uses more battery, and it's less reliable in a noisy room.
 
-Mute spoken updates any time with the speaker button in the Inbox panel header, or by saying "computer, stop speaking".
+Your Mac does the listening. Audio isn't saved unless you turn on **Save recordings**.
+
+## Hear when an agent finishes
+
+Cadence reads your agents' updates aloud. Short messages are read in full. If one is over about 180 words, the AI you connected shortens it first. Without an AI, you only hear that the agent finished.
+
+Change the voice, the speed and the speaker in **Settings → AI → Spoken replies**. To mute it, click the speaker button at the top of the Inbox panel or say "computer, stop speaking".

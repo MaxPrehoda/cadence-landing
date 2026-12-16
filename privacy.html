@@ -7,7 +7,7 @@
     <meta name="description" content="How Cadence handles your data: speech is transcribed on your Mac and audio never leaves it. Agent features use your own Claude Code login. No account.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://www.cadencevoice.ai/privacy">
-    <meta name="theme-color" content="#f5f5f2">
+    <meta name="theme-color" content="#0b0b0c">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Privacy policy: what Cadence keeps on your Mac">
     <meta property="og:description" content="How Cadence handles your data: speech is transcribed on your Mac and audio never leaves it. Agent features use your own Claude Code login. No account.">
@@ -21,25 +21,18 @@
     <link rel="apple-touch-icon" href="/icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/site.css">
+    <script src="/site.js" defer></script>
     <style>
-        .legal { max-width: 768px; margin: 0 auto; padding: 72px 24px 0; }
-        .legal .stamp { font-family: var(--mono); font-size: 12.5px; color: var(--ink-3); margin: 0 0 40px; }
-        .legal .prose > h2:first-of-type { margin-top: 48px; }
-        .legal .prose ul { padding-left: 22px; }
-        .legal .panel { padding: 20px 24px 6px; margin: 0 0 16px; }
-        .legal .panel > h2, .legal .panel > .eyebrow { font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 12px; line-height: 1.6; }
-        .legal .panel ul { padding-left: 20px; }
-        .legal .note { margin: 24px 0; }
-        .legal .note p { margin: 0; }
-        .legal .note ul { margin: 12px 0 0; padding-left: 20px; }
-        .legal .closing { margin-top: 56px; padding: 18px 22px; font-size: 15px; }
-        .legal .closing p { margin: 0; }
-        @media (max-width: 560px) {
-            .legal { padding-top: 48px; }
-            .legal .panel { padding: 18px 18px 4px; }
-        }
+        .legal { max-width: 808px; margin: 0 auto; padding: 132px 24px 0; }
+        .legal h1 { font-size: clamp(38px, 5.4vw, 64px); line-height: 1.03; letter-spacing: -0.04em; }
+        .legal .stamp { margin: 18px 0 40px; font-size: 16px; color: var(--text-2); }
+        .legal .panel { margin: 0 0 18px; padding: 28px 30px 14px; }
+        .legal .panel > h2 { margin: 0 0 14px; font-size: 22px; }
+        .legal .note { margin: 24px 0; } .legal .note p { margin: 0; } .legal .note ul { margin: 12px 0 0; }
+        .legal .closing { margin-top: 56px; padding: 24px 30px; } .legal .closing p { margin: 0; }
+        @media (max-width: 700px) { .legal { padding-top: 108px; } .legal .panel { padding: 22px 22px 8px; } }
     </style>
     <script>
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -49,21 +42,18 @@
     <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Privacy policy", "url": "https://www.cadencevoice.ai/privacy", "description": "How Cadence handles your data: speech is transcribed on your Mac and audio never leaves it. Agent features use your own Claude Code login. No account.", "isPartOf": {"@type": "WebSite", "name": "Cadence", "url": "https://www.cadencevoice.ai/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Cadence", "item": "https://www.cadencevoice.ai/"}, {"@type": "ListItem", "position": 2, "name": "Privacy policy", "item": "https://www.cadencevoice.ai/privacy"}]}]}</script>
 </head>
 <body>
-    <header class="site-nav">
-        <div class="site-nav-in">
-            <a class="wordmark" href="/">Cadence</a>
+    <header class="nav" id="nav">
+        <div class="nav-in">
+            <a href="/" class="wordmark">Cadence</a>
             <nav aria-label="Primary">
-                <a href="/docs.html">Docs</a>
-                <a href="/faq.html">FAQ</a>
-                <a href="/blog/">Writing</a>
-                <a href="/privacy.html" aria-current="page">Privacy</a>
-                <a class="cta dark" href="/download">Download</a>
+                <a class="opt" href="/docs.html">Docs</a>
+                <a href="/pricing">Pricing</a>
+                <a href="/download" class="btn">Download</a>
             </nav>
         </div>
     </header>
     <main class="legal">
-        <p class="eyebrow">Legal</p>
-        <h1 class="two">Privacy <span>policy</span></h1>
+        <h1>Privacy policy</h1>
         <p class="stamp">Last updated: October 14, 2026</p>
         <article class="prose">
             <p>
@@ -80,7 +70,7 @@
                     <li><strong>Optional features use your own API key.</strong> Cloud Polish and the Intent Engine contact Anthropic only if you add an Anthropic API key and turn them on.</li>
                     <li><strong>The phone relay can't read your data.</strong> Everything it stores and passes along is end-to-end encrypted. The one exception is an agent you choose to continue in the cloud, which runs in a private sandbox that can read that agent.</li>
                     <li><strong>No Cadence account.</strong> No user profiles.</li>
-                    <li><strong>Anonymous usage counts, on by default.</strong> Which features were used and how often, never content and no ID. Turn it off in Settings → Updates.</li>
+                    <li><strong>Anonymous usage counts, on by default.</strong> Which features were used and how often, never content and no ID. Turn it off in Settings → General.</li>
                     <li><strong>Minimal website analytics.</strong> This website uses Vercel Web Analytics (privacy-friendly, no cookies).</li>
                 </ul>
             </div>
@@ -171,7 +161,7 @@
                 has no install ID or account. Counts go to <code>cadencevoice.ai/api/telemetry</code> and are recorded as
                 Vercel Web Analytics events; Vercel counts distinct users with a daily-rotating hash of IP address and
                 browser string and does not store your IP. Nothing is sent until you have seen the notice in onboarding (or
-                the one-time banner after updating). Turn it off any time in <strong>Settings → Updates → Share anonymous usage</strong>.
+                the one-time banner after updating). Turn it off any time in <strong>Settings → General → Send anonymous usage counts</strong>.
             </p>
 
             <h3>Website Analytics</h3>
@@ -254,7 +244,7 @@
             <ul>
                 <li><strong>Access</strong> your data (we don't hold personal data on our servers; local data is in the folder above)</li>
                 <li><strong>Delete</strong> your data (uninstall the app and delete its Application Support folder; no Cadence server-side data exists)</li>
-                <li><strong>Opt out</strong> of usage counts in the app (Settings → Updates → Share anonymous usage) and of website analytics (browser extensions, or disable JavaScript on our website)</li>
+                <li><strong>Opt out</strong> of usage counts in the app (Settings → General → Send anonymous usage counts) and of website analytics (browser extensions, or disable JavaScript on our website)</li>
             </ul>
             <p>
                 For data held by Anthropic or other AI providers, use their privacy controls.
@@ -289,19 +279,9 @@
         </article>
     </main>
 
-    <footer class="site-foot">
-        <div class="site-foot-in">
-            <div class="links">
-                <a href="/docs.html">Docs</a>
-                <a href="/faq.html">FAQ</a>
-                <a href="/blog/">Writing</a>
-                <a href="/changelog.html">Changelog</a>
-                <a href="/privacy.html">Privacy Policy</a>
-                <a href="/terms.html">Terms of Service</a>
-                <a href="mailto:support@cadencevoice.ai">Support</a>
-            </div>
-            <div class="copy">&copy; 2026 Cadence Labs</div>
-        </div>
+    <footer>
+        <span>© 2026 Cadence Labs</span>
+        <ul><li><a href="/docs.html">Docs</a></li><li><a href="/drive">Drive</a></li><li><a href="/guides">Guides</a></li><li><a href="/compare">Compare</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/blog/">Writing</a></li><li><a href="/changelog.html">Changelog</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="mailto:support@cadencevoice.ai">Support</a></li></ul>
     </footer>
 </body>
 </html>

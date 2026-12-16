@@ -1,94 +1,104 @@
 # Installation
 
-## Requirements
+Download Cadence, drag it to Applications and open it. Setup downloads a speech model once, about 630 MB.
 
-- macOS 13 (Ventura) or later
-- A Mac with Apple Silicon (M1 or newer). There is no Intel build.
-- About 1 GB of free disk space for the app and the default speech model. Optional models (Text Polish, the Whisper names pass) need more, see [Dictation](#/dictation).
+## What you need
 
-For agent features you also need:
+- macOS 13 (Ventura) or later.
+- A Mac with Apple Silicon (M1 or newer). There is no Intel version.
+- About 1 GB of free space for the app and its speech model. The **Cleaned up** writing style downloads another 1.1 GB.
 
-- The [Claude Code](https://docs.claude.com/en/docs/claude-code) CLI (`claude`) installed and signed in. Cadence uses your existing login, so there is no separate API key to set up.
-- Any other agents you want to run, such as Codex or Gemini, installed and signed in.
+To run agents you also need [Claude Code](https://docs.claude.com/en/docs/claude-code), installed and signed in. Setup can do both. Cadence uses that sign-in, so you don't need an API key. Any other agent, such as Codex or Gemini, must be installed and signed in too.
 
-Dictation works without any of these.
+Dictation works without any agents.
 
 ## Download
 
-Download the latest `Cadence_<version>_aarch64.dmg` from the [download section](/#download) on the home page or from [GitHub Releases](https://github.com/MaxPrehoda/cadence-landing/releases).
+1. [Download Cadence](/download), or get `Cadence_<version>_aarch64.dmg` from [GitHub Releases](https://github.com/MaxPrehoda/cadence-landing/releases).
+2. Open the file and drag **Cadence** into **Applications**.
+3. Open **Cadence**. macOS asks whether to open an app from the internet. Click **Open**.
 
-1. Open the `.dmg`.
-2. Drag **Cadence** into **Applications**.
-3. Eject the disk image.
+Cadence is signed and notarized by Apple. If macOS says it's from an unidentified developer or can't be opened, you have version 0.4.0 or older. [Get the latest one](https://github.com/MaxPrehoda/cadence-landing/releases/latest).
 
 ## Install with Homebrew
-
-If you use [Homebrew](https://brew.sh), one command installs Cadence and keeps the cask current:
 
 ```bash
 brew install --cask maxprehoda/tap/cadence
 ```
 
-Cadence also updates itself, so you don't need `brew upgrade` to stay current.
+Cadence updates itself, so you don't need `brew upgrade`.
 
-## First launch
+## Set it up
 
-Cadence is signed and notarized by Apple, so it opens like any other app: double-click **Cadence** in **Applications**. The first time, macOS asks whether to open an app downloaded from the internet; click **Open**.
+Setup opens the first time you start Cadence. It asks what you want to use Cadence for, then shows the steps you need.
 
-If macOS says Cadence is from an unidentified developer or can't be opened, you have v0.4.0 or older. Download the latest version from [GitHub Releases](https://github.com/MaxPrehoda/cadence-landing/releases/latest) instead.
+| Step | What you do |
+|---|---|
+| **What do you want to use Cadence for?** | Pick any: type with your voice, run coding agents, answer from your iPhone, use more than one computer. |
+| **Connect AI** | Use the Claude already on your Mac, sign in, or install it. Codex and API keys (Anthropic, OpenAI, Gemini, xAI) work too. |
+| **Let Cadence work in your apps** | Allow the permissions below. |
+| **Pick your key, then try it** | Keep the right Option key, or press any key or combination you'd rather use. |
+| **How should your words come out?** | Exactly as you said them, cleaned up, or rewritten to fit the app. |
+| **Your agents** | See which agents are on this Mac, sign in to them, and start one. |
+| **Want Cadence Pro?** | Try Pro free for 14 days with no card, or click **Not now**. |
+| **Your iPhone**, **Your other computers** | Pair them. Your iPhone needs Plus or Pro. Other computers need Pro. |
 
-## Updating from v0.4 or earlier
-
-Cadence is signed differently from v0.5.0 on, and macOS ties permissions to how an app is signed. If Cadence asks for permissions that System Settings already shows as on, those entries belong to the old version. To clear them:
-
-1. Quit Cadence.
-2. Run `tccutil reset All com.cadence.app` in Terminal.
-3. Reopen Cadence and allow Microphone, Accessibility and Input Monitoring again.
-
-Later updates keep your permissions.
-
-## Onboarding
-
-The first launch walks you through setup:
-
-1. **Hi, it's Cadence.** A short intro.
-2. **How does it work?** Which agents Cadence can work with.
-3. **Grant Permissions.** Microphone, Accessibility and Input Monitoring. This step is skipped if they are already granted.
-4. **Choose Your Hotkey.** Option (`⌥`, recommended) or Command (`⌘`). Hold it to dictate, double-tap it to talk to your agents.
-5. **Speech Model.** Download the on-device speech model (Parakeet v2, about 630 MB).
-6. **AI Features (Optional).** An Anthropic API key for Cloud Polish and the Intent Engine. You can skip this. Agents, Talk and the Director do not need it.
-7. **All set!** Click **Show me** and Cadence opens the panel so you can start your first agent.
-
-You can replay onboarding later from **Settings → About → Replay Setup**.
+To go through it again, open **Settings → General** and click **Set up again**.
 
 ## Permissions
 
 | Permission | Why Cadence needs it |
 |---|---|
-| **Microphone** | Record your voice for dictation and Talk. |
-| **Accessibility** | Type text into other apps. |
-| **Input Monitoring** | Detect the hotkey anywhere on the system. |
+| **Microphone** | To hear you when you talk. |
+| **Accessibility** | To type your words into other apps. |
+| **Input Monitoring** | To notice your key in any app. |
 
-If you skip one, the main window shows a **Permissions needed** banner. Click **Fix**, or grant it in **System Settings → Privacy & Security**, then quit and reopen Cadence.
+If you only run agents and don't dictate, setup asks for Input Monitoring alone.
 
-macOS may also ask for these when you first use the matching feature:
+If you skipped one, Cadence shows a **Finish setting up** card. Click **Allow** on it. Or turn it on in **System Settings → Privacy & Security** and reopen Cadence.
 
-- **Screen Recording**, the first time Cadence takes a screenshot for Talk or a region capture.
-- **Automation** for Terminal, the first time Cadence opens or puts away terminal windows for you.
+macOS may ask for two more, the first time they're needed:
 
-## Updating
+- **Screen Recording**, when Cadence takes a screenshot to go with a request.
+- **Automation**, when Cadence opens or closes windows in Terminal for you.
 
-Cadence checks GitHub Releases for a new version when it launches. When one is available, the main window shows a banner. Open **Settings → About**, click **Install Update** once the download finishes, and drag the new Cadence into Applications. Turn off the check with **Auto-check on launch** in the same section.
+## If a permission is on but doesn't work
+
+macOS can hold on to an entry from an older Cadence. It happens most when you update from 0.4 or earlier.
+
+1. Open **Settings → General → Advanced** and click **Reset and relaunch**.
+2. Allow each permission again when macOS asks.
+
+To do the same from Terminal, quit Cadence, run this, and open Cadence again:
+
+```sh
+tccutil reset All com.cadence.app
+```
+
+## Update
+
+Cadence looks for a new version when it opens and every 6 hours. When one is ready, the toolbar and the Inbox say so. Click **Install and relaunch**.
+
+- To check now, open **Settings → General** and click **Check now**.
+- To stop checking, turn off **Check for updates automatically** in the same place.
+- On 0.5.4 or older, download the new version and drag it into Applications yourself.
 
 ## Uninstall
 
-Quit Cadence first, then:
+1. End your agents. They keep running after Cadence quits.
+2. In **Settings → Terminal**, turn off **Follow agents I start in my own terminal** and **Start the terminal when I log in** if they're on.
+3. Quit Cadence, then run:
 
 ```sh
 rm -rf /Applications/Cadence.app
 rm -rf ~/Library/Application\ Support/com.cadence.app
 ```
 
-The second line removes your settings, downloaded models, saved recordings and agent metadata. If you used git worktrees for agents, they live in `~/.cadence/worktrees/`. Check for branches you still want before deleting that folder.
+The second line deletes your settings, downloaded models, saved recordings and agent details.
+
+Two folders are left. Look inside before you delete them:
+
+- `~/.cadence/worktrees/` holds the separate copies of your repos that some agents worked in. Check for work you still want.
+- `~/Library/Application Support/Cadence/` holds saved terminal sessions and backups from cloud runs.
 
 Next: [Quickstart](#/quickstart).

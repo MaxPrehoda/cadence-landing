@@ -1,46 +1,47 @@
 # Director
 
-The Director is a Claude session that works for you across all your agents. Ask it what is going on, or ask it to hand out work.
+Ask the Director what your agents are doing, or have it hand out work. It's a Claude session that can see them all, on your own Claude Code login.
 
-It runs on your Claude Code login like any other Cadence agent. It starts the first time you need it and stays around, so it remembers the conversation.
+## Ask it something
 
-## Open the Director
+- **Out loud**: tap Option twice and ask "what is everyone working on?" [Talk](#/talk) sends questions about your agents to the Director, and the answer opens in a panel.
+- **By typing**: open the [Inbox](#/inbox) and click **Director** in the list of agents.
 
-- **Ask a question with [Talk](#/talk).** "What is everyone working on?" or "is anything stuck?" goes to the Director, and the panel opens on its thread.
-- **From the Inbox panel.** The Director is listed with your agents. Click it to open its thread.
+It starts the first time you need it and remembers the conversation.
 
-In its thread, type in the **Message the Director…** box, or click the mic to speak.
+Try these:
+
+- "Is anything stuck?"
+- "Which agent touched the billing page today?"
+- "Start an agent for this repo and have it fix the failing tests."
+- "Tell the backend agent to add pagination, then check on it."
+- "Which terminal printed that migration error?"
 
 ## What it can do
 
-The Director has tools no other agent has:
+| It can | Asks you first | Tool |
+|---|---|---|
+| List every agent and what it's on | No | `list_agents` |
+| Read what one agent is doing | No | `agent_status` |
+| Search what your terminals printed | No | `search_terminals` |
+| Send an agent a message | No | `message_agent` |
+| Start a new agent | No | `spawn_agent` |
+| Stop an agent | Yes | `kill_agent` |
 
-| Tool | What it does |
+It can also read files and run commands that only look, like `git status` and `ls`. Any other command asks you in the Inbox.
+
+If you set the Inbox panel to **Auto**, it never asks, even before stopping an agent.
+
+## Which agents it can reach
+
+| Agent | What the Director can do |
 |---|---|
-| `list_agents` | See every agent with its title, recap and status |
-| `agent_status` | Read what one agent is doing |
-| `message_agent` | Send an agent a message |
-| `spawn_agent` | Start a new agent |
-| `kill_agent` | Stop an agent |
+| Running in a terminal in Cadence | Read it, message it, stop it |
+| A Cadence chat the Director started | Read it, message it, stop it |
+| A Cadence chat you started from **New agent** | Nothing. Talk to that one yourself |
+| Claude Code you opened in another app | Read it. Use [Talk](#/talk) to move it into Cadence |
+| On another computer you've linked | Read it and message it, unless you set that computer to read only |
 
-It sees agents in three places:
+## When Cadence isn't sure who you mean
 
-- **Cadence chat agents.** It can read, message and stop them.
-- **Terminal agents.** It can read and message them by name, and close them.
-- **Claude Code open in another terminal app.** It can read them, but cannot message them. Use [Talk](#/talk) to move one into Cadence.
-
-Looking is always allowed. Messaging, starting or stopping an agent shows up in your [Inbox](#/inbox) as a permission request unless the panel is set to **Auto**.
-
-## Things to ask
-
-- "What is everyone working on?"
-- "Which agent touched the billing page today?"
-- "Is anything blocked?"
-- "Start an agent for this repo and have it fix the failing tests."
-- "Tell the backend agent to add pagination, then check on it."
-
-The Director answers briefly and names the agents it means. When work needs doing, it decides whether to give it to an existing agent or start a new one, and tells you which in one line.
-
-## When the router is unsure
-
-If you use Talk and two agents fit your request equally well, the router does not guess. It hands the request to the Director, which asks you in the Inbox with one numbered option per candidate. Pick one and the Director sends your request there. It does not do the work itself.
+If two agents fit your request equally well, Cadence doesn't guess. The Director asks you, with one numbered option per agent. Pick one and it passes your request on. It doesn't do the work itself.

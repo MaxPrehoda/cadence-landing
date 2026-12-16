@@ -1,67 +1,71 @@
 # Dictation
 
-Hold a key, speak, let go, and your words are typed into whatever app has focus: a text field, an editor, a browser, a terminal prompt. Speech recognition runs on your Mac.
+Hold Option in any app and speak. Your words appear at the cursor. Your Mac turns the speech into text, so the audio never leaves it.
 
 ## Two ways to dictate
 
-- **Hold to talk.** Hold `⌥` (or your chosen [hotkey](#/hotkeys)), speak, and release. Your text appears at the cursor.
-- **Continuous.** Click the **mic** button on the [toolbar](#/toolbar) to start, and click it again to stop. Good for long passages.
+- **Hold.** Hold Option, speak, let go. On new installs it's the right Option key. [Change it](#/hotkeys) to any key you like.
+- **Hands off.** Click the **mic** on the [toolbar](#/toolbar) to start. Click it again to stop.
 
-A quick tap of the hotkey, or a shortcut that uses it (like `⌥←`), types nothing. Cadence throws that audio away.
+Words appear while you talk. When you stop, Cadence swaps in the tidied version. To see only the final text, turn off **Type as you speak** in **Settings → Dictation**.
 
-You can also speak to agents directly: press `V` in the [Inbox](#/inbox), or click the mic in an agent's thread or terminal. The words go into that reply box instead of the app in front.
+To speak a reply to an agent, press `V` in the [Inbox](#/inbox) or click the mic in the agent's thread.
 
-## How it works
+## Pick how your words come out
 
-1. **Capture.** Cadence keeps the half second before you pressed the key, so your first word is not clipped, and up to 600 ms after release while you finish a word.
-2. **Speech detection.** Silero VAD, a small neural model running on your Mac, finds where you are speaking and where you paused.
-3. **Transcription while you talk.** Each piece is transcribed at the next pause while you are still holding the key, so on release only the last bit is left.
-4. **Recognition.** NVIDIA Parakeet TDT 0.6B v2 turns speech into text. If you have a Whisper Large v3 Turbo model downloaded, it double-checks words that might be from your vocabulary.
-5. **Text Polish.** An optional local model fixes punctuation, capitalization and filler words. See [Text Polish](#/text-polish).
-6. **Typing.** The text is pasted at your cursor.
+Choose one in **Settings → Dictation → Writing style**: exactly as you said it, cleaned up, or rewritten to fit the app. See [Text Polish](#/text-polish).
 
-On Cadence's own test set, this setup measured 1.88% word error rate on clean read speech, about 330 ms from release to text at the 95th percentile, and no phantom words on recordings of silence, keyboard noise, fans or music.
+## Teach it names
+
+Add people, products and tools in **Settings → Dictation → Words Cadence should know**. Cadence then spells them your way. It already knows your agents' names.
+
+## Fix a word it always gets wrong
+
+1. Open **Settings → Dictation → Fixes for misheard words**.
+2. Type what Cadence hears, then what it should write.
+3. Press **Add**.
+
+If you keep fixing the same word by hand, Cadence offers to add the fix. Press **Add** or **Dismiss**.
+
+## Choose a microphone
+
+Open **Settings → Dictation → Microphone**. **Automatic** uses the Mac's default and switches when you plug something in.
+
+**Prefer the built-in mic over headsets** is on by default. AirPods and other Bluetooth headsets drop to call quality while their mic is on. That makes dictation less accurate and muffles your music. The setting applies when the microphone is Automatic.
 
 ## Speech models
 
-Pick a model in **Settings → Models**. Changing models needs a restart.
+English works out of the box. For other languages, pick Parakeet v3 in **Settings → Dictation → Advanced → Speech model**.
 
-| Model | Size | Notes |
+| Model | Size | Good for |
 |---|---|---|
-| **Parakeet v2 (English, recommended)** | 630 MB | The default. Fastest and most accurate in Cadence's tests. |
-| **Parakeet v3 (25 languages)** | 640 MB | For dictating in other languages. |
-| Tiny / Base / Small / Medium (English) | 75 to 539 MB | Whisper models. Smaller and less accurate. |
-| **Large v3 Turbo (Q5)** | 574 MB | Whisper. With Parakeet active, it runs the vocabulary check described above. |
-| Large v3 Turbo | 1.6 GB | Full-size version of the above. |
+| **Parakeet v2 (English, recommended)** | 630 MB | The default. The fastest and most accurate in our tests. |
+| **Parakeet v3 (25 languages)** | 640 MB | Other languages. |
+| Tiny, Base, Small, Medium (English) | 75 to 539 MB | Smaller downloads. Less accurate. |
+| **Large v3 Turbo (Q5)** | 574 MB | Download it and keep Parakeet in use. It double-checks the names you added. |
+| Large v3 Turbo | 1.6 GB | The full-size version of the one above. |
 
-Models download from Hugging Face the first time you pick them and are stored in `~/Library/Application Support/com.cadence.app/models/`.
+Press **Download**, then **Use**. Models come from Hugging Face and are stored in `~/Library/Application Support/com.cadence.app/models/`.
 
-## Vocabulary
+## How fast and accurate it is
 
-Add names and jargon you want spelled your way, like people, products, repos and tools, in **Settings → Commands → Vocabulary**. Type terms and press `Return`. The speech model is primed with them.
+On our own test recordings:
 
-Your agents' names and your auto-correction targets are added to the vocabulary automatically.
+- 1.88% of words were wrong on clear, read-aloud speech.
+- Text landed within about 330 ms of letting go, 95% of the time.
+- Silence, typing, fans and music produced no made-up words.
 
-## Auto-corrections
+## Good to know
 
-If a word is always heard wrong, add a rule in **Settings → Commands → Auto-Corrections**: the phrase Cadence hears, and the phrase you want. Rules apply to dictation and voice commands.
+- Cadence keeps the half second before you press the key, and listens for up to 600 ms after you let go. Your first and last words aren't cut off.
+- It pastes your words with `⌘V`, then puts your old clipboard back.
+- It needs the **Accessibility** permission to type. Without it, your words stay on the clipboard and you paste them yourself.
+- In a password field, nothing appears until you stop.
 
-Cadence also notices when you keep fixing the same word by hand. An **Auto-correction detected** notice appears in the main window. Click **Add** to keep the rule or **Dismiss** to ignore it.
+## Find something you dictated
 
-## Microphone
-
-Choose an input in **Settings → Audio → Microphone**. **Automatic** follows the macOS default and switches when you plug in or unplug a device.
-
-**Prefer the built-in mic over Bluetooth headsets** is on by default. AirPods and other headsets switch to a low-quality call codec while their mic is open, which costs accuracy and muffles whatever they are playing. This applies when the input is set to Automatic.
-
-## How text is typed
-
-Cadence pastes the text with the clipboard and `⌘V`, then puts your previous clipboard contents back. This needs the **Accessibility** permission.
-
-## History
-
-The **Feed** tab in the main window shows dictations live. Switch to **History** to see your last 50, with the app each one went to. They are kept in your local settings file.
+Open **Feed** in the main window, then **History**. It keeps your last 50 dictations and the app each one went to. They're stored on your Mac.
 
 ## Save recordings
 
-**Settings → Audio → Save recordings** keeps the audio and text of each dictation (newest 300) in `~/Library/Application Support/com.cadence.app/recordings/`. It is off by default and nothing leaves your Mac. It is useful if you want to build a test set from your own voice.
+Turn on **Settings → Dictation → Advanced → Save recordings** to keep the audio and text of your last 300 dictations. It's off by default. The files stay on your Mac, in `~/Library/Application Support/com.cadence.app/recordings/`.

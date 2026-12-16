@@ -1,61 +1,67 @@
 # Hotkeys
 
-Cadence uses one key for two jobs. The default is `⌥` (Option).
+One key does everything. Hold Option to type with your voice. Tap it twice to give your agents work.
 
-| Gesture | What happens |
+On new installs it's the right Option key. If you set Cadence up before version 0.19, either Option key works.
+
+## What the key does
+
+| Do this | What happens |
 |---|---|
-| **Hold** the key (longer than 200 ms) | [Dictation](#/dictation). Speak, release, and your words are typed into the focused app. |
-| **Double-tap** the key (both taps within 350 ms) | [Talk](#/talk). Say or type a request for your agents. |
-| **Tap** the key while Talk is open | Send the request. |
-| **Double-tap and hold** | Talk, sent when you let go. |
-| **Triple-tap** the key | [Triple tap](#/triple-tap). Every agent on one screen, with the microphone on. |
-| A quick tap, or a shortcut such as `⌥←` | Nothing. The recording is cancelled and nothing is typed. |
+| **Hold** it and speak | Your words are typed where the cursor is. See [Dictation](#/dictation). |
+| **Tap twice** (within 350 ms) | Say or type a job for your agents. See [Talk](#/talk). |
+| **Tap once** while Talk is listening | Sends the job. |
+| **Tap twice and keep holding** | Say the job. It sends when you let go. |
+| **Tap three times** | Every agent on one screen, with the mic on. See [Triple tap](#/triple-tap). |
+| A quick tap, or a shortcut like `⌥←` | Nothing. Cadence needs a hold of at least 200 ms. |
 
 ## Change the key
 
-Open **Settings → Hotkey → Push-to-Talk Key**.
+1. Open **Settings → General → Talk shortcut** and click **Change**.
+2. Press the key you want. `Esc` cancels.
 
-- Click a preset: **⌥ Option**, **⌘ Cmd**, **⌃ Control**, **⌘⌥** or **⌃⌥**.
-- Or click **Record** and hold the combination you want, up to three modifiers. Click **Cancel** to stop recording without changing it.
+Any key works: one Option key or both, `Fn`, Caps Lock, `F13`, a combination like `⌃Space`, or an extra mouse button. If macOS or an app already uses it, Cadence says so and asks before it takes it.
 
-The same key is used for both dictation and Talk. The **Talk to your agents** section below it shows the current double-tap trigger, and **Opens ready to** chooses whether a double-tap starts the mic (**Speak**) or opens Talk for typing (**Type**).
+The same key does dictation and Talk.
 
-Option is recommended because it rarely clashes with app shortcuts. Command works, but you use it in shortcuts all the time. A hold that turns into a shortcut, like `⌘C`, is cancelled and types nothing.
+## Tap instead of holding
 
-## Other keys
+Under the key, choose **Tap to start and stop**. Tap once to start dictating and tap again to stop. The other choice, **Hold to talk**, is the default.
 
-These only work when the matching Cadence window is in front.
+## Type to your agents instead of speaking
 
-**Inbox panel**
+Set **Talk opens ready to** to **Type**. Tapping twice then opens the box with the cursor in it and the mic off.
 
-| Key | Action |
+## Keys in the Inbox
+
+These work while the Inbox panel is in front.
+
+| Key | What it does |
 |---|---|
-| `1` to `9` | Pick an option or suggested reply |
+| `1` to `9` | Pick that answer |
+| `Return` | Take the answer Cadence suggests |
 | `J` / `K` | Next / previous card |
 | `E` | Skip or clear the card |
 | `Space` | Type a reply |
 | `V` | Speak a reply |
-| `S` | Capture a screen region |
-| `↑` | Open the agent's thread |
+| `S` | Attach a picture of part of your screen |
+| `P` | Read the whole plan |
+| `↑` | Open the agent's full thread |
 | `Esc` | Undo an answer within two seconds, or close |
 | `⌘N` | New agent |
 
-**Talk pill**
+## Keys in Talk
 
-| Key | Action |
+| Key | What it does |
 |---|---|
-| `⌥` (tap) or `Return` | Send |
+| Tap your key, or `Return` | Send |
 | `Esc` | Cancel |
-| `Return` | **Move to Cadence and send**, when offered |
+| `Return` | **Move to Cadence and send**, when Cadence offers it |
 
-## Permission
+## Keys in the main window
 
-The global hotkey needs **Input Monitoring**. If you skipped it during onboarding, open **System Settings → Privacy & Security → Input Monitoring**, turn on Cadence, then quit and reopen Cadence.
+Press `⇧⌘P` to see every command and its keys. Change any of them in **Settings → Terminal → Keyboard shortcuts**.
 
-Cadence listens for the key in two ways at once: an event tap, and a fast check of the modifier keys' state as a backup. If macOS turns off the event tap (Secure Input, screen sharing, sleep and wake), the hotkey keeps working.
+## If the key does nothing
 
-## If the hotkey does not work
-
-- Check that Input Monitoring is on for Cadence, then quit and reopen it.
-- Some remote-control and screen-sharing apps grab the keyboard. Quit them and try again.
-- If permissions look granted but nothing works after an upgrade, see [Troubleshooting](#/troubleshooting).
+Open **Settings → General → Permissions** and allow **Input Monitoring**. More fixes are in [Troubleshooting](#/troubleshooting).

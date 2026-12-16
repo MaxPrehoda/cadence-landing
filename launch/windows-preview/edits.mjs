@@ -26,13 +26,8 @@ export const edits = [
 
     // ---- FAQ ----
     { file: 'faq.html',
-      find: `<strong>Windows: yes, we're building it.</strong> It isn't ready and there is nothing to download yet,
-                so today Cadence runs on the Mac only. <a href="/windows">Join the Windows waitlist</a> and you'll get
-                one email, the day you can download it.`,
-      replace: `<strong>Windows: there is an early preview for Windows 11.</strong> It has not been tested on Windows yet and
-                its installer is unsigned, so treat it as a first look. <a href="/windows">Cadence for Windows</a> has the
-                download and what to expect. The Mac version is the finished one. Join the waitlist there for
-                one email, the day the tested version is ready.` },
+      find: `<p>Not yet. We're building it. <a href="/windows">Leave your email</a> and we'll write to you once, the day you can download it.</p>`,
+      replace: `<p>There's an <a href="/windows">early preview</a> for Windows 11. It hasn't been tested yet, so don't use it for real work.</p>` },
 
     // ---- llms.txt ----
     { file: 'llms.txt',

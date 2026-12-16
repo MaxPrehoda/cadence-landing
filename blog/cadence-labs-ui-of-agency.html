@@ -30,7 +30,7 @@
     <meta name="twitter:description" content="The model is good; the bottleneck moved to the person directing it. Cadence Labs on how one operator directs autonomous software at high frequency.">
     <meta name="twitter:image" content="https://www.cadencevoice.ai/art/og.png">
 
-    <meta name="theme-color" content="#f5f5f2">
+    <meta name="theme-color" content="#0b0b0c">
     <link rel="icon" type="image/png" href="/icon.png">
 
     <script type="application/ld+json">
@@ -97,8 +97,9 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/site.css">
+    <script src="/site.js" defer></script>
     <link rel="stylesheet" href="/blog/blog.css">
     <script>
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -108,37 +109,32 @@
 </head>
 <body>
 
-<header class="site-nav">
-    <div class="site-nav-in">
-        <a class="wordmark" href="/">Cadence</a>
+<header class="nav" id="nav">
+    <div class="nav-in">
+        <a href="/" class="wordmark">Cadence</a>
         <nav aria-label="Primary">
-            <a href="/docs.html">Docs</a>
-            <a href="/faq.html">FAQ</a>
-            <a href="/blog/" aria-current="page">Writing</a>
-            <a class="cta dark" href="/download">Download</a>
+            <a class="opt" href="/docs.html">Docs</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/download" class="btn">Download</a>
         </nav>
     </div>
 </header>
 
 <article class="article">
 
-    <p class="eyebrow meta-strip"><span>No. 01</span><span class="sep">/</span><span>Manifesto</span><span class="sep">/</span><time datetime="2026-04-22">Apr 22, 2026</time><span class="sep">/</span><span>4 min read</span></p>
+    <p class="meta"><time datetime="2026-04-22">Apr 22, 2026</time> · 4 min read</p>
 
-    <h1 class="two article-title">Cadence Labs: <span>studying the UI of agency.</span></h1>
+    <h1 class="article-title">Cadence Labs: studying the UI of agency</h1>
 
     <p class="article-dek">
         Most AI products bolt a chat box onto existing software. We think the interface, not the model, is the constraint that defines the next decade.
     </p>
 
-    <div class="byline">
-        <span class="author">By Cadence Labs</span> · Filed in Manifesto · First post in a quarterly series
-    </div>
-
     <div class="article-body prose">
 
         <aside class="note update-note" role="note"><strong>Update, October 2026.</strong> This essay describes Cadence as it was in early 2026. Cadence no longer ships only Claude: Claude Code runs natively and other agent CLIs run through herdr. Named addressing gave way to Talk, where a Claude Haiku router picks the agent, and spoken progress and per-agent mute are now secondary to one Inbox for every question and finished task. There is no public source repo, so new posts appear only on the writing index. <a href="/">See what Cadence does today</a>.</aside>
 
-        <h2><span class="section-num">§01</span> The premise</h2>
+        <h2>The premise</h2>
 
         <p>The model is good. It has been for two years. Claude Opus 4.7 reads code, writes code, runs tools, holds context across hours of work without supervision. The bottleneck moved.</p>
 
@@ -146,7 +142,7 @@
 
         <p>We started Cadence Labs because that pattern is wrong. The interface to AI is the unsolved problem of this decade. The companies that solve it at the operating-system level will own the next platform shift.</p>
 
-        <h2><span class="section-num">§02</span> The research questions</h2>
+        <h2>The research questions</h2>
 
         <p>Four questions guide most of the work. We don't have closed answers to any of them. We have working hypotheses and a product where we test them on ourselves daily.</p>
 
@@ -158,7 +154,7 @@
 
         <p><strong>Voice in, screen out.</strong> The asymmetry is the design point. Voice is fast to emit and slow to consume. Screen is the opposite. So the operator speaks commands and reads results. Trying to use either channel for both directions degrades both.</p>
 
-        <h2><span class="section-num">§03</span> What has shipped from the research</h2>
+        <h2>What has shipped from the research</h2>
 
         <p>A few findings that moved from internal experiments into the product:</p>
 
@@ -181,7 +177,7 @@
             <div class="spec-row"><span class="k">Voice command → action latency (p50)</span><span class="v">198ms</span></div>
         </div>
 
-        <h2><span class="section-num">§04</span> Why this is research, not just product work</h2>
+        <h2>Why this is research, not just product work</h2>
 
         <p>Two reasons it has to be done as research and not as feature backlog.</p>
 
@@ -189,7 +185,7 @@
 
         <p>Two, the design space is wide enough that getting it right requires writing the decisions down. Not on a whiteboard, where they vanish. In durable form, with the reasoning attached. When we revisit a choice in six months, we should be able to find out why it was made and what conditions would invalidate it. That's part of what this blog is for. The other part: <a href="/">our product</a> is built on these calls, and we owe the people running it on their machines a record of how we got here.</p>
 
-        <h2><span class="section-num">§05</span> What gets published here</h2>
+        <h2>What gets published here</h2>
 
         <p>Three to four posts a quarter. The material is what we've found running the product on ourselves and on the early users who put up with our early decisions. Some of it will turn out to be wrong. Most of it will be specific enough to argue with.</p>
 
@@ -197,7 +193,7 @@
 
         <p>The bet underneath everything: the interface to AI is the unsolved problem of this decade, most of the field is still iterating on the textbox, and the company that fixes the operator-throughput layer at the OS level wins the next platform shift. Cadence Labs is the research effort to figure out what that layer should look like.</p>
 
-        <h2><span class="section-num">§06</span> What lands in the next quarter</h2>
+        <h2>What lands in the next quarter</h2>
 
         <p>Three pieces are in draft.</p>
 
@@ -211,30 +207,17 @@
 
     </div>
 
-    <p class="endmark"><span class="em-glyph">§</span> END · Cadence Labs № 01 · Filed 2026/04/22</p>
-
     <div class="cross-links">
-        <div class="cross-links-label">Read next</div>
-        <a href="/blog/dictation-is-the-ui-layer"><span class="arrow">→</span>Dictation is the UI layer for agentic AI</a>
-        <a href="/blog/why-we-only-ship-claude"><span class="arrow">→</span>Why we only ship Claude</a>
+        <div class="label">Read next</div>
+        <a href="/blog/dictation-is-the-ui-layer">Dictation is the UI layer for agentic AI<span class="arrow" aria-hidden="true">→</span></a>
+        <a href="/blog/why-we-only-ship-claude">Why we only ship Claude<span class="arrow" aria-hidden="true">→</span></a>
     </div>
 
 </article>
 
-<footer class="site-foot">
-    <div class="site-foot-in">
-        <div class="links">
-            <a href="/">Cadence</a>
-            <a href="/docs.html">Docs</a>
-            <a href="/faq.html">FAQ</a>
-            <a href="/blog/">Writing</a>
-            <a href="/changelog.html">Changelog</a>
-            <a href="/privacy.html">Privacy</a>
-            <a href="/terms.html">Terms</a>
-            <a href="mailto:support@cadencevoice.ai">Support</a>
-        </div>
-        <div class="copy">© 2026 Cadence Labs</div>
-    </div>
+<footer>
+    <span>© 2026 Cadence Labs</span>
+    <ul><li><a href="/docs.html">Docs</a></li><li><a href="/drive">Drive</a></li><li><a href="/guides">Guides</a></li><li><a href="/compare">Compare</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/blog/">Writing</a></li><li><a href="/changelog.html">Changelog</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="mailto:support@cadencevoice.ai">Support</a></li></ul>
 </footer>
 
 </body>

@@ -4,22 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadence Compared: One, Conductor, Claude Squad</title>
-    <meta name="description" content="Honest comparisons of Cadence with other tools for running coding agents: One (getone.one), Conductor and Claude Squad. What each does, what it costs, who should pick which.">
+    <meta name="description" content="Cadence next to One, Conductor and Claude Squad: what each app does, what it costs, and when to pick the other one.">
     <meta name="author" content="Cadence Labs">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://www.cadencevoice.ai/compare">
-    <meta name="theme-color" content="#f5f5f2">
+    <meta name="theme-color" content="#0b0b0c">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Cadence">
     <meta property="og:title" content="Cadence Compared: One, Conductor, Claude Squad">
-    <meta property="og:description" content="Honest comparisons of Cadence with other tools for running coding agents: One (getone.one), Conductor and Claude Squad. What each does, what it costs, who should pick which.">
+    <meta property="og:description" content="Cadence next to One, Conductor and Claude Squad: what each app does, what it costs, and when to pick the other one.">
     <meta property="og:url" content="https://www.cadencevoice.ai/compare">
     <meta property="og:image" content="https://www.cadencevoice.ai/art/og.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Cadence Compared: One, Conductor, Claude Squad">
-    <meta name="twitter:description" content="Honest comparisons of Cadence with other tools for running coding agents: One (getone.one), Conductor and Claude Squad. What each does, what it costs, who should pick which.">
+    <meta name="twitter:description" content="Cadence next to One, Conductor and Claude Squad: what each app does, what it costs, and when to pick the other one.">
     <meta name="twitter:image" content="https://www.cadencevoice.ai/art/og.png">
     <link rel="icon" type="image/png" href="/icon.png">
     <link rel="apple-touch-icon" href="/icon.png">
@@ -29,7 +29,7 @@
     "@type": "CollectionPage",
     "@id": "https://www.cadencevoice.ai/compare",
     "name": "Cadence comparisons",
-    "description": "Honest comparisons of Cadence with other tools for running coding agents: One (getone.one), Conductor and Claude Squad. What each does, what it costs, who should pick which.",
+    "description": "Cadence next to One, Conductor and Claude Squad: what each app does, what it costs, and when to pick the other one.",
     "url": "https://www.cadencevoice.ai/compare",
     "inLanguage": "en-US",
     "dateModified": "2026-10-19",
@@ -92,11 +92,12 @@
     ]
 }
     </script>
+    <link rel="preload" as="image" href="/art/evening.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/site.css">
-    <link rel="stylesheet" href="/guides/guides.css">
+    <script src="/site.js" defer></script>
     <script>
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
         document.addEventListener('click', (e) => { if (e.target.closest('a[href="/download"]')) window.va('event', { name: 'download', data: { arch: 'arm64' } }); });
@@ -105,94 +106,55 @@
 </head>
 <body>
 
-<header class="site-nav">
-    <div class="site-nav-in">
-        <a class="wordmark" href="/">Cadence</a>
+<header class="nav" id="nav">
+    <div class="nav-in">
+        <a href="/" class="wordmark">Cadence</a>
         <nav aria-label="Primary">
-            <a href="/docs.html">Docs</a>
-            <a href="/guides">Guides</a>
-            <a href="/faq.html">FAQ</a>
-            <a href="/blog/">Writing</a>
-            <a class="cta dark" href="/download">Download</a>
+            <a class="opt" href="/docs.html">Docs</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/download" class="btn">Download</a>
         </nav>
     </div>
 </header>
 
-<main class="hub">
-    <header class="hub-head">
-        <p class="eyebrow">Compare</p>
-        <h1 class="two hub-title">Cadence compared <span>with the other tools for running agents.</span></h1>
-        <p class="hub-sub">Side-by-side comparisons with the tools people ask about most. Each page starts with the short answer, shows a table with sources, and says plainly when the other tool is the better pick.</p>
-        <p class="stamp" style="border-top:0;padding-top:0;margin:18px 0 0">Updated <time datetime="2026-10-19">October 19, 2026</time></p>
-    </header>
-
-    <ol class="guide-list" aria-label="Comparisons">
-        <li>
-            <a class="guide-row panel" href="/compare/one">
-                <span class="num">No. 01</span>
-                <div>
-                    <span class="kicker">Agent inbox</span>
-                    <h2>Cadence vs One (getone.one)</h2>
-                    <p>The closest match: both put your agents on a screen-edge toolbar with a numbered Inbox and voice routing. They differ on price, account, Intel support and where requests go.</p>
-                </div>
-                <span class="arrow" aria-hidden="true">→</span>
-            </a>
-        </li>
-        <li>
-            <a class="guide-row panel" href="/compare/conductor">
-                <span class="num">No. 02</span>
-                <div>
-                    <span class="kicker">Worktree workspaces</span>
-                    <h2>Cadence vs Conductor</h2>
-                    <p>Conductor runs agents in isolated worktrees with review, merge and pull requests. Cadence is an inbox over the agents you already run. When each one fits.</p>
-                </div>
-                <span class="arrow" aria-hidden="true">→</span>
-            </a>
-        </li>
-        <li>
-            <a class="guide-row panel" href="/compare/claude-squad">
-                <span class="num">No. 03</span>
-                <div>
-                    <span class="kicker">Terminal app</span>
-                    <h2>Cadence vs Claude Squad</h2>
-                    <p>Claude Squad is an open-source terminal app that runs agents in tmux and git worktrees. Cadence is a native Mac app with an Inbox, voice and a phone app.</p>
-                </div>
-                <span class="arrow" aria-hidden="true">→</span>
-            </a>
-        </li>
-        <li>
-            <a class="guide-row panel" href="/guides/best-tools-parallel-coding-agents">
-                <span class="num">No. 04</span>
-                <div>
-                    <span class="kicker">Roundup</span>
-                    <h2>Best tools to run parallel coding agents in 2026</h2>
-                    <p>Fourteen tools grouped by type: first-party options from Anthropic and OpenAI, worktree workspaces, inboxes and remotes, and notification apps.</p>
-                </div>
-                <span class="arrow" aria-hidden="true">→</span>
-            </a>
-        </li>
-    </ol>
-
-    <p class="hub-more">Want the how-to instead? The <a href="/guides">guides</a> cover running several agents, notifications and herdr step by step, and the <a href="/faq.html">FAQ</a> answers common questions about Cadence. Ready to try it? <a href="/download">Download Cadence</a>.</p>
+<main>
+<section class="top">
+    <div class="top-copy">
+        <h1>Cadence compared</h1>
+        <p>What each app does, what it costs, and when to pick the other one.</p>
+    </div>
+    <div class="deck">
+        <div class="sky"><img src="/art/evening.png" alt="" width="1920" height="1623" data-loop="/art/evening.webp"></div>
+        <div class="deck-in">
+            <ol class="rows" aria-label="Comparisons">
+            <li><a class="row-link" href="/compare/one">
+                <h2>Cadence vs One</h2>
+                <p>The closest match. Both show your agents at the edge of the screen and put their questions in one list. They differ on price, accounts and where your requests go.</p>
+            </a></li>
+            <li><a class="row-link" href="/compare/conductor">
+                <h2>Cadence vs Conductor</h2>
+                <p>Conductor gives each agent its own copy of your project and helps you review and merge the work. Cadence shows every agent you run and which one is stuck.</p>
+            </a></li>
+            <li><a class="row-link" href="/compare/claude-squad">
+                <h2>Cadence vs Claude Squad</h2>
+                <p>Claude Squad is open source and runs in a terminal. Cadence is a Mac app you can also talk to.</p>
+            </a></li>
+            <li><a class="row-link" href="/guides/best-tools-parallel-coding-agents">
+                <h2>All fourteen tools</h2>
+                <p>Every app we know for running several agents at once, with prices.</p>
+            </a></li>
+            </ol>
+        </div>
+    </div>
+</section>
+<p class="after">Want to see it yourself? <a href="/download">Download Cadence</a>. It's free.</p>
 </main>
 
-<footer class="site-foot">
-    <div class="site-foot-in">
-        <div class="links">
-            <a href="/">Cadence</a>
-            <a href="/docs.html">Docs</a>
-            <a href="/guides">Guides</a>
-            <a href="/compare">Compare</a>
-            <a href="/faq.html">FAQ</a>
-            <a href="/blog/">Writing</a>
-            <a href="/changelog.html">Changelog</a>
-            <a href="/privacy.html">Privacy</a>
-            <a href="/terms.html">Terms</a>
-            <a href="mailto:support@cadencevoice.ai">Support</a>
-        </div>
-        <div class="copy">© 2026 Cadence Labs</div>
-    </div>
+<footer>
+    <span>© 2026 Cadence Labs</span>
+    <ul><li><a href="/docs.html">Docs</a></li><li><a href="/drive">Drive</a></li><li><a href="/guides">Guides</a></li><li><a href="/compare">Compare</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/blog/">Writing</a></li><li><a href="/changelog.html">Changelog</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="mailto:support@cadencevoice.ai">Support</a></li></ul>
 </footer>
 
+<script src="/art-anim.js" defer></script>
 </body>
 </html>

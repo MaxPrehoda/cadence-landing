@@ -1,5 +1,4 @@
 {
-  "version": "0.5.3",
   "sections": [
     {
       "title": "Getting started",
@@ -7,13 +6,12 @@
         {
           "id": "introduction",
           "title": "Introduction",
-          "seoTitle": "What is Cadence? Every coding agent in one inbox · Docs"
+          "seoTitle": "What is Cadence? All your coding agents in one window · Docs"
         },
         {
           "id": "installation",
           "title": "Installation",
-          "seoTitle": "Install Cadence on your Mac · Cadence Docs",
-          "description": "Install Cadence on a Mac with Apple Silicon: requirements, the DMG or Homebrew cask, first launch, permissions, and signing in to Claude Code."
+          "seoTitle": "Install Cadence on your Mac · Cadence Docs"
         },
         {
           "id": "quickstart",
@@ -28,7 +26,7 @@
         {
           "id": "toolbar",
           "title": "Toolbar",
-          "seoTitle": "The toolbar: every agent's status at a glance · Cadence Docs"
+          "seoTitle": "The toolbar: see which agent needs you · Cadence Docs"
         },
         {
           "id": "inbox",
@@ -38,13 +36,12 @@
         {
           "id": "talk",
           "title": "Talk",
-          "seoTitle": "Talk: send requests to the right agent by voice · Docs"
+          "seoTitle": "Talk: hand work to the right agent by voice · Cadence Docs"
         },
         {
           "id": "triple-tap",
           "title": "Triple tap",
-          "seoTitle": "Triple tap: every coding agent on one screen · Cadence Docs",
-          "description": "Triple-tap your hotkey to see every agent at once, sized by how much it is doing, with a live summary and a message box on each tile."
+          "seoTitle": "Triple tap: every coding agent on one screen · Cadence Docs"
         },
         {
           "id": "director",
@@ -64,8 +61,7 @@
         {
           "id": "drive",
           "title": "Cadence Drive",
-          "seoTitle": "Cadence Drive: one folder every agent shares · Cadence Docs",
-          "description": "Cadence Drive keeps ~/Cadence Drive the same on every computer you pair with Cadence and on your iPhone. Turn it on, see who wrote what, merges, collisions, history, Trash and privacy."
+          "seoTitle": "Cadence Drive: one folder on all your computers · Cadence Docs"
         }
       ]
     },
@@ -80,8 +76,7 @@
         {
           "id": "hotkeys",
           "title": "Hotkeys",
-          "seoTitle": "Hotkeys and keyboard shortcuts · Cadence Docs",
-          "description": "Cadence uses one key for two jobs: hold Option to dictate into any app, double-tap it to talk to your agents. Gestures, timings and how to change the key."
+          "seoTitle": "Hotkeys and keyboard shortcuts · Cadence Docs"
         },
         {
           "id": "text-polish",
@@ -131,5 +126,5 @@
       ]
     }
   ],
-  "updated": "2026-10-14"
+  "updated": "2026-12-16"
 }

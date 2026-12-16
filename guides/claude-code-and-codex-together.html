@@ -4,22 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>How to Use Claude Code and Codex Together on One Project</title>
-    <meta name="description" content="Use Claude Code and the Codex CLI on one codebase: one AGENTS.md for both, a worktree each, OpenAI's Codex plugin for Claude Code, and one Inbox for both.">
+    <meta name="description" content="Run Claude Code and Codex on one project: share one AGENTS.md, give each its own worktree, call Codex from Claude Code, and answer both from one window.">
     <meta name="author" content="Cadence Labs">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://www.cadencevoice.ai/guides/claude-code-and-codex-together">
-    <meta name="theme-color" content="#f5f5f2">
+    <meta name="theme-color" content="#0b0b0c">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Cadence">
     <meta property="og:title" content="How to Use Claude Code and Codex Together on One Project">
-    <meta property="og:description" content="Use Claude Code and the Codex CLI on one codebase: one AGENTS.md for both, a worktree each, OpenAI's Codex plugin for Claude Code, and one Inbox for both.">
+    <meta property="og:description" content="Run Claude Code and Codex on one project: share one AGENTS.md, give each its own worktree, call Codex from Claude Code, and answer both from one window.">
     <meta property="og:url" content="https://www.cadencevoice.ai/guides/claude-code-and-codex-together">
     <meta property="og:image" content="https://www.cadencevoice.ai/art/og.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="How to Use Claude Code and Codex Together on One Project">
-    <meta name="twitter:description" content="Use Claude Code and the Codex CLI on one codebase: one AGENTS.md for both, a worktree each, OpenAI's Codex plugin for Claude Code, and one Inbox for both.">
+    <meta name="twitter:description" content="Run Claude Code and Codex on one project: share one AGENTS.md, give each its own worktree, call Codex from Claude Code, and answer both from one window.">
     <meta name="twitter:image" content="https://www.cadencevoice.ai/art/og.png">
     <link rel="icon" type="image/png" href="/icon.png">
     <link rel="apple-touch-icon" href="/icon.png">
@@ -27,11 +27,11 @@
 {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    "headline": "How to use Claude Code and Codex together on one project",
-    "description": "Use Claude Code and the Codex CLI on one codebase: one AGENTS.md for both, a worktree each, OpenAI's Codex plugin for Claude Code, and one Inbox for both.",
+    "headline": "Use Claude Code and Codex together",
+    "description": "Run Claude Code and Codex on one project: share one AGENTS.md, give each its own worktree, call Codex from Claude Code, and answer both from one window.",
     "image": "https://www.cadencevoice.ai/art/og.png",
     "datePublished": "2026-10-14",
-    "dateModified": "2026-12-15",
+    "dateModified": "2026-12-16",
     "inLanguage": "en-US",
     "proficiencyLevel": "Beginner",
     "keywords": "use Claude Code and Codex together, Claude Code and Codex CLI, codex-plugin-cc, Codex plugin for Claude Code, Claude Code vs Codex, AGENTS.md CLAUDE.md, herdr, multiple coding agents",
@@ -95,7 +95,7 @@
             "name": "Can Claude Code call Codex directly?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes, with OpenAI's Codex plugin for Claude Code (codex-plugin-cc). It adds commands such as /codex:review and /codex:rescue that run your installed Codex CLI from inside a Claude Code session, using your existing Codex login."
+                "text": "Yes, with OpenAI's Codex plugin for Claude Code (codex-plugin-cc). It adds commands such as /codex:review and /codex:rescue."
             }
         },
         {
@@ -103,7 +103,7 @@
             "name": "Does Cadence need an OpenAI key to run Codex?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "No. Codex uses its own sign-in, exactly as it does in a normal terminal. Cadence starts it in the folder you choose and does not manage its account or settings."
+                "text": "No. Codex uses its own sign-in, the same as in a normal terminal. It talks to OpenAI under your account, not through Cadence's servers."
             }
         },
         {
@@ -111,15 +111,7 @@
             "name": "Do Codex agents get their own worktree in Cadence?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "The automatic worktree per agent applies to Claude Code in Cadence chat mode. For Codex, create a worktree yourself and use it as the agent's Folder."
-            }
-        },
-        {
-            "@type": "Question",
-            "name": "Can Claude Code and Codex read the same instructions?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Yes. Put the instructions in AGENTS.md and add @AGENTS.md to CLAUDE.md, so Claude Code imports the same file Codex reads."
+                "text": "Not when you start them yourself. Make one with git worktree add and choose it as the agent's folder. For Claude Code in a Cadence chat, tick Work in a separate git worktree."
             }
         }
     ]
@@ -127,8 +119,9 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/site.css">
+    <script src="/site.js" defer></script>
     <link rel="stylesheet" href="/guides/guides.css">
     <script>
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -139,15 +132,13 @@
 </head>
 <body>
 
-<header class="site-nav">
-    <div class="site-nav-in">
-        <a class="wordmark" href="/">Cadence</a>
+<header class="nav" id="nav">
+    <div class="nav-in">
+        <a href="/" class="wordmark">Cadence</a>
         <nav aria-label="Primary">
-            <a href="/docs.html">Docs</a>
-            <a href="/guides" aria-current="page">Guides</a>
-            <a href="/faq.html">FAQ</a>
-            <a href="/blog/">Writing</a>
-            <a class="cta dark" href="/download">Download</a>
+            <a class="opt" href="/docs.html">Docs</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/download" class="btn">Download</a>
         </nav>
     </div>
 </header>
@@ -155,42 +146,38 @@
 <main class="guide">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Cadence</a><span class="sep">/</span><a href="/guides">Guides</a><span class="sep">/</span><span>Claude Code and Codex together</span></nav>
 
-    <h1 class="two guide-title">Use Claude Code and Codex together <span>on one codebase, without collisions</span></h1>
+    <h1 class="guide-title">Use Claude Code and Codex together</h1>
 
-    <p class="guide-dek">Plenty of developers keep more than one coding agent around. Here is how to run Claude Code and Codex on the same codebase without them tripping over each other, and how to keep track of both.</p>
+    <p class="guide-dek">Run both agents on one project without them undoing each other's work.</p>
 
-    <p class="stamp">Last updated: <time datetime="2026-12-15">December 15, 2026</time> · Cadence Labs</p>
+    <p class="stamp">Last updated: <time datetime="2026-12-16">December 16, 2026</time> · Cadence Labs</p>
 
     <div class="answer panel">
-        <p class="eyebrow">Short answer</p>
-        <p>Install and sign in to both CLIs, then give them the same project instructions: write them in <code>AGENTS.md</code>, which Codex reads, and import that file from <code>CLAUDE.md</code> with a line that says <code>@AGENTS.md</code>. Give each agent its own task and its own git worktree, and run them side by side in tabs, tmux, or a terminal runtime like herdr.</p>
-        <p>To have Claude Code hand work to Codex without leaving the session, install OpenAI's Codex plugin for Claude Code and use <code>/codex:review</code> or <code>/codex:rescue</code>. Cadence runs both in its own terminal and puts their questions in one Inbox.</p>
+        <p class="label">Short answer</p>
+        <p>Write your project's rules in <code>AGENTS.md</code>, which Codex reads. Add the line <code>@AGENTS.md</code> to <code>CLAUDE.md</code> and Claude Code reads it too.</p>
+        <p>Give each agent its own task and its own git worktree (a second copy of your project on its own branch). If you want Claude Code to hand work to Codex itself, install OpenAI's Codex plugin.</p>
     </div>
 
     <nav class="toc" aria-label="On this page">
-        <p class="eyebrow">On this page</p>
+        <p class="label">On this page</p>
         <ol>
-                <li><a href="#why">Why run two different agents</a></li>
                 <li><a href="#install">Install and sign in to both</a></li>
-                <li><a href="#instructions">Share one set of project instructions</a></li>
+                <li><a href="#instructions">Share one set of project rules</a></li>
                 <li><a href="#split">Split the work</a></li>
                 <li><a href="#run">Run them side by side</a></li>
-                <li><a href="#plugin">Or call Codex from inside Claude Code</a></li>
-                <li><a href="#cadence">Both agents in one Inbox with Cadence</a></li>
+                <li><a href="#plugin">Call Codex from inside Claude Code</a></li>
+                <li><a href="#cadence">See both in one window with Cadence</a></li>
                 <li><a href="#questions">Common questions</a></li>
         </ol>
     </nav>
 
     <article class="guide-body prose">
 
-        <h2 id="why">Why run two different agents</h2>
-        <p>Different CLIs come with different models, defaults and habits, and people find they prefer one for some jobs and another for others. A common setup is one agent writing code while another reviews the diff or investigates a bug in a different part of the repo. Running them together is mostly a matter of keeping their files, instructions and attention separate.</p>
-
         <h2 id="install">Install and sign in to both</h2>
-        <p>Install each CLI with its own instructions and sign in once in a normal terminal. Claude Code runs as <code>claude</code> and uses your Anthropic login; Codex runs as <code>codex</code> and uses your OpenAI sign-in. Run each one in a project folder before you combine them, so login prompts do not get in the way later.</p>
+        <p>Claude Code runs as <code>claude</code> and uses your Anthropic login. Codex runs as <code>codex</code> and uses your OpenAI sign-in. Run each once in a project folder first, so a login prompt doesn't interrupt you later.</p>
 
-        <h2 id="instructions">Share one set of project instructions</h2>
-        <p>Each CLI reads its own instruction file: Claude Code reads <code>CLAUDE.md</code>, and Codex reads <code>AGENTS.md</code>. Keeping two copies in sync is a chore, so keep one:</p>
+        <h2 id="instructions">Share one set of project rules</h2>
+        <p>Claude Code reads <code>CLAUDE.md</code>. Codex reads <code>AGENTS.md</code>. Keep the rules in one file and point the other at it:</p>
 <pre><code># AGENTS.md: the real instructions
 - Use pnpm, not npm.
 - Run `pnpm test` before you say you are done.
@@ -198,86 +185,80 @@
 
 # CLAUDE.md: one line
 @AGENTS.md</code></pre>
-        <p>Claude Code expands <code>@AGENTS.md</code> into the file's contents, so both agents follow the same rules. Add anything only Claude Code needs below the import.</p>
+        <p>Claude Code replaces <code>@AGENTS.md</code> with the file's contents. Put anything only Claude Code needs below that line.</p>
 
         <h2 id="split">Split the work</h2>
-        <p>Two agents editing the same files will undo each other's changes. Either give them separate areas, or separate roles:</p>
+        <p>Two agents editing the same files will undo each other's changes. Split the work one of two ways:</p>
         <ul>
-            <li><strong>Separate areas.</strong> Claude Code on the API, Codex on the front end. Give each its own git worktree: <code>git worktree add ../app-api -b api</code> and <code>git worktree add ../app-web -b web</code>.</li>
-            <li><strong>Writer and reviewer.</strong> One agent changes the code; the other only reads it and reports. Tell the reviewer plainly not to edit anything.</li>
+            <li><strong>By area.</strong> Claude Code works on the API, Codex on the front end. Give each its own worktree: <code>git worktree add ../app-api -b api</code> and <code>git worktree add ../app-web -b web</code>.</li>
+            <li><strong>By role.</strong> One agent changes the code. The other only reads it and reports. Tell the reviewer plainly not to edit anything. <a href="/blog/scouts-before-editors">Scouts before editors</a> explains why this works well.</li>
         </ul>
-        <p>Our note <a href="/blog/scouts-before-editors">Scouts before editors</a> explains why many readers and one writer holds up better than several writers.</p>
 
         <h2 id="run">Run them side by side</h2>
-        <h3>Tabs or tmux</h3>
-        <p>Open one tab per agent, or one tmux window or pane each:</p>
+        <p>Open one terminal tab per agent, or one tmux pane each:</p>
 <pre><code>tmux new -s work -n claude      # run claude here
 tmux split-window -h -t work    # run codex in the new pane</code></pre>
-        <p>The catch is that each CLI asks for approvals in its own format and notifies you in its own way. Claude Code has hooks (see <a href="/guides/claude-code-notifications-mac">Claude Code notifications on Mac</a>), and Codex has its own notification setting in its config. You end up maintaining two setups and still checking two panes.</p>
-        <h3>herdr</h3>
-        <p><a href="https://herdr.dev" rel="noopener">herdr</a> is a free terminal runtime for agents. It keeps each agent's process alive after you close its window, and other tools can read an agent's screen to tell whether it is working, waiting or done, and type answers into it. Install it with:</p>
+        <p>Each one tells you it's waiting in its own way, so you set up notifications twice: for <a href="/guides/claude-code-notifications-mac">Claude Code</a> and for <a href="/guides/codex-notifications-mac">Codex</a>.</p>
+        <p><a href="https://herdr.dev" rel="noopener">herdr</a> is a free terminal made for agents. It keeps them running after you close the window, and shows whether each one is working, waiting or done. To install it:</p>
 <pre><code>curl -fsSL https://herdr.dev/install.sh | sh</code></pre>
-        <p>Cadence has a terminal like this built in, so with Cadence you don't need to install one.</p>
 
-        <h2 id="plugin">Or call Codex from inside Claude Code</h2>
-        <p>OpenAI publishes an official plugin, <a href="https://github.com/openai/codex-plugin-cc" rel="noopener">codex-plugin-cc</a>, that lets a Claude Code session hand work to your installed Codex CLI. It reuses your Codex login and needs Node.js 18.18 or later. In Claude Code:</p>
+        <h2 id="plugin">Call Codex from inside Claude Code</h2>
+        <p>OpenAI's official plugin, <a href="https://github.com/openai/codex-plugin-cc" rel="noopener">codex-plugin-cc</a>, lets Claude Code hand work to the Codex on your Mac. It uses your Codex login and needs Node.js 18.18 or later. In Claude Code, run:</p>
 <pre><code>/plugin marketplace add openai/codex-plugin-cc
 /plugin install codex@openai-codex
 /reload-plugins
 /codex:setup</code></pre>
-        <ul>
-            <li><code>/codex:review</code> runs a read-only Codex review of your current changes, or of a branch with <code>--base &lt;ref&gt;</code>.</li>
-            <li><code>/codex:adversarial-review</code> asks Codex to challenge the design choices and assumptions.</li>
-            <li><code>/codex:rescue</code> hands a task to Codex, such as investigating a bug or trying a fix, optionally in the background. <code>/codex:status</code>, <code>/codex:result</code> and <code>/codex:cancel</code> track those jobs.</li>
-        </ul>
-        <p>This is the writer-and-reviewer pattern in one window: Claude Code writes, Codex reviews. It fits short handoffs. For two agents doing longer, separate work, run them side by side as above.</p>
+        <div class="table-wrap"><table>
+            <thead>
+                <tr><th scope="col">Command</th><th scope="col">What Codex does</th></tr>
+            </thead>
+            <tbody>
+                <tr><th scope="row"><code>/codex:review</code></th><td>Reviews your current changes without editing them. Add <code>--base &lt;ref&gt;</code> to review a branch</td></tr>
+                <tr><th scope="row"><code>/codex:adversarial-review</code></th><td>Challenges your design choices and assumptions</td></tr>
+                <tr><th scope="row"><code>/codex:rescue</code></th><td>Takes over a task, such as investigating a bug or trying a fix. It can run in the background</td></tr>
+                <tr><th scope="row"><code>/codex:status</code>, <code>/codex:result</code>, <code>/codex:cancel</code></th><td>Check, read or stop those jobs</td></tr>
+            </tbody>
+        </table></div>
+        <p>This works well for short handoffs. For two longer, separate jobs, run them side by side.</p>
 
-        <h2 id="cadence">Both agents in one Inbox with Cadence</h2>
-        <p><a href="/">Cadence</a> is a free macOS app that puts every coding agent in one Inbox. Claude Code, Codex, OpenCode, Gemini, Amp, Pi, Omp, Cursor, Copilot and Grok all run in its own terminal.</p>
-        <h3>Start both agents</h3>
+        <h2 id="cadence">See both in one window with Cadence</h2>
+        <p><a href="/">Cadence</a> is a free Mac app that runs Claude Code, Codex and other agents in one window. When one needs an answer, you press one key. It has its own terminal, so you don't need tmux or herdr.</p>
         <ol>
-            <li><a href="/download">Download Cadence</a>. The <code>claude</code> CLI should be installed and signed in, and so should <code>codex</code>.</li>
-            <li>Open <strong>⋯ → New agent…</strong> on the toolbar and pick <strong>Codex</strong>.</li>
-            <li>Enter the <strong>Folder</strong> (for example the worktree you made for it) and a <strong>First message</strong>, then start it.</li>
-            <li>Do the same with <strong>Claude Code</strong>, choosing <strong>Terminal</strong> or <strong>Cadence chat</strong>.</li>
+            <li><a href="/download">Download Cadence</a>. Claude Code and Codex should already be installed and signed in.</li>
+            <li>On the toolbar at the edge of your screen, click <strong>⋯ → New agent…</strong> and pick <strong>Codex</strong>.</li>
+            <li>Type the <strong>Folder</strong>, for example the worktree you made for it. Add a <strong>First message</strong> if you want, and start it.</li>
+            <li>Do the same with <strong>Claude Code</strong>. Choose <strong>Terminal</strong> for the usual Claude Code, or <strong>Cadence chat</strong> for a chat with Allow and Deny buttons.</li>
         </ol>
-        <p>With <a href="/docs/talk">Talk</a>, double-tap <kbd>⌥</kbd> and say "start a Codex agent in the api folder". New agents use Claude Code unless you name another CLI. Codex you start yourself can join too: turn on <strong>Settings → Agents → Your own terminals</strong> and <code>codex</code> typed in Ghostty, iTerm, Terminal or your editor runs through Cadence.</p>
-        <h3>What you get for each</h3>
-        <p>Both agents show up as dots on the <a href="/docs/toolbar">toolbar</a> (blue working, amber needs you, green done), with a short title written from what each is doing. Codex questions land in the <a href="/docs/inbox">Inbox</a> the same way Claude Code's do when the CLI prints numbered options, and you answer with <kbd>1</kbd> to <kbd>9</kbd>.</p>
-        <p>Claude Code gets more, because Cadence hosts it directly. In Cadence chat mode you get real Allow/Deny cards with your reason passed back on Deny, a git worktree per agent by default, and Diff and History tabs on the Agents board. Other CLIs keep their own interface, in Terminal, iTerm or Ghostty.</p>
-        <p>The <a href="/docs/director">Director</a> can read and message every agent by name, so "what is the Codex agent doing?" works across both. Each CLI talks to its own provider under its own account; Cadence does not route that traffic through its servers. Codex or Claude Code running on a Linux server can show up next to them too; see <a href="/guides/coding-agents-on-a-server">Run Claude Code on a remote server</a>.</p>
-
+        <p>Or tap Option twice and say "start a Codex agent in the api folder". You get Claude Code unless you name another agent.</p>
+        <p>Every question lands in one list, called the <a href="/docs/inbox">Inbox</a>. The <a href="/docs/toolbar">toolbar</a> shows a dot for each agent: blue is working, amber needs you, green is done. Ask "what is the Codex agent doing?" and Cadence reads it and tells you.</p>
+        <p>You can keep typing <code>claude</code> and <code>codex</code> in the terminal you use now. Turn on <strong>Settings → Terminal → Follow agents I start in my own terminal</strong> and they show up in Cadence. It works with zsh, the Mac's standard shell.</p>
 
         <h2 id="questions">Common questions</h2>
         <div class="qa">
             <h3>Can Claude Code call Codex directly?</h3>
-            <p>Yes, with OpenAI's Codex plugin for Claude Code (codex-plugin-cc). It adds commands such as <code>/codex:review</code> and <code>/codex:rescue</code> that run your installed Codex CLI from inside a Claude Code session, using your existing Codex login.</p>
+            <p>Yes, with OpenAI's Codex plugin for Claude Code (codex-plugin-cc). It adds commands such as <code>/codex:review</code> and <code>/codex:rescue</code>.</p>
         </div>
         <div class="qa">
             <h3>Does Cadence need an OpenAI key to run Codex?</h3>
-            <p>No. Codex uses its own sign-in, exactly as it does in a normal terminal. Cadence starts it in the folder you choose and does not manage its account or settings.</p>
+            <p>No. Codex uses its own sign-in, the same as in a normal terminal. It talks to OpenAI under your account, not through Cadence's servers.</p>
         </div>
         <div class="qa">
             <h3>Do Codex agents get their own worktree in Cadence?</h3>
-            <p>The automatic worktree per agent applies to Claude Code in Cadence chat mode. For Codex, create a worktree yourself and use it as the agent's Folder.</p>
-        </div>
-        <div class="qa">
-            <h3>Can Claude Code and Codex read the same instructions?</h3>
-            <p>Yes. Put the instructions in <code>AGENTS.md</code> and add <code>@AGENTS.md</code> to <code>CLAUDE.md</code>, so Claude Code imports the same file Codex reads.</p>
+            <p>Not when you start them yourself. Make one with <code>git worktree add</code> and choose it as the agent's folder. For Claude Code in a Cadence chat, tick <strong>Work in a separate git worktree</strong>.</p>
         </div>
     </article>
 
     <aside class="try panel" aria-labelledby="try-cadence">
         <h2 id="try-cadence">Try Cadence</h2>
-        <p>Run Claude Code, Codex and other CLIs from one toolbar and one Inbox. Free, no account. macOS 13 or later on Apple Silicon.</p>
+        <p>Claude Code and Codex in one window. When one needs an answer, press one key. Free, no account. macOS 13 or later on Apple Silicon.</p>
         <div class="row">
-            <a class="cta dark" href="/download">↓ Download for Mac</a>
+            <a class="btn" href="/download">Download for Mac</a>
             <code>brew install --cask maxprehoda/tap/cadence</code>
         </div>
     </aside>
 
     <div class="related">
-        <p class="eyebrow">Related guides</p>
+        <p class="label">Related guides</p>
         <div class="related-grid">
             <a href="/guides/run-multiple-claude-code-agents">Run multiple Claude Code agents at once<span class="arrow" aria-hidden="true">→</span></a>
             <a href="/guides/claude-code-notifications-mac">Claude Code notifications on Mac<span class="arrow" aria-hidden="true">→</span></a>
@@ -293,22 +274,9 @@ tmux split-window -h -t work    # run codex in the new pane</code></pre>
     </div>
 </main>
 
-<footer class="site-foot">
-    <div class="site-foot-in">
-        <div class="links">
-            <a href="/">Cadence</a>
-            <a href="/docs.html">Docs</a>
-            <a href="/guides">Guides</a>
-            <a href="/compare">Compare</a>
-            <a href="/faq.html">FAQ</a>
-            <a href="/blog/">Writing</a>
-            <a href="/changelog.html">Changelog</a>
-            <a href="/privacy.html">Privacy</a>
-            <a href="/terms.html">Terms</a>
-            <a href="mailto:support@cadencevoice.ai">Support</a>
-        </div>
-        <div class="copy">© 2026 Cadence Labs</div>
-    </div>
+<footer>
+    <span>© 2026 Cadence Labs</span>
+    <ul><li><a href="/docs.html">Docs</a></li><li><a href="/drive">Drive</a></li><li><a href="/guides">Guides</a></li><li><a href="/compare">Compare</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/blog/">Writing</a></li><li><a href="/changelog.html">Changelog</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="mailto:support@cadencevoice.ai">Support</a></li></ul>
 </footer>
 
 </body>

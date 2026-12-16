@@ -6,82 +6,95 @@
     <title>Welcome to Cadence Pro</title>
     <meta name="robots" content="noindex, nofollow">
     <meta name="referrer" content="no-referrer">
-    <meta name="theme-color" content="#f5f5f2">
+    <meta name="theme-color" content="#0b0b0c">
     <link rel="icon" type="image/png" href="/icon.png">
+    <link rel="preload" as="image" href="/art/evening.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/site.css">
+    <script src="/site.js" defer></script>
     <style>
-        .welcome { max-width: 680px; margin: 0 auto; padding: 80px 24px 0; }
-        .keybox { margin: 28px 0 8px; padding: 18px 20px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-        .key { font-family: var(--mono); font-size: 22px; letter-spacing: .04em; color: var(--ink); flex: 1; min-width: 0; user-select: all; overflow-wrap: anywhere; }
-        .steps { color: var(--ink-2); padding-left: 20px; margin: 28px 0 0; }
-        .steps li { margin: 8px 0; }
-        .muted { color: var(--ink-3); font-size: 15px; }
-        button.cta { font-family: var(--sans); cursor: pointer; }
+        .deck { max-width: 808px; }
+        .welcome { padding: 34px 40px 40px; }
+        .welcome:not(:has(> :not([hidden]))) { display: none; }
+        .welcome p { color: var(--text-2); } .welcome a { color: #fff; }
+        .keybox { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 20px 20px 20px 24px; border-radius: 16px; background: var(--surface); }
+        .key { flex: 1; min-width: 0; font-family: var(--mono); font-size: 22px; letter-spacing: .02em; overflow-wrap: anywhere; user-select: all; }
+        .keybox .btn, .note .btn { height: 46px; padding: 0 20px; font-size: 16px; border-radius: 12px; }
+        #who { margin-top: 12px; } .note { margin-top: 22px; } .note p { margin-top: 14px; } #app-done { margin-top: 18px; }
+        .steps { display: grid; gap: 14px; margin-top: 30px; padding-left: 24px; color: var(--text-2); font-size: 18px; }
+        .steps strong { color: #fff; font-weight: 600; }
+        .get { margin-top: 30px; }
+        .say { font-size: 19px; line-height: 1.55; }
+        @media (max-width: 700px) { .welcome { padding: 26px 22px 30px; } .key { flex-basis: 100%; font-size: 19px; } }
     </style>
 </head>
 <body>
-    <header class="site-nav">
-        <div class="site-nav-in">
-            <a class="wordmark" href="/">Cadence</a>
+    <header class="nav" id="nav">
+        <div class="nav-in">
+            <a href="/" class="wordmark">Cadence</a>
             <nav aria-label="Primary">
-                <a href="/docs.html">Docs</a>
+                <a class="opt" href="/docs.html">Docs</a>
                 <a href="/pricing">Pricing</a>
-                <a class="cta dark" href="/download">Download</a>
+                <a href="/download" class="btn">Download</a>
             </nav>
         </div>
     </header>
 
-    <main class="welcome">
-        <p class="eyebrow" id="eyebrow">Cadence</p>
-        <h1 class="two" id="title">Finishing up <span>your purchase…</span></h1>
-        <p class="muted" id="lede">This takes a few seconds.</p>
-
-        <div id="ready" hidden>
-            <div class="panel keybox">
-                <span class="key" id="key"></span>
-                <button class="cta" id="copy" type="button">Copy</button>
+    <main>
+    <section class="top">
+        <div class="top-copy">
+            <h1 id="title">One moment</h1>
+            <p id="lede">We're finishing your purchase. It takes a few seconds.</p>
+        </div>
+        <div class="deck">
+            <div class="sky"><img src="/art/evening.png" alt="" width="1920" height="1623" data-loop="/art/evening.webp"></div>
+            <div class="deck-in welcome">
+                <div id="ready" hidden>
+                    <div class="keybox">
+                        <span class="key" id="key"></span>
+                        <button class="btn" id="copy" type="button">Copy</button>
+                    </div>
+                    <p id="who"></p>
+                    <div class="note" id="app-ask" hidden>
+                        Did you start this purchase in Cadence on your own Mac? We're asking because that Mac is on a different network from this browser.
+                        If someone sent you this link, don't press the button. Paste the key yourself.
+                        <p><button class="btn" id="app-yes" type="button"><span>Yes, turn on <span data-tier>Pro</span> in my Cadence</span></button></p>
+                    </div>
+                    <p id="app-done" hidden>Done. <span data-tier>Pro</span> turns on in Cadence in a few seconds.</p>
+                    <ol class="steps">
+                        <li><strong>Bought it in the app?</strong> <span data-tier>Pro</span> is already on.</li>
+                        <li><strong>Bought it here?</strong> In Cadence, open Settings → Pro &amp; usage, choose <strong>I have a license key</strong> and paste it.</li>
+                        <li id="iphone-step" hidden><strong>Want it on your iPhone?</strong> <a id="iphone-link" href="/docs/iphone" rel="noopener">Get the iPhone app</a> (open this link on your iPhone). Then scan the code Cadence shows on your Mac.<span id="iphone-wifi" hidden> With Plus it works while both are on the same Wi-Fi.</span></li>
+                        <li id="keep"><strong>Keep the key somewhere safe.</strong> It turns on <span data-tier>Pro</span> on any of your Macs.</li>
+                    </ol>
+                    <p class="get"><a class="btn quiet" href="/download">Download Cadence</a></p>
+                </div>
+                <div id="processing" hidden>
+                    <p class="say">Your bank payment is on its way. Banks take a few working days.
+                    <span id="proc-mail">We'll email your license key as soon as it arrives. You don't have to do anything.</span>
+                    <span id="proc-page" hidden>Bookmark this page. Your license key will show up here when it arrives, and stay for two weeks.</span>
+                    Questions? Email <a href="mailto:support@cadencevoice.ai">support@cadencevoice.ai</a>.</p>
+                </div>
+                <div id="gone" hidden>
+                    <p class="say">We show a license key here for one day after you buy. If your plan is on in Cadence (Settings → Pro &amp; usage), you're all set.
+                    Need the key again? <a href="/pricing#lost-key">Get it here</a>.</p>
+                </div>
+                <div id="trouble" hidden>
+                    <p class="say">We can't find your purchase yet. If you paid, your key is safe. Reload this page in a minute, or email
+                    <a href="mailto:support@cadencevoice.ai">support@cadencevoice.ai</a> and we'll send it. If you didn't finish checking out, you weren't charged.
+                    <a href="/pricing">Go back to pricing</a>.</p>
+                </div>
             </div>
-            <p class="muted" id="who"></p>
-            <div class="note" id="app-ask" hidden>
-                A copy of Cadence is waiting to turn <span data-tier>Pro</span> on with this purchase, from a different network address
-                than this browser. Did you start this purchase from Cadence on your own Mac? If someone sent you
-                the link, leave this alone and paste the key yourself.
-                <p style="margin: 12px 0 0;"><button class="cta" id="app-yes" type="button">Yes, turn <span data-tier>Pro</span>&nbsp;on in my Cadence</button></p>
-            </div>
-            <p class="muted" id="app-done" hidden>Done. Cadence switches to <span data-tier>Pro</span> within a few seconds.</p>
-            <ol class="steps">
-                <li><strong>Bought from Cadence?</strong> <span data-tier>Pro</span> is already on. Look at Settings → Pro &amp; usage.</li>
-                <li>Otherwise open Cadence, go to <strong>Settings → Pro &amp; usage</strong>, choose <em>I have a license key</em> and paste it.</li>
-                <li id="iphone-step" hidden><strong>iPhone app.</strong> <span data-tier>Pro</span> includes the Cadence iPhone app, in beta on TestFlight. <a id="iphone-link" href="/docs/iphone" rel="noopener">Get the iPhone app</a> (open the link on your iPhone), then pair it with your Mac by scanning the QR code Cadence shows.<span id="iphone-wifi" hidden> With Plus it works while both are on the same Wi-Fi.</span></li>
-                <li id="keep">Keep the key somewhere safe: it's how you turn <span data-tier>Pro</span> on, on any of your Macs.</li>
-            </ol>
-            <p style="margin-top: 28px;"><a class="cta dark" href="/download">Download Cadence</a></p>
         </div>
-
-        <div class="note" id="processing" hidden>
-            Your bank payment is on its way, and banks take a few working days.
-            <span id="proc-mail">As soon as it clears we'll email your license key to the address you gave at
-            checkout. Nothing to do until then.</span>
-            <span id="proc-page" hidden>Bookmark this page: once the payment clears, your license key appears
-            here, for two weeks.</span>
-            Questions: <a href="mailto:support@cadencevoice.ai">support@cadencevoice.ai</a>.
-        </div>
-
-        <div class="note" id="gone" hidden>
-            This page shows a license key right after checkout, and for a day afterwards. If your plan is already on in Cadence
-            (Settings → Pro &amp; usage), there's nothing more to do. Need the key again?
-            <a href="/pricing#lost-key">Here's how to get it</a>.
-        </div>
-
-        <div class="note" id="trouble" hidden>
-            We couldn't find a finished purchase for this page yet. If you paid, your key is safe: reload this page
-            in a minute, or email <a href="mailto:support@cadencevoice.ai">support@cadencevoice.ai</a> and we'll send
-            it. If you didn't finish checkout, nothing was charged; <a href="/pricing">go back to pricing</a>.
-        </div>
+    </section>
     </main>
+
+    <footer>
+        <span>© 2026 Cadence Labs</span>
+        <ul><li><a href="/docs.html">Docs</a></li><li><a href="/drive">Drive</a></li><li><a href="/guides">Guides</a></li><li><a href="/compare">Compare</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/blog/">Writing</a></li><li><a href="/changelog.html">Changelog</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="mailto:support@cadencevoice.ai">Support</a></li></ul>
+    </footer>
 
     <script>
         (function () {
@@ -89,13 +102,13 @@
             var $ = function (x) { return document.getElementById(x); };
             var tries = 0;
             function fail() {
-                $('title').innerHTML = 'Almost <span>there</span>';
+                $('title').textContent = 'Almost there';
                 $('lede').hidden = true;
                 $('trouble').hidden = false;
             }
             function processing(d) {
                 if (!d.will_email) { $('proc-mail').hidden = true; $('proc-page').hidden = false; }
-                $('title').innerHTML = 'Thank you. <span>Your payment is processing.</span>';
+                $('title').textContent = 'Thank you';
                 $('lede').hidden = true;
                 $('processing').hidden = false;
             }
@@ -104,13 +117,12 @@
                 history.replaceState(null, '', '/pro/welcome');
                 var tier = /^plus_/.test(d.plan || '') ? 'Plus' : 'Pro';
                 document.querySelectorAll('[data-tier]').forEach(function (n) { n.textContent = tier; });
-                $('eyebrow').textContent = 'Cadence ' + tier;
                 $('iphone-wifi').hidden = tier !== 'Plus';
-                $('title').innerHTML = 'Welcome to <span>Cadence ' + tier + '</span>';
-                $('lede').textContent = "Thank you. Here's your license key:";
+                $('title').textContent = 'Welcome to Cadence ' + tier;
+                $('lede').textContent = "Thank you. Here's your license key.";
                 $('key').textContent = d.key;
-                if (d.email) $('who').textContent = 'Bought as ' + d.email + '.' + (d.emailed ? " We've emailed the key there too." : '');
-                if (d.emailed) $('keep').textContent = "Keep the email we just sent you: the key in it is how you turn " + tier + " on, on any of your Macs.";
+                if (d.email) $('who').textContent = 'Bought as ' + d.email + '.' + (d.emailed ? " We emailed you the key too." : '');
+                if (d.emailed) $('keep').textContent = "Keep the email we just sent you. The key in it turns on " + tier + " on any of your Macs.";
                 if (/^https:\/\//.test(d.iphone_url || '')) {
                     $('iphone-link').href = d.iphone_url;
                     $('iphone-step').hidden = false;
@@ -142,7 +154,7 @@
                     .catch(function () { b.disabled = false; b.textContent = "That didn't work. Try again, or paste the key"; });
             });
             function gone() {
-                $('title').innerHTML = 'Your <span>purchase</span>';
+                $('title').textContent = 'Your purchase';
                 $('lede').hidden = true;
                 $('gone').hidden = false;
             }
@@ -182,5 +194,6 @@
             else gone(); // reloaded or opened without a purchase behind it
         })();
     </script>
+<script src="/art-anim.js" defer></script>
 </body>
 </html>

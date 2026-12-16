@@ -4,22 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Codex Notifications on Mac: Know When Codex CLI Needs You</title>
-    <meta name="description" content="Get a Mac notification when Codex CLI needs approval or finishes: the built-in tui.notifications settings, a notify script, a PermissionRequest hook, and Cadence&#x27;s Inbox.">
+    <meta name="description" content="Get a Mac notification when Codex CLI finishes or needs approval. The settings Codex already has, a copy-paste notify script and an approval hook.">
     <meta name="author" content="Cadence Labs">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://www.cadencevoice.ai/guides/codex-notifications-mac">
-    <meta name="theme-color" content="#f5f5f2">
+    <meta name="theme-color" content="#0b0b0c">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Cadence">
     <meta property="og:title" content="Codex Notifications on Mac: Know When Codex CLI Needs You">
-    <meta property="og:description" content="Get a Mac notification when Codex CLI needs approval or finishes: the built-in tui.notifications settings, a notify script, a PermissionRequest hook, and Cadence&#x27;s Inbox.">
+    <meta property="og:description" content="Get a Mac notification when Codex CLI finishes or needs approval. The settings Codex already has, a copy-paste notify script and an approval hook.">
     <meta property="og:url" content="https://www.cadencevoice.ai/guides/codex-notifications-mac">
     <meta property="og:image" content="https://www.cadencevoice.ai/art/og.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Codex Notifications on Mac: Know When Codex CLI Needs You">
-    <meta name="twitter:description" content="Get a Mac notification when Codex CLI needs approval or finishes: the built-in tui.notifications settings, a notify script, a PermissionRequest hook, and Cadence&#x27;s Inbox.">
+    <meta name="twitter:description" content="Get a Mac notification when Codex CLI finishes or needs approval. The settings Codex already has, a copy-paste notify script and an approval hook.">
     <meta name="twitter:image" content="https://www.cadencevoice.ai/art/og.png">
     <link rel="icon" type="image/png" href="/icon.png">
     <link rel="apple-touch-icon" href="/icon.png">
@@ -27,11 +27,11 @@
 {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    "headline": "Codex notifications on Mac: know when Codex CLI needs approval or is done",
-    "description": "Get a Mac notification when Codex CLI needs approval or finishes: the built-in tui.notifications settings, a notify script, a PermissionRequest hook, and Cadence's Inbox.",
+    "headline": "Codex notifications on Mac",
+    "description": "Get a Mac notification when Codex CLI finishes or needs approval. The settings Codex already has, a copy-paste notify script and an approval hook.",
     "image": "https://www.cadencevoice.ai/art/og.png",
     "datePublished": "2026-10-19",
-    "dateModified": "2026-12-15",
+    "dateModified": "2026-12-16",
     "inLanguage": "en-US",
     "proficiencyLevel": "Beginner",
     "keywords": "Codex notifications Mac, Codex CLI notify, codex config.toml notify, Codex approval notification, tui.notifications, Codex PermissionRequest hook, Codex done notification",
@@ -95,7 +95,7 @@
             "name": "Why do I get no Codex notification in Terminal.app?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Terminal.app does not show OSC 9 notifications, so Codex falls back to the bell, and by default only when the window is not focused. Turn on the bell's visual or Dock options in Terminal's profile settings, or use the notify script above for a real banner."
+                "text": "Apple's Terminal doesn't show the kind of notification Codex sends (OSC 9), so Codex rings the bell instead, and only while the window is in the background. For a real banner, use the notify script."
             }
         },
         {
@@ -103,7 +103,7 @@
             "name": "Does the Codex notify setting fire for approval requests?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "No. notify currently runs only for agent-turn-complete. For approvals, use the built-in approval-requested notification in [tui] notifications, or a PermissionRequest hook as shown above."
+                "text": "No. notify runs only when a turn finishes (agent-turn-complete). For approvals, use the built-in approval-requested notification or a PermissionRequest hook."
             }
         },
         {
@@ -111,7 +111,7 @@
             "name": "Why does my Codex hook not run?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Codex skips new or changed hooks until you trust them. Run /hooks in Codex and trust it. Also check that hooks are not turned off with hooks = false under [features], and that the script works when you pipe a sample JSON object into it."
+                "text": "Codex skips a new or changed hook until you trust it. Run /hooks in Codex and trust it. Then check that hooks = false isn't set under [features], and that the script works when you pipe some sample JSON into it."
             }
         },
         {
@@ -119,7 +119,7 @@
             "name": "Does Cadence change my Codex config?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "No. Cadence starts Codex in its own terminal and can tell from there when it is waiting. It does not edit ~/.codex/config.toml or hooks.json, and Codex keeps using its own sign-in."
+                "text": "Not when your agents run in Cadence's own terminal. ~/.codex/config.toml and hooks.json stay as they are. Cadence sets its own notify on the command line when it starts Codex, so your notify script doesn't run in those sessions. If your agents run in herdr, herdr adds its own hook to Codex's config and keeps the rest."
             }
         }
     ]
@@ -127,8 +127,9 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/site.css">
+    <script src="/site.js" defer></script>
     <link rel="stylesheet" href="/guides/guides.css">
     <script>
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -139,15 +140,13 @@
 </head>
 <body>
 
-<header class="site-nav">
-    <div class="site-nav-in">
-        <a class="wordmark" href="/">Cadence</a>
+<header class="nav" id="nav">
+    <div class="nav-in">
+        <a href="/" class="wordmark">Cadence</a>
         <nav aria-label="Primary">
-            <a href="/docs.html">Docs</a>
-            <a href="/guides" aria-current="page">Guides</a>
-            <a href="/faq.html">FAQ</a>
-            <a href="/blog/">Writing</a>
-            <a class="cta dark" href="/download">Download</a>
+            <a class="opt" href="/docs.html">Docs</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/download" class="btn">Download</a>
         </nav>
     </div>
 </header>
@@ -155,33 +154,31 @@
 <main class="guide">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Cadence</a><span class="sep">/</span><a href="/guides">Guides</a><span class="sep">/</span><span>Codex notifications</span></nav>
 
-    <h1 class="two guide-title">Codex notifications on Mac <span>know when Codex CLI needs you</span></h1>
+    <h1 class="guide-title">Codex notifications on Mac</h1>
 
-    <p class="guide-dek">Codex CLI pauses when it needs an approval and when it finishes a turn. Here is how to find out on a Mac without watching the terminal, from the settings it already has to a banner for every approval.</p>
+    <p class="guide-dek">Codex CLI stops when it needs your approval, and again when it's done. Here's how to get a Mac notification both times, in any terminal.</p>
 
-    <p class="stamp">Updated <time datetime="2026-12-15">December 15, 2026</time> · Cadence Labs</p>
+    <p class="stamp">Last updated: <time datetime="2026-12-16">December 16, 2026</time> · Cadence Labs</p>
 
     <div class="answer panel">
-        <p class="eyebrow">Short answer</p>
-        <p>Codex CLI already notifies you. Its <code>[tui] notifications</code> setting is on by default and fires when a turn finishes (<code>agent-turn-complete</code>) or Codex asks for approval (<code>approval-requested</code>), but only while the terminal is not focused. In iTerm2 or Ghostty that shows up as a macOS notification; in Terminal.app it is a bell.</p>
-        <p>For a real macOS banner in any terminal, point the <code>notify</code> setting in <code>~/.codex/config.toml</code> at a small script (it runs when a turn finishes), and add a <code>PermissionRequest</code> hook for approvals. Both setups are below. If you run several agents, Cadence shows every one on a toolbar and lets you answer Codex from one Inbox.</p>
+        <p class="label">Short answer</p>
+        <p>Codex already notifies you when it finishes or asks for approval, as long as you're in another window. iTerm2 and Ghostty show a Mac notification. Apple's Terminal only rings the bell.</p>
+        <p>For a real notification in any terminal, add a <a href="#notify">small script for finished work</a> and a <a href="#hooks">hook for approvals</a>.</p>
     </div>
 
     <nav class="toc" aria-label="On this page">
-        <p class="eyebrow">On this page</p>
+        <p class="label">On this page</p>
         <ol>
             <li><a href="#when">When Codex waits for you</a></li>
-            <li><a href="#builtin">Option 1: Codex's built-in notifications</a></li>
-            <li><a href="#notify">Option 2: a notify script for a macOS banner</a></li>
-            <li><a href="#hooks">Option 3: a hook for approval requests</a></li>
-            <li><a href="#limits">Where notifications fall short</a></li>
-            <li><a href="#cadence">Option 4: Cadence's toolbar and Inbox</a></li>
+            <li><a href="#builtin">Use the built-in notifications</a></li>
+            <li><a href="#notify">Get a Mac notification when Codex finishes</a></li>
+            <li><a href="#hooks">Get a Mac notification when Codex needs approval</a></li>
+            <li><a href="#cadence">Answer every agent in one window with Cadence</a></li>
             <li><a href="#questions">Common questions</a></li>
         </ol>
     </nav>
 
     <article class="guide-body prose">
-        <h2 id="when">When Codex waits for you</h2>
         <!-- Sources, checked 2026-10-19:
              https://learn.chatgpt.com/docs/config-file/config-advanced.md (Notifications; notify vs tui.notifications)
              https://learn.chatgpt.com/docs/config-file/config-reference.md (tui.notifications, tui.notification_method, tui.notification_condition, notify)
@@ -189,31 +186,31 @@
              https://learn.chatgpt.com/docs/hooks.md (hook locations, trust, PermissionRequest, common fields)
              https://learn.chatgpt.com/docs/agent-approvals-security.md (approval_policy)
              developers.openai.com/codex now redirects to learn.chatgpt.com/docs -->
-        <p>Codex CLI stops and waits in two situations:</p>
-        <ul>
-            <li><strong>An approval.</strong> With the default <code>approval_policy = "on-request"</code>, Codex asks before it runs a command outside its sandbox, reaches the network, or does anything else your settings do not allow yet.</li>
-            <li><strong>The end of a turn.</strong> It finished what you asked, or it has a question, and waits for your next message.</li>
-        </ul>
-        <p>Nothing happens until you answer. An agent that stopped on an approval a minute into a long task is still waiting an hour later.</p>
 
-        <h2 id="builtin">Option 1: Codex's built-in notifications</h2>
-        <p>Codex's terminal interface has notifications built in. They are on by default, so you may only need to check how your terminal shows them. These are the settings, with their defaults:</p>
+        <h2 id="when">When Codex waits for you</h2>
+        <ul>
+            <li><strong>It needs approval.</strong> With the default <code>approval_policy = "on-request"</code>, Codex asks before it runs a command outside its sandbox, uses the network, or does anything else your settings don't allow yet.</li>
+            <li><strong>It finished a turn.</strong> The work is done or it has a question, and it waits for your next message.</li>
+        </ul>
+
+        <h2 id="builtin">Use the built-in notifications</h2>
+        <p>They're on by default. These are the settings and their defaults:</p>
 <pre><code># ~/.codex/config.toml
 [tui]
 notifications = true                 # or a list: ["agent-turn-complete", "approval-requested"]
 notification_method = "auto"         # auto | osc9 | bel
 notification_condition = "unfocused" # unfocused | always</code></pre>
         <ul>
-            <li><code>notifications</code> turns them on or off, or limits them to the event types you list.</li>
-            <li><code>notification_method</code> picks how they are sent. In <code>auto</code> mode Codex uses an OSC 9 escape sequence when the terminal seems to support it, which terminals such as iTerm2 and Ghostty show as a macOS notification, and falls back to the terminal bell otherwise.</li>
-            <li><code>notification_condition</code> decides whether they fire only when the terminal window is not focused (the default) or always.</li>
+            <li><code>notifications</code> turns them on or off. Give it a list to pick events: <code>agent-turn-complete</code> is a finished turn, <code>approval-requested</code> is an approval.</li>
+            <li><code>notification_method</code> is how they're sent. <code>auto</code> sends a notification (OSC 9) if your terminal seems to support it, as iTerm2 and Ghostty do. Otherwise it rings the bell.</li>
+            <li><code>notification_condition</code> is when they're sent: only while the terminal is in the background, or always.</li>
         </ul>
-        <p>In Terminal.app you get the bell. Terminal can play a sound, or badge and bounce the Dock icon, when a bell rings in a background tab; look in its profile settings under <strong>Advanced</strong>. In tmux, <code>set -g monitor-bell on</code> marks the window that rang.</p>
+        <p>In Apple's Terminal you get the bell. Open its profile settings and look under <strong>Advanced</strong>: it can play a sound, or badge and bounce the Dock icon. In tmux, <code>set -g monitor-bell on</code> marks the window that rang.</p>
 
-        <h2 id="notify">Option 2: a notify script for a macOS banner</h2>
-        <p>The <code>notify</code> setting runs a program of your choice when Codex emits an event. Today the only event is <code>agent-turn-complete</code>, so this covers "Codex is done", not approvals. Codex passes the event as a single JSON argument with fields such as <code>type</code>, <code>cwd</code>, <code>input-messages</code> and <code>last-assistant-message</code>.</p>
-        <h3>Step 1: write the script</h3>
-        <p>Save this as <code>~/.codex/notify.sh</code>. It posts a notification titled with the project folder and Codex's last message. It uses <code>jq</code> (<code>brew install jq</code>).</p>
+        <h2 id="notify">Get a Mac notification when Codex finishes</h2>
+        <p>Codex can run a script of yours at the end of each turn. This doesn't cover approvals; the <a href="#hooks">next section</a> does.</p>
+        <h3>1. Write the script</h3>
+        <p>Save this as <code>~/.codex/notify.sh</code>. It shows Codex's last message with the project folder as the title. It needs <code>jq</code> (<code>brew install jq</code>).</p>
 <pre><code>#!/bin/sh
 # Codex passes the event as one JSON argument.
 [ "$(printf '%s' "$1" | jq -r '.type')" = "agent-turn-complete" ] || exit 0
@@ -222,17 +219,19 @@ dir=$(basename "$(printf '%s' "$1" | jq -r '.cwd // "."')")
 osascript -e 'on run argv' \
   -e 'display notification (item 1 of argv) with title (item 2 of argv) sound name "Glass"' \
   -e 'end run' "$msg" "Codex: $dir"</code></pre>
-        <p>Make it executable with <code>chmod +x ~/.codex/notify.sh</code>. Passing the text to <code>osascript</code> as arguments keeps quotes in Codex's message from breaking the command.</p>
-        <h3>Step 2: point Codex at it</h3>
-        <p>Add this line to <code>~/.codex/config.toml</code>, using the full path to your home folder:</p>
+        <p>Then run <code>chmod +x ~/.codex/notify.sh</code> so Codex can start it. Codex sends the script one piece of JSON, with fields such as <code>type</code>, <code>cwd</code>, <code>input-messages</code> and <code>last-assistant-message</code>.</p>
+        <h3>2. Tell Codex about it</h3>
+        <p>Add this line to <code>~/.codex/config.toml</code>, with the full path to your home folder:</p>
 <pre><code>notify = ["/Users/you/.codex/notify.sh"]</code></pre>
-        <p><code>notify</code> is a top-level key, so put it above the first <code>[section]</code> header in the file. A line placed under <code>[tui]</code> belongs to <code>[tui]</code> and does nothing.</p>
-        <h3>Step 3: test it</h3>
-        <p>Start a new Codex session, ask for something small, and switch to another app. When the turn ends, a banner should appear. If it does not, open <strong>System Settings → Notifications</strong>: notifications from <code>osascript</code> are listed under Script Editor, and a Focus mode can hide them.</p>
+        <p>Put it above the first <code>[section]</code> header in the file. Under <code>[tui]</code>, <code>notify</code> does nothing.</p>
+        <h3>3. Test it</h3>
+        <p>Start a new Codex session, ask for something small and switch to another app. A banner appears when Codex finishes.</p>
+        <p>If no banner appears, open <strong>System Settings → Notifications</strong> and allow <strong>Script Editor</strong>. Notifications from <code>osascript</code> are listed under that name. A Focus mode can hide them too.</p>
 
-        <h2 id="hooks">Option 3: a hook for approval requests</h2>
-        <p>Codex also has hooks: commands it runs at fixed points, configured in <code>~/.codex/hooks.json</code> or inline in <code>config.toml</code>. They are on by default. The <code>PermissionRequest</code> hook runs when Codex is about to ask for approval, which is the event <code>notify</code> does not cover.</p>
-        <p>Save this as <code>~/.codex/hooks/approval.sh</code>. It reads the request from standard input and posts a banner. It prints nothing, so Codex goes on to show its normal approval prompt.</p>
+        <h2 id="hooks">Get a Mac notification when Codex needs approval</h2>
+        <p>A hook is a command Codex runs at a set moment. <code>PermissionRequest</code> runs right before Codex asks for approval.</p>
+        <h3>1. Write the script</h3>
+        <p>Save this as <code>~/.codex/hooks/approval.sh</code>. It only notifies you. Codex still shows its normal prompt, and you still decide.</p>
 <pre><code>#!/bin/sh
 # Codex sends the approval request as JSON on standard input.
 input=$(cat)
@@ -242,7 +241,8 @@ dir=$(basename "$(printf '%s' "$input" | jq -r '.cwd // "."')")
 osascript -e 'on run argv' \
   -e 'display notification (item 1 of argv) with title (item 2 of argv) sound name "Glass"' \
   -e 'end run' "$what" "Codex needs approval: $dir" &gt;/dev/null</code></pre>
-        <p>Then register it in <code>~/.codex/hooks.json</code>:</p>
+        <h3>2. Turn on the hook</h3>
+        <p>Add this to <code>~/.codex/hooks.json</code>. Hooks can also go in <code>config.toml</code>.</p>
 <pre><code>{
   "hooks": {
     "PermissionRequest": [
@@ -254,85 +254,64 @@ osascript -e 'on run argv' \
     ]
   }
 }</code></pre>
-        <p>Codex runs a new or changed hook only after you review and trust it. Start Codex, type <code>/hooks</code>, and trust the hook. A hook that prints an <code>allow</code> or <code>deny</code> decision would answer the request itself; this one only notifies, so you still decide.</p>
+        <h3>3. Trust it</h3>
+        <p>Codex ignores a new or changed hook until you trust it. Start Codex, type <code>/hooks</code> and trust this one.</p>
+        <p>If you change the script, don't let it print <code>allow</code> or <code>deny</code>. That would answer the request for you.</p>
+        <p>Claude Code needs its own hooks. <a href="/guides/claude-code-notifications-mac">Claude Code notifications on Mac</a> has them.</p>
 
-        <h2 id="limits">Where notifications fall short</h2>
-        <p>Banners are enough for one or two sessions. With more, the same gaps show up as with any agent:</p>
-        <ul>
-            <li>A banner says something is waiting, but you still find the right terminal tab and scroll back to read the request.</li>
-            <li>Banners pile up in Notification Center with no record of which ones you already handled.</li>
-            <li>Nothing shows the overall state: which agents are working, which are done, which are stuck.</li>
-            <li>If you also run Claude Code, it needs its own hooks in its own format. Our <a href="/guides/claude-code-notifications-mac">Claude Code notifications guide</a> covers that side.</li>
-        </ul>
-
-        <h2 id="cadence">Option 4: Cadence's toolbar and Inbox</h2>
-        <p><a href="/">Cadence</a> is a free macOS app that watches your coding agents and collects what they need from you. It runs Codex in its own terminal, which knows when an agent is working, waiting or done, so you need no notify script and no terminal setting.</p>
-        <h3>Set it up</h3>
+        <h2 id="cadence">Answer every agent in one window with Cadence</h2>
+        <p>With several agents, a banner says one is waiting. You still have to find its tab.</p>
+        <p><a href="/">Cadence</a> is a free Mac app that runs Codex, Claude Code and your other coding agents in one window. An agent that needs an answer jumps to the top. Press one key to answer it. You don't need a script or a hook.</p>
         <ol>
-            <li><a href="/download">Download Cadence</a>. Install <code>codex</code> and sign in once in a normal terminal; Cadence starts it under your own OpenAI sign-in.</li>
-            <li>Open <strong>⋯ → New agent…</strong> on the toolbar and pick <strong>Codex</strong>.</li>
-            <li>Enter the <strong>Folder</strong> and an optional <strong>First message</strong>, then start it. Or double-tap <kbd>⌥</kbd> and say "start a Codex agent in the api folder".</li>
+            <li><a href="/download">Download Cadence</a>. Install <code>codex</code> and sign in once in a normal terminal. Cadence uses that sign-in.</li>
+            <li>Click <strong>Start an agent</strong>. Pick <strong>Codex</strong>, enter a folder and start it. Or tap Option twice in any app and say "start a Codex agent in the api folder".</li>
+            <li>When Codex needs approval, click <strong>Inbox</strong> on the toolbar at the edge of your screen. It lists every question from your agents.</li>
+            <li>Press <kbd>1</kbd> to <kbd>9</kbd> to pick an answer, <kbd>Space</kbd> to type one, or <kbd>V</kbd> to speak one. Codex carries on. To take an answer back, press <kbd>Esc</kbd> within two seconds.</li>
         </ol>
-        <p>Since 0.5.6 you can also keep typing <code>codex</code> in your own terminal. Turn on <strong>Settings → Agents → Your own terminals</strong>, and <code>codex</code> started in Ghostty, iTerm, Terminal or your editor runs through Cadence. The terminal looks and works the same. It adds one line to <code>~/.zshrc</code>, and you can turn it off any time.</p>
-        <h3>See state at a glance</h3>
-        <p>The <a href="/docs/toolbar">toolbar</a> on the edge of your screen has one dot per agent: blue working, amber needs you, green done. Codex sits next to Claude Code and any other CLI you run, each with a short title written from what it is doing.</p>
-        <h3>Answer without switching windows</h3>
-        <p>When Codex asks for approval or prints numbered options, the question lands in the <a href="/docs/inbox">Inbox</a>. Press <kbd>1</kbd> to <kbd>9</kbd> to answer, <kbd>Space</kbd> to type, or <kbd>V</kbd> to speak, and Cadence types your answer into Codex's terminal. <kbd>Esc</kbd> takes it back within two seconds. Finished turns arrive as cards with a short recap.</p>
-        <h3>Sound, banners and your phone</h3>
-        <p>In <strong>Settings → Agents</strong>, <strong>Text-to-speech</strong> reads completions and approval requests aloud, and <strong>Notifications</strong> turns macOS banners for agent events on or off. The <a href="/guides/claude-code-on-iphone">iPhone app</a>, in a private TestFlight beta, shows the same cards and puts an agent's options on its notifications as buttons.</p>
+        <p>The <a href="/docs/toolbar">toolbar</a> has one dot per agent. Blue is working, amber needs you, green is done. Cadence can also send Mac notifications (<strong>Settings → General → Notifications</strong>) and read updates aloud (<strong>Settings → AI → Read coding-session updates aloud</strong>).</p>
+        <p>The <a href="/guides/claude-code-on-iphone#cadence">iPhone app</a> shows the same questions. It's in private beta and comes with Cadence Plus or Pro.</p>
+        <h3>Codex you start yourself</h3>
+        <p>You can keep typing <code>codex</code> in Ghostty, iTerm, Terminal or your editor. Turn on <strong>Settings → Terminal → Follow agents I start in my own terminal</strong> and open a new tab. Codex looks and works the same there, and you can answer it from Cadence. This needs zsh, the Mac's standard shell.</p>
 
         <h2 id="questions">Common questions</h2>
         <div class="qa">
             <h3>Why do I get no Codex notification in Terminal.app?</h3>
-            <p>Terminal.app does not show OSC 9 notifications, so Codex falls back to the bell, and by default only when the window is not focused. Turn on the bell's visual or Dock options in Terminal's profile settings, or use the <code>notify</code> script above for a real banner.</p>
+            <p>Apple's Terminal doesn't show the kind of notification Codex sends (OSC 9), so Codex rings the bell instead, and only while the window is in the background. For a real banner, use the <code>notify</code> script.</p>
         </div>
         <div class="qa">
             <h3>Does the Codex notify setting fire for approval requests?</h3>
-            <p>No. <code>notify</code> currently runs only for <code>agent-turn-complete</code>. For approvals, use the built-in <code>approval-requested</code> notification in <code>[tui] notifications</code>, or a <code>PermissionRequest</code> hook as shown above.</p>
+            <p>No. <code>notify</code> runs only when a turn finishes (<code>agent-turn-complete</code>). For approvals, use the built-in <code>approval-requested</code> notification or a <code>PermissionRequest</code> hook.</p>
         </div>
         <div class="qa">
             <h3>Why does my Codex hook not run?</h3>
-            <p>Codex skips new or changed hooks until you trust them. Run <code>/hooks</code> in Codex and trust it. Also check that hooks are not turned off with <code>hooks = false</code> under <code>[features]</code>, and that the script works when you pipe a sample JSON object into it.</p>
+            <p>Codex skips a new or changed hook until you trust it. Run <code>/hooks</code> in Codex and trust it. Then check that <code>hooks = false</code> isn't set under <code>[features]</code>, and that the script works when you pipe some sample JSON into it.</p>
         </div>
         <div class="qa">
             <h3>Does Cadence change my Codex config?</h3>
-            <p>No. Cadence starts Codex in its own terminal and can tell from there when it is waiting. It does not edit <code>~/.codex/config.toml</code> or <code>hooks.json</code>, and Codex keeps using its own sign-in.</p>
+            <p>Not when your agents run in Cadence's own terminal. <code>~/.codex/config.toml</code> and <code>hooks.json</code> stay as they are. Cadence sets its own <code>notify</code> on the command line when it starts Codex, so your <code>notify</code> script doesn't run in those sessions. If your agents run in herdr, herdr adds its own hook to Codex's config and keeps the rest.</p>
         </div>
     </article>
 
     <aside class="try panel" aria-labelledby="try-cadence">
         <h2 id="try-cadence">Try Cadence</h2>
-        <p>Watch Codex, Claude Code and your other agents from one toolbar and answer them from one Inbox. Free, no account. macOS 13 or later on Apple Silicon.</p>
+        <p>Codex, Claude Code and your other agents in one window. See which one needs you and answer it with one key. Free, no account. macOS 13 or later on Apple Silicon.</p>
         <div class="row">
-            <a class="cta dark" href="/download">↓ Download for Mac</a>
+            <a class="btn" href="/download">Download for Mac</a>
             <code>brew install --cask maxprehoda/tap/cadence</code>
         </div>
     </aside>
 
     <div class="related">
-        <p class="eyebrow">Related guides</p>
+        <p class="label">Related guides</p>
         <a href="/guides/claude-code-notifications-mac">Claude Code notifications on Mac<span class="arrow" aria-hidden="true">→</span></a>
         <a href="/guides/claude-code-and-codex-together">Use Claude Code and Codex together<span class="arrow" aria-hidden="true">→</span></a>
         <a href="/guides/herdr-mac-app">A Mac app for herdr<span class="arrow" aria-hidden="true">→</span></a>
     </div>
 </main>
 
-<footer class="site-foot">
-    <div class="site-foot-in">
-        <div class="links">
-            <a href="/">Cadence</a>
-            <a href="/docs.html">Docs</a>
-            <a href="/guides">Guides</a>
-            <a href="/compare">Compare</a>
-            <a href="/faq.html">FAQ</a>
-            <a href="/blog/">Writing</a>
-            <a href="/changelog.html">Changelog</a>
-            <a href="/privacy.html">Privacy</a>
-            <a href="/terms.html">Terms</a>
-            <a href="mailto:support@cadencevoice.ai">Support</a>
-        </div>
-        <div class="copy">© 2026 Cadence Labs</div>
-    </div>
+<footer>
+    <span>© 2026 Cadence Labs</span>
+    <ul><li><a href="/docs.html">Docs</a></li><li><a href="/drive">Drive</a></li><li><a href="/guides">Guides</a></li><li><a href="/compare">Compare</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/blog/">Writing</a></li><li><a href="/changelog.html">Changelog</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="mailto:support@cadencevoice.ai">Support</a></li></ul>
 </footer>
 
 </body>

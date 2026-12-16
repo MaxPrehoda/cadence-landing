@@ -35,7 +35,7 @@
     <meta name="twitter:description" content="One folder kept the same on every computer you pair with Cadence and on your iPhone. Agents write to it, you see who wrote what, edits merge on their own, and the relay can&#x27;t read it.">
     <meta name="twitter:image" content="https://www.cadencevoice.ai/art/og.png">
 
-    <meta name="theme-color" content="#f5f5f2">
+    <meta name="theme-color" content="#0b0b0c">
     <link rel="icon" type="image/png" href="/icon.png">
 
     <script type="application/ld+json">
@@ -110,8 +110,9 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/site.css">
+    <script src="/site.js" defer></script>
     <link rel="stylesheet" href="/blog/blog.css">
     <script>
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -121,31 +122,26 @@
 </head>
 <body>
 
-<header class="site-nav">
-    <div class="site-nav-in">
-        <a class="wordmark" href="/">Cadence</a>
+<header class="nav" id="nav">
+    <div class="nav-in">
+        <a href="/" class="wordmark">Cadence</a>
         <nav aria-label="Primary">
-            <a href="/docs.html">Docs</a>
-            <a href="/faq.html">FAQ</a>
-            <a href="/blog/" aria-current="page">Writing</a>
-            <a class="cta dark" href="/download">Download</a>
+            <a class="opt" href="/docs.html">Docs</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/download" class="btn">Download</a>
         </nav>
     </div>
 </header>
 
 <article class="article">
 
-    <p class="eyebrow meta-strip"><span>No. 05</span><span class="sep">/</span><span>Product</span><span class="sep">/</span><time datetime="2026-11-20">Nov 20, 2026</time><span class="sep">/</span><span>5 min read</span></p>
+    <p class="meta"><time datetime="2026-11-20">Nov 20, 2026</time> · 5 min read</p>
 
-    <h1 class="two article-title">Introducing <span>Cadence Drive.</span></h1>
+    <h1 class="article-title">Introducing Cadence Drive</h1>
 
     <p class="article-dek">
         One folder, the same on every computer you've paired with Cadence and on your iPhone. Your agents write to it, you see who wrote what, and edits merge on their own.
     </p>
-
-    <div class="byline">
-        <span class="author">By Cadence Labs</span> · Filed in Product · Cadence 0.12.0
-    </div>
 
     <div class="article-body prose">
 
@@ -157,7 +153,7 @@
             <figcaption>Cadence Drive, in Cadence 0.12.0.</figcaption>
         </figure>
 
-        <h2><span class="section-num">§01</span> Agents on two computers, and no place to put a file</h2>
+        <h2>Agents on two computers, and no place to put a file</h2>
 
         <p>Since 0.11, Cadence can pair your computers. From the laptop on the couch you can see the agents on the desktop in the other room, read what they're doing and answer their questions.</p>
 
@@ -165,7 +161,7 @@
 
         <p>We wanted one place for files that every agent on every computer can use, without a new tool for any of them to learn.</p>
 
-        <h2><span class="section-num">§02</span> What we built</h2>
+        <h2>What we built</h2>
 
         <p>Cadence Drive is a folder: <code>~/Cadence Drive</code>. Turn it on in Cadence on one computer and it appears in your home folder. Turn it on on a second computer you've paired and that one joins the same drive. A file you put in on one is on the others.</p>
 
@@ -175,7 +171,7 @@
 
         <p>Cadence Drive is part of <a href="/pricing">Cadence Pro</a>, at no extra charge.</p>
 
-        <h2><span class="section-num">§03</span> Who wrote what</h2>
+        <h2>Who wrote what</h2>
 
         <p>A folder that five agents write to gets confusing fast unless you can see who is doing what. So Cadence credits each change to the agent that made it. It follows the file edits of Claude Code sessions, and Claude Code agents that Cadence starts also get four Drive tools of their own: <code>drive_list</code>, <code>drive_read</code>, <code>drive_write</code> and <code>drive_search</code>.</p>
 
@@ -183,7 +179,7 @@
 
         <p>Open a file and a coloured edge runs down its side. Each colour is an agent, or you. A history bar replays the file version by version, and you can restore any of its last 200 versions.</p>
 
-        <h2><span class="section-num">§04</span> How edits merge</h2>
+        <h2>How edits merge</h2>
 
         <p>Most of the time two agents touch different parts of a file. Those edits combine on their own. If one agent fixes a heading and another adds a paragraph at the end, the file has both. CSV and TSV files merge row by row, so two agents adding rows to one table both get their rows in.</p>
 
@@ -191,9 +187,9 @@
 
         <p>We put collisions in the Inbox on purpose. Two agents disagreeing about the same sentence is a question only you can settle, and the Inbox is where Cadence already puts those.</p>
 
-        <h2><span class="section-num">§05</span> Private from us too</h2>
+        <h2>Locked before it leaves your computer</h2>
 
-        <p>Cadence's relay stores the files for your other devices, and it only ever has sealed copies. Each file is encrypted on the device that wrote it, with AES-256-GCM and keys that only your devices hold. The file's name is sealed too. The relay stores the files, but it can't read what's in them or what they're called.</p>
+        <p>Cadence's relay stores the files for your other devices, and it only ever has sealed copies. Each file is encrypted on the device that wrote it, with AES-256-GCM. The file's name is sealed too. The relay never gets the key, so it can't read what's in them or what they're called.</p>
 
         <div class="spec">
             <span class="spec-label">Cadence Drive · 0.12.0</span>
@@ -204,7 +200,7 @@
             <div class="spec-row"><span class="k">Price</span><span class="v">Included with Pro</span></div>
         </div>
 
-        <h2><span class="section-num">§06</span> The rest of it</h2>
+        <h2>The rest of it</h2>
 
         <ul>
             <li><strong>Trash.</strong> Delete a file here or on another device and it waits in the Trash for 30 days.</li>
@@ -216,7 +212,7 @@
 
         <p>Two limits: a file can be up to 512 MB, and an empty folder syncs once a file is in it.</p>
 
-        <h2><span class="section-num">§07</span> Try it</h2>
+        <h2>Try it</h2>
 
         <p>Cadence Drive is in Cadence 0.12.0. Update from inside the app or <a href="/download">download it</a>, then turn it on in Settings → Agents → Cadence Drive. Do the same on your other computers and they join the same drive. <a href="/drive">The Cadence Drive page</a> has the details, and <a href="/pricing">Pro</a> is $20 a month or $200 a year.</p>
 
@@ -224,30 +220,17 @@
 
     </div>
 
-    <p class="endmark"><span class="em-glyph">§</span> END · Cadence Labs № 05 · Filed 2026/11/20</p>
-
     <div class="cross-links">
-        <div class="cross-links-label">Read next</div>
-        <a href="/drive"><span class="arrow">→</span>Cadence Drive: how it works</a>
-        <a href="/blog/scouts-before-editors"><span class="arrow">→</span>Scouts before editors: a division of labor for parallel agents</a>
+        <div class="label">Read next</div>
+        <a href="/drive">Cadence Drive: how it works<span class="arrow" aria-hidden="true">→</span></a>
+        <a href="/blog/scouts-before-editors">Scouts before editors: a division of labor for parallel agents<span class="arrow" aria-hidden="true">→</span></a>
     </div>
 
 </article>
 
-<footer class="site-foot">
-    <div class="site-foot-in">
-        <div class="links">
-            <a href="/">Cadence</a>
-            <a href="/docs.html">Docs</a>
-            <a href="/faq.html">FAQ</a>
-            <a href="/blog/">Writing</a>
-            <a href="/changelog.html">Changelog</a>
-            <a href="/privacy.html">Privacy</a>
-            <a href="/terms.html">Terms</a>
-            <a href="mailto:support@cadencevoice.ai">Support</a>
-        </div>
-        <div class="copy">© 2026 Cadence Labs</div>
-    </div>
+<footer>
+    <span>© 2026 Cadence Labs</span>
+    <ul><li><a href="/docs.html">Docs</a></li><li><a href="/drive">Drive</a></li><li><a href="/guides">Guides</a></li><li><a href="/compare">Compare</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/blog/">Writing</a></li><li><a href="/changelog.html">Changelog</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="mailto:support@cadencevoice.ai">Support</a></li></ul>
 </footer>
 
 </body>

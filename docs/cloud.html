@@ -6,23 +6,23 @@
     <!--DOC:HEAD-->
     <title>Continue in the cloud: keep Claude Code going · Cadence Docs</title>
 
-    <meta name="description" content="When your Mac falls asleep, loses its connection or shuts down, the agents on it stop where they are. Continue in the cloud lets you pick a Claude Code…">
+    <meta name="description" content="Close your laptop and Claude Code can keep going. Tap once on your phone, and the agent carries on in the cloud until your Mac is back.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://www.cadencevoice.ai/docs/cloud">
-    <meta name="theme-color" content="#f5f5f2">
+    <meta name="theme-color" content="#0b0b0c">
 
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Cadence">
     <meta property="og:title" content="Continue in the cloud: keep Claude Code going · Cadence Docs">
-    <meta property="og:description" content="When your Mac falls asleep, loses its connection or shuts down, the agents on it stop where they are. Continue in the cloud lets you pick a Claude Code…">
+    <meta property="og:description" content="Close your laptop and Claude Code can keep going. Tap once on your phone, and the agent carries on in the cloud until your Mac is back.">
     <meta property="og:url" content="https://www.cadencevoice.ai/docs/cloud">
     <meta property="og:image" content="https://www.cadencevoice.ai/art/og.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Continue in the cloud: keep Claude Code going · Cadence Docs">
-    <meta name="twitter:description" content="When your Mac falls asleep, loses its connection or shuts down, the agents on it stop where they are. Continue in the cloud lets you pick a Claude Code…">
-    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Continue in the cloud","description":"When your Mac falls asleep, loses its connection or shuts down, the agents on it stop where they are. Continue in the cloud lets you pick a Claude Code…","url":"https://www.cadencevoice.ai/docs/cloud","inLanguage":"en","image":"https://www.cadencevoice.ai/art/og.png","dateModified":"2026-10-14","about":{"@type":"SoftwareApplication","name":"Cadence","operatingSystem":"macOS 13+","applicationCategory":"DeveloperApplication"},"publisher":{"@type":"Organization","name":"Cadence Labs","url":"https://www.cadencevoice.ai/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cadence","item":"https://www.cadencevoice.ai/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://www.cadencevoice.ai/docs"},{"@type":"ListItem","position":3,"name":"Continue in the cloud","item":"https://www.cadencevoice.ai/docs/cloud"}]}]</script>
+    <meta name="twitter:description" content="Close your laptop and Claude Code can keep going. Tap once on your phone, and the agent carries on in the cloud until your Mac is back.">
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Continue in the cloud","description":"Close your laptop and Claude Code can keep going. Tap once on your phone, and the agent carries on in the cloud until your Mac is back.","url":"https://www.cadencevoice.ai/docs/cloud","inLanguage":"en","image":"https://www.cadencevoice.ai/art/og.png","dateModified":"2026-12-16","about":{"@type":"SoftwareApplication","name":"Cadence","operatingSystem":"macOS 13+","applicationCategory":"DeveloperApplication"},"publisher":{"@type":"Organization","name":"Cadence Labs","url":"https://www.cadencevoice.ai/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cadence","item":"https://www.cadencevoice.ai/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://www.cadencevoice.ai/docs"},{"@type":"ListItem","position":3,"name":"Continue in the cloud","item":"https://www.cadencevoice.ai/docs/cloud"}]}]</script>
     <!--/DOC:HEAD-->
     <meta name="twitter:image" content="https://www.cadencevoice.ai/art/og.png">
 
@@ -31,9 +31,9 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/site.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/github.min.css">
+    <script src="/site.js" defer></script>
 
     <script>
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -42,327 +42,76 @@
     <script defer src="/_vercel/insights/script.js"></script>
 
     <style>
-        :root {
-            --nav-h: 69px;
-            --sidebar-w: 248px;
-        }
+        .layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 72px; max-width: 1200px; margin: 0 auto; padding: 72px 24px 0; }
 
-        /* ---------------- layout ---------------- */
-
-        .layout {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 0 24px;
-            display: grid;
-            grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
-            gap: 56px;
-        }
-
-        /* ---------------- sidebar ---------------- */
-
-        aside.sidebar {
-            position: sticky;
-            top: var(--nav-h);
-            align-self: start;
-            max-height: calc(100vh - var(--nav-h));
-            overflow-y: auto;
-            overscroll-behavior: contain;
-            padding: 32px 12px 48px 0;
-            scrollbar-width: thin;
-            scrollbar-color: var(--line-2) transparent;
-        }
-        aside.sidebar::-webkit-scrollbar { width: 6px; }
-        aside.sidebar::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 3px; }
-
-        .search-wrap { position: relative; margin-bottom: 28px; }
-
-        .search {
-            width: 100%;
-            height: 40px;
-            background: #fff;
-            border: 1px solid var(--line-2);
-            border-radius: 8px;
-            color: var(--ink);
-            font-family: var(--sans);
-            font-size: 14px;
-            padding: 0 36px 0 12px;
-            outline: none;
-            box-shadow: 0 1px 2px rgba(0,0,0,.04);
-            transition: border-color .15s, box-shadow .15s;
-            -webkit-appearance: none;
-            appearance: none;
-        }
-        .search::placeholder { color: var(--ink-3); }
-        .search:focus { border-color: #a9a9a1; box-shadow: 0 0 0 3px rgba(23,23,23,.06); }
+        /* ---- the list of pages ---- */
+        aside.sidebar { position: sticky; top: 72px; align-self: start; max-height: calc(100vh - 72px); overflow-y: auto; overscroll-behavior: contain; padding: 48px 4px 48px; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.2) transparent; }
+        .search-wrap { position: relative; margin-bottom: 30px; }
+        .search { width: 100%; height: 44px; padding: 0 40px 0 14px; border: 1px solid rgba(255,255,255,.16); border-radius: 12px; background: var(--surface); color: #fff; font: 400 16px/1 var(--sans); -webkit-appearance: none; appearance: none; }
+        .search::placeholder { color: #8d8a86; }
         .search::-webkit-search-cancel-button { display: none; }
-
-        .search-key {
-            position: absolute;
-            right: 8px;
-            top: 50%;
-            transform: translateY(-50%);
-            font-family: var(--mono);
-            font-size: 11px;
-            line-height: 1;
-            color: var(--ink-3);
-            background: var(--panel);
-            border: 1px solid var(--line-2);
-            border-radius: 4px;
-            padding: 3px 6px;
-            pointer-events: none;
-        }
+        .search-key { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); padding: 3px 7px; border-radius: 6px; background: rgba(255,255,255,.1); color: var(--text-2); font: 500 13px/1.2 var(--sans); pointer-events: none; }
         .search:focus + .search-key, .search:not(:placeholder-shown) + .search-key { display: none; }
-
-        .toc-section { margin-bottom: 24px; }
-
-        .toc-heading {
-            font-family: var(--mono);
-            font-size: 11px;
-            font-weight: 500;
-            letter-spacing: .12em;
-            text-transform: uppercase;
-            color: var(--ink-3);
-            margin: 0 0 8px 10px;
-        }
-
-        .toc-list { list-style: none; margin: 0; padding: 0; }
-
-        .toc-link {
-            display: block;
-            padding: 6px 10px;
-            border: 1px solid transparent;
-            border-radius: 8px;
-            color: var(--ink-2);
-            font-size: 15px;
-            line-height: 1.35;
-            text-decoration: none;
-            transition: background .12s, color .12s;
-        }
-        .toc-link:hover { color: var(--ink); background: rgba(0,0,0,.03); }
-        .toc-link.active {
-            color: var(--ink);
-            font-weight: 500;
-            background: var(--panel);
-            border-color: var(--line-2);
-            box-shadow: 0 1px 2px rgba(0,0,0,.04);
-        }
+        .toc-section { margin-bottom: 26px; }
+        .toc-heading { margin: 0 0 6px 12px; font-size: 14px; font-weight: 500; color: #8d8a86; }
+        .toc-list { list-style: none; }
+        .toc-link { display: block; padding: 7px 12px; border-radius: 10px; color: var(--text-2); font-size: 16px; line-height: 1.35; text-decoration: none; transition: background .12s, color .12s; }
+        .toc-link.active { background: rgba(255,255,255,.1); color: #fff; font-weight: 500; }
         .toc-link.hidden { display: none; }
+        @media (hover: hover) { .toc-link:hover { color: #fff; } }
 
-        /* ---------------- content ---------------- */
+        /* ---- the page ---- */
+        main.content { min-width: 0; padding: 60px 0 0; }
+        .content-inner { max-width: 760px; }
+        article.prose h1 { margin: 0 0 22px; color: #fff; font-size: clamp(38px, 5vw, 60px); line-height: 1.03; letter-spacing: -0.04em; }
+        article.prose > h1 + p { margin-bottom: 26px; font-size: 21px; line-height: 1.45; }
+        article.prose h2:first-of-type { margin-top: 48px; }
+        article.prose td code, article.prose td kbd { white-space: nowrap; }
 
-        main.content { min-width: 0; padding: 48px 0 0; }
-        .content-inner { max-width: 720px; }
+        /* code colours on the dark surface */
+        .hljs-comment, .hljs-quote { color: #8d8a86; }
+        .hljs-string, .hljs-attr, .hljs-regexp { color: #8fe3a5; }
+        .hljs-keyword, .hljs-built_in, .hljs-literal, .hljs-number { color: #8ab8ff; }
 
-        .meta-strip { display: flex; align-items: center; gap: 8px; }
-        .meta-strip .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: inline-block; }
-
-        /* markdown h1 picks up the homepage two-tone heading style */
-        article.prose h1 {
-            font-weight: 400;
-            color: #3a3a37;
-            letter-spacing: -0.005em;
-            line-height: 1.12;
-            font-size: clamp(34px, 4.4vw, 46px);
-            margin: 0 0 20px;
-        }
-        article.prose > h1 + p { font-size: 18.5px; color: var(--ink-2); line-height: 1.55; }
-        article.prose h2 { scroll-margin-top: calc(var(--nav-h) + 16px); }
-        article.prose h2:first-of-type { margin-top: 40px; }
-        article.prose h3 { scroll-margin-top: calc(var(--nav-h) + 16px); }
-        article.prose h4 { color: var(--ink); font-weight: 600; font-size: 16px; margin: 24px 0 6px; }
-        article.prose ul, article.prose ol { padding-left: 22px; }
-        article.prose li::marker { color: var(--ink-3); }
-        article.prose li > ul, article.prose li > ol { margin: 4px 0 0; }
-        article.prose em { color: var(--ink); }
-        article.prose a { overflow-wrap: anywhere; }
-
-        /* inline code / kbd */
-        article.prose code { overflow-wrap: anywhere; }
-        article.prose kbd { font-size: .82em; padding: 1px 6px; box-shadow: 0 1px 0 rgba(0,0,0,.04); }
-
-        /* code blocks */
-        article.prose pre {
-            margin: 0 0 20px;
-            font-size: 14px;
-            line-height: 1.6;
-            background: #fff;
-            box-shadow: 0 1px 2px rgba(0,0,0,.04);
-        }
-        article.prose pre code, article.prose pre code.hljs {
-            background: none;
-            padding: 0;
-            font-size: inherit;
-            color: var(--ink);
-            overflow-wrap: normal;
-        }
-
-        /* callouts (markdown blockquotes) */
-        article.prose blockquote {
-            margin: 0 0 20px;
-            padding: 14px 18px;
-            background: var(--panel);
-            border: 1px solid var(--line-2);
-            border-left: 3px solid var(--blue);
-            border-radius: 8px;
-            color: var(--ink);
-        }
-        article.prose blockquote p:last-child { margin-bottom: 0; }
-
-        /* tables: wrapped by JS in .table-wrap for horizontal scroll */
-        .table-wrap {
-            margin: 0 0 24px;
-            overflow-x: auto;
-            background: #fff;
-            border: 1px solid var(--line-2);
-            border-radius: 10px;
-            box-shadow: 0 1px 2px rgba(0,0,0,.04);
-        }
-        article.prose .table-wrap table { margin: 0; font-size: 14.5px; }
-        article.prose thead th {
-            background: var(--panel);
-            font-family: var(--mono);
-            font-size: 11px;
-            font-weight: 500;
-            letter-spacing: .1em;
-            text-transform: uppercase;
-            color: var(--ink-3);
-            border-bottom: 1px solid var(--line-2);
-            white-space: nowrap;
-        }
-        article.prose th, article.prose td { padding: 10px 14px; }
-        article.prose tbody tr:last-child td { border-bottom: 0; }
-        article.prose td code { white-space: nowrap; overflow-wrap: normal; }
-
-        /* ---------------- prev / next ---------------- */
-
-        .doc-footer {
-            margin-top: 64px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-        .doc-footer a {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            padding: 16px 18px;
-            background: var(--panel);
-            border: 1px solid var(--line-2);
-            border-radius: 12px;
-            color: var(--ink);
-            font-size: 16px;
-            font-weight: 500;
-            text-decoration: none;
-            transition: border-color .15s, background .15s, transform .15s;
-        }
-        .doc-footer a:hover { background: #fff; border-color: #bdbdb5; transform: translateY(-1px); }
-        .doc-footer .lbl {
-            font-family: var(--mono);
-            font-size: 11px;
-            font-weight: 400;
-            letter-spacing: .12em;
-            text-transform: uppercase;
-            color: var(--ink-3);
-        }
-        .doc-footer .next { text-align: right; align-items: flex-end; }
+        .doc-footer { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 68px; }
+        .doc-footer a { display: flex; flex-direction: column; gap: 3px; padding: 18px 20px; border-radius: 14px; background: var(--surface); font-weight: 600; text-decoration: none; transition: background .16s; }
+        .doc-footer .lbl { color: var(--text-2); font-size: 15px; font-weight: 400; }
+        .doc-footer .next { align-items: flex-end; text-align: right; }
         .doc-footer .empty { visibility: hidden; }
+        @media (hover: hover) { .doc-footer a:hover { background: #202023; } }
 
-        /* ---------------- status ---------------- */
-
-        .doc-status { font-family: var(--mono); font-size: 13px; color: var(--ink-3); padding: 32px 0; }
-        .doc-status.error { color: #b42318; }
-
-        /* ---------------- mobile ---------------- */
+        .doc-status { padding: 32px 0; color: var(--text-2); }
+        .doc-status.error { color: #ff9388; }
 
         .mobile-bar { display: none; }
-
         @media (max-width: 920px) {
-            .layout { display: block; padding: 0 16px; }
-
-            .mobile-bar {
-                display: block;
-                position: sticky;
-                top: var(--nav-h);
-                z-index: 20;
-                margin: 0 -16px;
-                padding: 10px 16px;
-                background: rgba(245,245,242,.92);
-                backdrop-filter: blur(12px);
-                border-bottom: 1px solid var(--line);
-            }
-            .mobile-toggle {
-                width: 100%;
-                height: 42px;
-                display: flex;
-                align-items: center;
-                gap: 10px;
-                padding: 0 12px;
-                background: #fff;
-                border: 1px solid var(--line-2);
-                border-radius: 8px;
-                box-shadow: 0 1px 2px rgba(0,0,0,.04);
-                font-family: var(--sans);
-                font-size: 15px;
-                color: var(--ink);
-                cursor: pointer;
-                text-align: left;
-            }
-            .mobile-toggle .lbl {
-                font-family: var(--mono);
-                font-size: 11px;
-                letter-spacing: .12em;
-                text-transform: uppercase;
-                color: var(--ink-3);
-            }
-            .mobile-toggle .cur { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
-            .mobile-toggle .chev { width: 10px; height: 10px; border-right: 1.5px solid var(--ink-2); border-bottom: 1.5px solid var(--ink-2); transform: translateY(-2px) rotate(45deg); transition: transform .15s; }
+            .layout { display: block; }
+            .mobile-bar { display: block; position: sticky; top: 72px; z-index: 15; margin: 0 -24px; padding: 8px 24px 12px; background: rgba(11,11,12,.94); }
+            .mobile-toggle { display: flex; align-items: center; gap: 10px; width: 100%; height: 48px; padding: 0 16px; border: 0; border-radius: 12px; background: var(--surface); color: #fff; font: 500 16px/1 var(--sans); text-align: left; cursor: pointer; }
+            .mobile-toggle .lbl { color: var(--text-2); font-weight: 400; }
+            .mobile-toggle .cur { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.3; }
+            .mobile-toggle .chev { width: 9px; height: 9px; border-right: 2px solid var(--text-2); border-bottom: 2px solid var(--text-2); transform: translateY(-2px) rotate(45deg); transition: transform .15s; }
             .mobile-toggle[aria-expanded="true"] .chev { transform: translateY(2px) rotate(-135deg); }
-
-            aside.sidebar {
-                display: none;
-                position: fixed;
-                z-index: 25;
-                left: 16px;
-                right: 16px;
-                top: calc(var(--nav-h) + 69px);
-                max-height: calc(100vh - var(--nav-h) - 85px);
-                max-height: calc(100dvh - var(--nav-h) - 85px);
-                padding: 16px 12px 8px;
-                background: var(--page);
-                border: 1px solid var(--line-2);
-                border-radius: 12px;
-                box-shadow: 0 12px 32px rgba(0,0,0,.12);
-            }
+            aside.sidebar { display: none; position: fixed; z-index: 16; left: 24px; right: 24px; top: 148px; max-height: calc(100dvh - 172px); padding: 16px 12px 4px; border-radius: 16px; background: var(--raised); box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 30px 80px rgba(0,0,0,.6); }
             aside.sidebar.open { display: block; }
-
-            main.content { padding-top: 28px; }
             .search-key { display: none; }
-            article.prose .table-wrap table { font-size: 14px; }
-            article.prose th, article.prose td { padding: 9px 10px; }
-            article.prose > h1 + p { font-size: 17px; }
+            main.content { padding-top: 28px; }
+            article.prose > h1 + p { font-size: 19px; }
             .doc-footer { grid-template-columns: 1fr; }
-            .doc-footer .next { text-align: left; align-items: flex-start; }
+            .doc-footer .next { align-items: flex-start; text-align: left; }
             .doc-footer .empty { display: none; }
-        }
-
-        @media (max-width: 720px) {
-            .site-nav-in { padding: 0 16px; }
-            .site-foot-in { padding: 32px 16px 48px; }
-            .site-foot { margin-top: 64px; }
         }
     </style>
 </head>
 <body>
 
-<header class="site-nav">
-    <div class="site-nav-in">
-        <a class="wordmark" href="/">Cadence<small>Docs</small></a>
+<header class="nav" id="nav">
+    <div class="nav-in">
+        <a href="/" class="wordmark">Cadence</a>
         <nav aria-label="Primary">
-            <a href="/docs.html" aria-current="page">Docs</a>
-            <a href="/faq.html">FAQ</a>
-            <a href="/blog/">Writing</a>
-            <a href="/changelog.html">Changelog</a>
-            <a class="cta dark" href="/download">Download</a>
+            <a class="opt" href="/docs.html">Docs</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/download" class="btn">Download</a>
         </nav>
     </div>
 </header>
@@ -393,63 +142,85 @@
 
     <main class="content">
         <div class="content-inner">
-            <p class="eyebrow meta-strip"><span class="dot" aria-hidden="true"></span>Cadence v<span id="ver">0.5.3</span> · Documentation</p>
             <article id="article" class="prose" data-doc="cloud"><!--DOC:ARTICLE-->
 <h1>Continue in the cloud</h1>
-<p>When your Mac falls asleep, loses its connection or shuts down, the agents on it stop where they are. Continue in the cloud lets you pick a Claude Code agent up in a private cloud sandbox, keep working with it from your phone, and hand the work back to your Mac when it wakes.</p>
-<p>It is part of the <a href="/docs/iphone">iPhone app</a>, and for now it&#39;s a preview for TestFlight testers: the option appears only on Macs paired with a TestFlight build of the app.</p>
-<h2>How it works</h2>
+<p>Close your laptop and Claude Code can keep going. Tap once on your phone, and the agent carries on in the cloud until your Mac is back.</p>
+<p>You need <a href="/pricing">Cadence Pro</a>, a <a href="/docs/iphone">paired iPhone</a> and a Claude Pro or Max plan. The cloud uses your own Claude plan.</p>
+<h2>Turn it on</h2>
 <ol>
-<li><strong>Your Mac keeps a copy ready.</strong> While the iPhone relay is on, Cadence keeps an end-to-end encrypted copy of each Claude Code agent at the relay and updates it as the agent works. The copy holds the repository&#39;s current commit, your uncommitted changes, the conversation so far, and your Claude Code instructions: <code>~/.claude/CLAUDE.md</code>, the project&#39;s memory folder, and a few settings such as your model and permission rules.</li>
-<li><strong>The phone notices the Mac is gone.</strong> When your Mac stops answering, its agents show <strong>Mac asleep</strong> in the app. Open one and tap <strong>Continue in the cloud</strong>.</li>
-<li><strong>A sandbox takes over.</strong> Cadence starts a private sandbox for that one agent: a small isolated Linux machine on Vercel Sandbox. It rebuilds the repo at the same path, restores the conversation and resumes it with Claude Code. The agent gets a <strong>Cloud</strong> chip, and you message it, answer its questions and approve its tools from your phone as usual.</li>
-<li><strong>Your Mac takes it back.</strong> When your Mac is back, Cadence brings the agent home. It writes the files the agent changed, adds the agent&#39;s commits to your branch with the same commit hashes, and swaps in the longer conversation, so the agent resumes on your Mac where the cloud stopped. Anything you send while it is on its way back waits and runs on your Mac.</li>
+<li>On your Mac, open <strong>Settings → iPhone &amp; computers</strong> and turn on <strong>Continue in the cloud</strong>. It shows up once you have Pro and a paired phone, and it&#39;s off until you turn it on.</li>
+<li>Press <strong>Sign in</strong>. Approve Claude Code on claude.com and paste the code it gives you.</li>
 </ol>
-<h2>What can come along</h2>
+<h2>Use it</h2>
+<ol>
+<li>When your Mac goes to sleep or loses its connection, your phone says so.</li>
+<li>Open the agent on your phone and tap <strong>Continue in the cloud</strong>.</li>
+<li>The agent picks up the same conversation, with your files as they were. It now says <strong>Cloud</strong>. Message it and answer it as usual.</li>
+<li>When your Mac wakes, the agent comes home with its changed files, its commits and the rest of the conversation. Anything you send on the way waits and runs on your Mac.</li>
+</ol>
+<h2>What can go to the cloud</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>What can go</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Agents</strong></td>
+<td>Claude Code only. Others stay on your Mac.</td>
+</tr>
+<tr>
+<td><strong>Projects</strong></td>
+<td>Git repositories. An agent takes its own plus others it worked in, up to four in all.</td>
+</tr>
+<tr>
+<td><strong>Size</strong></td>
+<td>Up to 300 MB for a repository, 100 MB of uncommitted changes in each, and 400 MB in total</td>
+</tr>
+<tr>
+<td><strong>Age</strong></td>
+<td>Agents active in the last three days</td>
+</tr>
+</tbody></table></div>
+<p>If an agent can&#39;t go, the app tells you why.</p>
+<h2>What it can&#39;t do there</h2>
+<p>It can read, edit, run commands and commit. But:</p>
 <ul>
-<li><strong>Claude Code agents</strong>, both Cadence chat and Claude Code in the terminal. Other CLIs stay on your Mac.</li>
-<li><strong>Agents in a git repository.</strong> An agent working outside one stays on your Mac, and the app says why.</li>
-<li><strong>Up to 300 MB of repository and 100 MB of uncommitted changes.</strong> A bigger repo stays on your Mac.</li>
-<li><strong>Agents active in the last three days.</strong> Older ones are not kept at the relay.</li>
+<li>It can&#39;t push, pull or open pull requests. Its commits reach your Mac when it comes home.</li>
+<li>It can&#39;t reach your other folders, local databases, MCP servers, or passwords and keys stored on your Mac.</li>
+<li>It doesn&#39;t have files that Git ignores. That often includes <code>.env</code>.</li>
+<li>It stops after 15 minutes with nothing to do.</li>
 </ul>
-<h2>What the cloud copy can and can&#39;t do</h2>
-<ul>
-<li>It works on a shallow copy of your repo with no git remote. It can read, edit, run commands and commit, but it can&#39;t push, pull or open pull requests. Its commits reach your Mac when the agent comes home.</li>
-<li>It has only what is in the copy and what the sandbox provides. Your other folders, local services, databases, MCP servers and secrets that live on your Mac are not there.</li>
-<li>Tool approvals follow the agent&#39;s permission mode, and requests come to your phone as <strong>Allow</strong> and <strong>Deny</strong>.</li>
-<li>The sandbox stops after 15 minutes without activity.</li>
-</ul>
+<p>It asks before it acts as much as it did on your Mac. Your phone shows <strong>Allow</strong> and <strong>Deny</strong>.</p>
 <h2>If your Mac changed in the meantime</h2>
-<p>Before writing the cloud&#39;s changes, Cadence saves anything your Mac changed after the copy was taken as a patch in <code>~/Library/Application Support/Cadence/cloud-backups/</code>.</p>
-<p>If the branch moved on your Mac while the agent was in the cloud (for example, you committed there), Cadence doesn&#39;t overwrite it. You get a notification, and the cloud&#39;s work keeps waiting.</p>
-<h2>Privacy</h2>
+<p>Before it writes the cloud&#39;s work, Cadence saves anything you changed on the Mac as a patch in <code>~/Library/Application Support/Cadence/cloud-backups/</code>.</p>
+<p>If you committed to the same branch while the agent was away, Cadence doesn&#39;t overwrite it. You get a notification, and the cloud&#39;s work waits.</p>
+<h2>What happens to your code</h2>
 <ul>
-<li>The copy at the relay is sealed on your Mac with AES-256-GCM. Each agent has its own key, derived from your pairing, so the relay stores data it can&#39;t read.</li>
-<li>When you tap <strong>Continue in the cloud</strong>, your phone sends that one agent&#39;s key through the relay to its new sandbox. The sandbox decrypts that agent&#39;s copy and works on it in the clear, like Claude Code on your Mac. It never gets the keys to your other agents.</li>
-<li>The sandbox runs in Vercel&#39;s San Francisco region. Its conversation goes to Anthropic through Claude Code. During the beta, cloud turns run on Cadence&#39;s own Claude Code login, not yours.</li>
-<li>When the agent comes home, Cadence deletes the sandbox and everything the cloud saved. If your Mac never takes it back, the stopped sandbox&#39;s disk is deleted after 14 days.</li>
-<li>Your Mac&#39;s encrypted copy of an agent is deleted when the agent ends or has been quiet for three days.</li>
+<li><strong>While your Mac is on</strong>, it keeps an encrypted copy of each Claude Code agent on Cadence&#39;s relay (our server). Your Mac encrypts it with AES-256-GCM, with a different key for each agent. The relay can&#39;t read it. The copy holds:<ul>
+<li>the repository&#39;s current commit and your uncommitted changes</li>
+<li>the conversation</li>
+<li><code>~/.claude/CLAUDE.md</code>, the project&#39;s memory folder and a few Claude Code settings</li>
+<li>your Git name and email, and your cloud sign-in to Claude</li>
 </ul>
-<h2>Turning it off</h2>
-<p><strong>Settings → Injection → Integrations → iPhone relay → Continue agents in the cloud</strong> appears once a TestFlight build of the iPhone app is paired. It&#39;s off for new installs. Turn it off and Cadence deletes every agent copy it keeps at the relay. The phone still reaches your Mac while it is awake.</p>
+</li>
+<li><strong>When you tap Continue in the cloud</strong>, your phone gives the relay that one agent&#39;s key. The relay passes it to a private machine made for that agent. The machine opens the copy and works on it unencrypted, like Claude Code on your Mac. It never gets the keys to your other agents.</li>
+<li><strong>The machine</strong> is a Vercel Sandbox in San Francisco. The conversation goes to Anthropic through Claude Code, on your plan.</li>
+<li><strong>When the agent comes home</strong>, Cadence deletes the machine and everything the cloud saved. If your Mac never takes it back, the machine&#39;s disk is deleted after 14 days.</li>
+<li><strong>The encrypted copy</strong> is deleted when the agent ends or has been quiet for three days.</li>
+</ul>
+<h2>Turn it off</h2>
+<p>Turn off <strong>Settings → iPhone &amp; computers → Continue in the cloud</strong>. Cadence deletes the copies on the relay. If an agent is in the cloud at the time, it comes home first. Your phone still reaches your Mac while it&#39;s awake.</p>
             <!--/DOC:ARTICLE--></article>
-            <nav class="doc-footer" id="doc-footer" aria-label="Previous and next"><!--DOC:FOOT--><a class="prev" href="/docs/iphone"><span class="lbl">← Previous</span><span>iPhone (beta)</span></a><a class="next" href="/docs/settings"><span class="lbl">Next →</span><span>Settings reference</span></a><!--/DOC:FOOT--></nav>
+            <nav class="doc-footer" id="doc-footer" aria-label="Previous and next"><!--DOC:FOOT--><a class="prev" href="/docs/iphone"><span class="lbl">Previous</span><span>iPhone (beta)</span></a><a class="next" href="/docs/settings"><span class="lbl">Next</span><span>Settings reference</span></a><!--/DOC:FOOT--></nav>
         </div>
     </main>
 </div>
 
-<footer class="site-foot">
-    <div class="site-foot-in">
-        <div class="links">
-            <a href="/docs.html">Docs</a>
-            <a href="/faq.html">FAQ</a>
-            <a href="/blog/">Writing</a>
-            <a href="/changelog.html">Changelog</a>
-            <a href="/privacy.html">Privacy</a>
-            <a href="/terms.html">Terms</a>
-        </div>
-        <div class="copy">© 2026 Cadence Labs</div>
-    </div>
+<footer>
+    <span>© 2026 Cadence Labs</span>
+    <ul><li><a href="/docs.html">Docs</a></li><li><a href="/drive">Drive</a></li><li><a href="/guides">Guides</a></li><li><a href="/compare">Compare</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/blog/">Writing</a></li><li><a href="/changelog.html">Changelog</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="mailto:support@cadencevoice.ai">Support</a></li></ul>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.0/marked.min.js"></script>
@@ -463,7 +234,6 @@
     const FOOTER    = document.getElementById('doc-footer');
     const SIDEBAR   = document.getElementById('sidebar');
     const MOB_TOG   = document.getElementById('mobile-toggle');
-    const VER       = document.getElementById('ver');
     const MOB_CUR   = document.getElementById('mobile-current');
 
     function setMobileOpen(open) {
@@ -564,7 +334,7 @@
         prevA.className = 'prev';
         if (prev) {
             prevA.href = docHref(prev.id);
-            prevA.innerHTML = `<span class="lbl">← Previous</span><span>${prev.title}</span>`;
+            prevA.innerHTML = `<span class="lbl">Previous</span><span>${prev.title}</span>`;
         } else {
             prevA.className = 'prev empty';
             prevA.href = '#';
@@ -575,7 +345,7 @@
         nextA.className = 'next';
         if (next) {
             nextA.href = docHref(next.id);
-            nextA.innerHTML = `<span class="lbl">Next →</span><span>${next.title}</span>`;
+            nextA.innerHTML = `<span class="lbl">Next</span><span>${next.title}</span>`;
         } else {
             nextA.className = 'next empty';
             nextA.href = '#';
@@ -629,8 +399,8 @@
             // scroll to top of article
             window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
         } catch (err) {
-            ARTICLE.innerHTML = `<div class="doc-status error">Failed to load doc: ${err.message}</div>
-                <p>If you reached this by link, try the <a href="${docHref('introduction')}">introduction</a>.</p>`;
+            ARTICLE.innerHTML = `<div class="doc-status error">This page didn't load (${err.message}).</div>
+                <p>Start from the <a href="${docHref('introduction')}">introduction</a>.</p>`;
         }
     }
 
@@ -704,12 +474,11 @@
         .then(r => r.ok ? r.json() : Promise.reject(new Error(r.statusText)))
         .then(json => {
             manifest = json;
-            if (json.version) VER.textContent = json.version;
             buildToc();
             onHashChange();
         })
         .catch(err => {
-            ARTICLE.innerHTML = `<div class="doc-status error">Failed to load docs index: ${err.message}</div>`;
+            ARTICLE.innerHTML = `<div class="doc-status error">The docs didn't load (${err.message}). Reload the page.</div>`;
         });
 })();
 </script>

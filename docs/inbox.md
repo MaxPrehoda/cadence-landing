@@ -1,73 +1,83 @@
 # Inbox
 
-The Inbox is where every agent's questions and finished work land. You answer from one place instead of hunting through terminal tabs.
+Your agents' questions all show up in one list. Answer one with a single key and the agent carries on.
 
-Open it with the **Inbox** button at the top of the [toolbar](#/toolbar), or the **Inbox** button in the main window's title bar. It opens in a panel beside the toolbar.
+Click **Inbox** at the top of the [toolbar](#/toolbar) to open it. In the Cadence window, agents waiting for you are also listed under **Needs you** in the sidebar. Press `⌘J` to go to the next one.
 
-## What lands here
+## What shows up
 
 | Card | What you see | How you answer |
 |---|---|---|
-| **Question** | The agent's question with numbered options. One may be marked **(Recommended)**. | Pick an option, or type your own answer. |
-| **Plan approval** | The plan an agent wants to carry out. | **Approve the plan** or **Keep planning**. |
-| **Permission** | A tool the agent wants to run, for example a shell command. | **Allow** or **Deny**. |
-| **Finished** | The agent's last message, with a one-line recap when it is long. | Reply, use a suggested reply, or clear it. |
+| **Question** | The agent's question and its numbered options. One may be marked **(Recommended)**. | Pick an option, or type your own answer. |
+| **Plan** | The first lines of a plan. Press `P` to read all of it. | **Approve the plan** or **Keep planning**. |
+| **Permission** | What the agent wants to run, such as a shell command. | **Allow** or **Deny**. |
+| **Finished** | The agent's last message, with a one-line recap if it's long. | Reply, or clear it. |
+| **Drive conflict** | Two versions of a [Drive](#/drive) file that changed the same lines. | Keep the combined version, either one, or both. |
 
-Questions from terminal agents (Codex, OpenCode and others) show up the same way when the CLI prints numbered options.
+Agents in a terminal word their own options, so a permission card can say something like **Yes, proceed** instead of **Allow**.
 
-Each card shows a short thread: your last message to the agent and the agent's reply, so you have context before you answer.
+## Keys
 
-## Keyboard
-
-| Key | Action |
+| Key | What it does |
 |---|---|
-| `1` to `9` | Pick that option, or that suggested reply |
+| `1` to `9` | Pick that option or suggested reply |
+| `Return` | Take the answer Cadence picked, or send what you typed |
 | `J` / `K` | Next / previous card |
 | `E` | Skip a question, or clear a finished card |
-| `Space` | Start typing a reply |
-| `Return` | Send what you typed |
-| `V` | Speak your reply (press again to stop) |
-| `S` | Capture a region of the screen and attach it to your reply |
-| `↑` | Open the agent's full thread |
-| `Esc` | Take back an answer in its first two seconds, otherwise close the panel |
+| `Space` | Type a reply |
+| `V` | Speak a reply. Press again to stop |
+| `S` | Select part of the screen to send with your reply |
+| `P` | Show or hide the whole plan |
+| `↑` | Open the agent |
+| `Esc` | Take back an answer in its first two seconds. Otherwise close the panel |
 | `⌘N` | Start a new agent |
 
-## Taking an answer back
+## Take an answer back
 
-After you answer, the card shows **Answer sent** with a two-second progress bar and **esc to undo**. Press `Esc` before the bar fills and nothing is sent.
+After you answer, the card says **esc to undo** for two seconds. Press `Esc` and nothing is sent.
 
-If you close the panel or move to another card during those two seconds, the answer is sent right away.
+If you close the panel or move to another card before then, the answer goes right away.
 
-## Typed answers
+## Let Cadence guess
 
-- On a **question**, your text is sent as the answer.
-- On a **plan**, text starting with "yes", "approve" or "go" approves it. Anything else keeps the agent planning and passes your text along as feedback.
-- On a **permission** request, text starting with "yes", "allow", "approve" or "ok" allows it. Anything else denies it and gives the agent your text as the reason, for example "no, use yarn instead".
+Cadence learns how you answer. Once it's right often enough about a kind of question, it marks its pick on the card. If you agree, press `Return`.
+
+On [Plus or Pro](/pricing) you can let it answer those for you. At first it counts down before it does, and `Esc` stops it.
+
+## Type your own answer
+
+- **On a question**, your words are the answer.
+- **On a plan**, start with "yes", "approve" or "go" to approve it. Anything else keeps the agent planning, with your words as feedback.
+- **On a permission request**, start with "yes", "allow", "approve" or "ok" to allow it. Anything else says no and gives the agent your words, like "no, use yarn instead".
 
 ## Finished work
 
-A finished card shows the agent's message and, for long messages, a recap of at most 25 words written by Claude Haiku. Suggested replies appear only when they make sense: when the agent asked a yes/no question, offered a choice, or reported a failure. Otherwise you just get the reply box.
+The recap is 25 words or fewer, written by Haiku, a small Claude model. Suggested replies appear when the agent asked you something or reported a failure.
 
-A finished card counts as read once you move past it, switch view, or close the panel.
+A finished card goes away once you move past it or close the panel.
 
-When nothing is waiting, the Inbox says **Nothing needs you.**
+## Claude Code in another app
+
+The Inbox also shows Claude Code you opened yourself in Terminal or another app. Press `Return` to go there and answer. When it's finished, **Move to Cadence** reopens the same conversation in Cadence. From then on you can answer it from the Inbox.
 
 ## The agents list
 
-Below the cards is every agent, grouped by where it runs. Each row shows the agent's status dot, its CLI, its title and name, its branch, how long ago it was active, and a preview of what it is doing.
+Every agent is listed below the cards. Click one to open it.
 
-- Click a row to open the agent's thread.
-- Click the mic on a row to open that agent and start speaking to it.
-- Click **×** twice to end the agent.
-- A blue **n queued** pill means you sent messages while it was busy. They go through as soon as the current turn ends, even if Cadence restarts in between.
+- The mic opens it and starts listening.
+- **×** ends it. Click twice.
+- A blue **queued** label counts messages you sent while it was busy. They go when its turn ends, even if Cadence restarts first.
 
-## The panel header
+## The buttons at the top
 
-- **Ask / Edits / Auto** sets how much Cadence chat agents may do without asking. Click to cycle.
-  - **Ask**: every tool call asks first.
-  - **Edits**: file edits go through, commands still ask.
-  - **Auto**: never asks. Use with care.
-- The **speaker** button mutes or unmutes spoken updates.
-- **+** starts a new agent.
+- **Moon**: step away, and Cadence works through a list of tasks while you're out. Needs Plus or Pro.
+- **Scales**: see and edit what Cadence has learned about how you decide. **One question at a time** is here too.
+- **Ask / Edits / Auto**: sets how much your Cadence chat agents do without asking. Click to change it.
+  - **Ask**: they ask before every action.
+  - **Edits**: they edit files freely and ask for the rest.
+  - **Auto**: they never ask. Use with care.
+- **Speaker**: turns spoken updates on or off.
+- **Phone**: pairs your [iPhone](#/iphone).
+- **+**: starts a new agent.
 
-Read-only tools (Read, Glob, Grep, WebFetch, WebSearch) are allowed without asking by default. Change this in **Settings → Agents**.
+Reading and searching (Read, Glob, Grep, WebFetch, WebSearch) never asks by default. To change that, turn off **Allow reading and searching without asking** in **Settings → AI**.

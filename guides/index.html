@@ -4,22 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Guides: Claude Code, Coding Agents and Dictation · Cadence</title>
-    <meta name="description" content="Guides for running Claude Code and other coding agents on a Mac: parallel sessions, notifications, iPhone, remote servers, Codex, voice and offline dictation.">
+    <meta name="description" content="How to run Claude Code, Codex and other coding agents on a Mac, step by step: several at once, alerts, iPhone, servers, voice and offline dictation.">
     <meta name="author" content="Cadence Labs">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://www.cadencevoice.ai/guides">
-    <meta name="theme-color" content="#f5f5f2">
+    <meta name="theme-color" content="#0b0b0c">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Cadence">
     <meta property="og:title" content="Guides: Claude Code, Coding Agents and Dictation · Cadence">
-    <meta property="og:description" content="Guides for running Claude Code and other coding agents on a Mac: parallel sessions, notifications, iPhone, remote servers, Codex, voice and offline dictation.">
+    <meta property="og:description" content="How to run Claude Code, Codex and other coding agents on a Mac, step by step: several at once, alerts, iPhone, servers, voice and offline dictation.">
     <meta property="og:url" content="https://www.cadencevoice.ai/guides">
     <meta property="og:image" content="https://www.cadencevoice.ai/art/og.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Guides: Claude Code, Coding Agents and Dictation · Cadence">
-    <meta name="twitter:description" content="Guides for running Claude Code and other coding agents on a Mac: parallel sessions, notifications, iPhone, remote servers, Codex, voice and offline dictation.">
+    <meta name="twitter:description" content="How to run Claude Code, Codex and other coding agents on a Mac, step by step: several at once, alerts, iPhone, servers, voice and offline dictation.">
     <meta name="twitter:image" content="https://www.cadencevoice.ai/art/og.png">
     <link rel="icon" type="image/png" href="/icon.png">
     <link rel="apple-touch-icon" href="/icon.png">
@@ -29,7 +29,7 @@
     "@type": "CollectionPage",
     "@id": "https://www.cadencevoice.ai/guides",
     "name": "Cadence guides",
-    "description": "Guides for running Claude Code and other coding agents on a Mac: parallel sessions, notifications, iPhone, remote servers, Codex, voice and offline dictation.",
+    "description": "How to run Claude Code, Codex and other coding agents on a Mac, step by step: several at once, alerts, iPhone, servers, voice and offline dictation.",
     "url": "https://www.cadencevoice.ai/guides",
     "inLanguage": "en-US",
     "dateModified": "2026-10-19",
@@ -128,11 +128,12 @@
     ]
 }
     </script>
+    <link rel="preload" as="image" href="/art/evening.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/site.css">
-    <link rel="stylesheet" href="/guides/guides.css">
+    <script src="/site.js" defer></script>
     <script>
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
         document.addEventListener('click', (e) => { if (e.target.closest('a[href="/download"]')) window.va('event', { name: 'download', data: { arch: 'arm64' } }); });
@@ -141,160 +142,79 @@
 </head>
 <body>
 
-<header class="site-nav">
-    <div class="site-nav-in">
-        <a class="wordmark" href="/">Cadence</a>
+<header class="nav" id="nav">
+    <div class="nav-in">
+        <a href="/" class="wordmark">Cadence</a>
         <nav aria-label="Primary">
-            <a href="/docs.html">Docs</a>
-            <a href="/guides" aria-current="page">Guides</a>
-            <a href="/faq.html">FAQ</a>
-            <a href="/blog/">Writing</a>
-            <a class="cta dark" href="/download">Download</a>
+            <a class="opt" href="/docs.html">Docs</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/download" class="btn">Download</a>
         </nav>
     </div>
 </header>
 
-<main class="hub">
-    <header class="hub-head">
-        <p class="eyebrow">Guides</p>
-        <h1 class="two hub-title">Practical guides <span>for working with coding agents.</span></h1>
-        <p class="hub-sub">Step-by-step answers to common questions about running Claude Code and other coding agents on a Mac, with and without Cadence. Each guide starts with the short answer.</p>
-        <p class="stamp" style="border-top:0;padding-top:0;margin:18px 0 0">Last updated: <time datetime="2026-10-19">October 19, 2026</time></p>
-    </header>
-
-    <ol class="guide-list" aria-label="Guides">
-        <li>
-            <a class="guide-row panel" href="/guides/run-multiple-claude-code-agents">
-                <span class="num">No. 01</span>
-                <div>
-                    <span class="kicker">Parallel agents</span>
-                    <h2>Run multiple Claude Code agents on a Mac without babysitting them</h2>
-                    <p>Seven ways to run Claude Code agents in parallel: worktrees, tmux, agent view, subagents, agent teams, Projects and Cadence, and how to see which is waiting.</p>
-                </div>
-                <span class="arrow" aria-hidden="true">→</span>
-            </a>
-        </li>
-        <li>
-            <a class="guide-row panel" href="/guides/claude-code-notifications-mac">
-                <span class="num">No. 02</span>
-                <div>
-                    <span class="kicker">Notifications</span>
-                    <h2>Claude Code notifications on Mac: when it needs input or is done</h2>
-                    <p>Mac notifications when Claude Code needs input or finishes: built-in alerts in Ghostty, Kitty and iTerm2, Apple Terminal's bell, copy-paste hooks, and Cadence.</p>
-                </div>
-                <span class="arrow" aria-hidden="true">→</span>
-            </a>
-        </li>
-        <li>
-            <a class="guide-row panel" href="/guides/claude-code-on-iphone">
-                <span class="num">No. 03</span>
-                <div>
-                    <span class="kicker">iPhone</span>
-                    <h2>Claude Code on iPhone: approve and answer it from your phone</h2>
-                    <p>Use Claude Code from an iPhone: Anthropic's Remote Control, push alerts with ntfy or Pushover, open-source apps like Happy, SSH with tmux, and Cadence's beta.</p>
-                </div>
-                <span class="arrow" aria-hidden="true">→</span>
-            </a>
-        </li>
-        <li>
-            <a class="guide-row panel" href="/guides/coding-agents-on-a-server">
-                <span class="num">No. 04</span>
-                <div>
-                    <span class="kicker">Remote servers</span>
-                    <h2>Run Claude Code on a remote server, managed from your Mac</h2>
-                    <p>Run Claude Code on a Linux VPS: install and sign in over SSH, keep agents running in tmux or herdr, and watch them from your Mac with herdr or Cadence.</p>
-                </div>
-                <span class="arrow" aria-hidden="true">→</span>
-            </a>
-        </li>
-        <li>
-            <a class="guide-row panel" href="/guides/claude-code-and-codex-together">
-                <span class="num">No. 05</span>
-                <div>
-                    <span class="kicker">Multiple CLIs</span>
-                    <h2>How to use Claude Code and Codex together on one project</h2>
-                    <p>Use Claude Code and the Codex CLI on one codebase: one AGENTS.md for both, a worktree each, OpenAI's Codex plugin for Claude Code, and one Inbox for both.</p>
-                </div>
-                <span class="arrow" aria-hidden="true">→</span>
-            </a>
-        </li>
-        <li>
-            <a class="guide-row panel" href="/guides/voice-control-claude-code">
-                <span class="num">No. 06</span>
-                <div>
-                    <span class="kicker">Voice</span>
-                    <h2>Voice control for Claude Code: talk to it and dictate on a Mac</h2>
-                    <p>How to talk to Claude Code on a Mac: the built-in /voice dictation, macOS Dictation, local Whisper, and Cadence's on-device dictation and Talk for many agents.</p>
-                </div>
-                <span class="arrow" aria-hidden="true">→</span>
-            </a>
-        </li>
-        <li>
-            <a class="guide-row panel" href="/guides/offline-dictation-mac">
-                <span class="num">No. 07</span>
-                <div>
-                    <span class="kicker">Dictation</span>
-                    <h2>Offline dictation on Mac: on-device speech to text, no internet</h2>
-                    <p>Dictate on a Mac with no internet and no cloud upload: check that macOS Dictation runs on device, Voice Control, local Whisper and Parakeet apps, and Cadence.</p>
-                </div>
-                <span class="arrow" aria-hidden="true">→</span>
-            </a>
-        </li>
-        <li>
-            <a class="guide-row panel" href="/guides/best-tools-parallel-coding-agents">
-                <span class="num">No. 08</span>
-                <div>
-                    <span class="kicker">Roundup</span>
-                    <h2>Best tools to run parallel coding agents in 2026</h2>
-                    <p>An honest roundup of 14 tools for running Claude Code, Codex and other coding agents in parallel: official options, worktree apps, inboxes, phone remotes and notification apps, with prices.</p>
-                </div>
-                <span class="arrow" aria-hidden="true">→</span>
-            </a>
-        </li>
-        <li>
-            <a class="guide-row panel" href="/guides/codex-notifications-mac">
-                <span class="num">No. 09</span>
-                <div>
-                    <span class="kicker">Notifications</span>
-                    <h2>Codex notifications on Mac: know when Codex CLI needs approval or is done</h2>
-                    <p>Get a Mac notification when Codex CLI needs approval or finishes: the built-in tui.notifications settings, a notify script, a PermissionRequest hook, and Cadence's Inbox.</p>
-                </div>
-                <span class="arrow" aria-hidden="true">→</span>
-            </a>
-        </li>
-        <li>
-            <a class="guide-row panel" href="/guides/herdr-mac-app">
-                <span class="num">No. 10</span>
-                <div>
-                    <span class="kicker">herdr</span>
-                    <h2>A Mac app for herdr</h2>
-                    <p>What herdr is, how to run coding agents in it from the terminal, and how Cadence gives herdr a native Mac front end: a status toolbar, one Inbox, your iPhone and your servers.</p>
-                </div>
-                <span class="arrow" aria-hidden="true">→</span>
-            </a>
-        </li>
-    </ol>
-
-    <p class="hub-more">Weighing Cadence against another app? See the <a href="/compare">comparisons</a> with One, Conductor and Claude Squad. Looking for how a Cadence feature works? The <a href="/docs.html">docs</a> cover every setting, and the <a href="/faq.html">FAQ</a> answers the common questions. Ready to try it? <a href="/download">Download Cadence</a>.</p>
+<main>
+<section class="top">
+    <div class="top-copy">
+        <h1>Guides</h1>
+        <p>How to run coding agents on your Mac, step by step. Most of this works without Cadence too.</p>
+    </div>
+    <div class="deck">
+        <div class="sky"><img src="/art/evening.png" alt="" width="1920" height="1623" data-loop="/art/evening.webp"></div>
+        <div class="deck-in">
+            <ol class="rows" aria-label="Guides">
+            <li><a class="row-link" href="/guides/run-multiple-claude-code-agents">
+                <h2>Run multiple Claude Code agents at once</h2>
+                <p>Seven ways to do it, and how to see which agent is waiting for you.</p>
+            </a></li>
+            <li><a class="row-link" href="/guides/claude-code-notifications-mac">
+                <h2>Claude Code notifications on Mac</h2>
+                <p>Get an alert when Claude Code needs an answer or finishes.</p>
+            </a></li>
+            <li><a class="row-link" href="/guides/claude-code-on-iphone">
+                <h2>Claude Code on iPhone</h2>
+                <p>Approve commands and answer questions from your phone.</p>
+            </a></li>
+            <li><a class="row-link" href="/guides/coding-agents-on-a-server">
+                <h2>Run Claude Code on a remote server</h2>
+                <p>Keep agents running on a Linux server and watch them from your Mac.</p>
+            </a></li>
+            <li><a class="row-link" href="/guides/claude-code-and-codex-together">
+                <h2>Use Claude Code and Codex together</h2>
+                <p>Put both on one project without them overwriting each other.</p>
+            </a></li>
+            <li><a class="row-link" href="/guides/voice-control-claude-code">
+                <h2>Voice control for Claude Code</h2>
+                <p>Talk to Claude Code instead of typing.</p>
+            </a></li>
+            <li><a class="row-link" href="/guides/offline-dictation-mac">
+                <h2>Offline dictation on a Mac</h2>
+                <p>Speak and get text with no internet. Your voice stays on your Mac.</p>
+            </a></li>
+            <li><a class="row-link" href="/guides/codex-notifications-mac">
+                <h2>Codex notifications on Mac</h2>
+                <p>Get an alert when Codex needs your approval or finishes.</p>
+            </a></li>
+            <li><a class="row-link" href="/guides/herdr-mac-app">
+                <h2>A Mac app for herdr</h2>
+                <p>Run agents in herdr from the terminal, and see them in a Mac window.</p>
+            </a></li>
+            <li><a class="row-link" href="/guides/best-tools-parallel-coding-agents">
+                <h2>Best tools to run parallel coding agents</h2>
+                <p>Fourteen tools for running several agents at once, with prices.</p>
+            </a></li>
+            </ol>
+        </div>
+    </div>
+</section>
+<p class="after">Choosing an app? See <a href="/compare">Cadence next to the others</a>. Stuck in Cadence? Read <a href="/docs.html">the docs</a>.</p>
 </main>
 
-<footer class="site-foot">
-    <div class="site-foot-in">
-        <div class="links">
-            <a href="/">Cadence</a>
-            <a href="/docs.html">Docs</a>
-            <a href="/guides">Guides</a>
-            <a href="/compare">Compare</a>
-            <a href="/faq.html">FAQ</a>
-            <a href="/blog/">Writing</a>
-            <a href="/changelog.html">Changelog</a>
-            <a href="/privacy.html">Privacy</a>
-            <a href="/terms.html">Terms</a>
-            <a href="mailto:support@cadencevoice.ai">Support</a>
-        </div>
-        <div class="copy">© 2026 Cadence Labs</div>
-    </div>
+<footer>
+    <span>© 2026 Cadence Labs</span>
+    <ul><li><a href="/docs.html">Docs</a></li><li><a href="/drive">Drive</a></li><li><a href="/guides">Guides</a></li><li><a href="/compare">Compare</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/blog/">Writing</a></li><li><a href="/changelog.html">Changelog</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="mailto:support@cadencevoice.ai">Support</a></li></ul>
 </footer>
 
+<script src="/art-anim.js" defer></script>
 </body>
 </html>

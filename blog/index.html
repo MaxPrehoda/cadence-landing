@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadence Labs: field notes on the UI of AI agents</title>
+    <title>Writing: what we build and what we learn · Cadence</title>
 
-    <meta name="description" content="Cadence Labs field notes on interfaces for AI agents: multi-agent workflows, voice as a command channel, and building around Claude Code with other agents.">
+    <meta name="description" content="What we learn building Cadence, the Mac app for running coding agents, and what's new in each release.">
     <meta name="author" content="Cadence Labs">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://www.cadencevoice.ai/blog">
@@ -13,8 +13,8 @@
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Cadence">
-    <meta property="og:title" content="Cadence Labs: field notes on the UI of AI agents">
-    <meta property="og:description" content="Cadence Labs field notes on interfaces for AI agents: multi-agent workflows, voice as a command channel, and building around Claude Code with other agents.">
+    <meta property="og:title" content="Writing: what we build and what we learn · Cadence">
+    <meta property="og:description" content="What we learn building Cadence, the Mac app for running coding agents, and what's new in each release.">
     <meta property="og:url" content="https://www.cadencevoice.ai/blog">
     <meta property="og:image" content="https://www.cadencevoice.ai/art/og.png">
     <meta property="og:image:width" content="1200">
@@ -22,11 +22,11 @@
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Cadence Labs: field notes on the UI of AI agents">
-    <meta name="twitter:description" content="Cadence Labs field notes on interfaces for AI agents: multi-agent workflows, voice as a command channel, and building around Claude Code with other agents.">
+    <meta name="twitter:title" content="Writing: what we build and what we learn · Cadence">
+    <meta name="twitter:description" content="What we learn building Cadence, the Mac app for running coding agents, and what's new in each release.">
     <meta name="twitter:image" content="https://www.cadencevoice.ai/art/og.png">
 
-    <meta name="theme-color" content="#f5f5f2">
+    <meta name="theme-color" content="#0b0b0c">
     <link rel="icon" type="image/png" href="/icon.png">
 
     <!-- JSON-LD: Blog -->
@@ -35,7 +35,7 @@
         "@context": "https://schema.org",
         "@type": "Blog",
         "name": "Cadence Labs",
-        "description": "Field notes on multi-agent interfaces, voice command, and building on Claude.",
+        "description": "What we learn building Cadence, the Mac app for running coding agents.",
         "url": "https://www.cadencevoice.ai/blog",
         "publisher": {
             "@type": "Organization",
@@ -86,11 +86,12 @@
     }
     </script>
 
+    <link rel="preload" as="image" href="/art/evening.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/site.css">
-    <link rel="stylesheet" href="/blog/blog.css">
+    <script src="/site.js" defer></script>
     <script>
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
         document.addEventListener('click', (e) => { if (e.target.closest('a[href="/download"]')) window.va('event', { name: 'download', data: { arch: 'arm64' } }); });
@@ -99,171 +100,88 @@
 </head>
 <body>
 
-<header class="site-nav">
-    <div class="site-nav-in">
-        <a class="wordmark" href="/">Cadence</a>
+<header class="nav" id="nav">
+    <div class="nav-in">
+        <a href="/" class="wordmark">Cadence</a>
         <nav aria-label="Primary">
-            <a href="/docs.html">Docs</a>
-            <a href="/faq.html">FAQ</a>
-            <a href="/blog/" aria-current="page">Writing</a>
-            <a class="cta dark" href="/download">Download</a>
+            <a class="opt" href="/docs.html">Docs</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/download" class="btn">Download</a>
         </nav>
     </div>
 </header>
 
-<main class="index-wrap">
+<main>
+<section class="top">
+    <div class="top-copy">
+        <h1>Writing</h1>
+        <p>What we build, what we learn, and what's in each release.</p>
+    </div>
+    <div class="deck">
+        <div class="sky"><img src="/art/evening.png" alt="" width="1920" height="1623" data-loop="/art/evening.webp"></div>
+        <div class="deck-in">
+            <ol class="rows" aria-label="Articles">
+            <li><a class="row-link" href="/blog/introducing-cadence-drive">
+                <h2>Introducing Cadence Drive</h2>
+                <p>One folder on all your computers and your iPhone. Your agents write to it, and you can see which agent wrote what.</p>
+                <span class="meta"><time datetime="2026-11-20">Nov 20, 2026</time> · 5 min read</span>
+            </a></li>
+            <li><a class="row-link" href="/blog/scouts-before-editors">
+                <h2>Scouts before editors</h2>
+                <p>Give four agents the same job and you get four answers to sort out. Let many read and one write.</p>
+                <span class="meta"><time datetime="2026-07-20">Jul 20, 2026</time> · 5 min read</span>
+            </a></li>
+            <li><a class="row-link" href="/blog/cadence-labs-ui-of-agency">
+                <h2>Cadence Labs: studying the UI of agency</h2>
+                <p>Most AI products add a chat box to old software. We think the way you work with an agent matters more than the model.</p>
+                <span class="meta"><time datetime="2026-04-22">Apr 22, 2026</time> · 4 min read · About early Cadence</span>
+            </a></li>
+            <li><a class="row-link" href="/blog/dictation-is-the-ui-layer">
+                <h2>Dictation is the UI layer for agentic AI</h2>
+                <p>Agents write faster than you can click. Talking keeps up.</p>
+                <span class="meta"><time datetime="2026-04-08">Apr 8, 2026</time> · 5 min read · About early Cadence</span>
+            </a></li>
+            <li><a class="row-link" href="/blog/why-we-only-ship-claude">
+                <h2>Why we only ship Claude</h2>
+                <p>Why the first Cadence ran on one family of models. Today it runs ten agents.</p>
+                <span class="meta"><time datetime="2026-03-25">Mar 25, 2026</time> · 5 min read · About early Cadence</span>
+            </a></li>
+            </ol>
+            <!-- Generated by scripts/release-notes.mjs from GitHub releases. -->
+            <!--RELEASES-->
+            <h2 class="deck-label" id="release-notes">New in Cadence</h2>
+            <ol class="rows" aria-labelledby="release-notes">
+                <li><a class="row-link" href="/blog/releases/cadence-0-24-0">
+                    <h3>Cadence 0.24.0</h3>
+                    <p>Open your agents in the app you already use. Click a toolbar dot or an Inbox row and the agent opens there.</p>
+                    <span class="meta"><time datetime="2026-12-16">Dec 16, 2026</time></span>
+                </a></li>
 
-    <header class="index-header">
-        <p class="eyebrow">Cadence Labs / Writing</p>
-        <h1 class="two index-title">The interface is <span>the unsolved problem.</span></h1>
-        <p class="index-sub">
-            We build Cadence and we publish what we learn. Findings from our own product and our own
-            data on multi-agent orchestration, voice as a command channel, and building around
-            Claude Code while working alongside other coding agents.
-        </p>
-    </header>
+                <li><a class="row-link" href="/blog/releases/cadence-0-23-1">
+                    <h3>Cadence 0.23.1</h3>
+                    <p>For you is now something you can read in a few seconds, and you can watch it work.</p>
+                    <span class="meta"><time datetime="2026-12-16">Dec 16, 2026</time></span>
+                </a></li>
 
-    <ol class="post-list" aria-label="Articles">
-        <li>
-            <a href="/blog/introducing-cadence-drive" class="post-row panel">
-                <span class="post-num">No. 05</span>
-                <div class="post-main">
-                    <span class="post-meta"><time datetime="2026-11-20">Nov 20, 2026</time><span class="sep">/</span>Product<span class="sep">/</span>5 min</span>
-                    <h2 class="post-title">Introducing Cadence Drive</h2>
-                    <p class="post-dek">One folder, the same on every computer you've paired with Cadence and on your iPhone. Your agents write to it, you see who wrote what, and edits merge on their own.</p>
-                </div>
-                <span class="post-side">
-                    <span class="post-arrow" aria-hidden="true">→</span>
-                </span>
-            </a>
-        </li>
-        <li>
-            <a href="/blog/scouts-before-editors" class="post-row panel">
-                <span class="post-num">No. 04</span>
-                <div class="post-main">
-                    <span class="post-meta"><time datetime="2026-07-20">Jul 20, 2026</time><span class="sep">/</span>Engineering<span class="sep">/</span>5 min</span>
-                    <h2 class="post-title">Scouts before editors: a division of labor for parallel agents</h2>
-                    <p class="post-dek">Give four agents equal authority over the same work and you get four plausible answers you now have to referee. Many readers, one writer.</p>
-                </div>
-                <span class="post-side">
-                    <span class="post-arrow" aria-hidden="true">→</span>
-                </span>
-            </a>
-        </li>
-        <li>
-            <a href="/blog/cadence-labs-ui-of-agency" class="post-row panel">
-                <span class="post-num">No. 01</span>
-                <div class="post-main">
-                    <span class="post-meta"><time datetime="2026-04-22">Apr 22, 2026</time><span class="sep">/</span>Manifesto<span class="sep">/</span>4 min</span>
-                    <h2 class="post-title">Cadence Labs: studying the UI of agency</h2>
-                    <p class="post-dek">Most AI products bolt a chat box onto existing software. We think the interface, not the model, is the constraint that defines the next decade.</p>
-                </div>
-                <span class="post-side">
-                    <span class="post-label" title="Describes Cadence as it was in early 2026">Early 2026</span>
-                    <span class="post-arrow" aria-hidden="true">→</span>
-                </span>
-            </a>
-        </li>
-        <li>
-            <a href="/blog/dictation-is-the-ui-layer" class="post-row panel">
-                <span class="post-num">No. 02</span>
-                <div class="post-main">
-                    <span class="post-meta"><time datetime="2026-04-08">Apr 8, 2026</time><span class="sep">/</span>Interaction<span class="sep">/</span>5 min</span>
-                    <h2 class="post-title">Dictation is the UI layer for agentic AI</h2>
-                    <p class="post-dek">Models output 1500+ words per minute. Click-driven interfaces serialize at four seconds per decision. Voice is the only input channel that scales to multi-agent control.</p>
-                </div>
-                <span class="post-side">
-                    <span class="post-label" title="Describes Cadence as it was in early 2026">Early 2026</span>
-                    <span class="post-arrow" aria-hidden="true">→</span>
-                </span>
-            </a>
-        </li>
-        <li>
-            <a href="/blog/why-we-only-ship-claude" class="post-row panel">
-                <span class="post-num">No. 03</span>
-                <div class="post-main">
-                    <span class="post-meta"><time datetime="2026-03-25">Mar 25, 2026</time><span class="sep">/</span>Engineering<span class="sep">/</span>5 min</span>
-                    <h2 class="post-title">Why we only ship Claude</h2>
-                    <p class="post-dek">Multi-model routing is the default pattern in 2026. We picked one family and committed. The product is better for the constraint.</p>
-                </div>
-                <span class="post-side">
-                    <span class="post-label" title="Describes Cadence as it was in early 2026">Early 2026</span>
-                    <span class="post-arrow" aria-hidden="true">→</span>
-                </span>
-            </a>
-        </li>
-    </ol>
-
-    <!-- Generated by scripts/release-notes.mjs from GitHub releases. -->
-    <!--RELEASES-->
-    <section class="release-index" aria-labelledby="release-notes">
-        <h2 class="eyebrow" id="release-notes">Release notes</h2>
-        <ol class="post-list" aria-label="Latest releases">
-            <li>
-                <a href="/blog/releases/cadence-0-24-0" class="post-row panel">
-                    <span class="post-num">v0.24.0</span>
-                    <div class="post-main">
-                        <span class="post-meta"><time datetime="2026-12-16">Dec 16, 2026</time><span class="sep">/</span>Release</span>
-                        <h3 class="post-title">Cadence 0.24.0</h3>
-                        <p class="post-dek">Open your agents in the app you already use. Click a toolbar dot or an Inbox row and the agent opens there.</p>
-                    </div>
-                    <span class="post-side">
-                        <span class="post-arrow" aria-hidden="true">→</span>
-                    </span>
-                </a>
-            </li>
-
-            <li>
-                <a href="/blog/releases/cadence-0-23-1" class="post-row panel">
-                    <span class="post-num">v0.23.1</span>
-                    <div class="post-main">
-                        <span class="post-meta"><time datetime="2026-12-16">Dec 16, 2026</time><span class="sep">/</span>Release</span>
-                        <h3 class="post-title">Cadence 0.23.1</h3>
-                        <p class="post-dek">For you is now something you can read in a few seconds, and you can watch it work.</p>
-                    </div>
-                    <span class="post-side">
-                        <span class="post-arrow" aria-hidden="true">→</span>
-                    </span>
-                </a>
-            </li>
-
-            <li>
-                <a href="/blog/releases/cadence-0-23-0" class="post-row panel">
-                    <span class="post-num">v0.23.0</span>
-                    <div class="post-main">
-                        <span class="post-meta"><time datetime="2026-12-16">Dec 16, 2026</time><span class="sep">/</span>Release</span>
-                        <h3 class="post-title">Cadence 0.23.0</h3>
-                        <p class="post-dek">There's a new $5 plan, Cadence Plus. Cadence itself is still free, with as many agents as you like.</p>
-                    </div>
-                    <span class="post-side">
-                        <span class="post-arrow" aria-hidden="true">→</span>
-                    </span>
-                </a>
-            </li>
-        </ol>
-        <p class="release-all"><a href="/changelog">Every release →</a></p>
-    </section>
-    <!--/RELEASES-->
-
-    <p class="endmark">Updated quarterly. No newsletter, no subscribe modal.</p>
-
+                <li><a class="row-link" href="/blog/releases/cadence-0-23-0">
+                    <h3>Cadence 0.23.0</h3>
+                    <p>There's a new $5 plan, Cadence Plus. Cadence itself is still free, with as many agents as you like.</p>
+                    <span class="meta"><time datetime="2026-12-16">Dec 16, 2026</time></span>
+                </a></li>
+                <li><a class="row-link" href="/changelog"><h3>Every release</h3></a></li>
+            </ol>
+            <!--/RELEASES-->
+        </div>
+    </div>
+</section>
+<p class="after">Running agents yourself? Start with <a href="/guides">the guides</a>.</p>
 </main>
 
-<footer class="site-foot">
-    <div class="site-foot-in">
-        <div class="links">
-            <a href="/">Cadence</a>
-            <a href="/docs.html">Docs</a>
-            <a href="/faq.html">FAQ</a>
-            <a href="/blog/">Writing</a>
-            <a href="/changelog.html">Changelog</a>
-            <a href="/privacy.html">Privacy</a>
-            <a href="/terms.html">Terms</a>
-            <a href="mailto:support@cadencevoice.ai">Support</a>
-        </div>
-        <div class="copy">© 2026 Cadence Labs</div>
-    </div>
+<footer>
+    <span>© 2026 Cadence Labs</span>
+    <ul><li><a href="/docs.html">Docs</a></li><li><a href="/drive">Drive</a></li><li><a href="/guides">Guides</a></li><li><a href="/compare">Compare</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/blog/">Writing</a></li><li><a href="/changelog.html">Changelog</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="mailto:support@cadencevoice.ai">Support</a></li></ul>
 </footer>
 
+<script src="/art-anim.js" defer></script>
 </body>
 </html>

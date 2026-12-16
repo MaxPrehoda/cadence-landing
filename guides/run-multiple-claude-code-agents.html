@@ -4,22 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Run Multiple Claude Code Agents on a Mac Without Babysitting Them</title>
-    <meta name="description" content="Seven ways to run Claude Code agents in parallel: worktrees, tmux, agent view, subagents, agent teams, Projects and Cadence, and how to see which is waiting.">
+    <meta name="description" content="Seven ways to run several Claude Code agents at once: worktrees, tmux, agent view, subagents, agent teams, Projects and Cadence, and how to see who's stuck.">
     <meta name="author" content="Cadence Labs">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://www.cadencevoice.ai/guides/run-multiple-claude-code-agents">
-    <meta name="theme-color" content="#f5f5f2">
+    <meta name="theme-color" content="#0b0b0c">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Cadence">
     <meta property="og:title" content="Run Multiple Claude Code Agents on a Mac Without Babysitting Them">
-    <meta property="og:description" content="Seven ways to run Claude Code agents in parallel: worktrees, tmux, agent view, subagents, agent teams, Projects and Cadence, and how to see which is waiting.">
+    <meta property="og:description" content="Seven ways to run several Claude Code agents at once: worktrees, tmux, agent view, subagents, agent teams, Projects and Cadence, and how to see who's stuck.">
     <meta property="og:url" content="https://www.cadencevoice.ai/guides/run-multiple-claude-code-agents">
     <meta property="og:image" content="https://www.cadencevoice.ai/art/og.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Run Multiple Claude Code Agents on a Mac Without Babysitting Them">
-    <meta name="twitter:description" content="Seven ways to run Claude Code agents in parallel: worktrees, tmux, agent view, subagents, agent teams, Projects and Cadence, and how to see which is waiting.">
+    <meta name="twitter:description" content="Seven ways to run several Claude Code agents at once: worktrees, tmux, agent view, subagents, agent teams, Projects and Cadence, and how to see who's stuck.">
     <meta name="twitter:image" content="https://www.cadencevoice.ai/art/og.png">
     <link rel="icon" type="image/png" href="/icon.png">
     <link rel="apple-touch-icon" href="/icon.png">
@@ -27,11 +27,11 @@
 {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    "headline": "Run multiple Claude Code agents on a Mac without babysitting them",
-    "description": "Seven ways to run Claude Code agents in parallel: worktrees, tmux, agent view, subagents, agent teams, Projects and Cadence, and how to see which is waiting.",
+    "headline": "Run multiple Claude Code agents at once",
+    "description": "Seven ways to run several Claude Code agents at once: worktrees, tmux, agent view, subagents, agent teams, Projects and Cadence, and how to see who's stuck.",
     "image": "https://www.cadencevoice.ai/art/og.png",
     "datePublished": "2026-10-14",
-    "dateModified": "2026-12-15",
+    "dateModified": "2026-12-16",
     "inLanguage": "en-US",
     "proficiencyLevel": "Beginner",
     "keywords": "run multiple Claude Code agents, parallel Claude Code sessions, Claude Code agent view, claude agents, Claude Code agent teams, Claude Code subagents, Claude Code git worktree, Claude Code --worktree, Claude Code tmux, manage multiple coding agents Mac",
@@ -95,7 +95,7 @@
             "name": "How many Claude Code sessions can I run at once?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Claude Code does not stop you from starting more sessions. The practical limits are your plan's usage limits, which every session draws on, your machine's memory when each agent runs builds and tests, and how many results you can review. Most people find a handful of writing agents plus a few read-only ones is the useful range."
+                "text": "Claude Code doesn't set a limit. Your plan's usage limits do, because every session counts toward them. So does your Mac's memory, and how much work you can review. A few agents that change code, plus a few that only read, is a good start."
             }
         },
         {
@@ -103,7 +103,7 @@
             "name": "What is the difference between subagents and agent teams?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Subagents work inside one session: Claude hands them a side task and they report a summary back. Agent teams are separate Claude Code sessions run by a lead, with a shared task list and direct messages between teammates. Teams are experimental, off by default, and use significantly more tokens."
+                "text": "Subagents work inside one session and report back to it. A team is several separate sessions with one in the lead. They share a task list and message each other. Teams are experimental, off by default, and use far more tokens."
             }
         },
         {
@@ -111,7 +111,7 @@
             "name": "Do parallel Claude Code sessions share context?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "No. Each session has its own conversation. They do read the same project files, including CLAUDE.md, so instructions you put there apply to all of them. Claude Code's cross-session messaging can pass findings between sessions when you ask it to."
+                "text": "No. Each has its own conversation. They do read the same project files, so instructions in CLAUDE.md reach all of them. You can also ask Claude Code to pass findings from one session to another."
             }
         },
         {
@@ -119,15 +119,7 @@
             "name": "Can two agents work in the same folder?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "They can, but they may overwrite each other's edits or break each other's builds. Start each one with claude --worktree and a name, or make a git worktree yourself. Sessions you dispatch from agent view move into a worktree of their own before they edit, and Cadence chat agents get one automatically."
-            }
-        },
-        {
-            "@type": "Question",
-            "name": "Can I run the agents on a server instead of my Mac?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Yes. Install Claude Code on a Linux server, run the sessions inside tmux or herdr, and connect from your Mac over SSH. Cadence 0.5.7 can show a server's agents on your toolbar and in your Inbox next to the local ones. The server guide walks through it."
+                "text": "They can, but they may overwrite each other's edits or break each other's builds. Give each its own worktree with claude --worktree and a name. Agent view does this for you. In Cadence, it's a checkbox when you start a Cadence chat agent."
             }
         }
     ]
@@ -135,8 +127,9 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/site.css">
+    <script src="/site.js" defer></script>
     <link rel="stylesheet" href="/guides/guides.css">
     <script>
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -147,15 +140,13 @@
 </head>
 <body>
 
-<header class="site-nav">
-    <div class="site-nav-in">
-        <a class="wordmark" href="/">Cadence</a>
+<header class="nav" id="nav">
+    <div class="nav-in">
+        <a href="/" class="wordmark">Cadence</a>
         <nav aria-label="Primary">
-            <a href="/docs.html">Docs</a>
-            <a href="/guides" aria-current="page">Guides</a>
-            <a href="/faq.html">FAQ</a>
-            <a href="/blog/">Writing</a>
-            <a class="cta dark" href="/download">Download</a>
+            <a class="opt" href="/docs.html">Docs</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/download" class="btn">Download</a>
         </nav>
     </div>
 </header>
@@ -163,175 +154,179 @@
 <main class="guide">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Cadence</a><span class="sep">/</span><a href="/guides">Guides</a><span class="sep">/</span><span>Multiple Claude Code agents</span></nav>
 
-    <h1 class="two guide-title">Run multiple Claude Code agents at once <span>on a Mac, without babysitting them</span></h1>
+    <h1 class="guide-title">Run multiple Claude Code agents at once</h1>
 
-    <p class="guide-dek">Parallel Claude Code sessions are easy to start and hard to keep moving. This guide covers every way to run them, from Anthropic's built-in agent view to plain worktrees and tmux, and how to always know which agent is waiting on you.</p>
+    <p class="guide-dek">Starting several Claude Code agents is easy. Knowing which one is stuck is harder. Here are seven ways to run them, and how to see which one needs you.</p>
 
-    <p class="stamp">Last updated: <time datetime="2026-12-15">December 15, 2026</time> · Cadence Labs</p>
+    <p class="stamp">Last updated: <time datetime="2026-12-16">December 16, 2026</time> · Cadence Labs</p>
 
     <div class="answer panel">
-        <p class="eyebrow">Short answer</p>
-        <p>Claude Code runs several sessions at once on its own. The quickest built-in way is agent view: run <code>claude agents</code>, type a task and press Enter, and each prompt becomes its own background session. The screen groups them into Needs input, Working, Ready for review and Completed. For sessions you drive yourself, start each with <code>claude --worktree &lt;name&gt;</code> so they edit separate copies of the repo.</p>
-        <p>Whatever you pick, set up a way to see which session is waiting. A parallel agent that sits on a permission prompt for twenty minutes is not running in parallel.</p>
+        <p class="label">Short answer</p>
+        <p>Run <code>claude agents</code>, type a task and press Enter. Each task becomes its own session in the background, and one screen shows which ones are working, done or waiting for you.</p>
+        <p>To drive each one yourself, open a terminal per agent and start it with <code>claude --worktree &lt;name&gt;</code>. Each agent then edits its own copy of your code.</p>
     </div>
 
     <nav class="toc" aria-label="On this page">
-        <p class="eyebrow">On this page</p>
+        <p class="label">On this page</p>
         <ol>
-                <li><a href="#ways">Seven ways to run Claude Code agents in parallel</a></li>
-                <li><a href="#split">Split the work first</a></li>
-                <li><a href="#worktrees">Separate terminals, one worktree each</a></li>
-                <li><a href="#tmux">tmux</a></li>
-                <li><a href="#agent-view">Agent view (claude agents)</a></li>
-                <li><a href="#subagents">Subagents and agent teams</a></li>
-                <li><a href="#projects">Projects in the cloud</a></li>
-                <li><a href="#waiting">Know which one is waiting</a></li>
-                <li><a href="#cadence">Cadence: every agent in one Inbox</a></li>
-                <li><a href="#compare">Compare the options</a></li>
-                <li><a href="#questions">Common questions</a></li>
+            <li><a href="#ways">Seven ways to do it</a></li>
+            <li><a href="#split">Split the work first</a></li>
+            <li><a href="#worktrees">A terminal and a worktree per agent</a></li>
+            <li><a href="#tmux">tmux</a></li>
+            <li><a href="#agent-view">Agent view (claude agents)</a></li>
+            <li><a href="#subagents">Subagents and agent teams</a></li>
+            <li><a href="#projects">Projects in the cloud</a></li>
+            <li><a href="#waiting">See which one is waiting</a></li>
+            <li><a href="#cadence">Cadence: every agent in one window</a></li>
+            <li><a href="#questions">Common questions</a></li>
         </ol>
     </nav>
 
     <article class="guide-body prose">
 
-        <h2 id="ways">Seven ways to run Claude Code agents in parallel</h2>
-        <ol>
-            <li><strong>Separate terminals, one git worktree each.</strong> Full control, no setup beyond <code>claude --worktree</code>.</li>
-            <li><strong>tmux.</strong> The same, in named windows that keep running after you close the terminal.</li>
-            <li><strong>Agent view.</strong> Anthropic's dashboard for background sessions, opened with <code>claude agents</code>. Research preview.</li>
-            <li><strong>Subagents.</strong> Helpers inside one session that take a side task and report back.</li>
-            <li><strong>Agent teams.</strong> A lead session that splits work across teammates. Experimental and off by default.</li>
-            <li><strong>Projects.</strong> Parallel threads at claude.ai/code that run in the cloud. Public beta on Pro and Max.</li>
-            <li><strong>Cadence.</strong> A Mac app that puts every agent, Claude Code and other CLIs, on one toolbar and in one Inbox.</li>
-        </ol>
-        <p>Anthropic compares its options in <a href="https://code.claude.com/docs/en/agents" rel="noopener">Run agents in parallel</a>. The table near the end of this guide sums them up.</p>
+        <h2 id="ways">Seven ways to do it</h2>
+        <div class="table-wrap"><table>
+            <thead>
+                <tr><th>Way</th><th>What it is</th><th>Where it runs</th><th>Works with other agents</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><a href="#worktrees">A terminal per agent</a></td><td>You run each one in its own window</td><td>Your Mac</td><td>Yes</td><td>Stable</td></tr>
+                <tr><td><a href="#tmux">tmux</a></td><td>The same, and they keep running when you close the terminal</td><td>Your Mac</td><td>Yes</td><td>Stable</td></tr>
+                <tr><td><a href="#agent-view">Agent view</a></td><td>Claude Code's own screen for background sessions</td><td>Your Mac</td><td>No</td><td>Research preview</td></tr>
+                <tr><td><a href="#subagents">Subagents</a></td><td>Helpers inside one session that report back to it</td><td>Your Mac</td><td>No</td><td>Stable</td></tr>
+                <tr><td><a href="#subagents">Agent teams</a></td><td>One session that leads several others</td><td>Your Mac</td><td>No</td><td>Experimental, off by default</td></tr>
+                <tr><td><a href="#projects">Projects</a></td><td>One conversation where Claude runs several threads</td><td>Mostly the cloud</td><td>No</td><td>Public beta, Pro and Max</td></tr>
+                <tr><td><a href="#cadence">Cadence</a></td><td>A Mac app with all your agents in one window</td><td>Your Mac and your servers</td><td>Yes</td><td>Free Mac app; iPhone app in beta</td></tr>
+            </tbody>
+        </table></div>
+        <p>Anthropic compares its own options in <a href="https://code.claude.com/docs/en/agents" rel="noopener">Run agents in parallel</a>.</p>
 
         <h2 id="split">Split the work first</h2>
-        <p>Claude Code has no problem running several times on one Mac. The trouble starts when two sessions edit the same file, or when one session's half-finished change breaks the build another is testing.</p>
-        <p>Good parallel tasks are ones you could hand to two people without a meeting: a bug in the API and a layout fix in settings, tests for one module and a refactor of another. Tasks that need each other's output go one after the other.</p>
-        <p>A useful pattern is many readers and one writer. Agents that only investigate can run in any number, because their output never conflicts. Keep the agents that change code to a few, each on its own area. More on this in <a href="/blog/scouts-before-editors">Scouts before editors</a>.</p>
+        <p>Trouble starts when two agents edit the same file, or when one breaks the build another is testing.</p>
+        <ul>
+            <li>Give each agent work that doesn't touch the others': a bug in the API and a layout fix in settings.</li>
+            <li>If one task needs the result of another, do them in order.</li>
+            <li>Run as many agents as you like to look into things. Keep the ones that change code to a few. <a href="/blog/scouts-before-editors">Scouts before editors</a> says more.</li>
+        </ul>
 
-        <h2 id="worktrees">1. Separate terminals, one worktree each</h2>
-        <p>A git worktree is a second checkout of the same repository in another folder, on its own branch. Agents in different worktrees cannot overwrite each other's files. Claude Code makes one for you:</p>
+        <h2 id="worktrees">A terminal and a worktree per agent</h2>
+        <p>A git worktree is a second copy of your project in another folder, on its own branch. Claude Code makes one for you:</p>
 <pre><code>claude --worktree search          # in one terminal
 claude --worktree settings-dark   # in another</code></pre>
-        <p>Each lands in <code>.claude/worktrees/&lt;name&gt;/</code> on a branch named <code>worktree-&lt;name&gt;</code>. When you exit, Claude Code asks whether to keep a worktree that has changes. Add <code>.claude/worktrees/</code> to <code>.gitignore</code>, and list files like <code>.env</code> in a <code>.worktreeinclude</code> file to copy them into new worktrees (<a href="https://code.claude.com/docs/en/worktrees" rel="noopener">worktrees docs</a>).</p>
-        <p>To place the folder yourself, use git directly:</p>
+        <p>Each goes in <code>.claude/worktrees/&lt;name&gt;/</code>, on a branch named <code>worktree-&lt;name&gt;</code>. When you exit, Claude Code asks whether to keep one that has changes.</p>
+        <ul>
+            <li>Add <code>.claude/worktrees/</code> to <code>.gitignore</code>.</li>
+            <li>List files like <code>.env</code> in a <code>.worktreeinclude</code> file to copy them into each new worktree (<a href="https://code.claude.com/docs/en/worktrees" rel="noopener">worktrees docs</a>).</li>
+            <li>Install dependencies in each one. A new worktree has no <code>node_modules</code>, virtualenv or build output.</li>
+            <li>Give each agent its own port. Two dev servers can't both use 3000.</li>
+        </ul>
+        <p>To choose the folder yourself, use git:</p>
 <pre><code>git worktree add ../my-app-search -b search
 cd ../my-app-search &amp;&amp; claude
 git worktree remove ../my-app-search   # when you're done</code></pre>
-        <p>A new worktree has no <code>node_modules</code>, virtualenv or build output, so install dependencies in each. Two dev servers on port 3000 will collide, so give each agent its own port.</p>
 
-        <h2 id="tmux">2. tmux</h2>
-        <p>Tabs work for two or three agents. tmux gives you named windows in one session that keep running when you close the terminal:</p>
+        <h2 id="tmux">tmux</h2>
+        <p>tmux gives each agent a named window, and they keep running when you close the terminal:</p>
 <pre><code>tmux new -s agents -n search      # first window
 tmux new-window -t agents -n settings
 # Ctrl-b w lists windows, Ctrl-b d detaches
 tmux attach -t agents             # come back later</code></pre>
-        <p>Run <code>claude</code> in each window from its worktree. With <code>set -g monitor-bell on</code> in <code>~/.tmux.conf</code>, tmux flags a window when its program rings the bell.</p>
+        <p>Run <code>claude</code> in each window, from its worktree. Add <code>set -g monitor-bell on</code> to <code>~/.tmux.conf</code> and tmux marks a window when it rings the bell.</p>
 
-        <h2 id="agent-view">3. Agent view (claude agents)</h2>
-        <p><a href="https://code.claude.com/docs/en/agent-view" rel="noopener">Agent view</a> is one screen for Claude Code sessions running in the background. It is a research preview, so the keys may change.</p>
+        <h2 id="agent-view">Agent view (claude agents)</h2>
+        <p>Use this if all your agents are Claude Code and you like working in a terminal. One screen shows every session running in the background.</p>
 <pre><code>claude agents                                  # open the dashboard
 claude agents --cwd ~/Developer/my-app         # only one project
 claude --bg "investigate the flaky settings test"   # dispatch from the shell</code></pre>
         <ul>
-            <li>Type a prompt at the bottom and press Enter. Each prompt starts its own session, which moves into a worktree of its own before it edits files.</li>
-            <li>Sessions are grouped as Pinned, Ready for review, Needs input, Working and Completed. <kbd>Ctrl</kbd>+<kbd>S</kbd> groups by folder instead.</li>
-            <li><kbd>Space</kbd> peeks at a session's latest output, and you can reply from there. To answer a permission prompt, attach with <kbd>→</kbd>; a reply typed in the peek panel waits in the queue instead.</li>
-            <li>A separate supervisor runs the sessions, so they keep going after you close agent view or the shell. They stop if the Mac shuts down.</li>
+            <li>Type a task at the bottom and press Enter. It starts a session, which moves into its own worktree before it edits files.</li>
+            <li>Sessions are grouped: Pinned, Ready for review, Needs input, Working, Completed. <kbd>Ctrl</kbd>+<kbd>S</kbd> groups them by folder.</li>
+            <li>Press <kbd>Space</kbd> to see a session's latest output and reply.</li>
+            <li>To answer a permission request, open the session with <kbd>→</kbd>. A reply typed in the preview waits in line instead.</li>
+            <li>Sessions keep going after you close the screen or the terminal. They stop if the Mac shuts down.</li>
         </ul>
-        <p>Agent view is the strongest built-in answer if all your agents are Claude Code and you are happy in a terminal. Interactive sessions in other terminals do not appear until you send them to the background with <code>/bg</code>.</p>
+        <p>Sessions open in other terminals don't show up until you type <code>/bg</code> in them. It's a research preview, so keys may change (<a href="https://code.claude.com/docs/en/agent-view" rel="noopener">agent view docs</a>).</p>
 
-        <h2 id="subagents">4 and 5. Subagents and agent teams</h2>
-        <p><strong>Subagents</strong> run inside one session. Claude hands a side task to a helper with its own context, such as searching a codebase or reviewing a diff, and gets a summary back. Define reusable ones in <code>.claude/agents/</code>, and add <code>isolation: worktree</code> to a definition to give each run its own worktree. The <code>/batch</code> skill splits one large change across 5 to 30 such subagents.</p>
-        <p><strong>Agent teams</strong> go further: one session is the lead, it spawns teammates as separate Claude Code sessions, and they share a task list and message each other. Teams are experimental and off by default. Turn them on in <code>~/.claude/settings.json</code>:</p>
+        <h2 id="subagents">Subagents and agent teams</h2>
+        <p><strong>Subagents</strong> work inside one session. Claude gives a helper a side task, such as searching the code or reviewing a diff, and gets a summary back. Save ones you reuse in <code>.claude/agents/</code>. Add <code>isolation: worktree</code> to give each its own worktree. The <code>/batch</code> skill splits one big change across 5 to 30 of them.</p>
+        <p><strong>Agent teams</strong> are separate Claude Code sessions with one in the lead. They share a task list and message each other. To turn them on, add this to <code>~/.claude/settings.json</code>:</p>
 <pre><code>{ "env": { "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1" } }</code></pre>
-        <p>Then ask for a team in plain words. Teammate permission prompts come to the lead session, teams use significantly more tokens than one session, and Anthropic suggests starting with three to five teammates (<a href="https://code.claude.com/docs/en/agent-teams" rel="noopener">agent teams docs</a>).</p>
+        <p>Then ask for a team in plain words. Anthropic suggests three to five teammates to start. Their permission requests come to the lead session. A team uses far more tokens than one session (<a href="https://code.claude.com/docs/en/agent-teams" rel="noopener">agent teams docs</a>).</p>
 
-        <h2 id="projects">6. Projects in the cloud</h2>
-        <p>A <a href="https://code.claude.com/docs/en/claude-projects" rel="noopener">project</a> at claude.ai/code or in the Claude desktop app is one ongoing conversation in which Claude starts parallel threads and shows which ones need you. Threads run in the cloud, so they keep going with your Mac off, or on your computer through Remote Control when you ask for that. It is a public beta on Pro and Max.</p>
+        <h2 id="projects">Projects in the cloud</h2>
+        <p>A <a href="https://code.claude.com/docs/en/claude-projects" rel="noopener">project</a> is one long conversation at claude.ai/code or in the Claude desktop app. Claude starts threads in it and shows which ones need you. They run in the cloud, so they keep going with your Mac off. They can also run on your computer, through Remote Control, if you ask. It's a public beta on Pro and Max.</p>
 
-        <h2 id="waiting">Know which one is waiting</h2>
-        <p>This is where most parallel setups break down. Claude Code stops when it wants permission to run a command, asks a question, has a plan to approve, or finishes. With four sessions, the one that needs you is usually the one you are not looking at. Your options:</p>
+        <h2 id="waiting">See which one is waiting</h2>
+        <p>Claude Code stops when it needs permission, has a question or a plan to approve, or is done. With four sessions, the one that needs you is usually one you're not looking at.</p>
         <ul>
-            <li><strong>Agent view's Needs input group</strong>, if your sessions run there.</li>
-            <li><strong>Desktop notifications.</strong> Built in for Ghostty, Kitty and iTerm2; Apple Terminal needs the bell setting or a hook. The <a href="/guides/claude-code-notifications-mac">notifications guide</a> has the setup.</li>
-            <li><strong>Your phone</strong>, through Remote Control or a push hook. See <a href="/guides/claude-code-on-iphone">Claude Code on iPhone</a>.</li>
+            <li><strong>Agent view:</strong> look under Needs input.</li>
+            <li><strong>Mac notifications:</strong> built in for Ghostty, Kitty and iTerm2. Apple Terminal needs a setting or a hook. <a href="/guides/claude-code-notifications-mac">Claude Code notifications on Mac</a> has both.</li>
+            <li><strong>Your phone:</strong> use Remote Control or a push hook. See <a href="/guides/claude-code-on-iphone">Claude Code on iPhone</a>.</li>
+            <li><strong>Cadence:</strong> the agent that needs you jumps to the top.</li>
         </ul>
-        <p>Each of these tells you that something is waiting. You still switch to that session, read back to see what it asked, and answer there.</p>
 
-        <h2 id="cadence">7. Cadence: every agent in one Inbox</h2>
-        <p><a href="/">Cadence</a> is a free macOS app that starts and tracks your coding agents and collects what they need in one <a href="/docs/inbox">Inbox</a>. It fits when your agents are not all in one place: Claude Code next to Codex or Gemini, sessions in different terminals, some on a server.</p>
-        <h3>Start the agents</h3>
+        <h2 id="cadence">Cadence: every agent in one window</h2>
+        <p><a href="/">Cadence</a> is a free Mac app. It runs Claude Code, Codex, Gemini and seven other coding agents side by side. An agent that needs an answer jumps to the top, and you answer it with one key.</p>
+        <h3>Start your agents</h3>
         <ol>
-            <li><a href="/download">Download Cadence</a> and make sure the <code>claude</code> CLI is installed and signed in. Cadence uses that login; there is no separate API key.</li>
-            <li>On the toolbar at the edge of your screen, open <strong>⋯ → New agent…</strong> and pick <strong>Claude Code</strong>.</li>
-            <li>Choose <strong>Terminal</strong> (Claude Code's own interface, in Terminal, iTerm or Ghostty) or <strong>Cadence chat</strong> (runs inside Cadence, with real Allow/Deny cards, cost and a worktree per agent).</li>
-            <li>Enter the <strong>Folder</strong> and an optional <strong>First message</strong>, then click <strong>Start</strong>.</li>
+            <li><a href="/download">Download Cadence</a>. It uses the <code>claude</code> login already on your Mac.</li>
+            <li>Click <strong>Start an agent</strong>. For the next ones, use <strong>⋯ → New agent…</strong> on the toolbar at the edge of your screen.</li>
+            <li>Pick <strong>Claude Code</strong>, enter a <strong>Folder</strong>, add a <strong>First message</strong> if you like, and start it.</li>
         </ol>
-        <p>Or double-tap <kbd>⌥</kbd> and say what you want. <a href="/docs/talk">Talk</a> sends it to the agent already working in that area, or starts a new one in the right folder. The <a href="/guides/voice-control-claude-code">voice control guide</a> covers it.</p>
-        <h3>See who is waiting, and answer</h3>
-        <p>The <a href="/docs/toolbar">toolbar</a> shows one dot per agent: blue working, amber needs you, green done. Each agent gets a short title such as "settings page dark mode". Amber agents land in the Inbox as cards: questions with numbered options, plans to approve, and Allow/Deny requests. Press <kbd>1</kbd> to <kbd>9</kbd> to answer, <kbd>J</kbd> and <kbd>K</kbd> to move between cards, and <kbd>Esc</kbd> within two seconds to take an answer back.</p>
-        <h3>Agents you did not start in Cadence</h3>
-        <ul>
-            <li>Claude Code running in Terminal or iTerm shows on the toolbar after a thin divider. Click a dot to jump to that tab.</li>
-            <li>Turn on <strong>Settings → Agents → Your own terminals</strong> and <code>claude</code>, <code>codex</code> or <code>pi</code> typed in any terminal runs through Cadence, so you can answer it from the Inbox, by voice or from your phone.</li>
-            <li>Since 0.5.7, agents on a Linux server show up too, labeled with the server's name. See <a href="/guides/coding-agents-on-a-server">Run Claude Code on a remote server</a>.</li>
-        </ul>
-        <h3>When there are too many</h3>
-        <p><a href="/docs/sets">Sets</a> put a group of terminal agents away: their windows close, the agents keep running, and their questions still reach the Inbox. Say "is anything stuck?" and the <a href="/docs/director">Director</a> answers across all of them. Away from the desk, the toolbar's <strong>⋯</strong> menu keeps the Mac awake until your agents finish, and the iPhone app, in a private TestFlight beta, takes the Inbox with you.</p>
-
-        <h2 id="compare">Compare the options</h2>
-        <table>
+        <p>Or tap Option twice in any app and say what you want. Cadence gives it to the agent already on it, or starts a new one. <a href="/guides/voice-control-claude-code">Voice control for Claude Code</a> shows how.</p>
+        <p>To give an agent its own worktree, choose <strong>Cadence chat</strong> instead of <strong>Terminal</strong> when you start Claude Code, and check <strong>Work in a separate git worktree</strong>.</p>
+        <h3>Answer them</h3>
+        <p>The <a href="/docs/toolbar">toolbar</a> has one dot per agent. Blue is working, amber needs you, green is done. Click <strong>Inbox</strong> there for one list of every question.</p>
+        <div class="table-wrap"><table>
             <thead>
-                <tr><th>Way</th><th>Who coordinates</th><th>Where it runs</th><th>Other CLIs</th><th>Status</th></tr>
+                <tr><th>Key</th><th>What it does</th></tr>
             </thead>
             <tbody>
-                <tr><td>Worktrees + terminals or tmux</td><td>You</td><td>Your Mac</td><td>Yes</td><td>Stable</td></tr>
-                <tr><td>Agent view</td><td>You, from one screen</td><td>Your Mac, in the background</td><td>No</td><td>Research preview</td></tr>
-                <tr><td>Subagents</td><td>Claude, inside one session</td><td>Your Mac</td><td>No</td><td>Stable</td></tr>
-                <tr><td>Agent teams</td><td>A lead Claude session</td><td>Your Mac</td><td>No</td><td>Experimental, off by default</td></tr>
-                <tr><td>Projects</td><td>Claude, in one conversation</td><td>Mostly the cloud</td><td>No</td><td>Public beta, Pro and Max</td></tr>
-                <tr><td>Cadence</td><td>You, with Talk and the Director</td><td>Your Mac and your servers</td><td>Yes</td><td>Free Mac app; iPhone in beta</td></tr>
+                <tr><td><kbd>1</kbd> to <kbd>9</kbd></td><td>Pick an answer</td></tr>
+                <tr><td><kbd>J</kbd> and <kbd>K</kbd></td><td>Next and previous question</td></tr>
+                <tr><td><kbd>Esc</kbd></td><td>Take an answer back, within two seconds</td></tr>
             </tbody>
-        </table>
-
+        </table></div>
+        <p>To check on all of them, tap Option twice and ask "is anything stuck?". The <a href="/docs/director">Director</a>, an agent that watches the others, tells you.</p>
+        <h3>Agents you started somewhere else</h3>
+        <ul>
+            <li><strong>In Terminal or iTerm:</strong> Claude Code gets a dot too. Click it to go to that tab.</li>
+            <li><strong>To answer those from Cadence:</strong> turn on <strong>Settings → Terminal → Follow agents I start in my own terminal</strong>. It covers <code>claude</code>, <code>codex</code> and <code>pi</code>.</li>
+            <li><strong>On a server:</strong> see <a href="/guides/coding-agents-on-a-server">Run Claude Code on a remote server</a>.</li>
+        </ul>
+        <h3>When your screen gets full</h3>
+        <p>Rest your pointer on the toolbar's dots and click <strong>Put away</strong>. Those agents keep running, and you still get their questions. Cadence calls the group a <a href="/docs/sets">set</a>.</p>
 
         <h2 id="questions">Common questions</h2>
         <div class="qa">
             <h3>How many Claude Code sessions can I run at once?</h3>
-            <p>Claude Code does not stop you from starting more sessions. The practical limits are your plan's usage limits, which every session draws on, your machine's memory when each agent runs builds and tests, and how many results you can review. Most people find a handful of writing agents plus a few read-only ones is the useful range.</p>
+            <p>Claude Code doesn't set a limit. Your plan's usage limits do, because every session counts toward them. So does your Mac's memory, and how much work you can review. A few agents that change code, plus a few that only read, is a good start.</p>
         </div>
         <div class="qa">
             <h3>What is the difference between subagents and agent teams?</h3>
-            <p>Subagents work inside one session: Claude hands them a side task and they report a summary back. Agent teams are separate Claude Code sessions run by a lead, with a shared task list and direct messages between teammates. Teams are experimental, off by default, and use significantly more tokens.</p>
+            <p>Subagents work inside one session and report back to it. A team is several separate sessions with one in the lead. They share a task list and message each other. Teams are experimental, off by default, and use far more tokens.</p>
         </div>
         <div class="qa">
             <h3>Do parallel Claude Code sessions share context?</h3>
-            <p>No. Each session has its own conversation. They do read the same project files, including <code>CLAUDE.md</code>, so instructions you put there apply to all of them. Claude Code's cross-session messaging can pass findings between sessions when you ask it to.</p>
+            <p>No. Each has its own conversation. They do read the same project files, so instructions in <code>CLAUDE.md</code> reach all of them. You can also ask Claude Code to pass findings from one session to another.</p>
         </div>
         <div class="qa">
             <h3>Can two agents work in the same folder?</h3>
-            <p>They can, but they may overwrite each other's edits or break each other's builds. Start each one with <code>claude --worktree</code> and a name, or make a git worktree yourself. Sessions you dispatch from agent view move into a worktree of their own before they edit, and Cadence chat agents get one automatically.</p>
-        </div>
-        <div class="qa">
-            <h3>Can I run the agents on a server instead of my Mac?</h3>
-            <p>Yes. Install Claude Code on a Linux server, run the sessions inside tmux or herdr, and connect from your Mac over SSH. Cadence 0.5.7 can show a server's agents on your toolbar and in your Inbox next to the local ones. The <a href="/guides/coding-agents-on-a-server">server guide</a> walks through it.</p>
+            <p>They can, but they may overwrite each other's edits or break each other's builds. Give each its own worktree with <code>claude --worktree</code> and a name. Agent view does this for you. In Cadence, it's a checkbox when you start a Cadence chat agent.</p>
         </div>
     </article>
 
     <aside class="try panel" aria-labelledby="try-cadence">
         <h2 id="try-cadence">Try Cadence</h2>
-        <p>See every coding agent on one toolbar and answer them all from one Inbox. Free, no account. macOS 13 or later on Apple Silicon.</p>
+        <p>All your agents in one window. See which one needs you and answer it with one key. Free, no account. macOS 13 or later on Apple Silicon.</p>
         <div class="row">
-            <a class="cta dark" href="/download">↓ Download for Mac</a>
+            <a class="btn" href="/download">Download for Mac</a>
             <code>brew install --cask maxprehoda/tap/cadence</code>
         </div>
     </aside>
 
     <div class="related">
-        <p class="eyebrow">Related guides</p>
+        <p class="label">Related guides</p>
         <div class="related-grid">
             <a href="/guides/claude-code-notifications-mac">Claude Code notifications on Mac<span class="arrow" aria-hidden="true">→</span></a>
             <a href="/guides/claude-code-on-iphone">Claude Code on iPhone<span class="arrow" aria-hidden="true">→</span></a>
@@ -347,22 +342,9 @@ claude --bg "investigate the flaky settings test"   # dispatch from the shell</c
     </div>
 </main>
 
-<footer class="site-foot">
-    <div class="site-foot-in">
-        <div class="links">
-            <a href="/">Cadence</a>
-            <a href="/docs.html">Docs</a>
-            <a href="/guides">Guides</a>
-            <a href="/compare">Compare</a>
-            <a href="/faq.html">FAQ</a>
-            <a href="/blog/">Writing</a>
-            <a href="/changelog.html">Changelog</a>
-            <a href="/privacy.html">Privacy</a>
-            <a href="/terms.html">Terms</a>
-            <a href="mailto:support@cadencevoice.ai">Support</a>
-        </div>
-        <div class="copy">© 2026 Cadence Labs</div>
-    </div>
+<footer>
+    <span>© 2026 Cadence Labs</span>
+    <ul><li><a href="/docs.html">Docs</a></li><li><a href="/drive">Drive</a></li><li><a href="/guides">Guides</a></li><li><a href="/compare">Compare</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/blog/">Writing</a></li><li><a href="/changelog.html">Changelog</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="mailto:support@cadencevoice.ai">Support</a></li></ul>
 </footer>
 
 </body>

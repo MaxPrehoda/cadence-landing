@@ -54,8 +54,8 @@ const tocHtml = (active) => manifest.sections.map((s) => `
 
 const footHtml = (idx) => {
     const prev = flat[idx - 1], next = flat[idx + 1];
-    return (prev ? `<a class="prev" href="/docs/${prev.id}"><span class="lbl">← Previous</span><span>${esc(prev.title)}</span></a>` : '<a class="prev empty" href="#"></a>')
-        + (next ? `<a class="next" href="/docs/${next.id}"><span class="lbl">Next →</span><span>${esc(next.title)}</span></a>` : '<a class="next empty" href="#"></a>');
+    return (prev ? `<a class="prev" href="/docs/${prev.id}"><span class="lbl">Previous</span><span>${esc(prev.title)}</span></a>` : '<a class="prev empty" href="#"></a>')
+        + (next ? `<a class="next" href="/docs/${next.id}"><span class="lbl">Next</span><span>${esc(next.title)}</span></a>` : '<a class="next empty" href="#"></a>');
 };
 
 function page(item, idx, { canonicalPath }) {
@@ -84,7 +84,7 @@ function page(item, idx, { canonicalPath }) {
     <meta name="description" content="${esc(desc)}">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="${url}">
-    <meta name="theme-color" content="#f5f5f2">
+    <meta name="theme-color" content="#0b0b0c">
 
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Cadence">
@@ -105,7 +105,6 @@ function page(item, idx, { canonicalPath }) {
     html = swap(html, 'FOOT', footHtml(idx));
     html = html.replace(/(<article id="article" class="prose" data-doc=")[^"]*(")/, `$1${item.id}$2`);
     html = html.replace(/(id="mobile-current">)[^<]*(<)/, `$1${esc(item.title)}$2`);
-    if (manifest.version) html = html.replace(/(<span id="ver">)[^<]*(<\/span>)/, `$1${esc(manifest.version)}$2`);
     return { html, title, desc };
 }
 

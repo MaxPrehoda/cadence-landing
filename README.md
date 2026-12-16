@@ -11,8 +11,11 @@ Plain HTML, CSS and JS with no build step, deployed on Vercel.
 | `index.html` | Homepage (inline styles and scripts, including the live window in the hero and the iPhone waitlist form) |
 | `demo/` | The live window in the homepage hero (see below) |
 | `embed/` | The earlier Inbox demo and the recorder for the clips in `media/`; the homepage no longer uses it |
-| `site.css` | Shared design tokens, header, footer and prose styles for every other page |
-| `docs.html` + `docs/*.md` | Docs browser; pages are listed in `docs/index.json`. Each page has its own URL, `/docs/<id>` (a rewrite in `vercel.json`); a local preview uses `docs.html#/<id>` |
+| `pricing.html` | Plans and checkout. Carries its own copy of the homepage's styles, like the homepage itself |
+| `site.css`, `site.js` | The same look for every other page: palette, bar, footer, buttons, the sky heading (`.top` + `.deck`), lists (`.rows`), folding questions (`.qs`) and text pages (`.prose`). Change a shared style in `index.html`, `pricing.html` and here together |
+| `drive.html` | Cadence Drive, built from the homepage's tiles |
+| `guides/`, `compare/` | How-to guides and comparisons; `guides/guides.css` sits on top of `site.css` |
+| `docs.html` + `docs/*.md` | Docs browser; pages are listed in `docs/index.json`. Edit the `.md`, then run `npm i --no-save marked@12.0.0 && node scripts/build-docs.mjs`. Each page has its own URL, `/docs/<id>`; a local preview uses `docs.html#/<id>` |
 | `changelog.html` | What changed in each release |
 | `faq.html`, `privacy.html`, `terms.html` | Secondary pages |
 | `blog/` | Writing (Cadence Labs); `blog/blog.css` sits on top of `site.css` |
@@ -59,6 +62,12 @@ The harbour and lighthouse start as stills (`art/harbour.png`, `art/lighthouse.p
 `art/agents/` holds the agent logos for the "Works with" strip, the setup steps and the harbour band. Claude, Codex (OpenAI), Gemini, Cursor and Copilot are tiles built from [Simple Icons](https://simpleicons.org) (CC0); Amp, OpenCode, Grok, Pi and Omp are each project's own site icon. `art/founder.png` is Max's GitHub avatar at its native 23x23 grid (scale it by whole numbers with `image-rendering: pixelated`).
 
 The social card `art/og.png` (1200x630) is a screenshot of `art/og-card.html`. Serve the repo locally, open that page at 1200x630 and screenshot it after editing.
+
+## Look and words
+
+Every page is dark and shares one design. Pages that list things or sell something open with a heading on the evening sky and one panel under it (`.top` and `.deck` in `site.css`); pages you read (docs, guides, posts, legal) are plain.
+
+Write like `/pricing`: say what the reader does and what happens next, in short sentences and everyday words. Say what a feature does before using its name. Write "Option" for the key in sentences. No dashes in place of commas, no hype.
 
 ## Homepage
 

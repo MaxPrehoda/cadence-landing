@@ -52,17 +52,17 @@ export const rules = [
     },
     {
         name: 'Guides: "Cadence is a free Mac app" becomes "for Mac and Windows"',
-        files: GUIDES, needs: CORE, atLeast: 9,
+        files: GUIDES, needs: CORE, atLeast: 8,
         // Only sentences about Cadence: each starts with the link to the home
         // page, "Our app." or the comparison-table cell.
         pattern: /(<a href="\/">Cadence<\/a>(?: is|,) a free|Our app\. A free|<td>Free) (?:macOS|Mac) app\b/g,
         replace: (_, lead) => `${lead} app for Mac and Windows`,
     },
     {
-        name: 'Comparisons: "a native Mac app" becomes "for Mac and Windows"',
-        files: COMPARE, needs: CORE, atLeast: 7,
-        pattern: /\b(a|A) (free native|native) Mac app\b/g,
-        replace: (_, a, kind) => `${a} ${kind} app for Mac and Windows`,
+        name: 'Comparisons: "Cadence is a Mac app" becomes "an app for Mac and Windows"',
+        files: COMPARE, needs: CORE, atLeast: 2,
+        pattern: /Cadence is a Mac app/g,
+        replace: 'Cadence is an app for Mac and Windows',
     },
     {
         name: 'Comparisons: Cadence\'s platform cell',
@@ -107,8 +107,8 @@ export const edits = [
       find: '<div class="key">⌥</div>',
       replace: '<div class="key" data-win="{{hotkey}}">⌥</div>' },
     { file: 'index.html', needs: CORE,
-      find: '<p class="fine">Needs Apple Silicon and macOS 13 or later.</p>',
-      replace: '<p class="fine">Needs <span data-os-only="mac">Apple Silicon and macOS 13 or later</span><span data-os-only="windows" hidden>{{minOS}}</span>.</p>' },
+      find: '<p class="fine">No account. Apple Silicon, macOS 13 or later.</p>',
+      replace: '<p class="fine">No account. <span data-os-only="mac">Apple Silicon, macOS 13 or later</span><span data-os-only="windows" hidden>{{minOS}}</span>.</p>' },
     { file: 'index.html', needs: CORE,
       find: '<summary>Does my voice leave my Mac?</summary><p>No. Your Mac turns speech into text,',
       replace: '<summary>Does my voice leave my computer?</summary><p>No. Your computer turns speech into text,' },
@@ -118,103 +118,73 @@ export const edits = [
 
     // ---------------- Pricing ----------------
     { file: 'pricing.html', needs: CORE,
-      find: '<li><strong>Dictate into any app.</strong> Your Mac turns',
-      replace: '<li><strong>Dictate into any app.</strong> Your computer turns' },
+      find: '<p class="fine">No account. Apple Silicon, macOS 13 or later.</p>',
+      replace: '<p class="fine">No account. <span data-os-only="mac">Apple Silicon, macOS 13 or later</span><span data-os-only="windows" hidden>{{minOS}}</span>.</p>' },
     { file: 'pricing.html', needs: CORE,
-      find: '<p class="fine">Needs Apple Silicon and macOS 13 or later. No account.</p>',
-      replace: '<p class="fine">Mac (macOS 13 or later, Apple Silicon) or Windows ({{minOS}}, {{arch}}). No account.</p>' },
+      find: '<strong>Talk instead of typing.</strong> Hold Option in any app',
+      replace: '<strong>Talk instead of typing.</strong> Hold <span data-win="{{hotkey}}">Option</span> in any app' },
+    { file: 'pricing.html', needs: CORE,
+      find: 'In any app, tap Option twice and say the task.',
+      replace: 'In any app, tap <span data-win="{{hotkey}}">Option</span> twice and say the task.' },
     { file: 'pricing.html', needs: [...CORE, 'pro'],
-      find: 'What it learned stays on your Mac, so Pro picks up where it left off.',
-      replace: 'What it learned stays on your computer, so Pro picks up where it left off.' },
+      find: 'Free and Plus run on your Mac.',
+      replace: 'Free and Plus run on your computer.' },
     // If the Windows build launches before Pro is proven there, say so where people pay.
     { file: 'pricing.html', needs: CORE, unless: ['pro'],
-      find: '<p class="fine">Checkout by Stripe. You get a license key; Cadence turns Pro on by itself if you bought from the app.</p>',
-      replace: '<p class="fine">Checkout by Stripe. You get a license key; Cadence turns Pro on by itself if you bought from the app.</p>\n                <p class="fine"><strong>Pro runs on the Mac today.</strong> It isn\'t ready on Windows yet, where everything Cadence does is free.</p>' },
+      find: '<p class="after"><a href="/download">Try Pro free for 14 days.</a>',
+      replace: '<p class="after"><strong>Plus and Pro run on the Mac today.</strong> On Windows, everything Cadence does is free.</p>\n<p class="after"><a href="/download">Try Pro free for 14 days.</a>' },
 
     // ---------------- FAQ ----------------
     { file: 'faq.html', needs: CORE, all: true,
-      find: 'Answers about Cadence for Mac: which coding agents',
-      replace: 'Answers about Cadence for Mac and Windows: which coding agents' },
+      find: 'Short answers about Cadence, the Mac app for running',
+      replace: 'Short answers about Cadence, the app for Mac and Windows for running' },
     { file: 'faq.html', needs: CORE,
-      find: '"text": "Cadence is a Mac app for running coding agents',
-      replace: '"text": "Cadence is an app for Mac and Windows for running coding agents' },
+      find: '<p>A Mac app for running coding agents',
+      replace: '<p>An app for Mac and Windows for running coding agents' },
     { file: 'faq.html', needs: CORE,
-      find: '"text": "macOS 13 (Ventura) or later on Apple Silicon. There is no Intel build. Agent features',
-      replace: '"text": "A Mac with Apple Silicon on macOS 13 (Ventura) or later (there is no Intel Mac build), or a PC with {{minOS}} on {{arch}}. Agent features' },
+      find: `<summary>What Mac do I need?</summary><p>Any Mac with Apple Silicon (M1 or newer) on macOS 13 or later. There's no Intel version.</p>`,
+      replace: `<summary>What computer do I need?</summary><p>Any Mac with Apple Silicon (M1 or newer) on macOS 13 or later, or a PC with {{minOS}} on {{arch}}. There's no version for Intel Macs.</p>` },
     { file: 'faq.html', needs: CORE,
-      find: 'Cadence is a <strong>Mac app for running coding agents</strong>',
-      replace: 'Cadence is an <strong>app for Mac and Windows for running coding agents</strong>' },
+      find: `<p>Not yet. We're building it. <a href="/windows">Leave your email</a> and we'll write to you once, the day you can download it.</p>`,
+      replace: '<p>Yes, for {{minOS}}. <a href="/windows">Get Cadence for Windows</a>.</p>' },
     { file: 'faq.html', needs: CORE,
-      find: '<summary>What Mac do I need?</summary>',
-      replace: '<summary>What computer do I need?</summary>' },
+      find: `<p><a href="/download">Download Cadence</a>, drag it to Applications and open it.`,
+      replace: `<p>On Windows, <a href="/windows">download the installer</a> and run it. On a Mac, <a href="/download">download Cadence</a>, drag it to Applications and open it.` },
     { file: 'faq.html', needs: CORE,
-      find: '<strong>macOS 13 (Ventura) or later on Apple Silicon</strong> (M1 or newer). There is no Intel build.\n            </p>',
-      replace: '<strong>macOS 13 (Ventura) or later on Apple Silicon</strong> (M1 or newer). There is no Intel Mac build.\n            </p>\n            <p>\n                Or a PC with <strong>{{minOS}}</strong> on an Intel or AMD ({{arch}}) processor. See <a href="/windows">Cadence for Windows</a>.\n            </p>' },
+      find: '<p>On your Mac, in <code>~/Library/Application Support/com.cadence.app</code>.</p>',
+      replace: '<p>On your computer. On a Mac, in <code>~/Library/Application Support/com.cadence.app</code>. On Windows, in <code>{{dataDir}}</code>.</p>' },
     { file: 'faq.html', needs: CORE,
-      find: `            <p>
-                <strong>Windows: yes, we're building it.</strong> It isn't ready and there is nothing to download yet,
-                so today Cadence runs on the Mac only. <a href="/windows">Join the Windows waitlist</a> and you'll get
-                one email, the day you can download it.
-            </p>`,
-      replace: `            <p>
-                <strong>Windows: yes.</strong> Cadence runs on {{minOS}}. <a href="/windows">Cadence for Windows</a>
-                has the download, the install steps and what is different from the Mac.
-            </p>` },
+      find: '<p>Hold Option in any app and speak.',
+      replace: '<p>Hold Option ({{hotkey}} on Windows) in any app and speak.' },
     { file: 'faq.html', needs: CORE,
-      find: `                Download the latest <code>.dmg</code> from the
-                <a href="https://github.com/MaxPrehoda/cadence-landing/releases/latest" target="_blank" rel="noopener">releases page</a>,
-                drag Cadence to Applications, and open it. Cadence checks for updates on its own.
-            </p>`,
-      replace: `                <strong>Mac:</strong> download the latest <code>.dmg</code> from the
-                <a href="https://github.com/MaxPrehoda/cadence-landing/releases/latest" target="_blank" rel="noopener">releases page</a>,
-                drag Cadence to Applications, and open it. Cadence checks for updates on its own.
-            </p>
-            <p>
-                <strong>Windows:</strong> download <code>{{installer}}</code> from <a href="/windows">Cadence for Windows</a>
-                and run it. It installs for your user only, with no administrator prompt.
-<!--IFNOT:signed-->
-                The installer isn't code-signed yet, so Windows shows "Windows protected your PC": click
-                <strong>More info</strong>, then <strong>Run anyway</strong>.
-<!--/IFNOT:signed-->
-            </p>` },
-    { file: 'faq.html', needs: CORE,
-      find: 'On your Mac, in <code>~/Library/Application Support/com.cadence.app</code>:',
-      replace: 'On your computer. On a Mac, in <code>~/Library/Application Support/com.cadence.app</code>; on Windows, in <code>{{dataDir}}</code>:' },
-    { file: 'faq.html', needs: CORE,
-      find: 'Hold <code>⌥</code> and speak; release and the text is typed into whatever app you\'re in.',
-      replace: 'Hold <code>⌥</code> (<code>{{hotkey}}</code> on Windows) and speak; release and the text is typed into whatever app you\'re in.' },
-    { file: 'faq.html', needs: CORE,
-      find: 'Double-tap Option, then say or type what you need done.',
-      replace: 'Double-tap Option (<code>{{hotkey}}</code> on Windows), then say or type what you need done.' },
+      find: '<p>In any app, tap Option twice and say the task.',
+      replace: '<p>In any app, tap Option ({{hotkey}} on Windows) twice and say the task.' },
 
     // ---------------- Docs (the .md files; the script rebuilds the .html) ----------------
     { file: 'docs/introduction.md', needs: CORE,
-      find: 'Cadence is a Mac app for running coding agents',
-      replace: 'Cadence is an app for Mac and Windows for running coding agents' },
+      find: 'Cadence is a Mac app that runs your coding agents',
+      replace: 'Cadence is an app for Mac and Windows that runs your coding agents' },
     { file: 'docs/installation.md', needs: CORE,
-      find: '# Installation\n\n## Requirements\n',
-      replace: '# Installation\n\nThis page is for the Mac. On a PC, see [Cadence on Windows](#/windows).\n\n## Requirements\n' },
+      find: '## What you need\n',
+      replace: '> This page is for the Mac. On a PC, see [Cadence on Windows](#/windows).\n\n## What you need\n' },
     { file: 'docs/hotkeys.md', needs: CORE,
-      find: 'Cadence uses one key for two jobs. The default is `⌥` (Option).',
-      replace: 'Cadence uses one key for two jobs. The default is `⌥` (Option) on a Mac and `{{hotkey}}` on Windows, where shortcuts written here with `⌘` use `Ctrl`. See [Cadence on Windows](#/windows).' },
+      find: "On new installs it's the right Option key.",
+      replace: "On new installs it's the right Option key on a Mac and {{hotkey}} on Windows, where shortcuts written here with `⌘` use `Ctrl`. See [Cadence on Windows](#/windows)." },
     { file: 'docs/troubleshooting.md', needs: CORE,
       find: '# Troubleshooting\n',
       replace: '# Troubleshooting\n\nMost of this page is about macOS permissions, which Windows doesn\'t have. For Windows install questions, see [Cadence on Windows](#/windows).\n' },
     { file: 'docs/privacy.md', needs: CORE,
-      find: 'This page lists what Cadence keeps on your Mac and what it sends elsewhere.',
-      replace: 'This page lists what Cadence keeps on your computer and what it sends elsewhere. It says "your Mac" throughout; the same holds for a Windows PC, where the files live in `{{dataDir}}`.' },
+      find: "You don't make a Cadence account. Plus and Pro use a license key.",
+      replace: "You don't make a Cadence account. Plus and Pro use a license key.\n\nThis page says \"your Mac\" throughout. The same holds for a Windows PC, where Cadence's files are in `{{dataDir}}`." },
     { file: 'docs/index.json', needs: CORE,
-      find: `          "seoTitle": "Install Cadence on your Mac · Cadence Docs",
-          "description": "Install Cadence on a Mac with Apple Silicon: requirements, the DMG or Homebrew cask, first launch, permissions, and signing in to Claude Code."
+      find: `          "seoTitle": "Install Cadence on your Mac · Cadence Docs"
         },`,
-      replace: `          "seoTitle": "Install Cadence on your Mac · Cadence Docs",
-          "description": "Install Cadence on a Mac with Apple Silicon: requirements, the DMG or Homebrew cask, first launch, permissions, and signing in to Claude Code."
+      replace: `          "seoTitle": "Install Cadence on your Mac · Cadence Docs"
         },
         {
           "id": "windows",
           "title": "Cadence on Windows",
-          "seoTitle": "Install Cadence on Windows · Cadence Docs",
-          "description": "Cadence on {{minOS}}: requirements, the installer, first launch, key names, where files live, and what differs from the Mac."
+          "seoTitle": "Install Cadence on Windows · Cadence Docs"
         },` },
     { file: 'scripts/build-docs.mjs', needs: CORE,
       find: "operatingSystem: 'macOS 13+', applicationCategory",
@@ -231,35 +201,29 @@ export const edits = [
 
     // ---------------- Guides and comparisons: one-off sentences ----------------
     { file: 'guides/best-tools-parallel-coding-agents.html', needs: CORE,
-      find: '<td>macOS 13+ (Apple Silicon only)</td><td>Free, no account</td>',
-      replace: '<td>macOS 13+ (Apple Silicon only), {{minOS}}</td><td>Free, no account</td>' },
+      find: '<td>macOS 13+ (Apple Silicon only)</td>',
+      replace: '<td>macOS 13+ (Apple Silicon only), {{minOS}}</td>' },
     { file: 'guides/best-tools-parallel-coding-agents.html', needs: CORE,
-      find: 'It runs on Apple Silicon only and does not create worktrees for terminal agents.</p>',
-      replace: 'On a Mac it needs Apple Silicon; it also runs on {{minOS}}. It does not create worktrees for terminal agents.</p>' },
+      find: 'Cadence is Apple Silicon only, and Vibe Island says',
+      replace: "Cadence's Mac version is Apple Silicon only, and Vibe Island says" },
     { file: 'guides/best-tools-parallel-coding-agents.html', needs: CORE,
-      find: '<strong>Intel Mac, Windows or Linux?</strong> Cadence is Apple Silicon only, and Vibe Island says it is built for Apple Silicon.',
-      replace: '<strong>Intel Mac, Windows or Linux?</strong> Cadence runs on Apple Silicon Macs and on {{minOS}}, with no Intel Mac or Linux build, and Vibe Island says it is built for Apple Silicon.' },
+      find: '<th scope="row">You use Windows or Linux</th><td>Orca,',
+      replace: '<th scope="row">You use Windows or Linux</th><td>On Windows, Cadence. On either, Orca,' },
     { file: 'guides/herdr-mac-app.html', needs: [...CORE, 'herdr'],
-      find: '<td>macOS 13 or later, Apple Silicon</td><td>Free, closed source</td>',
-      replace: '<td>macOS 13 or later, Apple Silicon; also {{minOS}}</td><td>Free, closed source</td>' },
+      find: '<td>macOS 13 or later, Apple Silicon</td>',
+      replace: '<td>macOS 13 or later, Apple Silicon; also {{minOS}}</td>' },
     { file: 'guides/voice-control-claude-code.html', needs: CORE,
       find: '<td>Apple Silicon, macOS 13 or later</td>',
       replace: '<td>Apple Silicon and macOS 13 or later, or {{minOS}}</td>' },
     { file: 'guides/claude-code-on-iphone.html', needs: [...CORE, 'iphone'],
-      find: 'it needs Cadence on an Apple Silicon Mac with macOS 13 or later, and the Mac has to be awake, because the agents run there.',
-      replace: 'it needs Cadence on an Apple Silicon Mac with macOS 13 or later or on a {{minOS}} PC, and that computer has to be awake, because the agents run there.' },
-    { file: 'compare/claude-squad.html', needs: CORE,
-      find: 'Cadence runs on macOS 13 or later with Apple Silicon only.</p>',
-      replace: 'Cadence runs on macOS 13 or later with Apple Silicon, and on {{minOS}}.</p>' },
+      find: 'Cadence on an Apple Silicon Mac with macOS 13 or later. The Mac has to be awake, because your agents run there.',
+      replace: 'Cadence on an Apple Silicon Mac with macOS 13 or later, or on a {{minOS}} PC. That computer has to be awake, because your agents run there.' },
     { file: 'compare/one.html', needs: CORE, all: true,
       find: 'It runs on Apple Silicon Macs only.',
       replace: 'It runs on Apple Silicon Macs and on {{minOS}} PCs.' },
     { file: 'compare/one.html', needs: CORE, all: true,
-      find: 'Cadence needs Apple Silicon and has no Intel build.',
-      replace: 'On a Mac, Cadence needs Apple Silicon and has no Intel build.' },
-    { file: 'compare/one.html', needs: CORE,
-      find: 'It runs on Intel Macs; Cadence is Apple Silicon only.',
-      replace: 'It runs on Intel Macs; Cadence\'s Mac build is Apple Silicon only.' },
+      find: 'Cadence has no Intel build.',
+      replace: 'Cadence has no Intel Mac build.' },
     { file: 'compare/one.html', needs: CORE,
       find: '<th scope="row">Mac</th><td>macOS 13 or later, Apple Silicon only</td>',
       replace: '<th scope="row">Mac and Windows</th><td>macOS 13 or later on Apple Silicon, and {{minOS}} on {{arch}}</td>' },
@@ -269,8 +233,8 @@ export const edits = [
 
     // ---------------- llms.txt, sitemap, README ----------------
     { file: 'llms.txt', needs: CORE,
-      find: '> Cadence is a macOS control layer for AI coding agents: every agent, one inbox, plus on-device dictation.',
-      replace: '> Cadence is a control layer for AI coding agents, for Mac and Windows: every agent, one inbox, plus on-device dictation.' },
+      find: '> Cadence is a Mac app that runs all your coding agents',
+      replace: '> Cadence is an app for Mac and Windows that runs all your coding agents' },
     { file: 'llms.txt', needs: CORE,
       find: '- macOS 13 (Ventura) or later, Apple Silicon only (no Intel build)',
       replace: '- Mac: macOS 13 (Ventura) or later, Apple Silicon only (no Intel build)\n- Windows: {{minOS}} on {{arch}}; installer and what differs from the Mac at https://www.cadencevoice.ai/windows' },
@@ -281,42 +245,27 @@ export const edits = [
       find: '- Signed and notarized by Apple from v0.5.0, so it opens normally on first launch',
       replace: '- The Mac app is signed and notarized by Apple from v0.5.0, so it opens normally on first launch' },
     { file: 'llms.txt', needs: CORE,
-      find: '- Dictation anywhere: hold Option to type into any app,',
-      replace: '- Dictation anywhere: hold Option (Mac) or {{hotkey}} (Windows) to type into any app,' },
+      find: '- Dictation: hold Option in any app',
+      replace: '- Dictation: hold Option (Mac) or {{hotkey}} (Windows) in any app' },
     { file: 'llms.txt', needs: CORE,
-      find: '- Talk: double-tap Option, say or type a request,',
-      replace: '- Talk: double-tap Option (Mac) or {{hotkey}} (Windows), say or type a request,' },
+      find: '- Talk: in any app, tap Option twice',
+      replace: '- Talk: in any app, tap Option (Mac) or {{hotkey}} (Windows) twice' },
     { file: 'llms.txt', needs: CORE,
       find: '- [Cadence for Windows](https://www.cadencevoice.ai/windows): not released yet; what is being built and the waitlist',
       replace: '- [Cadence for Windows](https://www.cadencevoice.ai/windows): download, install steps, what works on Windows and what differs from the Mac' },
     { file: 'llms.txt', needs: CORE,
-      find: '- A macOS control layer for AI coding agents: every agent, one inbox, plus on-device dictation',
-      replace: '- A control layer for AI coding agents, for Mac and Windows: every agent, one inbox, plus on-device dictation' },
-    { file: 'llms.txt', needs: CORE,
-      find: 'https://www.cadencevoice.ai/pricing; macOS 13+ on Apple Silicon',
-      replace: 'https://www.cadencevoice.ai/pricing; macOS 13+ on Apple Silicon, or {{minOS}} on {{arch}}' },
+      find: 'A free Mac app that runs all your coding agents',
+      replace: 'A free app for Mac and Windows that runs all your coding agents' },
     { file: 'sitemap.xml', needs: CORE,
-      find: `        <loc>https://www.cadencevoice.ai/docs/installation</loc>
-        <lastmod>2026-10-14</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-`,
-      replace: `        <loc>https://www.cadencevoice.ai/docs/installation</loc>
-        <lastmod>2026-10-14</lastmod>
+      find: `    <url>
+        <loc>https://www.cadencevoice.ai/docs/quickstart</loc>`,
+      replace: `    <url>
+        <loc>https://www.cadencevoice.ai/docs/windows</loc>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://www.cadencevoice.ai/docs/windows</loc>
-        <lastmod>2026-10-14</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-` },
-    { file: 'sitemap.xml', needs: CORE,
-      find: '        <loc>https://www.cadencevoice.ai/windows</loc>\n        <lastmod>2026-11-17</lastmod>\n        <changefreq>monthly</changefreq>\n        <priority>0.7</priority>',
-      replace: '        <loc>https://www.cadencevoice.ai/windows</loc>\n        <lastmod>2026-11-17</lastmod>\n        <changefreq>weekly</changefreq>\n        <priority>0.9</priority>' },
+        <loc>https://www.cadencevoice.ai/docs/quickstart</loc>` },
     { file: 'README.md', needs: CORE,
       find: 'Marketing site, docs and blog for **Cadence**, the macOS app that keeps every coding agent moving from one inbox.',
       replace: 'Marketing site, docs and blog for **Cadence**, the app for Mac and Windows that keeps every coding agent moving from one inbox.' },

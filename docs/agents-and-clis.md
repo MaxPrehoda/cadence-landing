@@ -1,86 +1,106 @@
 # Agents and CLIs
 
-Cadence runs the coding agents you already use. They run in Cadence's own terminal, in the main window.
+Cadence runs the coding agents you already use, each in its own tab. Start one in a folder and it keeps going, even after you quit Cadence.
 
 ## Start an agent
 
-Open **New agent** from any of these:
+1. Click **⋯** on the [toolbar](#/toolbar) and choose **New agent…**. Or click **+** in the [Inbox](#/inbox) panel.
+2. Pick an agent.
+3. Type a **Folder**. Add a **First message** if you want.
+4. Click **Start**.
 
-- the **+** button in the Inbox panel header, or `⌘N` while the panel is open
-- **⋯ → New agent…** on the [toolbar](#/toolbar)
-- the empty dot in the agents pill, when you have no agents yet
+There are faster ways:
 
-Pick a CLI, enter a **Folder**, and optionally a **First message**, then start it.
+- Tap Option twice and say what you need. See [Talk](#/talk).
+- Rest the pointer on the toolbar's dots and click **New** for another agent of the same kind, in the folder you used last.
+- Press `⌘T` in the Cadence window for a new shell, and type `claude` or `codex` as you always do.
 
-You can also start agents by asking [Talk](#/talk) for new work, or by asking the [Director](#/director). The **+** row in the toolbar peek starts another agent of the kind you use in the folder you used last, with no form.
+## Agents you can run
 
-## Claude Code: two ways to run it
+Claude Code, Codex, OpenCode, Pi, Omp, Amp, Grok, Cursor, Copilot and Gemini.
 
-When you pick **Claude Code**, choose how it runs:
+Each one has to be installed and signed in on your Mac. **Settings → AI** can install Claude Code for you, and Codex if you have npm or Homebrew. Cadence doesn't manage their accounts or settings.
+
+**Local model** runs an open model on your Mac, inside Claude Code's terminal. Cadence sets up Ollama (about 175 MB) and downloads the model. It's free, and less capable than Claude, so give it smaller tasks.
+
+## Find your way around the window
+
+The sidebar lists your agents by project and branch. Anyone waiting for you is at the top, under **Needs you**.
+
+| Key | What it does |
+|---|---|
+| `⌘J` | Go to the next agent that needs you |
+| `⌘T` | Open a new tab |
+| `⌘D` / `⇧⌘D` | Split right / down |
+| `⇧⌘Return` | Make one pane fill the tab, or put it back |
+| `⌘F` / `⇧⌘F` | Search this pane / every pane |
+| `⌘W` / `⌥⌘W` | Close a pane / a tab |
+| `⇧⌘T` | Undo a close |
+| `⌘/` | Show or hide the sidebar |
+| `⇧⌘P` | Show every command |
+
+To change a key, open **Settings → Terminal → Keyboard shortcuts**.
+
+## What stops an agent
+
+| You do this | What happens |
+|---|---|
+| Close the window, quit Cadence or update it | The agent keeps running |
+| Close its tab or pane | The agent ends after 60 seconds. Press `⇧⌘T` before then to get it back |
+| End it from the toolbar or the Inbox | The agent ends right away |
+| Restart your Mac | Claude Code, Codex and Pi reopen their conversation when you open Cadence |
+
+To wait longer than 60 seconds, change **Undo close time** in **Settings → Terminal**. The limit is 600.
+
+## Two ways to run Claude Code
+
+When you pick **Claude Code**, choose **Terminal** or **Cadence chat**:
 
 | | Terminal (default) | Cadence chat |
 |---|---|---|
-| Where it runs | Claude Code's own interface, in Cadence's terminal | A Claude Code session Cadence shows as a chat |
-| Opens in | The main window | The panel next to the toolbar |
-| Permission requests | Shown in the Inbox when Claude Code prints its numbered prompt | Real Allow/Deny cards, with your reason passed back on Deny |
-| Git worktree per agent | No | Yes, by default |
-| Diff and history | In your terminal | **Diff** and **History** tabs on the Agents board |
+| Looks like | Claude Code as you know it | A chat window |
+| Opens in | A tab in the Cadence window | The panel beside the toolbar |
+| Permission requests | Claude Code's own options | **Allow** or **Deny**, and your reason goes back with a Deny |
+| Talk and the Director can give it work | Yes | No, it only hears from you |
+| Can work in its own copy of a repo | No | Yes, if you tick **Work in a separate git worktree** |
 
-**Terminal** feels like the Claude Code you already know. **Cadence chat** gives Cadence the most structure to work with: exact questions and approvals, cost, and a separate worktree so two agents in one repo do not step on each other.
+A git worktree is a second copy of your repo on its own branch. Two agents can work at once without changing each other's files.
 
-### Worktrees
+The [Director](#/director) also starts its agents as Cadence chats. Talk can reach those, and each one gets its own copy unless you turn off **Settings → AI → Use separate working folders for sessions**.
 
-With **Use a git worktree per agent** on (**Settings → Agents**), each Cadence chat agent started inside a git repo works on its own branch, `cadence/<name>-<id>`, in `~/.cadence/worktrees/`. Ending an agent does not delete its branch, so you can review and merge the work afterward.
+The copies are in `~/.cadence/worktrees/`, on branches named `cadence/<name>-<id>`. Ending an agent commits what it was working on and removes the copy. The branch stays, so you can review and merge it. **Agents board** in the toolbar's **⋯** menu shows each branch and its changes.
 
-## Other CLIs
+## Names
 
-These run in Cadence's terminal too, and show up in the toolbar and Inbox like any other agent:
+Each agent is named for its work in 2 to 6 words, like "Landing page download button". Haiku, a small Claude model, writes the name and changes it if the work changes. If Claude Code names its own session, Cadence uses that.
 
-- Codex
-- OpenCode
-- Pi
-- Omp
-- Amp
-- Grok
-- Cursor
-- Copilot
-- Gemini
+Agents also have a short name, like `claude-2`. Say it in [Talk](#/talk) to pick that agent. To rename a tab, double-click it.
 
-The CLI itself must be installed and signed in on your Mac. Cadence starts it in the folder you choose; it does not manage the CLI's own account or settings.
+## Claude Code you started in another app
 
-## Where agents run
+It shows on the toolbar and in the Inbox, but Cadence can't type into it. To send it work, [move it to Cadence](#/talk).
 
-Cadence has its own terminal, so there is nothing else to install. Your agents keep running when you close the window or quit Cadence. To stop one, end it from the toolbar or the Inbox.
+To skip that step, turn on **Settings → Terminal → Follow agents I start in my own terminal**. Then `claude`, `codex` or `pi` typed in Terminal, iTerm or your editor runs through Cadence, and you can answer it from the Inbox. Closing that tab ends the agent.
 
-### If you use herdr
+It needs zsh, the Mac's standard shell, and adds one line to `~/.zshrc`. Turning it off takes the line out.
 
-If [herdr](https://herdr.dev) is installed on your Mac, Cadence runs your agents there, in tabs of your terminal app, so the ones you already have stay in view. To use Cadence's terminal instead, turn on **Settings → Terminal → Use Cadence's own terminal for agents**, then reopen Cadence. Agents already running in herdr stay there, and Cadence shows one kind at a time.
+## If you use herdr
 
-## Claude Code you started yourself
+If [herdr](https://herdr.dev) is already on your Mac, your agents run there, in tabs of your terminal app. To run them in the Cadence window, turn on **Settings → Terminal → Use Cadence's own terminal for agents** and reopen Cadence. Agents already in herdr stay there, and Cadence lists one kind at a time.
 
-Cadence also notices Claude Code sessions you opened in another terminal app. They appear in the agents list, the Director can read them, and Talk can [move one to Cadence](#/talk) so Cadence can send it messages.
+## Sign in to Claude
 
-## Titles and recaps
+If you can run `claude` in a terminal, you're set. Cadence uses the same sign-in.
 
-Every agent gets a short title of two to five words, like "landing page download button", written by Claude Haiku from what the agent is doing. Titles lead the toolbar peek, the Inbox, the agents list and the terminal tabs. The agent's name stays beside it as a handle you can use with Talk.
+To use something else, open **Settings → AI → Advanced → Claude Code sign-in**, pick one, and click **Save and test**:
 
-If a CLI names its own session (Claude Code sets its terminal title), Cadence uses that name instead.
+- **The Claude sign-in on this computer** (recommended): Pro, Max, Team or Enterprise.
+- **A long-lived sign-in token**: made with `claude setup-token`.
+- **An Anthropic API key**: billed per use.
+- **A gateway token**: for a company gateway in front of Claude, such as LiteLLM.
+- **A script that prints a key**: for keys that change.
+- **Amazon Bedrock**, **Google Vertex AI** or **Microsoft Foundry**.
 
-When an agent finishes with a long message, Cadence adds a recap of at most 25 words to its Inbox card.
+If it says an old Anthropic key is overriding your sign-in, remove `ANTHROPIC_API_KEY` from your shell and test again.
 
-## Signing in to Claude
-
-Cadence uses the same login as the `claude` CLI. If you can run `claude` in a terminal, you are set.
-
-To use a different method, open **Settings → Agents → Claude authentication**:
-
-- **Claude subscription (recommended)**: your existing Claude Code login (Pro, Max, Team or Enterprise).
-- **Long-lived OAuth token**: from `claude setup-token`.
-- **Anthropic API key**
-- **Gateway bearer token**: for LiteLLM or another gateway.
-- **Rotating credential script**
-- **Amazon Bedrock**, **Google Vertex AI**, **Microsoft Foundry**
-
-Click **Test connection** to check it. If the test warns about a stale `ANTHROPIC_API_KEY`, that variable is overriding your subscription login. Unset it in your shell and try again.
-
-If `claude` is not on your `PATH`, set **Binary path** under **Settings → Agents → Claude CLI**.
+If Cadence can't find `claude`, type its path in **Claude Code location**, in the same Advanced section.

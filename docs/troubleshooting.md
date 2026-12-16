@@ -1,98 +1,136 @@
 # Troubleshooting
 
-Most problems come down to a missing permission, the wrong microphone, or the `claude` CLI not being signed in. Start with the section that matches what you see.
+Find what you see below and follow the steps. Try **Settings → General** first: if something is missing, Cadence lists it there with a button to fix it.
+
+## The key does nothing
+
+1. Hold the key for longer than a quick tap. Cadence ignores anything under 200 ms.
+2. Open **Settings → General → Permissions** and allow **Input Monitoring**.
+3. If Cadence offers **Restart now**, press it.
+4. Quit remote-control and screen-sharing apps. Some of them take over the keyboard.
+
+## I speak and no text appears
+
+1. Look for **Voice typing needs its speech model** in Cadence. If it's there, download the model.
+2. Open **Settings → Dictation → Microphone**. Under it, Cadence says which mic it's listening with. Pick the right one.
+3. If you wear AirPods or another Bluetooth headset, turn on **Prefer the built-in mic over headsets**.
+4. Open **Log** in the main window and look for an error.
+
+## Cadence says it can't type into other apps
+
+Your words are on the clipboard. Press `⌘V` to paste them. Then:
+
+1. Open **Settings → General → Permissions**.
+2. Allow **Accessibility**.
+
+## My words land in the wrong place
+
+1. Click in the text field before you speak. Cadence types wherever your cursor is.
+2. If it changes your punctuation in one app, open **Settings → Dictation → App-specific styles**, add that app and choose **Exactly as said**.
+
+## One word is always wrong
+
+Add it to **Settings → Dictation → Words Cadence should know**. If Cadence always hears the same wrong thing, add it under **Fixes for misheard words**.
+
+## macOS shows Cadence as allowed, but it isn't working
+
+This happens when macOS keeps an entry from an older version.
+
+1. Open **Settings → General → Advanced**.
+2. Next to **Reset permissions**, press **Reset and relaunch**.
+3. Allow the permissions again when macOS asks.
+
+If you can't open Settings, quit Cadence, run this in Terminal, and open Cadence again:
+
+```sh
+tccutil reset All com.cadence.app
+```
 
 ## macOS says Cadence can't be opened
 
-Cadence is signed and notarized by Apple from v0.5.0, so this means you have v0.4.0 or older. Download the latest version from [GitHub Releases](https://github.com/MaxPrehoda/cadence-landing/releases/latest).
+You have version 0.4.0 or older. Download the [latest version](https://github.com/MaxPrehoda/cadence-landing/releases/latest), which is signed and checked by Apple.
 
-## Cadence asks for permissions that are already on
+## Agents don't start
 
-This happens once, after updating from v0.4 or earlier: v0.5.0 is signed differently, and macOS ties permissions to how an app is signed. Quit Cadence, run `tccutil reset All com.cadence.app` in Terminal, then reopen Cadence and allow its permissions again. See [Installation](#/installation).
+1. Run `claude` in a terminal. If it isn't found, install Claude Code. If it asks you to sign in, sign in.
+2. For another agent (Codex, OpenCode and so on), start it once in a terminal the same way.
+3. If Claude Code is somewhere unusual, put its path in **Settings → AI → Advanced → Claude Code location**.
+4. Open **Settings → AI → Advanced → Claude Code sign-in** and press **Save and test**.
+5. If it says an old Anthropic key in your shell is overriding the sign-in, remove `ANTHROPIC_API_KEY` from your shell's startup file.
 
-## The hotkey does nothing
+If your agents run in herdr, herdr has to be running. Click **+** in the Inbox panel and press **Start herdr**.
 
-- Check **Input Monitoring** in **System Settings → Privacy & Security**. After turning it on, quit and reopen Cadence.
-- Remote-control and some screen-sharing apps can grab the keyboard. Quit them and try again.
-- Make sure you are holding the key for longer than 200 ms. A quick tap is ignored on purpose.
+## Talk says it couldn't choose an agent
 
-## Permissions look granted but still fail
+Your request wasn't sent. Talk uses Claude Code to pick the agent, or Codex if Claude isn't available.
 
-This can happen after upgrading from an older build: macOS keeps a cached "denied" decision. Open **Settings → Permissions**, click **Reset TCC Permissions**, then quit and reopen Cadence and grant the permissions again.
+1. Run `claude` in a terminal and check that you're signed in and not out of usage.
+2. Try again. Or name the agent, like "claude-2, run the tests", and it goes straight there.
 
-## Recording works but no text appears
+## Talk gives work to the wrong agent
 
-- Check the main window for a banner saying there is no speech model, and click **Download**.
-- Open **Settings → Audio** and check which microphone it says it is **Recording from**. Pick the right one under **Input device**.
-- AirPods and other Bluetooth headsets lower mic quality. Leave **Prefer the built-in mic over Bluetooth headsets** on.
-- Look at the **Log** tab in the main window for errors, or start Cadence from a terminal to see full logs (see below).
-
-## Text goes to the wrong place, or nowhere
-
-- Check **Accessibility** in **System Settings → Privacy & Security**. Cadence pastes text with `⌘V`, which needs it.
-- Click into the text field before you start speaking. Text goes to whatever has focus when the transcript is ready.
-- In a terminal, polish can change punctuation you did not want changed. Add a **Raw (no polish)** tone for that app in **Settings → AI → App Tone Profiles**.
-
-## A word is always wrong
-
-Add it to **Settings → Commands → Vocabulary**. If one phrase is always heard as another, add an **Auto-Corrections** rule. See [Dictation](#/dictation).
-
-## Agents don't start, or Talk can't route
-
-- Run `which claude` in a terminal. If it prints nothing, install Claude Code, or set **Settings → Agents → Claude CLI → Binary path**.
-- Run `claude` once in a terminal and make sure you are signed in.
-- Open **Settings → Agents** and click **Test connection**. If it warns about a stale `ANTHROPIC_API_KEY`, unset that variable in your shell. It overrides your subscription login.
-- If Talk can't reach Claude, it sends your request to where the last one went, or to the Director. Fix the login and try again.
-
-## Terminal agents or other CLIs won't start
-
-- Run the agent in Terminal once to check it is installed and signed in.
-- If your agents run in herdr (see [Agents and CLIs](#/agents-and-clis)), herdr must be running. The New agent view has a **Start herdr** button.
-- The CLI itself (Codex, OpenCode and so on) must be installed and signed in. Try starting it once in a normal terminal.
+- Say the agent's name: "tell backend to add pagination".
+- If two agents are on the same thing, close the one you don't need.
 
 ## An agent is stuck waiting
 
-- Open the [Inbox](#/inbox). There may be a question or permission request you have not answered.
-- If the panel is on **Ask**, every tool call needs your OK. **Edits** lets file edits through and still asks before running commands.
-- Open the agent's thread and click **Stop** to end the current turn.
+1. Open the [Inbox](#/inbox) and answer its question.
+2. If it asks about every step, change **Ask** at the top of the panel to **Edits**. It can then change files without asking, and still asks before it runs commands.
+3. To stop it, open its thread and press **Stop**.
 
-## Talk sends to the wrong agent
+## My iPhone can't reach my Mac
 
-- Name the agent: "claude-2, run the tests" or "tell backend to add pagination" always goes to that agent.
-- Look at the agents' titles in the toolbar peek. If two agents look like the same work, close the one you no longer need.
+1. Wake the Mac and open Cadence.
+2. With Plus, put the phone on the same Wi-Fi. Reaching your Mac from anywhere else needs Pro.
+3. On the Mac, open **Settings → iPhone & computers → Advanced** and check that **Let phones connect on Wi-Fi** is on.
+4. If pairing fails, press **New code** and scan again. A code lasts 10 minutes and works once.
 
-## Screenshots or region capture don't work
+## Screenshots don't work
 
-macOS needs **Screen Recording** permission for Cadence to take screenshots. Turn it on in **System Settings → Privacy & Security → Screen Recording**, then quit and reopen Cadence.
+1. Open **System Settings → Privacy & Security → Screen Recording** and turn on Cadence.
+2. Quit Cadence and open it again.
 
-## Sets don't put windows away or bring them back
+## Putting a set away doesn't close its windows
 
-macOS asks whether Cadence may control Terminal. If you clicked **Don't Allow**, turn it on in **System Settings → Privacy & Security → Automation → Cadence → Terminal**.
+macOS asked whether Cadence may control your terminal app, and the answer was no.
+
+1. Open **System Settings → Privacy & Security → Automation**.
+2. Under **Cadence**, turn on your terminal app.
 
 ## The toolbar is gone
 
-- You may have hidden it from the **⋯** menu. Turn on **Settings → About → Show floating indicator**.
-- If you picked **Hide for a while**, it comes back on its own.
-- If you disconnected the display it was on, it moves to another display.
+- Look for a small black notch on the edge of your screen. The toolbar folds up after 15 seconds with nothing to show. Point at it to open it.
+- Turn on **Settings → General → Show the toolbar**.
+- If you chose **Hide for a while**, it comes back by itself.
+- If you unplugged a display, it's on another one.
 
-## Logs
+## See the logs
 
-The **Log** tab in the main window shows recent activity. For full logs, quit Cadence and start it from a terminal:
+**Log** in the main window shows recent activity. For the full log, quit Cadence and start it from a terminal:
 
 ```sh
 /Applications/Cadence.app/Contents/MacOS/Cadence
 ```
 
-## Reset to defaults
+Crashes are saved in `~/Library/Logs/Cadence/panics.log`.
 
-Quit Cadence, then:
+> Logs can contain words you dictated. Read them before you send them to anyone.
+
+## Start over with default settings
+
+1. Quit Cadence.
+2. Run this in Terminal:
 
 ```sh
-rm ~/Library/Application\ Support/com.cadence.app/settings.json
+cd ~/Library/Application\ Support/com.cadence.app && rm settings.json settings.vault
 ```
 
-This resets settings and onboarding. Downloaded models are kept.
+3. Open Cadence. Setup starts again.
+
+This also deletes your notes, your dictation history and any AI keys you added. If you use the iPhone app, pair your phone again. Downloaded models stay.
 
 ## Still stuck
 
-Email <support@cadencevoice.ai> with your macOS version, your Cadence version (**Settings → About**) and the relevant part of the log.
+Email <support@cadencevoice.ai>. Open **Settings → About**, press **Copy details** and paste them into the email. They list your version, macOS and what setup found, and nothing you said.
+
+You can also press **Open a report** there. It opens a GitHub issue that anyone can read.

@@ -28,7 +28,7 @@
     <meta name="twitter:description" content="A new agent picks up where the last one left off. Cadence Drive now keeps a handoff note for each piece of work and gives it to the next agent that starts…">
     <meta name="twitter:image" content="https://www.cadencevoice.ai/art/og.png">
 
-    <meta name="theme-color" content="#f5f5f2">
+    <meta name="theme-color" content="#0b0b0c">
     <link rel="icon" type="image/png" href="/icon.png">
 
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Cadence 0.14.1 release notes","description":"A new agent picks up where the last one left off. Cadence Drive now keeps a handoff note for each piece of work and gives it to the next agent that starts…","image":"https://www.cadencevoice.ai/art/og.png","datePublished":"2026-11-29T03:25:32Z","dateModified":"2026-11-29T03:25:32Z","inLanguage":"en-US","articleSection":"Releases","author":{"@type":"Organization","name":"Cadence Labs","url":"https://www.cadencevoice.ai/blog"},"publisher":{"@type":"Organization","name":"Cadence","logo":{"@type":"ImageObject","url":"https://www.cadencevoice.ai/icon.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.cadencevoice.ai/blog/releases/cadence-0-14-1"},"isPartOf":{"@type":"Blog","@id":"https://www.cadencevoice.ai/blog","name":"Cadence Labs"},"about":{"@type":"SoftwareApplication","name":"Cadence","softwareVersion":"0.14.1","operatingSystem":"macOS 13+","applicationCategory":"DeveloperApplication"}}</script>
@@ -36,8 +36,9 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/site.css">
+    <script src="/site.js" defer></script>
     <link rel="stylesheet" href="/blog/blog.css">
     <script>
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -47,28 +48,23 @@
 </head>
 <body>
 
-<header class="site-nav">
-    <div class="site-nav-in">
-        <a class="wordmark" href="/">Cadence</a>
+<header class="nav" id="nav">
+    <div class="nav-in">
+        <a href="/" class="wordmark">Cadence</a>
         <nav aria-label="Primary">
-            <a href="/docs.html">Docs</a>
-            <a href="/faq.html">FAQ</a>
-            <a href="/blog/" aria-current="page">Writing</a>
-            <a href="/changelog.html">Changelog</a>
-            <a class="cta dark" href="/download">Download</a>
+            <a class="opt" href="/docs.html">Docs</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/download" class="btn">Download</a>
         </nav>
     </div>
 </header>
 
 <article class="article">
-    <p class="eyebrow meta-strip"><span>Release notes</span><span class="sep">/</span><span>v0.14.1</span><span class="sep">/</span><time datetime="2026-11-28">Nov 28, 2026</time></p>
-    <h1 class="two article-title">What's new in <span>Cadence 0.14.1.</span></h1>
+    <p class="meta"><time datetime="2026-11-28">Nov 28, 2026</time></p>
+    <h1 class="article-title">What's new in Cadence 0.14.1</h1>
     <p class="article-dek">A new agent picks up where the last one left off. Cadence Drive now keeps a handoff note for each piece of work and gives it to the next agent that starts on it, on any of your computers.</p>
-    <div class="byline">
-        <span class="author">By Cadence Labs</span> · Filed in Releases
-    </div>
     <div class="article-body prose">
-        <h2><span class="section-num">§01</span> New</h2>
+        <h2>New</h2>
         <ul>
         <li><strong>Handoff notes.</strong> Each time an agent finishes a turn, Cadence rewrites the note for its work in Drive: the goal, where it stands, what is waiting on you, the next step, the branch and uncommitted files, and the command that resumes the session. Notes are grouped by project, one per branch.</li>
         <li><strong>Agents start caught up.</strong> Start Claude Code in a repository and branch that has a note and it gets the note with your first message, so &quot;keep going&quot; works in a new session. Nothing extra shows in your terminal.</li>
@@ -76,7 +72,7 @@
         <li><strong>Drive explains itself to agents.</strong> A <code>cadence-drive</code> skill ships in the drive and tells every agent where notes, project context, decisions, specs and reports go.</li>
         <li><strong>Large files wait until you open them.</strong> Files over 100 MB are listed on your other devices and download when opened.</li>
         </ul>
-        <h2><span class="section-num">§02</span> Changed</h2>
+        <h2>Changed</h2>
         <ul>
         <li>The old one-line briefs move to <code>archive/briefs-old/</code> in your drive. They stay searchable.</li>
         </ul>
@@ -87,33 +83,21 @@
             <p class="release-get-sub">Free for Apple Silicon Macs on macOS 13 or later. The download is always the newest version.</p>
         </div>
         <div class="release-get-links">
-            <a class="cta dark" href="/download">Download</a>
-            <a class="cta" href="https://github.com/MaxPrehoda/cadence-landing/releases/tag/v0.14.1" target="_blank" rel="noopener">v0.14.1 on GitHub</a>
+            <a class="btn" href="/download">Download</a>
+            <a class="btn quiet" href="https://github.com/MaxPrehoda/cadence-landing/releases/tag/v0.14.1" target="_blank" rel="noopener">v0.14.1 on GitHub</a>
         </div>
     </div>
-    <p class="endmark"><span class="em-glyph">§</span> END · Cadence 0.14.1 · Released 2026/11/28</p>
     <div class="cross-links">
-        <div class="cross-links-label">Read next</div>
-        <a href="/blog/releases/cadence-0-14-2"><span class="arrow">→</span>Newer: Cadence 0.14.2</a>
-        <a href="/blog/releases/cadence-0-14-0"><span class="arrow">→</span>Older: Cadence 0.14.0</a>
-        <a href="/changelog"><span class="arrow">→</span>Every release</a>
+        <div class="label">Read next</div>
+        <a href="/blog/releases/cadence-0-14-2">Newer: Cadence 0.14.2<span class="arrow" aria-hidden="true">→</span></a>
+        <a href="/blog/releases/cadence-0-14-0">Older: Cadence 0.14.0<span class="arrow" aria-hidden="true">→</span></a>
+        <a href="/changelog">Every release<span class="arrow" aria-hidden="true">→</span></a>
     </div>
 </article>
 
-<footer class="site-foot">
-    <div class="site-foot-in">
-        <div class="links">
-            <a href="/">Cadence</a>
-            <a href="/docs.html">Docs</a>
-            <a href="/faq.html">FAQ</a>
-            <a href="/blog/">Writing</a>
-            <a href="/changelog.html">Changelog</a>
-            <a href="/privacy.html">Privacy</a>
-            <a href="/terms.html">Terms</a>
-            <a href="mailto:support@cadencevoice.ai">Support</a>
-        </div>
-        <div class="copy">© 2026 Cadence Labs</div>
-    </div>
+<footer>
+    <span>© 2026 Cadence Labs</span>
+    <ul><li><a href="/docs.html">Docs</a></li><li><a href="/drive">Drive</a></li><li><a href="/guides">Guides</a></li><li><a href="/compare">Compare</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/blog/">Writing</a></li><li><a href="/changelog.html">Changelog</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="mailto:support@cadencevoice.ai">Support</a></li></ul>
 </footer>
 
 </body>

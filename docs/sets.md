@@ -1,45 +1,45 @@
 # Sets
 
-A set is a group of agents you can put away and bring back later. Putting a set away closes its terminal windows but keeps every agent running. Your screen gets quieter, and nothing is lost.
+Put a group of agents away when you're not watching them. They keep working, and one number on the toolbar stands in for all their dots.
 
 ## Put agents away
 
-Hover the agents pill on the [toolbar](#/toolbar). Below the dots, click the put-away icon. If you hold the pointer there for two seconds, the pill opens and the row reads **Put away as a set**.
+1. Rest the pointer on the dots in the [toolbar](#/toolbar) for about half a second. A list opens.
+2. Click **Put away**.
 
-- Every agent on the toolbar that is not already in a set becomes one set, named after the folder they share.
-- Their Terminal windows close. If an agent's tab shares a window with other tabs, only that tab closes.
-- The agents keep working: same conversation, same scrollback, same state.
+Every agent on the toolbar that isn't in a set yet becomes one set, named after the folder they share, or "Set 1" if they don't share one. Any open sets are put away too.
 
-If you already have open sets, the button reads **Put everything away** and puts those away too. With one open set and nothing else, it reads **Put away** followed by the set's name.
+If your agents open in Terminal, iTerm or another terminal app, their windows close. If a window has other tabs in it, only the agents' tabs close. Nothing stops running: each agent keeps its conversation and everything on its screen. In the Cadence window, their tabs stay where they are.
 
-## The set chip
+To put away one open set, right-click one of its agents in the list and choose **Put away** with the set's name.
 
-A put-away set shows as one chip on the toolbar with the number of agents in it. The chip uses the same colors as the dots:
+## The number on the toolbar
 
-| Chip | Meaning |
+It's how many agents are in the set. The color works like the dots:
+
+| Color | Meaning |
 |---|---|
-| Amber | At least one agent in the set needs you |
+| Amber | At least one needs you |
 | Blue | At least one is working |
 | Green | All of them are done |
 
-Questions from agents in a put-away set still land in the [Inbox](#/inbox), so you can answer without opening anything.
+Their questions still show up in the [Inbox](#/inbox), so you can answer without opening the set.
 
 ## Open a set
 
-Click the chip, or click any agent from the set. Every window comes back where it was, at the same size, and tabs that shared a window come back together.
+Click its number. Windows that were closed come back where they were, at the same size, with the same tabs.
 
-Agents you start while a set is open join that set. The **+** row in the peek starts new agents in the open set's folder.
+New agents you start while a set is open join it. **New** in the toolbar's list starts them in that set's folder.
 
 ## Rename a set
 
-While peeking, hover the set's row and click the pencil. Type a name, then press `Return` to save or `Esc` to cancel.
+Open the list, right-click the set and choose **Rename**. Type a name, then press `Return` to save or `Esc` to cancel.
 
 ## End an agent
 
-Hover a row while peeking and click the trash icon twice. The agent stops and its window closes.
+Open the list, right-click the agent, choose **End**, then click again to confirm. It stops, and its window closes. If it's in a set that's put away, open the set first, or end it from the [Inbox](#/inbox).
 
 ## Good to know
 
-- Sets work with terminal agents, which keep running with their windows closed. They are stored in `sets.json` in Cadence's data folder.
-- The toolbar shows up to eight dots. Putting groups away is the easiest way to keep it short.
-- macOS may ask you to let Cadence control Terminal the first time you put a set away or open one. Cadence needs that to read and restore window positions.
+- The first time, macOS may ask to let Cadence control Terminal. Cadence needs that to close windows and put them back.
+- Sets are saved in `~/Library/Application Support/com.cadence.app/sets.json`.

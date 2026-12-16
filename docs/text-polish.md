@@ -1,44 +1,54 @@
 # Text Polish
 
-Text Polish cleans up dictation before it is typed: punctuation, capitalization, sentence flow and filler words like "um" and "you know". It does not change what you meant.
+Say "um so I think we should uh ship it friday" and Cadence types "I think we should ship it Friday." You choose how much it changes.
 
-## Local polish
+## Pick a writing style
 
-Polish runs on your Mac with Qwen 2.5 1.5B, a small language model. It is on by default, but the model is a separate download of about 1.1 GB.
+Open **Settings → Dictation → Writing style**.
 
-1. Open **Settings → Injection → Text Polish**.
-2. If it says **Model not downloaded**, click **Download**.
-3. Restart Cadence when the download finishes.
+| Style | What it does | Where it runs |
+|---|---|---|
+| **Exactly as I said it** | Types every word as you said it. | On your Mac |
+| **Cleaned up** (the default) | Removes filler like "um" and adds punctuation and capitals. | On your Mac |
+| **Rewritten to fit the app** | Fixes grammar and run-on sentences. Set a style per app (below) to make it casual in Slack and formal in Mail. | With the AI you connect |
 
-When the model is ready, the row shows **Qwen 2.5 1.5B** with a **Ready** badge. To turn polish off, switch off **Enable text polish**.
+## Cleaned up
 
-Polish runs on each piece of speech while you are still holding the key, so it adds little time after release. Until the model is downloaded, dictation is typed without polish.
+This needs a one-time download of about 1.1 GB. Press **Download** under the styles. Until then, your words are typed as you said them.
 
-## Per-app tone
+The model is Qwen 2.5 1.5B. It works while you're still talking, so it adds little time.
 
-Different apps want different writing. Set a tone per app in **Settings → AI → App Tone Profiles**:
+## Rewritten to fit the app
 
-| Tone | Use it for |
+1. Open **Settings → AI** and connect one of these: Claude Code, Codex, an Anthropic, OpenAI, Gemini or xAI key, or an Ollama model.
+2. Go back to **Settings → Dictation** and choose **Rewritten to fit the app**.
+
+Cadence sends that AI the text of what you said. It also sends up to 3,000 characters from before your cursor, or from the terminal pane you're in, so your words fit. It never sends audio, or what's in a password field. With an Ollama model on your own Mac, nothing leaves it. See [Privacy](#/privacy).
+
+If that AI fails, Cadence tries another one you've connected, then cleans up the text on your Mac.
+
+## A different style in some apps
+
+Open **Settings → Dictation → App-specific styles**, add an app and choose its style. Slack (casual), Mail (formal) and VS Code (technical) are one click if you have them.
+
+| Style | Use it for |
 |---|---|
-| **Casual** | Chat apps. Friendly, contractions are fine. |
-| **Formal** | Email and documents. |
-| **Technical** | Editors and docs. Keeps jargon and code terms as you said them. |
-| **Raw (no polish)** | Terminals or anywhere you want your exact words. Skips polish entirely. |
+| **Cleaned up** | Everyday typing |
+| **Casual** | Chat |
+| **Formal** | Email and documents |
+| **Technical** | Editors. Keeps jargon and code terms. |
+| **A prompt for AI**, **A coding prompt**, **A research prompt** | Turning a spoken request into a clear prompt |
+| **Exactly as said** | Anywhere you want your own words, like a terminal |
+| **Same as everywhere** | Pausing the app's own style |
 
-- **Add Current App** adds a profile for the active app, set to Casual. Change the tone from the menu next to it.
-- **Add Common Presets** adds Slack (Casual), Mail (Formal) and VS Code (Technical).
-- Click **✕** to remove a profile.
+Which AI applies the style depends on your main one:
 
-Apps without a profile get the default polish.
+- **Rewritten to fit the app**: the AI you connected.
+- **Cleaned up**: the small model on your Mac.
+- **Exactly as I said it**: none. App styles are off.
 
-## Cloud Polish (optional)
+## Write your own style
 
-Cloud Polish sends the text through Claude Haiku after the local pass, for better grammar and sentence restructuring on longer dictation. It needs your own Anthropic API key and adds roughly 200 ms per dictation.
-
-1. Get a key at [console.anthropic.com](https://console.anthropic.com).
-2. Paste it into **Settings → AI → Anthropic API Key**.
-3. Turn on **Settings → AI → Cloud Polish**.
-
-With Cloud Polish on, the **transcribed text** is sent to Anthropic's API. Your audio is not. Transcription still happens on your Mac. See [Privacy](#/privacy).
-
-Cloud Polish is off by default.
+1. Open **Settings → Dictation → Advanced → Custom writing styles** and press **Add profile**.
+2. Give it a name and write what you want, like "Use short sentences and keep my wording."
+3. Choose it for any app under **App-specific styles**.

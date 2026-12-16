@@ -1,73 +1,85 @@
 # Cadence Drive
 
-Cadence Drive is one folder, `~/Cadence Drive`, kept the same on every computer you've paired with Cadence and on your iPhone. Agents write ordinary files to it. Cadence shows which agent wrote what, merges edits on its own, and keeps every file sealed end to end.
+Save a file in `~/Cadence Drive` and it shows up on all your computers and your iPhone. Your agents read and write there too, and you see who changed what.
 
-It comes with [Cadence Pro](/pricing) at no extra charge, in Cadence 0.12.0 and later. [The Cadence Drive page](/drive) has the overview.
+It comes with [Cadence Pro](/pricing).
 
 ## Turn it on
 
-1. Open **Settings → Agents → Cadence Drive** and press **Turn on Cadence Drive**. The folder appears in your home folder.
-2. On another computer you've paired with Cadence, do the same. It joins the same drive.
-3. On your iPhone, open the **Drive** tab in the Cadence app (TestFlight beta).
+1. Open **Settings → iPhone & computers**.
+2. Next to **Cadence Drive**, press **Turn on**. The folder appears in your home folder.
+3. Do the same on your other computers. If they're on your Pro plan, they join the same folder. There's nothing to pair.
+4. On your iPhone, open the **Drive** tab in the Cadence app (private beta).
 
-It's an ordinary folder. Finder, your editor, your terminal and every agent read and write it directly.
+Use it like any other folder. Finder, your editor and your terminal all open it.
 
-## Who wrote what
+## See who wrote what
 
-Cadence credits each change to the agent that made it. It follows the file edits of Claude Code sessions, and agents can also write through Cadence's Drive tools.
-
-- **Toolbar.** Each agent that's writing to the drive gets a ring in its colour.
-- **Writing now.** The Drive view in Cadence's panel lists the files being written right now, with the text arriving as it's written.
-- **In a file.** Open a file and a coloured edge shows which agent, or you, wrote each part.
+- **In the toolbar**, each agent that's writing to the folder gets a ring in its color.
+- **In the Drive tab** of the panel beside the toolbar, you see the files being written now, with the text as it arrives.
+- **In a file**, a colored edge shows who wrote each part: an agent or you.
 
 ## When two agents edit the same file
 
-- Edits to different lines combine automatically.
-- CSV and TSV files merge row by row.
-- When two agents change the same lines, a card arrives in the Inbox on your Mac and your iPhone. It shows both sides, with a combined version by Claude first. Keep the combined version, keep either side, or keep both as separate files. Like every Inbox answer, you get two seconds to undo. Both agents get the result.
+Cadence combines edits to different lines. CSV and TSV files are combined row by row.
 
-## History and Trash
+If two agents changed the same lines, you get a card in the [Inbox](#/inbox) and on your iPhone. Keep Claude's combined version, keep one agent's version, or keep both as separate files. You have two seconds to undo. Both agents get the result.
 
-- Every file keeps its last 200 versions. In the file view, the history bar replays the file; pick a version and restore it.
-- Deleted files, deleted on this computer or another device, wait in the Trash for 30 days.
+## Get an old version back
 
-## The file browser
+- Cadence keeps the last 200 versions of every file. Open a file, drag along the history bar and press **Restore this version**.
+- Deleted files stay in the **Trash** for 30 days, whichever computer deleted them. Press **Put back** to restore one.
 
-The Drive view in Cadence's panel is a full file browser: folders, list or grid, and columns you can sort by who changed a file, when, and its size. Drag files in to add them.
+## Find and manage files
 
-Right-click a file to open it, or choose **Show in Finder**, **Copy path**, **Rename**, **Move to…**, **Duplicate**, **Version history**, **Hand to an agent…** or **Move to Trash**.
+The **Drive** tab shows your folders as a list or a grid. Drag files in to add them.
 
-Search covers every text file in the drive. Type plain words, or a regular expression between slashes, like `/TODO|FIXME/`.
+Right-click a file for **Show in Finder**, **Copy path**, **Rename**, **Move to…**, **Duplicate**, **Version history**, **Hand to an agent…** and **Move to Trash**.
 
-## Hand files to agents
+Search looks inside every text file. Type words, or a regular expression between slashes, like `/TODO|FIXME/`.
 
-- From the file view or the right-click menu, choose **Hand to an agent…**.
-- With [Talk](#/talk): double-tap `⌥` and say "Give the checkout agent the API notes", "Put my clipboard in the drive as launch copy" or "What changed in the drive today?".
-- Claude Code agents that Cadence starts get four tools: `drive_list`, `drive_read`, `drive_write` and `drive_search`.
+## Give a file to an agent
 
-## Skills
+Right-click it and choose **Hand to an agent…**. Or tap Option twice and say it:
 
-Skills in the drive's `skills/` folder work for every agent on every computer. Each computer links them into Claude Code (`~/.claude/skills`) and, where it is installed, Codex (`~/.codex/skills`), so agents find them the way they find any skill. Agents without skills read them through the Drive tools.
+- "Give the checkout agent the API notes"
+- "Put my clipboard in the drive as launch copy"
+- "What changed in the drive today?"
 
-- An agent shares a skill by writing it as `skills/<name>/SKILL.md`. Every computer has it after the next sync.
-- A skill an agent makes in its own skills folder moves into the drive on its own once nothing has written to it for 30 seconds, and a link takes its place. There is one copy, and an edit from any computer reaches the rest.
-- When Drive is on, your existing skills move in the same way. A skill of the same name already on a computer wins there.
-- Settings → Agents → Cadence Drive → **Share skills with every agent** turns this off for one computer.
+Claude Code also gets four tools for the folder: `drive_list`, `drive_read`, `drive_write` and `drive_search`.
 
-## Briefs
+## Pick up where another agent stopped
 
-When an agent finishes, its recap is saved in `briefs/` in the drive. The next agent, on any computer, can read it and pick up where the last one left off.
+Start Claude Code on another computer, in the same repository and branch, and type "keep going". It already has the notes.
+
+Each time an agent finishes, Cadence updates a note about its work: the goal, what's done, what's waiting on you and what's next. The next agent gets it with your first message. The notes are in `projects/<project>/briefs/`.
+
+## Share skills between agents
+
+A skill is a folder of instructions an agent can follow. Put one in `skills/` and Claude Code and Codex can use it on every computer.
+
+- To share a skill, an agent writes it as `skills/<name>/SKILL.md`.
+- If an agent makes a skill in its own folder (`~/.claude/skills` or `~/.codex/skills`), Cadence moves it into the drive after 30 seconds without changes. A link stays in its place.
+- Skills you already have move in when you turn Drive on. If a computer already has a skill with the same name, that computer keeps its own.
+
+## Turn parts of it off
+
+**Settings → iPhone & computers → Cadence Drive** has switches for the toolbar ring, the notes and the shared skills. They're all on to start with. **Turn off on this Mac** stops syncing here and leaves your files.
+
+If your Pro plan ends, syncing pauses. Your files are still in the folder.
 
 ## On your iPhone
 
-The iPhone app (TestFlight beta) has a **Drive** tab with the same live view. Read any file, and answer collisions there too. From the share sheet, **Save to Cadence Drive** puts a photo, a screenshot or a PDF into the drive, with an optional note to an agent. See [iPhone](#/iphone).
+Read any file and settle cards about clashing edits. In any app's share sheet, **Save to Cadence Drive** adds a photo, screenshot or PDF, with a note to an agent if you like. See [iPhone](#/iphone).
 
-## Privacy
+## What's encrypted
 
-- Each file's contents and name are sealed on your device with AES-256-GCM, using keys that only your devices hold.
-- Cadence's relay stores the sealed files for your other devices. It can't read their contents or their names.
+- Your device encrypts each file's contents and name with AES-256-GCM before it uploads anything.
+- Cadence's relay (the server that stores the files for your other devices) never gets the key. It can't read the contents or the names.
+- The key comes from a secret that Cadence's license server makes, keeps and gives to your computers. That's why there's nothing to pair.
 
 ## Limits
 
-- Files can be up to 512 MB each.
-- An empty folder syncs once a file is in it.
+- A file can be up to 512 MB.
+- Files over 100 MB are listed on your other computers and download when you open them.
+- An empty folder syncs once there's a file in it.

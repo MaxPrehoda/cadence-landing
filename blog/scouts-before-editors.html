@@ -30,7 +30,7 @@
     <meta name="twitter:description" content="Parallel agents fail when they all hold the same authority. What works: read-only scouts reporting to one decision-maker. Field notes from a multi-repo session.">
     <meta name="twitter:image" content="https://www.cadencevoice.ai/art/og.png">
 
-    <meta name="theme-color" content="#f5f5f2">
+    <meta name="theme-color" content="#0b0b0c">
     <link rel="icon" type="image/png" href="/icon.png">
 
     <script type="application/ld+json">
@@ -97,8 +97,9 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/site.css">
+    <script src="/site.js" defer></script>
     <link rel="stylesheet" href="/blog/blog.css">
     <script>
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -108,35 +109,30 @@
 </head>
 <body>
 
-<header class="site-nav">
-    <div class="site-nav-in">
-        <a class="wordmark" href="/">Cadence</a>
+<header class="nav" id="nav">
+    <div class="nav-in">
+        <a href="/" class="wordmark">Cadence</a>
         <nav aria-label="Primary">
-            <a href="/docs.html">Docs</a>
-            <a href="/faq.html">FAQ</a>
-            <a href="/blog/" aria-current="page">Writing</a>
-            <a class="cta dark" href="/download">Download</a>
+            <a class="opt" href="/docs.html">Docs</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/download" class="btn">Download</a>
         </nav>
     </div>
 </header>
 
 <article class="article">
 
-    <p class="eyebrow meta-strip"><span>No. 04</span><span class="sep">/</span><span>Engineering</span><span class="sep">/</span><time datetime="2026-07-20">Jul 20, 2026</time><span class="sep">/</span><span>5 min read</span></p>
+    <p class="meta"><time datetime="2026-07-20">Jul 20, 2026</time> · 5 min read</p>
 
-    <h1 class="two article-title">Scouts <span>before editors.</span></h1>
+    <h1 class="article-title">Scouts before editors</h1>
 
     <p class="article-dek">
         Parallel agents fail in a specific way: give four of them equal authority over the same work and you get four plausible answers you now have to referee. The fix is a division of labor, not a better prompt.
     </p>
 
-    <div class="byline">
-        <span class="author">By Cadence Labs</span> · Filed in Engineering · Field notes
-    </div>
-
     <div class="article-body prose">
 
-        <h2><span class="section-num">§01</span> The failure mode</h2>
+        <h2>The failure mode</h2>
 
         <p>The naive way to use concurrency is to hand the same task to several agents and take the best result. This works for generation. It does not work for anything that touches state.</p>
 
@@ -144,7 +140,7 @@
 
         <p>The division that holds up: <strong>many readers, one writer.</strong> Agents that only look are cheap to run concurrently, because their outputs merge trivially — a map of one territory does not conflict with a map of another. Agents that change things are serialized through a single decision-maker who holds the whole picture.</p>
 
-        <h2><span class="section-num">§02</span> What a scout is for</h2>
+        <h2>What a scout is for</h2>
 
         <p>A scout answers <em>where does this live and what shape is it</em>. It does not answer <em>what should we do</em>. That distinction is the entire discipline.</p>
 
@@ -152,7 +148,7 @@
 
         <p>The reason this works is that reading is where the token cost and the context bloat live, and it is also the part that parallelizes without coordination. Four unrelated repositories can be mapped at once by four agents that never need to know the others exist.</p>
 
-        <h2><span class="section-num">§03</span> The session</h2>
+        <h2>The session</h2>
 
         <p>A concrete run: four codebases, unrelated to each other, four scouts dispatched concurrently. A single-page Svelte app with hand-written markup and no data layer. A SvelteKit site whose blog posts are flat markdown but whose metadata is hardcoded in three separate files. A zero-build static site of hand-authored HTML with JSON-LD in every page. A Create React App with no content layer at all.</p>
 
@@ -164,7 +160,7 @@
 
         <p>That second one generalizes. <strong>The expensive knowledge in a codebase is rarely the pattern. It is the constraint next to the pattern.</strong> Scouts are good at surfacing those precisely because they are reading rather than producing, and there is no pressure toward a finished-looking answer.</p>
 
-        <h2><span class="section-num">§04</span> Where it stops working</h2>
+        <h2>Where it stops working</h2>
 
         <p>Three limits we keep hitting.</p>
 
@@ -174,7 +170,7 @@
 
         <p><strong>Parallelism is bounded by your reading speed, not theirs.</strong> Four scouts return four reports that one human must actually read. Past roughly that number, the operator becomes the queue. This is the same ceiling we keep measuring in the product — the bottleneck is never the model, it is the person integrating what comes back.</p>
 
-        <h2><span class="section-num">§05</span> The rule</h2>
+        <h2>The rule</h2>
 
         <p>Concurrency for reading. Serialization for writing. One context that holds the decision.</p>
 
@@ -186,30 +182,17 @@
 
     </div>
 
-    <p class="endmark"><span class="em-glyph">§</span> END · Cadence Labs № 04 · Filed 2026/07/20</p>
-
     <div class="cross-links">
-        <div class="cross-links-label">Read next</div>
-        <a href="/blog/cadence-labs-ui-of-agency"><span class="arrow">→</span>Cadence Labs: studying the UI of agency</a>
-        <a href="/blog/dictation-is-the-ui-layer"><span class="arrow">→</span>Dictation is the UI layer for agentic AI</a>
+        <div class="label">Read next</div>
+        <a href="/blog/cadence-labs-ui-of-agency">Cadence Labs: studying the UI of agency<span class="arrow" aria-hidden="true">→</span></a>
+        <a href="/blog/dictation-is-the-ui-layer">Dictation is the UI layer for agentic AI<span class="arrow" aria-hidden="true">→</span></a>
     </div>
 
 </article>
 
-<footer class="site-foot">
-    <div class="site-foot-in">
-        <div class="links">
-            <a href="/">Cadence</a>
-            <a href="/docs.html">Docs</a>
-            <a href="/faq.html">FAQ</a>
-            <a href="/blog/">Writing</a>
-            <a href="/changelog.html">Changelog</a>
-            <a href="/privacy.html">Privacy</a>
-            <a href="/terms.html">Terms</a>
-            <a href="mailto:support@cadencevoice.ai">Support</a>
-        </div>
-        <div class="copy">© 2026 Cadence Labs</div>
-    </div>
+<footer>
+    <span>© 2026 Cadence Labs</span>
+    <ul><li><a href="/docs.html">Docs</a></li><li><a href="/drive">Drive</a></li><li><a href="/guides">Guides</a></li><li><a href="/compare">Compare</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/blog/">Writing</a></li><li><a href="/changelog.html">Changelog</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="mailto:support@cadencevoice.ai">Support</a></li></ul>
 </footer>
 
 </body>

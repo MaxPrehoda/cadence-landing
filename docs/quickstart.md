@@ -1,62 +1,59 @@
 # Quickstart
 
-Five things to try in your first ten minutes. This assumes you finished [onboarding](#/installation) and have Claude Code installed and signed in.
+Start an agent, give it work by voice and answer its first question. It takes about ten minutes.
 
-## 1. Find the toolbar
+You need Cadence [installed](#/installation), with Claude Code signed in.
 
-Look at the right edge of your screen. The thin strip there is the [toolbar](#/toolbar). From top to bottom:
+## 1. Start an agent
 
-- the **Inbox** button
-- the **agents pill**, one dot per agent (empty for now)
-- the **Talk**, **mic** and **camera** buttons
-- the **⋯** menu
+1. Open Cadence and click **Start an agent**. If the window already has tabs in it, click **⋯** on the strip at the edge of your screen, then **New agent…**.
+2. Pick **Claude Code** and leave it on **Terminal**.
+3. Type a **Folder**, like `~/Developer/my-app`. Add a **First message** if you want.
+4. Click **Start Claude Code**.
 
-You can move it to another edge from **⋯ → Edge of the screen**.
+The agent opens in a tab. Once it has something to do, the tab is named for the work, like "Settings page dark mode".
 
-## 2. Start an agent
+If Claude Code asks whether you trust the folder, answer it. Your first message waits until you do.
 
-Click the empty dot in the agents pill, or press **⋯ → New agent…**.
+## 2. Find the toolbar
 
-1. Pick **Claude Code**.
-2. Choose **Terminal** (Claude Code's own interface) or **Cadence chat** (a chat Cadence draws).
-3. Enter a **Folder**, for example `~/Developer/my-app`, and an optional **First message**.
-4. Click **Start**.
+Look at the right edge of your screen. The thin strip there is the [toolbar](#/toolbar). It stays on top of every app. If it has shrunk to a row of dots, point at it and it opens.
 
-A blue dot appears. After a few seconds the agent gets a short title, like "settings page dark mode".
+Your agent is a dot on it. Blue is working, amber needs you, green is done. Click the dot to go to the agent.
 
-## 3. Talk to it
+## 3. Give it work from any app
 
-Double-tap `⌥` anywhere. A black pill appears near the middle of the screen. Say what you want, for example:
+1. Switch to any other app and tap the right Option key twice. A black pill appears near the middle of your screen.
+2. Say what you want, like "Add a dark mode toggle to the settings page".
+3. Tap Option once more to send.
 
-> Add a dark mode toggle to the settings page
-
-Tap `⌥` or press `Return` to send. Cadence picks the agent already working in that area, or starts a new one, and shows a receipt such as "Sent to claude-2, the settings page dark mode thread". You can type into the pill instead of speaking. `Esc` cancels.
+Cadence gives it to the agent already on that work, or starts a new one. The pill shows which. You can also type into it, and `Esc` cancels.
 
 More in [Talk](#/talk).
 
-## 4. Answer from the Inbox
+## 4. Answer a question
 
-When the agent asks a question or wants permission to run a command, its dot turns amber and the Inbox button shows a badge. Click the Inbox button.
+When an agent needs you, its dot turns amber. Click **Inbox** at the top of the toolbar.
 
-- Press `1`, `2`, `3` to pick an option.
-- Press `Space` to type a reply, or `V` to speak one.
-- Changed your mind? Press `Esc` within two seconds to take the answer back.
+- Press `1`, `2` or `3` to pick an answer.
+- Press `Space` to type one, or `V` to say one.
+- Changed your mind? Press `Esc` within two seconds.
 
-When the agent finishes, its dot turns green and a card with a short recap lands in the Inbox. Reply from there, or press `E` to clear it.
+When the agent finishes, its dot turns green and a card shows what it did. Reply from there, or press `E` to clear it.
 
 More in [Inbox](#/inbox).
 
-## 5. Dictate into any app
+## 5. Type with your voice
 
-Click into any text field: Slack, Mail, your editor, a browser. Hold `⌥`, speak, and let go. Your words appear at the cursor.
+Click into any text field, in Slack, Mail, your editor or a browser. Hold Option, speak, and let go. Your words appear at the cursor.
 
-A quick tap of `⌥`, or using `⌥` as part of a shortcut like `⌥←`, types nothing. More in [Dictation](#/dictation).
+Shortcuts that use Option, like `⌥←`, still work and type nothing.
 
----
+More in [Dictation](#/dictation).
 
-Where to go next:
+## Next
 
+- [Agents and CLIs](#/agents-and-clis): tabs, splits and the other agents Cadence runs.
+- [Triple tap](#/triple-tap): every agent on one screen.
 - [Director](#/director): ask about all your agents at once.
-- [Agents and CLIs](#/agents-and-clis): Codex, OpenCode and the rest.
-- [Sets](#/sets): put a group of agents away without stopping them.
 - [Privacy](#/privacy): what stays on your Mac and what goes to Claude.

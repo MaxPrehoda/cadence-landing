@@ -1,55 +1,63 @@
 # Toolbar
 
-The toolbar is a thin strip on the edge of your screen. It shows what every agent is doing and gives you one-click access to the Inbox, Talk and dictation.
+The toolbar is a thin strip on the edge of your screen with one dot per agent. You can see who needs you, and answer, without leaving the app you're in.
 
-It sits on the right edge by default and stays above other windows, on every Space, including over full-screen apps.
+It starts on the right edge and stays above every window, on every Space, over full-screen apps too.
 
 ## What's on it
 
-From top to bottom (or left to right on a top or bottom edge):
-
 | Part | What it does |
 |---|---|
-| **Inbox** | Opens the [Inbox](#/inbox). A badge shows how many agents are waiting for you, or how many finished if none are waiting. |
-| **Agents pill** | One dot per agent. Click a dot to open that agent. |
-| **Talk** | [Talk to your agents](#/talk). Hold it and speak, or tap to start and tap again to send. |
-| **Mic** | Continuous [dictation](#/dictation) into the focused app. Click to start, click again to stop. |
-| **Camera** | Capture a region of the screen. It is attached to your next message to an agent. |
-| **⋯** | The toolbar menu. |
+| **Inbox** | Opens the [Inbox](#/inbox). The number is how many agents are waiting for you. If none are, it's how many finished. |
+| **Dots** | One per agent. Click one to open that agent. |
+| **Drive** | Opens [Cadence Drive](#/drive), if you use it. |
+| **Talk** | Gives work to an agent by voice. Hold it and speak, or click to start and click again to send. See [Talk](#/talk). |
+| **Mic** | Types what you say into the app you're in. Click to start, click again to stop. See [Dictation](#/dictation). |
+| **Camera** | Lets you select part of the screen. It goes with your next message to an agent. |
+| **⋯** | The menu. |
 
 ## Dot colors
 
 | Color | Meaning |
 |---|---|
 | Blue, spinning | Working |
-| Amber | Needs you: a question, a plan to approve, or a permission request |
+| Amber | Needs you: a question, a plan to approve or a permission request |
 | Green | Done |
 
 When every agent is working, the dots run together into one blue bar.
 
-Clicking a dot opens the agent where it lives. A Cadence chat agent opens in the panel next to the toolbar. A terminal agent opens in the main window.
+You see up to eight dots. After that, a **+N** dot opens the full list. To make room, [put some agents away](#/sets).
 
-The pill shows up to eight dots. Past that, a **+N** dot opens the full list in the panel. [Sets](#/sets) keep the pill short.
+Dots after a thin divider are Claude Code running in another app, like Terminal. Click one to jump to its tab.
 
-## Peek
+## Choose where a click opens an agent
 
-Hold the pointer on the agents pill for two seconds. On a side edge the pill widens and shows a line beside each dot: the agent's title, what it is on, and how long ago it last did something. A quick glance does nothing, so the pill does not pop open every time you pass it.
+A dot opens its agent in the Cadence window. To use another app, open **Settings → Terminal → Open agents in** and pick one, such as Terminal, iTerm, Ghostty, Warp or VS Code. **Try it** shows what a click will do.
 
-While peeking you can also:
+Agents you started as a Cadence chat always open in the panel beside the toolbar.
 
-- Click the trash icon on a row to end that agent. The first click arms it, the second click ends it.
-- Click **Put away as a set** to fold your agents into a [set](#/sets).
-- Click the **+** row (for example **New Claude Code in my-app**) to start another agent of the kind you use, in the folder you used last.
+## See what each agent is doing
+
+Rest the pointer on the dots for about half a second. A list opens with each agent's name, what it's on and how long ago it last did something. Agents that need you come first.
+
+- Click a row to open the agent.
+- Right-click a row and choose **End** to stop the agent. Click again to confirm.
+- **New** starts another agent of the kind you use, in the folder you used last.
+- **Put away** hides your agents as a [set](#/sets).
+- **Clean up** lets you end several at once. Agents nobody has touched for three and a half hours are already picked.
 
 ## The ⋯ menu
 
-- **Open Cadence**: the main window with Feed, Notes, Log and Settings.
-- **Agents board**: the larger dashboard, with **Chat** and **Board** modes. Cards show each agent's branch or worktree and its diff.
-- **New agent…**: start an agent. See [Agents and CLIs](#/agents-and-clis).
-- **Take Cadence with you…**: pairing for the iPhone app, which is not available yet. See [iPhone](#/iphone).
-- **Edge of the screen**: Top, Right, Bottom or Left.
-- **Display**: which display the toolbar lives on (only shown with more than one).
-- **Hide for a while**: 10 min, 1 hour or Today.
-- **Hide the toolbar**: hide it until you turn it back on in **Settings → About → Show floating indicator**.
+- **Open Cadence**: opens the main window.
+- **Agents board**: shows your Cadence chat agents in a larger window, as **Chat** or **Board**.
+- **New agent…**: starts one. See [Agents and CLIs](#/agents-and-clis).
+- **Take Cadence with you…**: pairs your [iPhone](#/iphone).
+- **Keep this Mac awake**: **Off**, **On**, **1 hour** or **Agents**. **Agents** turns itself off once no agent has worked or waited on you for 10 minutes. A MacBook with its lid closed still sleeps, unless it's plugged in with an external display.
+- **Edge of the screen**: **Top**, **Right**, **Bottom** or **Left**.
+- **Display**: which screen the toolbar is on, if you have more than one.
+- **Hide for a while**: **10 min**, **1 hour** or **8 hours**.
+- **Hide the toolbar**: hides it until you turn on **Settings → General → Show the toolbar**.
 
-The toolbar stays on the display it started on. It only moves if you pick another display or that display is disconnected.
+## When it shrinks
+
+After 15 seconds untouched with nothing in the Inbox, the toolbar folds into a small notch that shows only the dots. Point at it to open it. Anything new in the Inbox opens it too.

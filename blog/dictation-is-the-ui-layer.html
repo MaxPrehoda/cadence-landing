@@ -31,7 +31,7 @@
     <meta name="twitter:description" content="Models write 1,500+ words a minute; clicking through decisions takes seconds each. Why voice is the input channel that scales to directing many agents.">
     <meta name="twitter:image" content="https://www.cadencevoice.ai/art/og.png">
 
-    <meta name="theme-color" content="#f5f5f2">
+    <meta name="theme-color" content="#0b0b0c">
     <link rel="icon" type="image/png" href="/icon.png">
 
     <script type="application/ld+json">
@@ -95,8 +95,9 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/site.css">
+    <script src="/site.js" defer></script>
     <link rel="stylesheet" href="/blog/blog.css">
     <script>
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -106,37 +107,32 @@
 </head>
 <body>
 
-<header class="site-nav">
-    <div class="site-nav-in">
-        <a class="wordmark" href="/">Cadence</a>
+<header class="nav" id="nav">
+    <div class="nav-in">
+        <a href="/" class="wordmark">Cadence</a>
         <nav aria-label="Primary">
-            <a href="/docs.html">Docs</a>
-            <a href="/faq.html">FAQ</a>
-            <a href="/blog/" aria-current="page">Writing</a>
-            <a class="cta dark" href="/download">Download</a>
+            <a class="opt" href="/docs.html">Docs</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/download" class="btn">Download</a>
         </nav>
     </div>
 </header>
 
 <article class="article">
 
-    <p class="eyebrow meta-strip"><span>No. 02</span><span class="sep">/</span><span>Interaction</span><span class="sep">/</span><time datetime="2026-04-08">Apr 8, 2026</time><span class="sep">/</span><span>5 min read</span></p>
+    <p class="meta"><time datetime="2026-04-08">Apr 8, 2026</time> · 5 min read</p>
 
-    <h1 class="two article-title">Dictation is the UI layer <span>for agentic AI.</span></h1>
+    <h1 class="article-title">Dictation is the UI layer for agentic AI</h1>
 
     <p class="article-dek">
         Models output 1500 words per minute. Click-driven interfaces serialize at four seconds per decision. Voice is the only input channel that scales to multi-agent control, provided you build it correctly.
     </p>
 
-    <div class="byline">
-        <span class="author">By Cadence Labs</span> · Filed in Interaction Design
-    </div>
-
     <div class="article-body prose">
 
         <aside class="note update-note" role="note"><strong>Update, October 2026.</strong> This essay describes Cadence as it was in early 2026. Dictation no longer runs on Whisper: it uses NVIDIA Parakeet on your Mac, with text landing about 330 ms after you release the key (p95) at a 1.9% word error rate. Calling agents by name ("Atlas, kill that") has been replaced by Talk: double-tap ⌥, say what you want, and a Claude Haiku router sends it to the right agent. <a href="/">See what Cadence does today</a>.</aside>
 
-        <h2><span class="section-num">§01</span> The throughput problem</h2>
+        <h2>The throughput problem</h2>
 
         <p>A skilled typist sustains 80 words per minute. Sustained professional dictation runs 150 to 180. Reading comprehension peaks around 250 to 300. Frontier LLMs produce between 100 and 500 tokens per second at the API layer (call it 600 to 3,000 words per minute, depending on the model).</p>
 
@@ -152,7 +148,7 @@
 
         <p>It moved to the operator. Specifically, the channel from operator intent to system action.</p>
 
-        <h2><span class="section-num">§02</span> Why GUIs hit a ceiling</h2>
+        <h2>Why GUIs hit a ceiling</h2>
 
         <p>Click-driven interfaces encode every action as a coordinate plus a target. A mouse trip averages 1.2 seconds end-to-end including target reacquisition (<a href="https://en.wikipedia.org/wiki/Fitts%27s_law" rel="nofollow">Fitts's Law</a>, well-replicated since 1954). A typical multi-agent operation runs about four seconds of operator time: switch window, navigate to the agent card, click an approval. During those four seconds, an agent on the other side of the screen has emitted six thousand tokens of new context.</p>
 
@@ -160,7 +156,7 @@
 
         <p>Bigger buttons don't fix this. Better keyboard shortcuts don't either. The deeper problem is that the input channel and the response channel are sharing one cursor.</p>
 
-        <h2><span class="section-num">§03</span> Why voice fits the shape of the problem</h2>
+        <h2>Why voice fits the shape of the problem</h2>
 
         <p>Voice has three properties that matter for agent orchestration:</p>
 
@@ -172,7 +168,7 @@
 
         <p>The asymmetry is the design point. Voice is the command channel because it is bandwidth-efficient for emit. Screen is the response channel because it is bandwidth-efficient for consume. Don't try to use either channel for both.</p>
 
-        <h2><span class="section-num">§04</span> What dictation has to be to make this work</h2>
+        <h2>What dictation has to be to make this work</h2>
 
         <p>Most dictation is wrong for agent control. Voice assistants and traditional speech-to-text were built for short queries to a single endpoint, with cloud round-trips and ambiguous wake words. Operating a multi-agent system needs something different.</p>
 
@@ -196,7 +192,7 @@
 
         <p>High-confidence commands execute. Medium-confidence commands prompt a single-keystroke confirmation. Low-confidence is rejected silently. The thresholds are tuned against false-positive cost, not against transcript accuracy. Accidentally killing an agent is much worse than missing a command, and the tuning reflects that asymmetry.</p>
 
-        <h2><span class="section-num">§05</span> The substrate is the product</h2>
+        <h2>The substrate is the product</h2>
 
         <p>We did not set out to build a dictation app. We set out to build the operator interface for multi-agent AI. Dictation is the substrate that makes that interface possible at speeds the GUI cannot match.</p>
 
@@ -204,7 +200,7 @@
 
         <p>The interface model that scales is voice in, screen out, agents named and addressable, state visible at a glance. Cadence is what that looks like running on a Mac.</p>
 
-        <h2><span class="section-num">§06</span> Where this falls down</h2>
+        <h2>Where this falls down</h2>
 
         <p>Voice as primary input is not a universal claim. There are three places where it's the wrong choice, and we want to be specific about them so the position doesn't read as ideology.</p>
 
@@ -218,30 +214,17 @@
 
     </div>
 
-    <p class="endmark"><span class="em-glyph">§</span> END · Cadence Labs № 02 · Filed 2026/04/08</p>
-
     <div class="cross-links">
-        <div class="cross-links-label">Read next</div>
-        <a href="/blog/why-we-only-ship-claude"><span class="arrow">→</span>Why we only ship Claude</a>
-        <a href="/blog/cadence-labs-ui-of-agency"><span class="arrow">→</span>Cadence Labs: studying the UI of agency</a>
+        <div class="label">Read next</div>
+        <a href="/blog/why-we-only-ship-claude">Why we only ship Claude<span class="arrow" aria-hidden="true">→</span></a>
+        <a href="/blog/cadence-labs-ui-of-agency">Cadence Labs: studying the UI of agency<span class="arrow" aria-hidden="true">→</span></a>
     </div>
 
 </article>
 
-<footer class="site-foot">
-    <div class="site-foot-in">
-        <div class="links">
-            <a href="/">Cadence</a>
-            <a href="/docs.html">Docs</a>
-            <a href="/faq.html">FAQ</a>
-            <a href="/blog/">Writing</a>
-            <a href="/changelog.html">Changelog</a>
-            <a href="/privacy.html">Privacy</a>
-            <a href="/terms.html">Terms</a>
-            <a href="mailto:support@cadencevoice.ai">Support</a>
-        </div>
-        <div class="copy">© 2026 Cadence Labs</div>
-    </div>
+<footer>
+    <span>© 2026 Cadence Labs</span>
+    <ul><li><a href="/docs.html">Docs</a></li><li><a href="/drive">Drive</a></li><li><a href="/guides">Guides</a></li><li><a href="/compare">Compare</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/blog/">Writing</a></li><li><a href="/changelog.html">Changelog</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="mailto:support@cadencevoice.ai">Support</a></li></ul>
 </footer>
 
 </body>

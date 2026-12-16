@@ -1,38 +1,52 @@
 # Triple tap
 
-Triple tap shows every agent on one screen, with the microphone on. It is the place to see what all of your agents are doing and to answer the ones waiting on you, without opening each one.
+Tap Option three times to see every agent on one screen, with the microphone on. Answer the ones that are stuck without opening each one.
 
-## Open it
+Each tap must come within 350 milliseconds of the last. On new installs it's the right Option key. If you picked a different key, tap that one.
 
-Tap your hotkey three times (`⌥` by default). The second tap opens [Talk](#/talk) as usual; a third press within 350 ms of letting go turns it into triple tap. Typing in between cancels it.
+## Keys
 
 | To | Do this |
 |---|---|
 | Move between agents | Arrow keys |
-| Give an agent the whole screen | Click its tile, or `Return` on it |
-| Step back | `Esc`: out of a message box, then out of a full-screen agent, then out of triple tap |
-| End triple tap | `Esc`, **End session**, or your hotkey |
+| Give an agent the whole screen | Click its tile, or press `Return` on it |
+| Send what you said or typed | `⌘Return` |
+| Go back one step | `Esc` |
+| Leave | `Esc` from the main view, **End session**, or tap Option |
 
-Leaving triple tap stops the microphone and puts the keyboard back in the app you were in. Work you already sent keeps going.
+Leaving turns the microphone off and puts you back in the app you were in. Your agents keep working.
 
 ## What you see
 
-- **A tile for every agent**, sized by how much it is doing. An agent writing code right now gets more of the screen than one idle since yesterday, and one waiting on you is lifted. Tiles re-balance every few seconds, never while your pointer is over them.
-- **What each agent is doing** in plain words, like "Editing sign-in.svelte" or "Running pnpm test", with its latest output on larger tiles.
-- **A live summary** across the top: what just finished, the decisions agents made, and who is **held up** waiting on you.
-- **The Director** at the top right. Speak or type a request and it goes where it belongs, the same way [Talk](#/talk) routes it. A request you send flies to the agent that took it.
+- **A tile for every agent.** Busy agents get more room, and so do ones waiting on you. Each tile says what the agent is doing, like "Editing sign-in.svelte". Bigger tiles show its latest output.
+- **A summary across the top.** It lists what finished, what your agents decided, and who is **Held up** waiting on you.
+- **A request box at the top right.** Speak or type into it, and your request goes to the right agent, the same way [Talk](#/talk) does it.
 
-## Act on an agent
+Tiles change size every few seconds, but never while you're pointing at them.
 
-Every tile has its own controls:
+## Answer someone who's stuck
 
-- **Message box**: type to that agent and press `Return`. Your spoken draft is left alone.
-- **Talk**: what you say goes straight to that agent, skipping the Director, until you choose **Back to Director**.
-- **Full screen**: the agent's full output and a bigger message box. **Open in its own window** leaves triple tap for it.
+Find the agent under **Held up**.
+
+- **Answer here** opens its tile full screen with a message box ready.
+- **Jump in** leaves triple tap and opens the agent itself.
+
+## Work with one agent
+
+Every tile has these:
+
+- **Message box**: type and press `Return`. If the tile is too small to show one, open it full screen.
+- **Talk**: what you say goes straight to this agent until you click **Back to Director**.
+- **Full screen**: shows all its recent output.
 - **End**: stops the agent, after you confirm.
 
-A held-up agent in the summary has **Answer here**, which opens its tile full screen with the message box ready, and **Jump in**, which opens it in its own window.
+## When it sends
 
-## Sending what you say
+When what you said sounds finished, a five-second countdown starts. Then it sends.
 
-The microphone stays on. When what you said reads as a complete request, a five-second preview counts down before it sends. Keep talking or edit the draft to stop the countdown; **Keep talking** holds auto-send until you send it yourself. Discarded and canceled drafts can be restored from **Draft history**.
+- Keep talking, or edit the text, to stop the countdown.
+- Click **Keep talking** to hold it until you send it yourself.
+- Turn off **Auto-send** to always send it yourself.
+- Click **Mute** to turn the mic off and only type.
+
+Threw one away by mistake? Open **Draft history** and click **Restore draft**.

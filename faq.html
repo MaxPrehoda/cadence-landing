@@ -3,25 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadence FAQ: agents, Inbox, dictation, install and privacy</title>
+    <title>Cadence FAQ: price, agents, dictation, privacy and fixes</title>
 
-    <meta name="description" content="Answers about Cadence for Mac: which coding agents it works with, the Inbox, Talk and the Director, on-device dictation, install, privacy and troubleshooting.">
+    <meta name="description" content="Short answers about Cadence, the Mac app for running coding agents: what it costs, which agents it runs, dictation, permissions, privacy and fixes.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://www.cadencevoice.ai/faq">
-    <meta name="theme-color" content="#f5f5f2">
+    <meta name="theme-color" content="#0b0b0c">
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Cadence">
-    <meta property="og:title" content="Cadence FAQ: agents, Inbox, dictation, install and privacy">
-    <meta property="og:description" content="Answers about Cadence for Mac: which coding agents it works with, the Inbox, Talk and the Director, on-device dictation, install, privacy and troubleshooting.">
+    <meta property="og:title" content="Cadence FAQ: price, agents, dictation, privacy and fixes">
+    <meta property="og:description" content="Short answers about Cadence, the Mac app for running coding agents: what it costs, which agents it runs, dictation, permissions, privacy and fixes.">
     <meta property="og:url" content="https://www.cadencevoice.ai/faq">
     <meta property="og:image" content="https://www.cadencevoice.ai/art/og.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Cadence FAQ: agents, Inbox, dictation, install and privacy">
-    <meta name="twitter:description" content="Answers about Cadence for Mac: which coding agents it works with, the Inbox, Talk and the Director, on-device dictation, install, privacy and troubleshooting.">
+    <meta name="twitter:title" content="Cadence FAQ: price, agents, dictation, privacy and fixes">
+    <meta name="twitter:description" content="Short answers about Cadence, the Mac app for running coding agents: what it costs, which agents it runs, dictation, permissions, privacy and fixes.">
     <meta name="twitter:image" content="https://www.cadencevoice.ai/art/og.png">
 
     <link rel="icon" type="image/png" href="/icon.png">
@@ -29,145 +29,323 @@
 
     <!-- JSON-LD: FAQPage -->
     <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-            {
-                "@type": "Question",
-                "name": "What is Cadence?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Cadence is a Mac app for running coding agents like Claude Code and Codex. They all run in one window, and you can see which are working, which need you and which are done. You can answer an agent with one key, double-tap Option to give one a job by voice, or hold Option to dictate into any app."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Which agents and CLIs does Cadence work with?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Claude Code, Codex, OpenCode, Pi, Omp, Amp, Grok, Cursor, Copilot and Gemini. Install the ones you use and sign in to them as usual. Cadence runs them in its own terminal, so there's nothing else to set up."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Do I need an API key?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "No. Cadence uses your existing Claude Code login (the claude CLI) for agents, routing, titles, recaps, and the Director. An Anthropic API key is only needed for two optional features: Cloud Polish and the Intent Engine."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Is Cadence free?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Yes. Running as many agents as you like, giving them jobs by voice and dictating into any app are all free, with no account. Cadence Plus, $5 a month, answers repeat questions for you, keeps your agents working while you're away, and adds the iPhone app on your own Wi-Fi. Cadence Pro, $20 a month, adds the iPhone app from anywhere, Claude Code in the cloud and Cadence Drive. Your agents use the accounts you're already signed in to."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Is there an iPhone app?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Yes, in beta. The Cadence iPhone app is in a private TestFlight beta: it pairs with your Mac over a QR code, everything sent through the relay is end-to-end encrypted, and you can answer your agents from the app, a widget or Siri. Join the waitlist on cadencevoice.ai to hear when it opens up."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "What is Cadence Drive?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Cadence Drive is a folder, ~/Cadence Drive, kept the same on every computer you've paired with Cadence and on the iPhone app. Finder, editors and every agent use it like any other folder. Cadence credits each change to the agent that made it, merges edits to different lines on its own, and sends collisions on the same lines to your Inbox. Files are sealed with AES-256-GCM using keys only your devices hold, so the relay can't read their contents or names. It is part of Cadence Pro, in Cadence 0.12.0 and later."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "What happens to my agents when my Mac falls asleep?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "With the iPhone app, you can continue a Claude Code agent in the cloud: a private sandbox picks up its repo and conversation from an end-to-end encrypted copy your Mac keeps at the relay, you keep working with it from your phone, and the work comes back to your Mac when it wakes."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "What are the system requirements?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "macOS 13 (Ventura) or later on Apple Silicon. There is no Intel build. Agent features need Claude Code installed and signed in, plus any other agents you want to run."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Does my voice leave my Mac?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "No. Audio, dictation, and Text Polish run on-device. Agent features are different: routing, titles, recaps, the Director, and the agents themselves talk to Claude through your own Claude Code login, and other CLIs talk to their own providers."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Why does macOS say Cadence is from an unidentified developer?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Cadence is signed and notarized by Apple from v0.5.0, so that warning means you have v0.4.0 or older. Download the latest version from the releases page instead."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "I updated Cadence and it asks for permissions that are already on.",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "macOS ties permissions to how an app is signed, and v0.5.0 is signed differently from earlier versions, so the old entries in System Settings no longer apply. Quit Cadence, run tccutil reset All com.cadence.app in Terminal, reopen Cadence and allow it again. Later updates keep your permissions."
-                }
-            }
-        ]
-    }
-    </script>
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is Cadence?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A Mac app for running coding agents like Claude Code and Codex. They all run in one window, and you can see which one is waiting for you. Press one key to answer it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which agents can it run?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Claude Code, Codex, OpenCode, Pi, Omp, Amp, Grok, Cursor, Copilot and Gemini. Install the ones you use and sign in to them as usual. Already run your agents in herdr? They stay there until you turn on Use Cadence's own terminal for agents in Settings → Terminal."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is it free?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Run as many agents as you like, hand them work by voice and dictate into any app, with no account. Plus is $5 a month. It answers repeat questions for you and keeps your agents working while you're out. Pro is $20 a month. It works away from your desk: your iPhone on any network, Claude Code in the cloud, and one folder on all your computers. See what's in each plan."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I pay extra for Claude Code or Codex?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Cadence uses the accounts you're already signed in to."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I need an API key?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Sign in to Claude Code or Codex once and Cadence uses that. You can add your own API key instead, or run a model on your Mac with Ollama."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is there an iPhone app?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, in a private beta. It shows your agents' questions and you answer with a tap. With Plus it works on your own Wi-Fi. With Pro it works anywhere. Leave your email and we'll tell you when it opens to everyone."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is there a Windows version?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "There's an early preview for Windows 11. It hasn't been tested yet, so don't use it for real work."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is there a Linux version?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No, and none is planned. Cadence on your Mac can show the agents running on your Linux servers."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I give an agent work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "In any app, tap Option twice and say the task. Cadence gives it to the agent already on it, or starts a new one. If two agents fit, it asks you which."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I answer an agent?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Every question lands in one list, called the Inbox. Press 1 to 9 to pick an answer, or type your own. Changed your mind? Press Esc within two seconds."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can Cadence answer for me?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, with Plus. If you always say yes to “run the tests?”, Cadence says it for you. Things like a git push or a delete still wait for you, unless you turn on Always allow."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I ask what my agents are doing?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Tap Option twice and ask. A Claude session called the Director can see every agent. It can tell you what each one is on, and start, message or stop them."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I keep track of a lot of agents?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Each agent is named after its work, and the ones that need you move to the top. Put a group away as a set and it keeps running out of sight until one of them needs you."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What happens when my Mac goes to sleep?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Agents on your Mac stop until it wakes. With Pro, tap Continue in the cloud on your iPhone and Claude Code keeps going. When your Mac wakes, the work comes back to it. How it works."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is Cadence Drive?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "One folder, ~/Cadence Drive, that's the same on all your computers and your iPhone. Every agent can use it, and you can see which agent wrote what. It comes with Pro. See Cadence Drive."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does dictation work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hold Option in any app and speak. The words appear at your cursor. Your Mac turns the speech into text, so the recording is never uploaded."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How accurate is it?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "About 2 words in 100 wrong on clear speech (1.88% in our tests). The text is there about a third of a second after you let go."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I teach it names and jargon?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Add them under Words Cadence should know in Settings → Dictation. If it keeps getting one wrong, add it to Fixes for misheard words."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it clean up what I say?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. It takes out the ums and fixes capitals and punctuation, on your Mac. You can pick a different style for each app."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it work in other languages?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. The standard speech model is for English. Switch to Parakeet v3 in Settings → Dictation → Advanced for 25 languages."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I control my Mac by voice?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Open apps, search, move windows or run your own commands. What you can say."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What Mac do I need?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Any Mac with Apple Silicon (M1 or newer) on macOS 13 or later. There's no Intel version."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I install it?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Download Cadence, drag it to Applications and open it. It tells you when there's a new version."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does it ask for permissions?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Microphone: to hear you. Accessibility: to type your words into other apps. Input Monitoring: to notice the Option key in any app. macOS also asks for Screen Recording the first time Cadence takes a screenshot for an agent. You can turn any of these off in System Settings → Privacy & Security."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much space does it need?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "About 2 GB. Most of that is the speech model (630 MB) and the model that tidies up your text (1.1 GB). They download the first time you open Cadence."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it work offline?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Dictation does, once the models are downloaded. Agents need the internet."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I uninstall it?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Quit Cadence and drag it to the Trash. To remove your settings and the models too, delete ~/Library/Application Support/com.cadence.app."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does my voice leave my Mac?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Your Mac turns speech into text, and only the text goes to your agents. Recordings aren't kept unless you turn on Save recordings, and then they stay on your Mac."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does leave my Mac?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "What you tell an agent, and what it reads and writes, goes to the company behind that agent, through your own sign-in. When you tap Option twice, Cadence also has to work out which agent you mean. For that it sends your AI the titles and latest output of your agents, the app in front, your project folder names and a screenshot of your screen. The full list."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does Cadence track me?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It counts which features are used and on which days, with no name or ID. It never sends what you say or type. Turn it off in Settings → General → Send anonymous usage counts. Read the privacy policy."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does the iPhone app reach my Mac?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "On the same Wi-Fi, straight to your Mac. From anywhere else, through our server. Everything is encrypted before it gets there, so the server can't read it. More about the iPhone app."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where does Cadence keep my data?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "On your Mac, in ~/Library/Application Support/com.cadence.app."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "I hold Option and nothing happens",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use the Option key on the right. That's the one Cadence starts with. You can change it in Settings → General. Open System Settings → Privacy & Security. Check that Cadence is on under Microphone, Accessibility and Input Monitoring. Quit Cadence and open it again. Still nothing? In Cadence, open Settings → General → Advanced and press Reset and relaunch. macOS asks you again."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "It isn't hearing me well",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pick the right microphone in Settings → Dictation. Using AirPods? Headset mics are worse than the one in your Mac. Keep Prefer the built-in mic over headsets on. Add names and jargon to Words Cadence should know."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "An agent won't start",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Run that agent once in Terminal and check that you're signed in. Check your internet connection."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "macOS says Cadence is from an “unidentified developer”",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "You have version 0.4 or older. Download the latest one. Apple has checked it, so it opens like any other app."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "I need help from a person",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Email support@cadencevoice.ai. More fixes are in Troubleshooting."
+   }
+  }
+ ]
+}
+</script>
 
+    <link rel="preload" as="image" href="/art/evening.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/site.css">
+    <script src="/site.js" defer></script>
     <style>
-        .faq { max-width: 1120px; margin: 0 auto; padding: 72px 24px 0; }
-        .faq-head { max-width: 720px; margin-bottom: 56px; }
-        .faq-head .lede { color: var(--ink-2); font-size: 17px; margin: 0; }
-        .faq-grid { display: grid; grid-template-columns: 200px minmax(0, 760px); gap: 72px; align-items: start; }
-        .faq-index { position: sticky; top: 100px; }
-        .faq-index .eyebrow { margin-bottom: 12px; }
-        .faq-index ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
-        .faq-index a { display: flex; gap: 10px; padding: 5px 0 5px 14px; margin-left: -1px; border-left: 1px solid transparent; color: var(--ink-2); text-decoration: none; font-size: 14.5px; }
-        .faq-index a span { font-family: var(--mono); font-size: 11px; color: var(--ink-3); padding-top: 3px; }
-        .faq-index a:hover, .faq-index a.on { color: var(--ink); border-left-color: var(--ink); }
-        .faq-body { counter-reset: sec; min-width: 0; }
-        .faq-section { counter-increment: sec; counter-reset: q; margin-bottom: 48px; scroll-margin-top: 92px; }
-        .faq-section > h2.eyebrow { margin-bottom: 14px; font-weight: 400; line-height: 1.6; }
-        .faq-section > h2.eyebrow::before { content: counter(sec) ".0 / "; }
-        .faq details { counter-increment: q; border: 1px solid var(--line-2); border-radius: 9px; background: var(--panel); margin-bottom: 10px; }
-        .faq details[open] { background: var(--card); }
-        .faq summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 14px; padding: 13px 16px; font-weight: 500; font-size: 15.5px; color: var(--ink); }
-        .faq summary::-webkit-details-marker { display: none; }
-        .faq summary::before { content: counter(sec) "." counter(q); font-family: var(--mono); font-size: 11px; color: var(--ink-3); font-weight: 400; min-width: 22px; flex-shrink: 0; }
-        .faq summary::after { content: '+'; margin-left: auto; padding-left: 12px; color: var(--ink-3); font-size: 18px; font-weight: 300; line-height: 1; align-self: center; }
-        .faq details[open] summary::after { content: '−'; }
-        .faq summary:hover::after { color: var(--ink); }
-        .faq summary:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; border-radius: 9px; }
-        .faq .answer { padding: 0 16px 6px 52px; font-size: 15px; }
-        .faq .answer ul { padding-left: 20px; }
-        .highlight { color: var(--ink); background: linear-gradient(transparent 60%, rgba(34,179,87,.18) 60%); }
-        .faq-more { margin-top: 64px; padding: 20px 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-        .faq-more p { margin: 0; color: var(--ink-2); font-size: 15px; }
-        @media (max-width: 960px) {
-            .faq-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
-            .faq-index { display: none; }
-        }
-        @media (max-width: 560px) {
-            .faq { padding-top: 48px; }
-            .faq-head { margin-bottom: 40px; }
-            .faq summary { padding: 13px 14px; gap: 10px; }
-            .faq .answer { padding: 0 14px 6px 14px; }
-        }
+        .faq { padding: 14px 40px; }
+        .group { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 0 40px; padding: 26px 0; }
+        .group + .group { border-top: 1px solid var(--line); }
+        .group h2 { padding-top: 24px; font-size: 26px; line-height: 1.15; letter-spacing: -0.03em; }
+        .group .qs details:last-child { border-bottom: 0; }
+        @media (max-width: 860px) { .faq { padding: 4px 22px; } .group { grid-template-columns: minmax(0, 1fr); padding: 22px 0 8px; } .group h2 { padding-top: 8px; } }
     </style>
     <script>
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -176,534 +354,101 @@
     <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-    <header class="site-nav">
-        <div class="site-nav-in">
-            <a class="wordmark" href="/">Cadence</a>
+    <header class="nav" id="nav">
+        <div class="nav-in">
+            <a href="/" class="wordmark">Cadence</a>
             <nav aria-label="Primary">
-                <a href="/docs.html">Docs</a>
+                <a class="opt" href="/docs.html">Docs</a>
                 <a href="/pricing">Pricing</a>
-                <a href="/faq.html" aria-current="page">FAQ</a>
-                <a href="/blog/">Writing</a>
-                <a href="/privacy.html">Privacy</a>
-                <a class="cta dark" href="/download">Download</a>
+                <a href="/download" class="btn">Download</a>
             </nav>
         </div>
     </header>
-    <main class="faq">
-        <div class="faq-head">
-            <p class="eyebrow">FAQ</p>
-            <h1 class="two">Frequently asked <span>questions</span></h1>
-            <p class="lede">Everything you need to know about Cadence.</p>
-        </div>
-        <div class="faq-grid">
-            <nav class="faq-index" aria-label="FAQ sections">
-                <p class="eyebrow">Sections</p>
-                <ol>
-                    <li><a href="#agents"><span>1.0</span>Agents</a></li>
-                    <li><a href="#dictation"><span>2.0</span>Dictation</a></li>
-                    <li><a href="#requirements"><span>3.0</span>Requirements</a></li>
-                    <li><a href="#install-and-permissions"><span>4.0</span>Install &amp; Permissions</a></li>
-                    <li><a href="#privacy"><span>5.0</span>Privacy</a></li>
-                    <li><a href="#troubleshooting"><span>6.0</span>Troubleshooting</a></li>
-                    <li><a href="#support"><span>7.0</span>Support</a></li>
-                </ol>
-            </nav>
-            <div class="faq-body">
-                <section class="faq-section" id="agents" aria-labelledby="agents-h">
-                    <h2 class="eyebrow" id="agents-h">Agents</h2>
-                    <details>
-                        <summary>What is Cadence?</summary>
-                        <div class="answer prose">
-            <p>
-                Cadence is a <strong>Mac app for running coding agents</strong> like Claude Code and Codex. They all run
-                in one window, and you can see which are working, which need you and which are done.
-            </p>
-            <p>
-                When an agent asks something, you answer it there with one key. You can also double-tap Option and say
-                what you need done, or hold Option to dictate into any app.
-            </p>
-                        </div>
-                    </details>
-                    <details>
-                        <summary>Which agents and CLIs does it work with?</summary>
-                        <div class="answer prose">
-            <p>
-                Claude Code, Codex, OpenCode, Pi, Omp, Amp, Grok, Cursor, Copilot and Gemini. Install the ones you use
-                and sign in to them as usual. Cadence runs them in its own terminal, so there's nothing else to set up.
-            </p>
-            <p>
-                If you already use <strong>herdr</strong>, Cadence keeps running your agents there until you turn on
-                "Use Cadence's own terminal for agents" in Settings → Terminal.
-            </p>
-                        </div>
-                    </details>
-                    <details>
-                        <summary>Do I need an API key?</summary>
-                        <div class="answer prose">
-            <p>
-                <strong>No.</strong> Cadence uses your existing <strong>Claude Code login</strong> (the
-                <code>claude</code> CLI) for agents, routing, titles, recaps, and the Director.
-            </p>
-            <p>
-                An Anthropic API key is only needed for two optional features: <strong>Cloud Polish</strong>
-                (cleans up dictated text with Claude Haiku) and the <strong>Intent Engine</strong> (interprets
-                voice commands Cadence doesn't recognize). Both are off unless you turn them on.
-            </p>
-                        </div>
-                    </details>
-                    <details>
-                        <summary>Is Cadence free?</summary>
-                        <div class="answer prose">
-            <p>
-                <strong>Yes.</strong> Running as many agents as you like, giving them jobs by voice and dictating into any
-                app are all free, with no account.
-            </p>
-            <p>
-                <a href="/pricing">Cadence Plus</a>, $5 a month, answers repeat questions for you, keeps your agents
-                working while you're away, and adds the iPhone app on your own Wi-Fi. Cadence Pro, $20 a month, adds the
-                iPhone app from anywhere, Claude Code in the cloud and <a href="/drive">Cadence Drive</a>. Your agents use
-                the accounts you're already signed in to.
-            </p>
-                        </div>
-                    </details>
-                    <details>
-                        <summary>What's the Inbox?</summary>
-                        <div class="answer prose">
-            <p>
-                One place for everything your agents need from you: questions, plan approvals, and tool
-                Allow/Deny requests, shown as numbered options. Finished work arrives as a card with a short
-                recap and suggested replies.
-            </p>
-            <ul>
-                <li><code>1</code>–<code>9</code> answer, <code>J</code>/<code>K</code> move, <code>E</code> discards, <code>Esc</code> closes</li>
-                <li><code>Space</code> or just start typing to reply; <code>V</code> for the mic, <code>S</code> to attach a screenshot of a region</li>
-                <li>Every answer has a 2-second take-back</li>
-            </ul>
-            <p>
-                When it's empty, it says "Nothing needs you."
-            </p>
-                        </div>
-                    </details>
-                    <details>
-                        <summary>What's Talk?</summary>
-                        <div class="answer prose">
-            <p>
-                Double-tap Option, then say or type what you need done. Cadence gives the job to the agent already
-                working on it, or starts a new one, and tells you which. If two agents fit, it asks you.
-            </p>
-            <p>
-                To choose, it uses Claude Haiku through your own <code>claude</code> login. It looks at your agents'
-                titles and recent output, the app in front, a screenshot of your screen, and the folders in
-                <code>~/Developer</code>.
-            </p>
-                        </div>
-                    </details>
-                    <details>
-                        <summary>What's the Director?</summary>
-                        <div class="answer prose">
-            <p>
-                An always-on Claude session that can see and command every agent. Ask it what's going on
-                across your work, and it can start agents, message them, read their output, and close them.
-            </p>
-                        </div>
-                    </details>
-                    <details>
-                        <summary>How do I keep track of many agents?</summary>
-                        <div class="answer prose">
-            <ul>
-                <li><strong>AI titles and recaps:</strong> each agent gets a 2 to 5 word title, and long finished messages get a one-line recap.</li>
-                <li><strong>Sets:</strong> "Put away as a set" closes a group of agents' windows, keeps them running, and folds them into one chip that turns amber when something needs you.</li>
-                <li><strong>Agents dashboard:</strong> Chat and Board views, with branch, worktree, and diffs on each card.</li>
-                <li><strong>Peek:</strong> hover the agent pill on the toolbar for two seconds to see every title.</li>
-            </ul>
-                        </div>
-                    </details>
-                    <details>
-                        <summary>Is there an iPhone app?</summary>
-                        <div class="answer prose">
-            <p>
-                <strong>Yes, in beta.</strong> The iPhone app is in a private TestFlight beta. It pairs with your Mac over a QR code,
-                everything sent through the relay is end-to-end encrypted, and you answer your agents from the app, a widget or Siri.
-                <a href="/#iphone">Join the waitlist</a> to hear when it opens up, or read <a href="/guides/claude-code-on-iphone">Claude Code on your iPhone</a>.
-            </p>
-                        </div>
-                    </details>
-                    <details>
-                        <summary>What is Cadence Drive?</summary>
-                        <div class="answer prose">
-            <p>
-                <strong>One folder every agent shares.</strong> <code>~/Cadence Drive</code> is kept the same on every computer
-                you've paired with Cadence and on the iPhone app. Finder, your editor and every agent use it like any other folder.
-                Cadence shows which agent wrote what, merges edits to different lines on its own, and sends collisions on the
-                same lines to your Inbox. Files are sealed with AES-256-GCM using keys only your devices hold, so the relay
-                can't read them or their names. It comes with <a href="/pricing">Cadence Pro</a>, in Cadence 0.12.0 and later.
-                <a href="/drive">How Cadence Drive works</a>.
-            </p>
-                        </div>
-                    </details>
-                </section>
-
-                <section class="faq-section" id="dictation" aria-labelledby="dictation-h">
-                    <h2 class="eyebrow" id="dictation-h">Dictation</h2>
-                    <details>
-                        <summary>How does dictation work?</summary>
-                        <div class="answer prose">
-            <p>
-                Hold <code>⌥</code> and speak; release and the text is typed into whatever app you're in. The
-                key is configurable (<code>⌘</code> or a combination). The mic button on the toolbar starts
-                continuous dictation instead.
-            </p>
-            <p>
-                Speech is transcribed <span class="highlight">on your Mac</span> with NVIDIA Parakeet, plus a
-                Whisper pass for names. It transcribes while you're still holding the key, so text lands
-                quickly after you let go.
-            </p>
-                        </div>
-                    </details>
-                    <details>
-                        <summary>How accurate and fast is it?</summary>
-                        <div class="answer prose">
-            <p>
-                In our measurements: <strong>1.88% word error rate</strong> on clean speech, and about
-                <strong>330 ms</strong> from releasing the key to text (95th percentile). Background noise
-                doesn't produce phantom words.
-            </p>
-                        </div>
-                    </details>
-                    <details>
-                        <summary>Can I teach it names and jargon?</summary>
-                        <div class="answer prose">
-            <p>
-                Yes. Add words to <strong>Vocabulary</strong> so they're spelled right, and set up
-                <strong>auto-corrections</strong> for anything it keeps getting wrong. You can also pick which
-                microphone to use.
-            </p>
-                        </div>
-                    </details>
-                    <details>
-                        <summary>What is Text Polish?</summary>
-                        <div class="answer prose">
-            <p>
-                Local cleanup of filler words, capitalization, and punctuation, using a small on-device model
-                (Qwen 2.5 1.5B). It's on by default, and you can set a tone per app.
-            </p>
-            <p>
-                Cloud Polish is an optional alternative that uses Claude Haiku with your own Anthropic API key.
-            </p>
-                        </div>
-                    </details>
-                    <details>
-                        <summary>Does it work with languages other than English?</summary>
-                        <div class="answer prose">
-            <p>
-                Yes. The default model is tuned for English. For other languages, switch to a multilingual
-                speech model in Settings (Parakeet v3 covers 25 languages, and Whisper models are available too).
-            </p>
-                        </div>
-                    </details>
-                    <details>
-                        <summary>Does Cadence still have voice commands and a wake word?</summary>
-                        <div class="answer prose">
-            <p>
-                Yes, as secondary features. Voice commands can open apps, search, manage tabs and windows,
-                drive VS Code, and run custom commands. The wake word (default "computer") is
-                <strong>off by default</strong>. See the <a href="/docs.html">documentation</a> for details.
-            </p>
-                        </div>
-                    </details>
-                </section>
-
-                <section class="faq-section" id="requirements" aria-labelledby="requirements-h">
-                    <h2 class="eyebrow" id="requirements-h">Requirements</h2>
-                    <details>
-                        <summary>What Mac do I need?</summary>
-                        <div class="answer prose">
-            <p>
-                <strong>macOS 13 (Ventura) or later on Apple Silicon</strong> (M1 or newer). There is no Intel build.
-            </p>
-                        </div>
-                    </details>
-                    <details>
-                        <summary>What else do I need for the agent features?</summary>
-                        <div class="answer prose">
-            <p>
-                Claude Code, installed and signed in. Cadence uses it to pick the right agent for a job and to name your
-                agents. Install any other agents you want to run. Dictation works without any of them.
-            </p>
-                        </div>
-                    </details>
-                    <details>
-                        <summary>How much disk space does it need?</summary>
-                        <div class="answer prose">
-            <p>
-                The speech and Text Polish models download on first run: roughly <strong>2 to 3 GB</strong>
-                in total, depending on which models you pick.
-            </p>
-                        </div>
-                    </details>
-                    <details>
-                        <summary>Does it work offline?</summary>
-                        <div class="answer prose">
-            <p>
-                Dictation and Text Polish do, once the models are downloaded. Agents, Talk routing, and the
-                Director need an internet connection, because they talk to Claude (or your other agents' providers).
-            </p>
-                        </div>
-                    </details>
-                    <details>
-                        <summary>Will there be a Windows or Linux version?</summary>
-                        <div class="answer prose">
-            <p>
-                <strong>Windows: there is an early preview for Windows 11.</strong> It has not been tested on Windows yet and
-                its installer is unsigned, so treat it as a first look. <a href="/windows">Cadence for Windows</a> has the
-                download and what to expect. The Mac version is the finished one. Join the waitlist there for
-                one email, the day the tested version is ready.
-            </p>
-            <p>
-                Linux: no desktop app is planned. Agents running on your Linux servers already show up in Cadence
-                over SSH.
-            </p>
-                        </div>
-                    </details>
-                </section>
-
-                <section class="faq-section" id="install-and-permissions" aria-labelledby="install-and-permissions-h">
-                    <h2 class="eyebrow" id="install-and-permissions-h">Install &amp; Permissions</h2>
-                    <details>
-                        <summary>How do I install Cadence?</summary>
-                        <div class="answer prose">
-            <p>
-                Download the latest <code>.dmg</code> from the
-                <a href="https://github.com/MaxPrehoda/cadence-landing/releases/latest" target="_blank" rel="noopener">releases page</a>,
-                drag Cadence to Applications, and open it. Cadence checks for updates on its own.
-            </p>
-                        </div>
-                    </details>
-                    <details>
-                        <summary>Why does macOS say Cadence is from an "unidentified developer"?</summary>
-                        <div class="answer prose">
-            <p>
-                Cadence is signed and notarized by Apple from v0.5.0, so it opens like any other app.
-                If macOS warns about it, you have v0.4.0 or older. Download the latest version from the
-                <a href="https://github.com/MaxPrehoda/cadence-landing/releases/latest" target="_blank" rel="noopener">releases page</a>
-                instead.
-            </p>
-                        </div>
-                    </details>
-                    <details>
-                        <summary>I updated Cadence and it asks for permissions that are already on.</summary>
-                        <div class="answer prose">
-            <p>
-                macOS ties permissions to how an app is signed, and v0.5.0 is signed differently from earlier
-                versions. System Settings can still show Cadence switched on, but those entries belong to the old
-                version and no longer apply. To clear them:
-            </p>
-            <ul>
-                <li>Quit Cadence</li>
-                <li>Run <code>tccutil reset All com.cadence.app</code> in Terminal</li>
-                <li>Reopen Cadence and allow Microphone, Accessibility and Input Monitoring again</li>
-            </ul>
-            <p>
-                Later updates keep your permissions.
-            </p>
-                        </div>
-                    </details>
-                    <details>
-                        <summary>What permissions does Cadence need?</summary>
-                        <div class="answer prose">
-            <ul>
-                <li><strong>Microphone</strong>: to hear you</li>
-                <li><strong>Accessibility</strong>: to type dictated text into other apps</li>
-                <li><strong>Input Monitoring</strong>: to notice the dictation and Talk hotkeys in any app</li>
-            </ul>
-            <p>
-                If you attach screenshots in Talk or the Inbox, macOS may also ask for Screen Recording.
-                You can revoke any of these in <code>System Settings → Privacy & Security</code>.
-            </p>
-                        </div>
-                    </details>
-                </section>
-
-                <section class="faq-section" id="privacy" aria-labelledby="privacy-h">
-                    <h2 class="eyebrow" id="privacy-h">Privacy</h2>
-                    <details>
-                        <summary>Does my voice leave my Mac?</summary>
-                        <div class="answer prose">
-            <p>
-                <strong>No.</strong> Audio, dictation, and Text Polish run <span class="highlight">on-device</span>.
-                Recordings aren't kept unless you turn on the setting that saves them.
-            </p>
-                        </div>
-                    </details>
-                    <details>
-                        <summary>What does go to the cloud?</summary>
-                        <div class="answer prose">
-            <p>
-                The agent side does. Talk routing, titles, recaps, the Director, and Claude Code agents talk to
-                Claude through <strong>your own Claude Code login</strong>. That can include what you said or typed,
-                your agents' titles and recent output, the name of the app in front, and a screenshot if you
-                attach one. Other CLIs talk to their own providers.
-            </p>
-            <p>
-                Cloud Polish and the Intent Engine send text to Anthropic only if you add your API key and turn
-                them on.
-            </p>
-                        </div>
-                    </details>
-                    <details>
-                        <summary>Do I need a Cadence account? Is there tracking?</summary>
-                        <div class="answer prose">
-            <p>
-                There's no Cadence account. The app sends anonymous usage counts, such as which days it was opened and
-                which features were used, never what you say or type and no ID. You can turn that off in Settings → Updates.
-                It also checks GitHub for new releases. See the <a href="/privacy.html">privacy policy</a> for the details.
-            </p>
-                        </div>
-                    </details>
-                    <details>
-                        <summary>How will the iPhone companion connect?</summary>
-                        <div class="answer prose">
-            <p>
-                On the same Wi-Fi, directly. From anywhere else, through a relay: your Mac dials out (no open
-                ports), and everything is end-to-end encrypted with AES-256-GCM, so the relay only sees ciphertext.
-            </p>
-                        </div>
-                    </details>
-                    <details>
-                        <summary>What happens to my agents when my Mac falls asleep?</summary>
-                        <div class="answer prose">
-            <p>
-                With the iPhone app, you can continue a Claude Code agent in the cloud. Your Mac keeps an end-to-end
-                encrypted copy of each agent at the relay; when you tap <strong>Continue in the cloud</strong>, a private
-                sandbox picks up that agent's repo and conversation, and you keep working with it from your phone. When
-                your Mac wakes, the files, commits and conversation come back to it. See
-                <a href="/docs.html#/cloud">Continue in the cloud</a>.
-            </p>
-                        </div>
-                    </details>
-                    <details>
-                        <summary>Where is my data stored?</summary>
-                        <div class="answer prose">
-            <p>
-                On your Mac, in <code>~/Library/Application Support/com.cadence.app</code>: settings, downloaded
-                models, agent history, and titles.
-            </p>
-                        </div>
-                    </details>
-                    <details>
-                        <summary>Is it safe to grant these permissions?</summary>
-                        <div class="answer prose">
-            <p>
-                Accessibility and Input Monitoring are powerful permissions, and agents can change files on
-                your machine. Only download Cadence from the official
-                <a href="https://github.com/MaxPrehoda/cadence-landing/releases/latest" target="_blank" rel="noopener">releases page</a>,
-                and review what your agents ask to do before you allow it.
-            </p>
-                        </div>
-                    </details>
-                </section>
-
-                <section class="faq-section" id="troubleshooting" aria-labelledby="troubleshooting-h">
-                    <h2 class="eyebrow" id="troubleshooting-h">Troubleshooting</h2>
-                    <details>
-                        <summary>Holding ⌥ does nothing, or text isn't typed.</summary>
-                        <div class="answer prose">
-            <ul>
-                <li>Check that <strong>Input Monitoring</strong> and <strong>Accessibility</strong> are granted in System Settings</li>
-                <li>Quit and reopen Cadence after granting permissions</li>
-                <li>Already on but still not working after an update? Quit Cadence, run <code>tccutil reset All com.cadence.app</code> in Terminal, then reopen it and allow access again</li>
-                <li>Make sure the speech model finished downloading</li>
-            </ul>
-                        </div>
-                    </details>
-                    <details>
-                        <summary>It isn't hearing me, or accuracy is poor.</summary>
-                        <div class="answer prose">
-            <ul>
-                <li>Check that <strong>Microphone</strong> access is granted</li>
-                <li>Pick the right input in Cadence's mic picker</li>
-                <li>Bluetooth headsets drop to a low-quality mic while recording; the built-in mic is often better</li>
-                <li>Add names and jargon to Vocabulary</li>
-            </ul>
-                        </div>
-                    </details>
-                    <details>
-                        <summary>Agents won't start, or Talk can't route.</summary>
-                        <div class="answer prose">
-            <ul>
-                <li>Run <code>claude</code> in Terminal and make sure you're logged in</li>
-                <li>For Codex, OpenCode and the others, run the agent in Terminal once and make sure it's signed in</li>
-                <li>Check your internet connection</li>
-            </ul>
-                        </div>
-                    </details>
-                    <details>
-                        <summary>How do I uninstall Cadence?</summary>
-                        <div class="answer prose">
-            <p>
-                Quit Cadence, drag it to Trash, then delete
-                <code>~/Library/Application Support/com.cadence.app</code> to remove settings and models.
-                Revoke its permissions in <code>System Settings → Privacy & Security</code>.
-            </p>
-                        </div>
-                    </details>
-                </section>
-
-                <section class="faq-section" id="support" aria-labelledby="support-h">
-                    <h2 class="eyebrow" id="support-h">Support</h2>
-                    <details>
-                        <summary>How do I get help?</summary>
-                        <div class="answer prose">
-            <ul>
-                <li><strong>Email:</strong> <a href="mailto:support@cadencevoice.ai">support@cadencevoice.ai</a></li>
-                <li><strong>Documentation:</strong> <a href="/docs.html">cadencevoice.ai/docs</a></li>
-            </ul>
-                        </div>
-                    </details>
-                </section>
-
-                <div class="faq-more panel">
-                    <p>Still have questions? <a href="mailto:support@cadencevoice.ai">Email us</a> or read the <a href="/docs.html">docs</a>.</p>
+    <main>
+<section class="top">
+    <div class="top-copy">
+        <h1>Questions</h1>
+        <p>Short answers about Cadence.</p>
+    </div>
+    <div class="deck">
+        <div class="sky"><img src="/art/evening.png" alt="" width="1920" height="1623" data-loop="/art/evening.webp"></div>
+        <div class="deck-in faq">
+            <section class="group" id="basics" aria-labelledby="basics-h">
+                <h2 id="basics-h">The basics</h2>
+                <div class="qs">
+                    <details><summary>What is Cadence?</summary><p>A Mac app for running coding agents like Claude Code and Codex. They all run in one window, and you can see which one is waiting for you. Press one key to answer it.</p></details>
+                    <details><summary>Which agents can it run?</summary><p>Claude Code, Codex, OpenCode, Pi, Omp, Amp, Grok, Cursor, Copilot and Gemini. Install the ones you use and sign in to them as usual.</p><p>Already run your agents in herdr? They stay there until you turn on <strong>Use Cadence's own terminal for agents</strong> in Settings → Terminal.</p></details>
+                    <details><summary>Is it free?</summary><p>Yes. Run as many agents as you like, hand them work by voice and dictate into any app, with no account.</p><p>Plus is $5 a month. It answers repeat questions for you and keeps your agents working while you're out. Pro is $20 a month. It works away from your desk: your iPhone on any network, Claude Code in the cloud, and one folder on all your computers. <a href="/pricing">See what's in each plan</a>.</p></details>
+                    <details><summary>Do I pay extra for Claude Code or Codex?</summary><p>No. Cadence uses the accounts you're already signed in to.</p></details>
+                    <details><summary>Do I need an API key?</summary><p>No. Sign in to Claude Code or Codex once and Cadence uses that. You can add your own API key instead, or run a model on your Mac with Ollama.</p></details>
+                    <details><summary>Is there an iPhone app?</summary><p>Yes, in a private beta. It shows your agents' questions and you answer with a tap. With Plus it works on your own Wi-Fi. With Pro it works anywhere.</p><p><a href="/#iphone">Leave your email</a> and we'll tell you when it opens to everyone.</p></details>
+                    <details><summary>Is there a Windows version?</summary><p>There's an <a href="/windows">early preview</a> for Windows 11. It hasn't been tested yet, so don't use it for real work.</p></details>
+                    <details><summary>Is there a Linux version?</summary><p>No, and none is planned. Cadence on your Mac can show the agents running on your Linux servers.</p></details>
                 </div>
-            </div>
+            </section>
+            <section class="group" id="agents" aria-labelledby="agents-h">
+                <h2 id="agents-h">Working with agents</h2>
+                <div class="qs">
+                    <details><summary>How do I give an agent work?</summary><p>In any app, tap Option twice and say the task. Cadence gives it to the agent already on it, or starts a new one. If two agents fit, it asks you which.</p></details>
+                    <details><summary>How do I answer an agent?</summary><p>Every question lands in one list, called the Inbox. Press <kbd>1</kbd> to <kbd>9</kbd> to pick an answer, or type your own. Changed your mind? Press <kbd>Esc</kbd> within two seconds.</p></details>
+                    <details><summary>Can Cadence answer for me?</summary><p>Yes, with Plus. If you always say yes to “run the tests?”, Cadence says it for you. Things like a git push or a delete still wait for you, unless you turn on Always allow.</p></details>
+                    <details><summary>Can I ask what my agents are doing?</summary><p>Yes. Tap Option twice and ask. A Claude session called the Director can see every agent. It can tell you what each one is on, and start, message or stop them.</p></details>
+                    <details><summary>How do I keep track of a lot of agents?</summary><p>Each agent is named after its work, and the ones that need you move to the top. Put a group away as a set and it keeps running out of sight until one of them needs you.</p></details>
+                    <details><summary>What happens when my Mac goes to sleep?</summary><p>Agents on your Mac stop until it wakes. With Pro, tap <strong>Continue in the cloud</strong> on your iPhone and Claude Code keeps going. When your Mac wakes, the work comes back to it. <a href="/docs/cloud">How it works</a>.</p></details>
+                    <details><summary>What is Cadence Drive?</summary><p>One folder, <code>~/Cadence Drive</code>, that's the same on all your computers and your iPhone. Every agent can use it, and you can see which agent wrote what. It comes with Pro. <a href="/drive">See Cadence Drive</a>.</p></details>
+                </div>
+            </section>
+            <section class="group" id="dictation" aria-labelledby="dictation-h">
+                <h2 id="dictation-h">Dictation</h2>
+                <div class="qs">
+                    <details><summary>How does dictation work?</summary><p>Hold Option in any app and speak. The words appear at your cursor. Your Mac turns the speech into text, so the recording is never uploaded.</p></details>
+                    <details><summary>How accurate is it?</summary><p>About 2 words in 100 wrong on clear speech (1.88% in our tests). The text is there about a third of a second after you let go.</p></details>
+                    <details><summary>Can I teach it names and jargon?</summary><p>Yes. Add them under <strong>Words Cadence should know</strong> in Settings → Dictation. If it keeps getting one wrong, add it to <strong>Fixes for misheard words</strong>.</p></details>
+                    <details><summary>Does it clean up what I say?</summary><p>Yes. It takes out the ums and fixes capitals and punctuation, on your Mac. You can pick a different style for each app.</p></details>
+                    <details><summary>Does it work in other languages?</summary><p>Yes. The standard speech model is for English. Switch to Parakeet v3 in Settings → Dictation → Advanced for 25 languages.</p></details>
+                    <details><summary>Can I control my Mac by voice?</summary><p>Yes. Open apps, search, move windows or run your own commands. <a href="/docs/voice-commands">What you can say</a>.</p></details>
+                </div>
+            </section>
+            <section class="group" id="install-and-permissions" aria-labelledby="install-and-permissions-h">
+                <h2 id="install-and-permissions-h">Installing</h2>
+                <div class="qs">
+                    <details><summary>What Mac do I need?</summary><p>Any Mac with Apple Silicon (M1 or newer) on macOS 13 or later. There's no Intel version.</p></details>
+                    <details><summary>How do I install it?</summary><p><a href="/download">Download Cadence</a>, drag it to Applications and open it. It tells you when there's a new version.</p></details>
+                    <details><summary>Why does it ask for permissions?</summary><ul><li><strong>Microphone:</strong> to hear you.</li><li><strong>Accessibility:</strong> to type your words into other apps.</li><li><strong>Input Monitoring:</strong> to notice the Option key in any app.</li></ul><p>macOS also asks for Screen Recording the first time Cadence takes a screenshot for an agent. You can turn any of these off in System Settings → Privacy &amp; Security.</p></details>
+                    <details><summary>How much space does it need?</summary><p>About 2 GB. Most of that is the speech model (630 MB) and the model that tidies up your text (1.1 GB). They download the first time you open Cadence.</p></details>
+                    <details><summary>Does it work offline?</summary><p>Dictation does, once the models are downloaded. Agents need the internet.</p></details>
+                    <details><summary>How do I uninstall it?</summary><p>Quit Cadence and drag it to the Trash. To remove your settings and the models too, delete <code>~/Library/Application Support/com.cadence.app</code>.</p></details>
+                </div>
+            </section>
+            <section class="group" id="privacy" aria-labelledby="privacy-h">
+                <h2 id="privacy-h">Privacy</h2>
+                <div class="qs">
+                    <details><summary>Does my voice leave my Mac?</summary><p>No. Your Mac turns speech into text, and only the text goes to your agents. Recordings aren't kept unless you turn on <strong>Save recordings</strong>, and then they stay on your Mac.</p></details>
+                    <details><summary>What does leave my Mac?</summary><p>What you tell an agent, and what it reads and writes, goes to the company behind that agent, through your own sign-in.</p><p>When you tap Option twice, Cadence also has to work out which agent you mean. For that it sends your AI the titles and latest output of your agents, the app in front, your project folder names and a screenshot of your screen. <a href="/docs/privacy">The full list</a>.</p></details>
+                    <details><summary>Does Cadence track me?</summary><p>It counts which features are used and on which days, with no name or ID. It never sends what you say or type. Turn it off in Settings → General → <strong>Send anonymous usage counts</strong>. <a href="/privacy.html">Read the privacy policy</a>.</p></details>
+                    <details><summary>How does the iPhone app reach my Mac?</summary><p>On the same Wi-Fi, straight to your Mac. From anywhere else, through our server. Everything is encrypted before it gets there, so the server can't read it. <a href="/docs/iphone">More about the iPhone app</a>.</p></details>
+                    <details><summary>Where does Cadence keep my data?</summary><p>On your Mac, in <code>~/Library/Application Support/com.cadence.app</code>.</p></details>
+                </div>
+            </section>
+            <section class="group" id="troubleshooting" aria-labelledby="troubleshooting-h">
+                <h2 id="troubleshooting-h">If something's wrong</h2>
+                <div class="qs">
+                    <details><summary>I hold Option and nothing happens</summary><ol><li>Use the Option key on the right. That's the one Cadence starts with. You can change it in Settings → General.</li><li>Open System Settings → Privacy &amp; Security. Check that Cadence is on under Microphone, Accessibility and Input Monitoring.</li><li>Quit Cadence and open it again.</li><li>Still nothing? In Cadence, open Settings → General → Advanced and press <strong>Reset and relaunch</strong>. macOS asks you again.</li></ol></details>
+                    <details><summary>It isn't hearing me well</summary><ul><li>Pick the right microphone in Settings → Dictation.</li><li>Using AirPods? Headset mics are worse than the one in your Mac. Keep <strong>Prefer the built-in mic over headsets</strong> on.</li><li>Add names and jargon to <strong>Words Cadence should know</strong>.</li></ul></details>
+                    <details><summary>An agent won't start</summary><ul><li>Run that agent once in Terminal and check that you're signed in.</li><li>Check your internet connection.</li></ul></details>
+                    <details><summary>macOS says Cadence is from an “unidentified developer”</summary><p>You have version 0.4 or older. <a href="/download">Download the latest one</a>. Apple has checked it, so it opens like any other app.</p></details>
+                    <details><summary>I need help from a person</summary><p>Email <a href="mailto:support@cadencevoice.ai">support@cadencevoice.ai</a>. More fixes are in <a href="/docs/troubleshooting">Troubleshooting</a>.</p></details>
+                </div>
+            </section>
         </div>
-    </main>
+    </div>
+</section>
+</main>
 
-    <footer class="site-foot">
-        <div class="site-foot-in">
-            <div class="links">
-                <a href="/docs.html">Docs</a>
-                <a href="/pricing">Pricing</a>
-                <a href="/faq.html">FAQ</a>
-                <a href="/blog/">Writing</a>
-                <a href="/changelog.html">Changelog</a>
-                <a href="/privacy.html">Privacy Policy</a>
-                <a href="/terms.html">Terms of Service</a>
-                <a href="mailto:support@cadencevoice.ai">Support</a>
-            </div>
-            <div class="copy">&copy; 2026 Cadence Labs</div>
-        </div>
+    <footer>
+        <span>© 2026 Cadence Labs</span>
+        <ul><li><a href="/docs.html">Docs</a></li><li><a href="/drive">Drive</a></li><li><a href="/guides">Guides</a></li><li><a href="/compare">Compare</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/blog/">Writing</a></li><li><a href="/changelog.html">Changelog</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="mailto:support@cadencevoice.ai">Support</a></li></ul>
     </footer>
-
-    <script>
-        (function () {
-            var links = document.querySelectorAll('.faq-index a');
-            if (!('IntersectionObserver' in window) || !links.length) return;
-            var map = {};
-            links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
-            var io = new IntersectionObserver(function (entries) {
-                entries.forEach(function (e) {
-                    if (!e.isIntersecting) return;
-                    links.forEach(function (a) { a.classList.remove('on'); });
-                    map[e.target.id].classList.add('on');
-                });
-            }, { rootMargin: '-90px 0px -65% 0px' });
-            document.querySelectorAll('.faq-section').forEach(function (s) { io.observe(s); });
-            if (location.hash) {
-                var d = document.querySelector(location.hash + ' details, details' + location.hash);
-                if (d) d.open = true;
-            }
-        })();
-    </script>
+<script src="/art-anim.js" defer></script>
 </body>
 </html>

@@ -6,23 +6,23 @@
     <!--DOC:HEAD-->
     <title>On-device dictation for Mac · Cadence Docs</title>
 
-    <meta name="description" content="Hold a key, speak, let go, and your words are typed into whatever app has focus: a text field, an editor, a browser, a terminal prompt. Speech recognition…">
+    <meta name="description" content="Hold Option in any app and speak. Your words appear at the cursor. Your Mac turns the speech into text, so the audio never leaves it.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://www.cadencevoice.ai/docs/dictation">
-    <meta name="theme-color" content="#f5f5f2">
+    <meta name="theme-color" content="#0b0b0c">
 
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Cadence">
     <meta property="og:title" content="On-device dictation for Mac · Cadence Docs">
-    <meta property="og:description" content="Hold a key, speak, let go, and your words are typed into whatever app has focus: a text field, an editor, a browser, a terminal prompt. Speech recognition…">
+    <meta property="og:description" content="Hold Option in any app and speak. Your words appear at the cursor. Your Mac turns the speech into text, so the audio never leaves it.">
     <meta property="og:url" content="https://www.cadencevoice.ai/docs/dictation">
     <meta property="og:image" content="https://www.cadencevoice.ai/art/og.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="On-device dictation for Mac · Cadence Docs">
-    <meta name="twitter:description" content="Hold a key, speak, let go, and your words are typed into whatever app has focus: a text field, an editor, a browser, a terminal prompt. Speech recognition…">
-    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Dictation","description":"Hold a key, speak, let go, and your words are typed into whatever app has focus: a text field, an editor, a browser, a terminal prompt. Speech recognition…","url":"https://www.cadencevoice.ai/docs/dictation","inLanguage":"en","image":"https://www.cadencevoice.ai/art/og.png","dateModified":"2026-10-14","about":{"@type":"SoftwareApplication","name":"Cadence","operatingSystem":"macOS 13+","applicationCategory":"DeveloperApplication"},"publisher":{"@type":"Organization","name":"Cadence Labs","url":"https://www.cadencevoice.ai/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cadence","item":"https://www.cadencevoice.ai/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://www.cadencevoice.ai/docs"},{"@type":"ListItem","position":3,"name":"Dictation","item":"https://www.cadencevoice.ai/docs/dictation"}]}]</script>
+    <meta name="twitter:description" content="Hold Option in any app and speak. Your words appear at the cursor. Your Mac turns the speech into text, so the audio never leaves it.">
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Dictation","description":"Hold Option in any app and speak. Your words appear at the cursor. Your Mac turns the speech into text, so the audio never leaves it.","url":"https://www.cadencevoice.ai/docs/dictation","inLanguage":"en","image":"https://www.cadencevoice.ai/art/og.png","dateModified":"2026-12-16","about":{"@type":"SoftwareApplication","name":"Cadence","operatingSystem":"macOS 13+","applicationCategory":"DeveloperApplication"},"publisher":{"@type":"Organization","name":"Cadence Labs","url":"https://www.cadencevoice.ai/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cadence","item":"https://www.cadencevoice.ai/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://www.cadencevoice.ai/docs"},{"@type":"ListItem","position":3,"name":"Dictation","item":"https://www.cadencevoice.ai/docs/dictation"}]}]</script>
     <!--/DOC:HEAD-->
     <meta name="twitter:image" content="https://www.cadencevoice.ai/art/og.png">
 
@@ -31,9 +31,9 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/site.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/github.min.css">
+    <script src="/site.js" defer></script>
 
     <script>
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -42,327 +42,76 @@
     <script defer src="/_vercel/insights/script.js"></script>
 
     <style>
-        :root {
-            --nav-h: 69px;
-            --sidebar-w: 248px;
-        }
+        .layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 72px; max-width: 1200px; margin: 0 auto; padding: 72px 24px 0; }
 
-        /* ---------------- layout ---------------- */
-
-        .layout {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 0 24px;
-            display: grid;
-            grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
-            gap: 56px;
-        }
-
-        /* ---------------- sidebar ---------------- */
-
-        aside.sidebar {
-            position: sticky;
-            top: var(--nav-h);
-            align-self: start;
-            max-height: calc(100vh - var(--nav-h));
-            overflow-y: auto;
-            overscroll-behavior: contain;
-            padding: 32px 12px 48px 0;
-            scrollbar-width: thin;
-            scrollbar-color: var(--line-2) transparent;
-        }
-        aside.sidebar::-webkit-scrollbar { width: 6px; }
-        aside.sidebar::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 3px; }
-
-        .search-wrap { position: relative; margin-bottom: 28px; }
-
-        .search {
-            width: 100%;
-            height: 40px;
-            background: #fff;
-            border: 1px solid var(--line-2);
-            border-radius: 8px;
-            color: var(--ink);
-            font-family: var(--sans);
-            font-size: 14px;
-            padding: 0 36px 0 12px;
-            outline: none;
-            box-shadow: 0 1px 2px rgba(0,0,0,.04);
-            transition: border-color .15s, box-shadow .15s;
-            -webkit-appearance: none;
-            appearance: none;
-        }
-        .search::placeholder { color: var(--ink-3); }
-        .search:focus { border-color: #a9a9a1; box-shadow: 0 0 0 3px rgba(23,23,23,.06); }
+        /* ---- the list of pages ---- */
+        aside.sidebar { position: sticky; top: 72px; align-self: start; max-height: calc(100vh - 72px); overflow-y: auto; overscroll-behavior: contain; padding: 48px 4px 48px; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.2) transparent; }
+        .search-wrap { position: relative; margin-bottom: 30px; }
+        .search { width: 100%; height: 44px; padding: 0 40px 0 14px; border: 1px solid rgba(255,255,255,.16); border-radius: 12px; background: var(--surface); color: #fff; font: 400 16px/1 var(--sans); -webkit-appearance: none; appearance: none; }
+        .search::placeholder { color: #8d8a86; }
         .search::-webkit-search-cancel-button { display: none; }
-
-        .search-key {
-            position: absolute;
-            right: 8px;
-            top: 50%;
-            transform: translateY(-50%);
-            font-family: var(--mono);
-            font-size: 11px;
-            line-height: 1;
-            color: var(--ink-3);
-            background: var(--panel);
-            border: 1px solid var(--line-2);
-            border-radius: 4px;
-            padding: 3px 6px;
-            pointer-events: none;
-        }
+        .search-key { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); padding: 3px 7px; border-radius: 6px; background: rgba(255,255,255,.1); color: var(--text-2); font: 500 13px/1.2 var(--sans); pointer-events: none; }
         .search:focus + .search-key, .search:not(:placeholder-shown) + .search-key { display: none; }
-
-        .toc-section { margin-bottom: 24px; }
-
-        .toc-heading {
-            font-family: var(--mono);
-            font-size: 11px;
-            font-weight: 500;
-            letter-spacing: .12em;
-            text-transform: uppercase;
-            color: var(--ink-3);
-            margin: 0 0 8px 10px;
-        }
-
-        .toc-list { list-style: none; margin: 0; padding: 0; }
-
-        .toc-link {
-            display: block;
-            padding: 6px 10px;
-            border: 1px solid transparent;
-            border-radius: 8px;
-            color: var(--ink-2);
-            font-size: 15px;
-            line-height: 1.35;
-            text-decoration: none;
-            transition: background .12s, color .12s;
-        }
-        .toc-link:hover { color: var(--ink); background: rgba(0,0,0,.03); }
-        .toc-link.active {
-            color: var(--ink);
-            font-weight: 500;
-            background: var(--panel);
-            border-color: var(--line-2);
-            box-shadow: 0 1px 2px rgba(0,0,0,.04);
-        }
+        .toc-section { margin-bottom: 26px; }
+        .toc-heading { margin: 0 0 6px 12px; font-size: 14px; font-weight: 500; color: #8d8a86; }
+        .toc-list { list-style: none; }
+        .toc-link { display: block; padding: 7px 12px; border-radius: 10px; color: var(--text-2); font-size: 16px; line-height: 1.35; text-decoration: none; transition: background .12s, color .12s; }
+        .toc-link.active { background: rgba(255,255,255,.1); color: #fff; font-weight: 500; }
         .toc-link.hidden { display: none; }
+        @media (hover: hover) { .toc-link:hover { color: #fff; } }
 
-        /* ---------------- content ---------------- */
+        /* ---- the page ---- */
+        main.content { min-width: 0; padding: 60px 0 0; }
+        .content-inner { max-width: 760px; }
+        article.prose h1 { margin: 0 0 22px; color: #fff; font-size: clamp(38px, 5vw, 60px); line-height: 1.03; letter-spacing: -0.04em; }
+        article.prose > h1 + p { margin-bottom: 26px; font-size: 21px; line-height: 1.45; }
+        article.prose h2:first-of-type { margin-top: 48px; }
+        article.prose td code, article.prose td kbd { white-space: nowrap; }
 
-        main.content { min-width: 0; padding: 48px 0 0; }
-        .content-inner { max-width: 720px; }
+        /* code colours on the dark surface */
+        .hljs-comment, .hljs-quote { color: #8d8a86; }
+        .hljs-string, .hljs-attr, .hljs-regexp { color: #8fe3a5; }
+        .hljs-keyword, .hljs-built_in, .hljs-literal, .hljs-number { color: #8ab8ff; }
 
-        .meta-strip { display: flex; align-items: center; gap: 8px; }
-        .meta-strip .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: inline-block; }
-
-        /* markdown h1 picks up the homepage two-tone heading style */
-        article.prose h1 {
-            font-weight: 400;
-            color: #3a3a37;
-            letter-spacing: -0.005em;
-            line-height: 1.12;
-            font-size: clamp(34px, 4.4vw, 46px);
-            margin: 0 0 20px;
-        }
-        article.prose > h1 + p { font-size: 18.5px; color: var(--ink-2); line-height: 1.55; }
-        article.prose h2 { scroll-margin-top: calc(var(--nav-h) + 16px); }
-        article.prose h2:first-of-type { margin-top: 40px; }
-        article.prose h3 { scroll-margin-top: calc(var(--nav-h) + 16px); }
-        article.prose h4 { color: var(--ink); font-weight: 600; font-size: 16px; margin: 24px 0 6px; }
-        article.prose ul, article.prose ol { padding-left: 22px; }
-        article.prose li::marker { color: var(--ink-3); }
-        article.prose li > ul, article.prose li > ol { margin: 4px 0 0; }
-        article.prose em { color: var(--ink); }
-        article.prose a { overflow-wrap: anywhere; }
-
-        /* inline code / kbd */
-        article.prose code { overflow-wrap: anywhere; }
-        article.prose kbd { font-size: .82em; padding: 1px 6px; box-shadow: 0 1px 0 rgba(0,0,0,.04); }
-
-        /* code blocks */
-        article.prose pre {
-            margin: 0 0 20px;
-            font-size: 14px;
-            line-height: 1.6;
-            background: #fff;
-            box-shadow: 0 1px 2px rgba(0,0,0,.04);
-        }
-        article.prose pre code, article.prose pre code.hljs {
-            background: none;
-            padding: 0;
-            font-size: inherit;
-            color: var(--ink);
-            overflow-wrap: normal;
-        }
-
-        /* callouts (markdown blockquotes) */
-        article.prose blockquote {
-            margin: 0 0 20px;
-            padding: 14px 18px;
-            background: var(--panel);
-            border: 1px solid var(--line-2);
-            border-left: 3px solid var(--blue);
-            border-radius: 8px;
-            color: var(--ink);
-        }
-        article.prose blockquote p:last-child { margin-bottom: 0; }
-
-        /* tables: wrapped by JS in .table-wrap for horizontal scroll */
-        .table-wrap {
-            margin: 0 0 24px;
-            overflow-x: auto;
-            background: #fff;
-            border: 1px solid var(--line-2);
-            border-radius: 10px;
-            box-shadow: 0 1px 2px rgba(0,0,0,.04);
-        }
-        article.prose .table-wrap table { margin: 0; font-size: 14.5px; }
-        article.prose thead th {
-            background: var(--panel);
-            font-family: var(--mono);
-            font-size: 11px;
-            font-weight: 500;
-            letter-spacing: .1em;
-            text-transform: uppercase;
-            color: var(--ink-3);
-            border-bottom: 1px solid var(--line-2);
-            white-space: nowrap;
-        }
-        article.prose th, article.prose td { padding: 10px 14px; }
-        article.prose tbody tr:last-child td { border-bottom: 0; }
-        article.prose td code { white-space: nowrap; overflow-wrap: normal; }
-
-        /* ---------------- prev / next ---------------- */
-
-        .doc-footer {
-            margin-top: 64px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-        .doc-footer a {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            padding: 16px 18px;
-            background: var(--panel);
-            border: 1px solid var(--line-2);
-            border-radius: 12px;
-            color: var(--ink);
-            font-size: 16px;
-            font-weight: 500;
-            text-decoration: none;
-            transition: border-color .15s, background .15s, transform .15s;
-        }
-        .doc-footer a:hover { background: #fff; border-color: #bdbdb5; transform: translateY(-1px); }
-        .doc-footer .lbl {
-            font-family: var(--mono);
-            font-size: 11px;
-            font-weight: 400;
-            letter-spacing: .12em;
-            text-transform: uppercase;
-            color: var(--ink-3);
-        }
-        .doc-footer .next { text-align: right; align-items: flex-end; }
+        .doc-footer { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 68px; }
+        .doc-footer a { display: flex; flex-direction: column; gap: 3px; padding: 18px 20px; border-radius: 14px; background: var(--surface); font-weight: 600; text-decoration: none; transition: background .16s; }
+        .doc-footer .lbl { color: var(--text-2); font-size: 15px; font-weight: 400; }
+        .doc-footer .next { align-items: flex-end; text-align: right; }
         .doc-footer .empty { visibility: hidden; }
+        @media (hover: hover) { .doc-footer a:hover { background: #202023; } }
 
-        /* ---------------- status ---------------- */
-
-        .doc-status { font-family: var(--mono); font-size: 13px; color: var(--ink-3); padding: 32px 0; }
-        .doc-status.error { color: #b42318; }
-
-        /* ---------------- mobile ---------------- */
+        .doc-status { padding: 32px 0; color: var(--text-2); }
+        .doc-status.error { color: #ff9388; }
 
         .mobile-bar { display: none; }
-
         @media (max-width: 920px) {
-            .layout { display: block; padding: 0 16px; }
-
-            .mobile-bar {
-                display: block;
-                position: sticky;
-                top: var(--nav-h);
-                z-index: 20;
-                margin: 0 -16px;
-                padding: 10px 16px;
-                background: rgba(245,245,242,.92);
-                backdrop-filter: blur(12px);
-                border-bottom: 1px solid var(--line);
-            }
-            .mobile-toggle {
-                width: 100%;
-                height: 42px;
-                display: flex;
-                align-items: center;
-                gap: 10px;
-                padding: 0 12px;
-                background: #fff;
-                border: 1px solid var(--line-2);
-                border-radius: 8px;
-                box-shadow: 0 1px 2px rgba(0,0,0,.04);
-                font-family: var(--sans);
-                font-size: 15px;
-                color: var(--ink);
-                cursor: pointer;
-                text-align: left;
-            }
-            .mobile-toggle .lbl {
-                font-family: var(--mono);
-                font-size: 11px;
-                letter-spacing: .12em;
-                text-transform: uppercase;
-                color: var(--ink-3);
-            }
-            .mobile-toggle .cur { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
-            .mobile-toggle .chev { width: 10px; height: 10px; border-right: 1.5px solid var(--ink-2); border-bottom: 1.5px solid var(--ink-2); transform: translateY(-2px) rotate(45deg); transition: transform .15s; }
+            .layout { display: block; }
+            .mobile-bar { display: block; position: sticky; top: 72px; z-index: 15; margin: 0 -24px; padding: 8px 24px 12px; background: rgba(11,11,12,.94); }
+            .mobile-toggle { display: flex; align-items: center; gap: 10px; width: 100%; height: 48px; padding: 0 16px; border: 0; border-radius: 12px; background: var(--surface); color: #fff; font: 500 16px/1 var(--sans); text-align: left; cursor: pointer; }
+            .mobile-toggle .lbl { color: var(--text-2); font-weight: 400; }
+            .mobile-toggle .cur { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.3; }
+            .mobile-toggle .chev { width: 9px; height: 9px; border-right: 2px solid var(--text-2); border-bottom: 2px solid var(--text-2); transform: translateY(-2px) rotate(45deg); transition: transform .15s; }
             .mobile-toggle[aria-expanded="true"] .chev { transform: translateY(2px) rotate(-135deg); }
-
-            aside.sidebar {
-                display: none;
-                position: fixed;
-                z-index: 25;
-                left: 16px;
-                right: 16px;
-                top: calc(var(--nav-h) + 69px);
-                max-height: calc(100vh - var(--nav-h) - 85px);
-                max-height: calc(100dvh - var(--nav-h) - 85px);
-                padding: 16px 12px 8px;
-                background: var(--page);
-                border: 1px solid var(--line-2);
-                border-radius: 12px;
-                box-shadow: 0 12px 32px rgba(0,0,0,.12);
-            }
+            aside.sidebar { display: none; position: fixed; z-index: 16; left: 24px; right: 24px; top: 148px; max-height: calc(100dvh - 172px); padding: 16px 12px 4px; border-radius: 16px; background: var(--raised); box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 30px 80px rgba(0,0,0,.6); }
             aside.sidebar.open { display: block; }
-
-            main.content { padding-top: 28px; }
             .search-key { display: none; }
-            article.prose .table-wrap table { font-size: 14px; }
-            article.prose th, article.prose td { padding: 9px 10px; }
-            article.prose > h1 + p { font-size: 17px; }
+            main.content { padding-top: 28px; }
+            article.prose > h1 + p { font-size: 19px; }
             .doc-footer { grid-template-columns: 1fr; }
-            .doc-footer .next { text-align: left; align-items: flex-start; }
+            .doc-footer .next { align-items: flex-start; text-align: left; }
             .doc-footer .empty { display: none; }
-        }
-
-        @media (max-width: 720px) {
-            .site-nav-in { padding: 0 16px; }
-            .site-foot-in { padding: 32px 16px 48px; }
-            .site-foot { margin-top: 64px; }
         }
     </style>
 </head>
 <body>
 
-<header class="site-nav">
-    <div class="site-nav-in">
-        <a class="wordmark" href="/">Cadence<small>Docs</small></a>
+<header class="nav" id="nav">
+    <div class="nav-in">
+        <a href="/" class="wordmark">Cadence</a>
         <nav aria-label="Primary">
-            <a href="/docs.html" aria-current="page">Docs</a>
-            <a href="/faq.html">FAQ</a>
-            <a href="/blog/">Writing</a>
-            <a href="/changelog.html">Changelog</a>
-            <a class="cta dark" href="/download">Download</a>
+            <a class="opt" href="/docs.html">Docs</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/download" class="btn">Download</a>
         </nav>
     </div>
 </header>
@@ -393,97 +142,94 @@
 
     <main class="content">
         <div class="content-inner">
-            <p class="eyebrow meta-strip"><span class="dot" aria-hidden="true"></span>Cadence v<span id="ver">0.5.3</span> · Documentation</p>
             <article id="article" class="prose" data-doc="dictation"><!--DOC:ARTICLE-->
 <h1>Dictation</h1>
-<p>Hold a key, speak, let go, and your words are typed into whatever app has focus: a text field, an editor, a browser, a terminal prompt. Speech recognition runs on your Mac.</p>
+<p>Hold Option in any app and speak. Your words appear at the cursor. Your Mac turns the speech into text, so the audio never leaves it.</p>
 <h2>Two ways to dictate</h2>
 <ul>
-<li><strong>Hold to talk.</strong> Hold <code>⌥</code> (or your chosen <a href="/docs/hotkeys">hotkey</a>), speak, and release. Your text appears at the cursor.</li>
-<li><strong>Continuous.</strong> Click the <strong>mic</strong> button on the <a href="/docs/toolbar">toolbar</a> to start, and click it again to stop. Good for long passages.</li>
+<li><strong>Hold.</strong> Hold Option, speak, let go. On new installs it&#39;s the right Option key. <a href="/docs/hotkeys">Change it</a> to any key you like.</li>
+<li><strong>Hands off.</strong> Click the <strong>mic</strong> on the <a href="/docs/toolbar">toolbar</a> to start. Click it again to stop.</li>
 </ul>
-<p>A quick tap of the hotkey, or a shortcut that uses it (like <code>⌥←</code>), types nothing. Cadence throws that audio away.</p>
-<p>You can also speak to agents directly: press <code>V</code> in the <a href="/docs/inbox">Inbox</a>, or click the mic in an agent&#39;s thread or terminal. The words go into that reply box instead of the app in front.</p>
-<h2>How it works</h2>
+<p>Words appear while you talk. When you stop, Cadence swaps in the tidied version. To see only the final text, turn off <strong>Type as you speak</strong> in <strong>Settings → Dictation</strong>.</p>
+<p>To speak a reply to an agent, press <code>V</code> in the <a href="/docs/inbox">Inbox</a> or click the mic in the agent&#39;s thread.</p>
+<h2>Pick how your words come out</h2>
+<p>Choose one in <strong>Settings → Dictation → Writing style</strong>: exactly as you said it, cleaned up, or rewritten to fit the app. See <a href="/docs/text-polish">Text Polish</a>.</p>
+<h2>Teach it names</h2>
+<p>Add people, products and tools in <strong>Settings → Dictation → Words Cadence should know</strong>. Cadence then spells them your way. It already knows your agents&#39; names.</p>
+<h2>Fix a word it always gets wrong</h2>
 <ol>
-<li><strong>Capture.</strong> Cadence keeps the half second before you pressed the key, so your first word is not clipped, and up to 600 ms after release while you finish a word.</li>
-<li><strong>Speech detection.</strong> Silero VAD, a small neural model running on your Mac, finds where you are speaking and where you paused.</li>
-<li><strong>Transcription while you talk.</strong> Each piece is transcribed at the next pause while you are still holding the key, so on release only the last bit is left.</li>
-<li><strong>Recognition.</strong> NVIDIA Parakeet TDT 0.6B v2 turns speech into text. If you have a Whisper Large v3 Turbo model downloaded, it double-checks words that might be from your vocabulary.</li>
-<li><strong>Text Polish.</strong> An optional local model fixes punctuation, capitalization and filler words. See <a href="/docs/text-polish">Text Polish</a>.</li>
-<li><strong>Typing.</strong> The text is pasted at your cursor.</li>
+<li>Open <strong>Settings → Dictation → Fixes for misheard words</strong>.</li>
+<li>Type what Cadence hears, then what it should write.</li>
+<li>Press <strong>Add</strong>.</li>
 </ol>
-<p>On Cadence&#39;s own test set, this setup measured 1.88% word error rate on clean read speech, about 330 ms from release to text at the 95th percentile, and no phantom words on recordings of silence, keyboard noise, fans or music.</p>
+<p>If you keep fixing the same word by hand, Cadence offers to add the fix. Press <strong>Add</strong> or <strong>Dismiss</strong>.</p>
+<h2>Choose a microphone</h2>
+<p>Open <strong>Settings → Dictation → Microphone</strong>. <strong>Automatic</strong> uses the Mac&#39;s default and switches when you plug something in.</p>
+<p><strong>Prefer the built-in mic over headsets</strong> is on by default. AirPods and other Bluetooth headsets drop to call quality while their mic is on. That makes dictation less accurate and muffles your music. The setting applies when the microphone is Automatic.</p>
 <h2>Speech models</h2>
-<p>Pick a model in <strong>Settings → Models</strong>. Changing models needs a restart.</p>
+<p>English works out of the box. For other languages, pick Parakeet v3 in <strong>Settings → Dictation → Advanced → Speech model</strong>.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Model</th>
 <th>Size</th>
-<th>Notes</th>
+<th>Good for</th>
 </tr>
 </thead>
 <tbody><tr>
 <td><strong>Parakeet v2 (English, recommended)</strong></td>
 <td>630 MB</td>
-<td>The default. Fastest and most accurate in Cadence&#39;s tests.</td>
+<td>The default. The fastest and most accurate in our tests.</td>
 </tr>
 <tr>
 <td><strong>Parakeet v3 (25 languages)</strong></td>
 <td>640 MB</td>
-<td>For dictating in other languages.</td>
+<td>Other languages.</td>
 </tr>
 <tr>
-<td>Tiny / Base / Small / Medium (English)</td>
+<td>Tiny, Base, Small, Medium (English)</td>
 <td>75 to 539 MB</td>
-<td>Whisper models. Smaller and less accurate.</td>
+<td>Smaller downloads. Less accurate.</td>
 </tr>
 <tr>
 <td><strong>Large v3 Turbo (Q5)</strong></td>
 <td>574 MB</td>
-<td>Whisper. With Parakeet active, it runs the vocabulary check described above.</td>
+<td>Download it and keep Parakeet in use. It double-checks the names you added.</td>
 </tr>
 <tr>
 <td>Large v3 Turbo</td>
 <td>1.6 GB</td>
-<td>Full-size version of the above.</td>
+<td>The full-size version of the one above.</td>
 </tr>
 </tbody></table></div>
-<p>Models download from Hugging Face the first time you pick them and are stored in <code>~/Library/Application Support/com.cadence.app/models/</code>.</p>
-<h2>Vocabulary</h2>
-<p>Add names and jargon you want spelled your way, like people, products, repos and tools, in <strong>Settings → Commands → Vocabulary</strong>. Type terms and press <code>Return</code>. The speech model is primed with them.</p>
-<p>Your agents&#39; names and your auto-correction targets are added to the vocabulary automatically.</p>
-<h2>Auto-corrections</h2>
-<p>If a word is always heard wrong, add a rule in <strong>Settings → Commands → Auto-Corrections</strong>: the phrase Cadence hears, and the phrase you want. Rules apply to dictation and voice commands.</p>
-<p>Cadence also notices when you keep fixing the same word by hand. An <strong>Auto-correction detected</strong> notice appears in the main window. Click <strong>Add</strong> to keep the rule or <strong>Dismiss</strong> to ignore it.</p>
-<h2>Microphone</h2>
-<p>Choose an input in <strong>Settings → Audio → Microphone</strong>. <strong>Automatic</strong> follows the macOS default and switches when you plug in or unplug a device.</p>
-<p><strong>Prefer the built-in mic over Bluetooth headsets</strong> is on by default. AirPods and other headsets switch to a low-quality call codec while their mic is open, which costs accuracy and muffles whatever they are playing. This applies when the input is set to Automatic.</p>
-<h2>How text is typed</h2>
-<p>Cadence pastes the text with the clipboard and <code>⌘V</code>, then puts your previous clipboard contents back. This needs the <strong>Accessibility</strong> permission.</p>
-<h2>History</h2>
-<p>The <strong>Feed</strong> tab in the main window shows dictations live. Switch to <strong>History</strong> to see your last 50, with the app each one went to. They are kept in your local settings file.</p>
+<p>Press <strong>Download</strong>, then <strong>Use</strong>. Models come from Hugging Face and are stored in <code>~/Library/Application Support/com.cadence.app/models/</code>.</p>
+<h2>How fast and accurate it is</h2>
+<p>On our own test recordings:</p>
+<ul>
+<li>1.88% of words were wrong on clear, read-aloud speech.</li>
+<li>Text landed within about 330 ms of letting go, 95% of the time.</li>
+<li>Silence, typing, fans and music produced no made-up words.</li>
+</ul>
+<h2>Good to know</h2>
+<ul>
+<li>Cadence keeps the half second before you press the key, and listens for up to 600 ms after you let go. Your first and last words aren&#39;t cut off.</li>
+<li>It pastes your words with <code>⌘V</code>, then puts your old clipboard back.</li>
+<li>It needs the <strong>Accessibility</strong> permission to type. Without it, your words stay on the clipboard and you paste them yourself.</li>
+<li>In a password field, nothing appears until you stop.</li>
+</ul>
+<h2>Find something you dictated</h2>
+<p>Open <strong>Feed</strong> in the main window, then <strong>History</strong>. It keeps your last 50 dictations and the app each one went to. They&#39;re stored on your Mac.</p>
 <h2>Save recordings</h2>
-<p><strong>Settings → Audio → Save recordings</strong> keeps the audio and text of each dictation (newest 300) in <code>~/Library/Application Support/com.cadence.app/recordings/</code>. It is off by default and nothing leaves your Mac. It is useful if you want to build a test set from your own voice.</p>
+<p>Turn on <strong>Settings → Dictation → Advanced → Save recordings</strong> to keep the audio and text of your last 300 dictations. It&#39;s off by default. The files stay on your Mac, in <code>~/Library/Application Support/com.cadence.app/recordings/</code>.</p>
             <!--/DOC:ARTICLE--></article>
-            <nav class="doc-footer" id="doc-footer" aria-label="Previous and next"><!--DOC:FOOT--><a class="prev" href="/docs/drive"><span class="lbl">← Previous</span><span>Cadence Drive</span></a><a class="next" href="/docs/hotkeys"><span class="lbl">Next →</span><span>Hotkeys</span></a><!--/DOC:FOOT--></nav>
+            <nav class="doc-footer" id="doc-footer" aria-label="Previous and next"><!--DOC:FOOT--><a class="prev" href="/docs/drive"><span class="lbl">Previous</span><span>Cadence Drive</span></a><a class="next" href="/docs/hotkeys"><span class="lbl">Next</span><span>Hotkeys</span></a><!--/DOC:FOOT--></nav>
         </div>
     </main>
 </div>
 
-<footer class="site-foot">
-    <div class="site-foot-in">
-        <div class="links">
-            <a href="/docs.html">Docs</a>
-            <a href="/faq.html">FAQ</a>
-            <a href="/blog/">Writing</a>
-            <a href="/changelog.html">Changelog</a>
-            <a href="/privacy.html">Privacy</a>
-            <a href="/terms.html">Terms</a>
-        </div>
-        <div class="copy">© 2026 Cadence Labs</div>
-    </div>
+<footer>
+    <span>© 2026 Cadence Labs</span>
+    <ul><li><a href="/docs.html">Docs</a></li><li><a href="/drive">Drive</a></li><li><a href="/guides">Guides</a></li><li><a href="/compare">Compare</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/blog/">Writing</a></li><li><a href="/changelog.html">Changelog</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="mailto:support@cadencevoice.ai">Support</a></li></ul>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.0/marked.min.js"></script>
@@ -497,7 +243,6 @@
     const FOOTER    = document.getElementById('doc-footer');
     const SIDEBAR   = document.getElementById('sidebar');
     const MOB_TOG   = document.getElementById('mobile-toggle');
-    const VER       = document.getElementById('ver');
     const MOB_CUR   = document.getElementById('mobile-current');
 
     function setMobileOpen(open) {
@@ -598,7 +343,7 @@
         prevA.className = 'prev';
         if (prev) {
             prevA.href = docHref(prev.id);
-            prevA.innerHTML = `<span class="lbl">← Previous</span><span>${prev.title}</span>`;
+            prevA.innerHTML = `<span class="lbl">Previous</span><span>${prev.title}</span>`;
         } else {
             prevA.className = 'prev empty';
             prevA.href = '#';
@@ -609,7 +354,7 @@
         nextA.className = 'next';
         if (next) {
             nextA.href = docHref(next.id);
-            nextA.innerHTML = `<span class="lbl">Next →</span><span>${next.title}</span>`;
+            nextA.innerHTML = `<span class="lbl">Next</span><span>${next.title}</span>`;
         } else {
             nextA.className = 'next empty';
             nextA.href = '#';
@@ -663,8 +408,8 @@
             // scroll to top of article
             window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
         } catch (err) {
-            ARTICLE.innerHTML = `<div class="doc-status error">Failed to load doc: ${err.message}</div>
-                <p>If you reached this by link, try the <a href="${docHref('introduction')}">introduction</a>.</p>`;
+            ARTICLE.innerHTML = `<div class="doc-status error">This page didn't load (${err.message}).</div>
+                <p>Start from the <a href="${docHref('introduction')}">introduction</a>.</p>`;
         }
     }
 
@@ -738,12 +483,11 @@
         .then(r => r.ok ? r.json() : Promise.reject(new Error(r.statusText)))
         .then(json => {
             manifest = json;
-            if (json.version) VER.textContent = json.version;
             buildToc();
             onHashChange();
         })
         .catch(err => {
-            ARTICLE.innerHTML = `<div class="doc-status error">Failed to load docs index: ${err.message}</div>`;
+            ARTICLE.innerHTML = `<div class="doc-status error">The docs didn't load (${err.message}). Reload the page.</div>`;
         });
 })();
 </script>

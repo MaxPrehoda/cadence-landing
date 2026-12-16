@@ -1,77 +1,80 @@
 # Talk
 
-Talk is how you tell your agents what to do without picking one first. Say or type a request, and Cadence decides where it goes.
+Tap Option twice in any app and say the task. Cadence gives it to the agent already on that work, or starts a new one.
 
-## Open Talk
+## Give out a task
 
-- **Double-tap your hotkey** (`⌥` by default) anywhere. Both taps must land within 350 ms.
-- Or use the **Talk** button on the [toolbar](#/toolbar): hold it while you speak and let go to send, or tap it to start and tap again to send.
+1. Tap Option twice. A black pill appears near the middle of your screen and shows your words as you speak.
+2. Say what you need.
+3. Tap Option once, or press `Return`, to send.
 
-A black pill appears near the middle of the screen with a live transcript.
+The pill names the agent that got it, and you're back in the app you were in.
 
 | To | Do this |
 |---|---|
-| Send | Tap `⌥` or press `Return` |
-| Send on release | Double-tap and keep holding `⌥` on the second tap, speak, let go |
-| Type instead of speaking | Just start typing. The mic stops and its audio is dropped. |
-| Cancel | `Esc`. Nothing is sent and nothing is typed anywhere. |
+| Send as soon as you let go | Keep holding the second tap while you speak, then let go |
+| Type instead | Start typing. The mic stops and what it heard is thrown away |
+| Cancel | Press `Esc`. Nothing is sent |
+| Use the mouse | Hold **Talk** on the [toolbar](#/toolbar) while you speak, or click it to start and again to send |
 
-To always type, open **Settings → Hotkey → Talk to your agents** and set **Opens ready to** to **Type**. A double-tap (or the toolbar's Talk) then opens the pill with the mic off and the cursor in it. Press `Return` to send. A single tap of `⌥` doesn't send while you type, so `⌥` shortcuts still work in the box, and a triple-tap still starts Continuous Talk.
+The second tap must come within 350 milliseconds of the first. On new installs it's the right Option key. If you picked a different key in setup, tap that one.
 
-After sending, the keyboard goes back to the app you were in.
+To always type, open **Settings → General** and set **Talk opens ready to** to **Type**. Then press `Return` to send. A single tap of Option won't.
 
-## Where your request goes
+## Where your task goes
 
-A Claude Haiku "router" reads your request and picks one of four outcomes:
+Haiku, a small Claude model, reads your request and picks one:
 
-| Outcome | When | Receipt |
+| It decides to | When | What happens |
 |---|---|---|
-| **Send** | An agent is already on that work: same feature, page, file, bug, branch or repo. Short follow-ups like "also make it blue" go where your last request went. | `Sent to claude-2, the landing page thread` |
-| **Start** | New work that no agent owns. Cadence starts an agent in the right folder. | `Started pause-menu in ~/Developer/mushies` |
-| **Ask** | A question about your agents or the work, like "what is backend doing?" or "is anything stuck?". | `Answering in Director` |
-| **Clarify** | Two agents fit equally well, or the folder for new work is unclear. | The [Director](#/director) asks you in the Inbox with numbered options. |
+| **Send** | An agent is already on that feature, page, file, bug or branch. | That agent gets it. Follow-ups like "also make it blue" go where your last request went. |
+| **Start** | It's new work. | A new agent starts in the right folder. It's Claude Code unless you name another, like "start a Codex agent in the api folder". |
+| **Ask the Director** | You asked about your agents, like "is anything stuck?" | The [Director](#/director) answers in a panel. |
+| **Check with you** | Two agents fit equally well, or the folder isn't clear. | The Director asks you which one. |
 
-When the router sends or starts, it rewrites your words into a clear instruction in your voice, keeping every detail you said. If you said "this" or "that", it uses the screenshot to name what you meant.
+It turns your words into a clear instruction and keeps every detail. If you said "this" or "that", it looks at your screen to see what you meant.
 
-New agents use Claude Code unless you name another CLI, for example "start a Codex agent in the api folder".
+> If an agent's tab in the Cadence window is in front when you tap, your words go straight to that agent.
 
-If Cadence did not hear anything, the pill says **Didn't catch that**.
+## Pick the agent yourself
 
-## What the router sees
+Say its name and it gets your exact words: "claude-2, run the tests" or "tell backend to add pagination".
 
-To decide, the router gets:
+For a [Cadence chat](#/agents-and-clis) agent, these work too:
 
-- every agent's title, recap, status, folder, the last request it got and its latest output, including Claude Code sessions you opened yourself in another terminal
+- "approve", "deny", or "deny backend, use yarn instead"
+- "status" or "status backend"
+- "stop backend", which ends that agent
+
+## Use one of your skills
+
+Ask for a Claude Code skill in plain words ("grill me on this plan") or by name ("use the grilling skill"). Cadence runs it on the agent that gets the task.
+
+## What Claude sees
+
+To choose an agent, Haiku gets:
+
+- each agent's name, recap, status, folder, last request and latest output, including Claude Code you opened in other terminals
 - your last few requests and where they went
 - the app and window in front of you
-- a screenshot of the display under your pointer (the Talk pill itself is hidden from it)
+- a screenshot of the display your pointer is on
 - the folders in `~/Developer` and the folders your agents work in
 
-The agent only receives the screenshot when the router decides it needs to see the screen, for example for a visual bug. A region you captured with the camera button or `S` always goes along.
+The agent only gets the screenshot when it needs to see your screen, like for a visual bug. Anything you select with the camera button always goes along.
 
-The router runs on your own Claude Code login (`claude -p --model haiku`). It does not need an API key. See [Privacy](#/privacy).
+This runs on your own Claude Code login, with no API key. If Claude is out of usage and you're signed in to Codex, Codex does it instead. See [Privacy](#/privacy).
 
-## Shortcuts that skip the router
+## Claude Code open in another app
 
-Some requests are clear enough that Cadence acts on them directly:
+Cadence can see Claude Code you started in Terminal, iTerm or another app, but it can't type into it. If that's the right agent, the pill offers **Move to Cadence and send**.
 
-- **Name the agent.** "claude-2, run the tests" or "tell backend to add pagination" goes straight to that agent.
-- **Answer a waiting agent.** "approve" or "deny" (optionally with a name, like "deny backend, use yarn instead").
-- **Check or stop.** "status", "status backend", "stop backend".
+Press `Return` and the same conversation reopens in Cadence, with the same model and permission settings, and gets your request. The old one closes. Press `Esc` to leave it alone.
 
-If the router cannot reach Claude, your request goes where the last one went, or to the Director.
+## If nothing is sent
 
-## Claude Code open in another terminal
+- **Didn't catch that**: Cadence heard no words. Tap twice and try again.
+- **Couldn't choose an agent**: Cadence couldn't get an answer from Claude or Codex. The pill says why. Say the agent's name with your request and it goes straight there.
 
-If the right agent is a Claude Code session you started yourself in Terminal, iTerm or another app, Cadence can see it but cannot type into it. The pill says it is open in that app and offers **Move to Cadence and send**.
+## Talk or dictation
 
-Press `Return` and Cadence ends that process, reopens the same conversation in Cadence (`claude --resume`, keeping its model and permission flags), and sends your request there. Press `Esc` to leave it alone.
-
-## Talk vs dictation
-
-Talk and dictation use the same key but never mix:
-
-- **Hold** `⌥`: [dictation](#/dictation). Your words are typed into the focused app.
-- **Double-tap** `⌥`: Talk. Your words go to your agents.
-
-Plain dictation never gets sent to an agent.
+Tap Option twice and your words go to your agents. Hold it and they're typed where your cursor is, which is [dictation](#/dictation).

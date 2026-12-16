@@ -31,7 +31,7 @@
     <meta name="twitter:description" content="In early 2026 Cadence ran only on Anthropic&#x27;s Claude while most tools routed across models. This essay is the engineering case we made for that choice.">
     <meta name="twitter:image" content="https://www.cadencevoice.ai/art/og.png">
 
-    <meta name="theme-color" content="#f5f5f2">
+    <meta name="theme-color" content="#0b0b0c">
     <link rel="icon" type="image/png" href="/icon.png">
 
     <script type="application/ld+json">
@@ -99,8 +99,9 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/site.css">
+    <script src="/site.js" defer></script>
     <link rel="stylesheet" href="/blog/blog.css">
     <script>
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -110,43 +111,38 @@
 </head>
 <body>
 
-<header class="site-nav">
-    <div class="site-nav-in">
-        <a class="wordmark" href="/">Cadence</a>
+<header class="nav" id="nav">
+    <div class="nav-in">
+        <a href="/" class="wordmark">Cadence</a>
         <nav aria-label="Primary">
-            <a href="/docs.html">Docs</a>
-            <a href="/faq.html">FAQ</a>
-            <a href="/blog/" aria-current="page">Writing</a>
-            <a class="cta dark" href="/download">Download</a>
+            <a class="opt" href="/docs.html">Docs</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/download" class="btn">Download</a>
         </nav>
     </div>
 </header>
 
 <article class="article">
 
-    <p class="eyebrow meta-strip"><span>No. 03</span><span class="sep">/</span><span>Engineering</span><span class="sep">/</span><time datetime="2026-03-25">Mar 25, 2026</time><span class="sep">/</span><span>5 min read</span></p>
+    <p class="meta"><time datetime="2026-03-25">Mar 25, 2026</time> · 5 min read</p>
 
-    <h1 class="two article-title">Why we only ship <span>Claude.</span></h1>
+    <h1 class="article-title">Why we only ship Claude</h1>
 
     <p class="article-dek">
         Multi-model routing is the default pattern in 2026. We picked one family and committed. Here is the engineering case.
     </p>
 
-    <div class="byline">
-        <span class="author">By Cadence Labs</span> · Filed in Engineering
-    </div>
-
     <div class="article-body prose">
 
         <aside class="note update-note" role="note"><strong>Update, October 2026.</strong> This essay describes Cadence as it was in early 2026. Since then Cadence has opened up beyond Claude: it hosts Claude Code natively and runs other agent CLIs, including Codex, Gemini, Amp and Cursor, through herdr. A Claude Haiku router now decides which agent each request goes to, and Claude still powers that routing, agent titles and the Director. <a href="/">See what Cadence does today</a>.</aside>
 
-        <h2><span class="section-num">§01</span> The position</h2>
+        <h2>The position</h2>
 
         <p>Cadence runs Claude. Opus 4.7, Sonnet 4.6, Haiku 4.5. That is the entire model lineup. No GPT, no Gemini, no Llama, no router, no <em>"best model per task"</em> abstraction layer.</p>
 
         <p>This is contrarian. The dominant pattern in AI products today is multi-model: pick the cheapest model that passes your eval, swap when prices change, route by latency. It looks like flexibility. We think it is mostly cope.</p>
 
-        <h2><span class="section-num">§02</span> Tool use is the only benchmark that matters for this product</h2>
+        <h2>Tool use is the only benchmark that matters for this product</h2>
 
         <p>Cadence is an agent product. Agents call tools. Multi-step tool use under load is where models actually differ from each other, and most public evals do not measure it.</p>
 
@@ -168,13 +164,13 @@
 
         <p>You can argue with our methodology. You can't argue with the user-facing impact. Agent products built on Opus feel reliable. Agent products built on the rest feel like demos that hit the showroom floor too early.</p>
 
-        <h2><span class="section-num">§03</span> Coherence beats configurability</h2>
+        <h2>Coherence beats configurability</h2>
 
         <p>Every major model family has a personality. It comes through in tool selection, error messages, code style, refusal patterns, and the way it asks clarifying questions. Anthropic's models are direct, opinionated, and willing to say <em>"I don't know."</em> They push back when a request is malformed instead of confabulating an answer.</p>
 
         <p>That voice fits our product. It also creates compounding returns. Every prompt we tune, every system message, every UI affordance built around model output gets calibrated to one consistent behavioral profile. A multi-model product writes prompts that have to work across an averaged behavioral surface, which means writing for the lowest-common-denominator model in the rotation. We chose less optionality and more depth, and we don't regret it.</p>
 
-        <h2><span class="section-num">§04</span> The features only available downstream of commitment</h2>
+        <h2>The features only available downstream of commitment</h2>
 
         <p>Single-vendor commitment exposes features routing layers can't:</p>
 
@@ -188,7 +184,7 @@
 
         <p>None of these features is decisive on its own. Stacked, they're what separates a Claude-flavored wrapper from a product whose entire architecture assumes one model family.</p>
 
-        <h2><span class="section-num">§05</span> The research direction is the right one</h2>
+        <h2>The research direction is the right one</h2>
 
         <p>The serious AI safety work in 2026 is happening at Anthropic. <a href="https://www.anthropic.com/research" rel="nofollow">Interpretability research</a>, constitutional AI, model welfare, sandboxing for computer use, scalable oversight: each of these has working artifacts you can read, not press releases you can't. Other labs treat them as PR exercises or skip them entirely. Anthropic publishes results, ships them into the model, and lets the safety team gate releases.</p>
 
@@ -196,7 +192,7 @@
 
         <p>For a product whose entire value proposition is "trust this autonomous software to drive your computer," picking the model family with the strongest interpretability and alignment story is not a vibes call. It is the only defensible engineering decision.</p>
 
-        <h2><span class="section-num">§06</span> On the criticism</h2>
+        <h2>On the criticism</h2>
 
         <p>We have heard the complaints. Refusal rates on edge-case prompts. Pricing per token. Context-window economics. Latency on Opus calls.</p>
 
@@ -204,7 +200,7 @@
 
         <p>We picked the constraint. The product is better for it.</p>
 
-        <h2><span class="section-num">§07</span> What this means in practice</h2>
+        <h2>What this means in practice</h2>
 
         <p>There's no model picker in Cadence and there isn't going to be one. The choice between speed and quality gets made automatically, per request, against one consistent and very good family of models. We took the responsibility of being right about that choice. Users don't have to.</p>
 
@@ -214,30 +210,17 @@
 
     </div>
 
-    <p class="endmark"><span class="em-glyph">§</span> END · Cadence Labs № 03 · Filed 2026/03/25</p>
-
     <div class="cross-links">
-        <div class="cross-links-label">Read next</div>
-        <a href="/blog/cadence-labs-ui-of-agency"><span class="arrow">→</span>Cadence Labs: studying the UI of agency</a>
-        <a href="/blog/dictation-is-the-ui-layer"><span class="arrow">→</span>Dictation is the UI layer for agentic AI</a>
+        <div class="label">Read next</div>
+        <a href="/blog/cadence-labs-ui-of-agency">Cadence Labs: studying the UI of agency<span class="arrow" aria-hidden="true">→</span></a>
+        <a href="/blog/dictation-is-the-ui-layer">Dictation is the UI layer for agentic AI<span class="arrow" aria-hidden="true">→</span></a>
     </div>
 
 </article>
 
-<footer class="site-foot">
-    <div class="site-foot-in">
-        <div class="links">
-            <a href="/">Cadence</a>
-            <a href="/docs.html">Docs</a>
-            <a href="/faq.html">FAQ</a>
-            <a href="/blog/">Writing</a>
-            <a href="/changelog.html">Changelog</a>
-            <a href="/privacy.html">Privacy</a>
-            <a href="/terms.html">Terms</a>
-            <a href="mailto:support@cadencevoice.ai">Support</a>
-        </div>
-        <div class="copy">© 2026 Cadence Labs</div>
-    </div>
+<footer>
+    <span>© 2026 Cadence Labs</span>
+    <ul><li><a href="/docs.html">Docs</a></li><li><a href="/drive">Drive</a></li><li><a href="/guides">Guides</a></li><li><a href="/compare">Compare</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/blog/">Writing</a></li><li><a href="/changelog.html">Changelog</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="mailto:support@cadencevoice.ai">Support</a></li></ul>
 </footer>
 
 </body>
