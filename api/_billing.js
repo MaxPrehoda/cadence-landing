@@ -575,8 +575,12 @@ async function licenseFromSession(session) {
     if (session.metadata?.product !== 'cadence-pro') return null;
     if (session.status !== 'complete') return null;
     let key = normalizeKey(session.metadata.license_key);
-    const plan = session.metadata.plan;
-    if (!key || !PLANS[plan]) return null;
+    // A Founding Checkout opened just before those seats were withdrawn can
+    // still be paid: it becomes Pro with nothing to renew, as it was sold.
+    const founding = session.metadata.plan === 'lifetime';
+    if (founding && session.payment_status !== 'paid') return null;
+    const plan = founding ? 'comp' : session.metadata.plan;
+    if (!key || (!founding && !PLANS[plan])) return null;
 
     const [isNew] = await kv([['SET', `lic:session:${session.id}`, key, 'NX']]);
     if (isNew !== 'OK') {

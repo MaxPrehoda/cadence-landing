@@ -300,6 +300,21 @@ test('founding seats are gone: the button in older copies of Cadence lands on pr
     assert.equal(world.stripe.calls.length, before);
 });
 
+test('a founding Checkout already open when the seats were withdrawn still gives Pro for good', async () => {
+    const { session } = await openCheckout('monthly');
+    Object.assign(session, { mode: 'payment' });
+    session.metadata = { ...session.metadata, plan: 'lifetime' };
+    pay(session, { payment: 'unpaid' });
+    const key = session.metadata.license_key;
+    await event('checkout.session.completed', session);
+    assert.equal((await activate(key)).status, 404, 'a bank payment still clearing gives nothing yet');
+    session.payment_status = 'paid';
+    await event('checkout.session.async_payment_succeeded', session);
+    const r = await activate(key);
+    assert.equal(r.status, 200);
+    assert.equal(verifyToken(r.body.token).plan, 'comp');
+});
+
 test('Plus is not for sale until its price is set', async () => {
     delete process.env.CADENCE_PRICE_PLUS_MONTHLY;
     assert.match((await openCheckout('plus_monthly')).r.location, /\/pricing$/);
