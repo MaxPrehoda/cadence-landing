@@ -53,8 +53,8 @@
             </div>
             <p class="muted" id="app-done" hidden>Done. Cadence switches to <span data-tier>Pro</span> within a few seconds.</p>
             <ol class="steps">
-                <li><strong>Bought from Cadence?</strong> <span data-tier>Pro</span> is already on. Look at Settings → Pro.</li>
-                <li>Otherwise open Cadence, go to <strong>Settings → Pro</strong>, choose <em>I have a license key</em> and paste it.</li>
+                <li><strong>Bought from Cadence?</strong> <span data-tier>Pro</span> is already on. Look at Settings → Pro &amp; usage.</li>
+                <li>Otherwise open Cadence, go to <strong>Settings → Pro &amp; usage</strong>, choose <em>I have a license key</em> and paste it.</li>
                 <li id="iphone-step" hidden><strong>iPhone app.</strong> <span data-tier>Pro</span> includes the Cadence iPhone app, in beta on TestFlight. <a id="iphone-link" href="/docs/iphone" rel="noopener">Get the iPhone app</a> (open the link on your iPhone), then pair it with your Mac by scanning the QR code Cadence shows.<span id="iphone-wifi" hidden> With Plus it works while both are on the same Wi-Fi.</span></li>
                 <li id="keep">Keep the key somewhere safe: it's how you turn <span data-tier>Pro</span> on, on any of your Macs.</li>
             </ol>
@@ -72,7 +72,7 @@
 
         <div class="note" id="gone" hidden>
             This page shows a license key right after checkout, and for a day afterwards. If your plan is already on in Cadence
-            (Settings → Pro), there's nothing more to do. Need the key again?
+            (Settings → Pro &amp; usage), there's nothing more to do. Need the key again?
             <a href="/pricing#lost-key">Here's how to get it</a>.
         </div>
 
@@ -142,7 +142,7 @@
                     .catch(function () { b.disabled = false; b.textContent = "That didn't work. Try again, or paste the key"; });
             });
             function gone() {
-                $('title').innerHTML = 'Cadence <span>Pro</span>';
+                $('title').innerHTML = 'Your <span>purchase</span>';
                 $('lede').hidden = true;
                 $('gone').hidden = false;
             }

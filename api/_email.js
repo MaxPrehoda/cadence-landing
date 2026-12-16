@@ -146,8 +146,8 @@ function howToSections(plan) {
         [
             `Turn ${tier} on`,
             [
-                `Bought from inside Cadence? ${tier} is already on: look at Settings → Pro.`,
-                'Otherwise open Cadence on your Mac, go to Settings → Pro, choose "I have a license key" and paste the key.',
+                `Bought from inside Cadence? ${tier} is already on: look at Settings → Pro & usage.`,
+                'Otherwise open Cadence on your Mac, go to Settings → Pro & usage, choose "I have a license key" and paste the key.',
                 { text: 'Download Cadence for Mac', href: `${SITE}/download` },
             ],
         ],
@@ -167,7 +167,7 @@ function howToSections(plan) {
         'Billing',
         [
             'Change your card, move between Plus and Pro or monthly and yearly, download invoices or cancel in the billing portal.',
-            'In Cadence: Settings → Pro → Manage billing. Or sign in with this email address:',
+            'In Cadence: Settings → Pro & usage → Manage billing. Or sign in with this email address:',
             { text: 'Open the billing portal', href: billingLogin() },
         ],
     ]);

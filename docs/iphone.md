@@ -8,7 +8,7 @@ The Cadence iPhone app is in a **private beta on TestFlight** (version 0.4.0, iO
 2. Scan it with the iPhone's camera or from the app. The code works once and expires after 10 minutes.
 3. That's it. Your phone gets its own key, and the Mac lists it under **Settings → iPhone relay → Paired phones**.
 
-Traffic between your phone and your Mac is end-to-end encrypted. On the same Wi-Fi the phone talks to your Mac directly; away from home it goes through Cadence's relay, which only carries sealed messages it can't read. The Wi-Fi connection comes with Cadence Plus, and the relay with Cadence Pro. Your Mac never opens a port.
+On the same Wi-Fi the phone talks to your Mac directly, with a key only that phone has. That connection stays on your network but isn't encrypted, so use it on a Wi-Fi you trust. Away from home everything goes through Cadence's relay, end-to-end encrypted, so the relay only carries sealed messages it can't read. The Wi-Fi connection comes with Cadence Plus, and the relay with Cadence Pro.
 
 To stop a phone reaching your Mac, press **Remove** next to it in Paired phones, or **Unpair** in the phone's Settings.
 
