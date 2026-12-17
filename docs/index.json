@@ -41,7 +41,12 @@
         {
           "id": "triple-tap",
           "title": "Triple tap",
-          "seoTitle": "Triple tap: every coding agent on one screen · Cadence Docs"
+          "seoTitle": "Triple tap: one message to every agent · Cadence Docs"
+        },
+        {
+          "id": "overview",
+          "title": "See every agent",
+          "seoTitle": "See every coding agent on one screen · Cadence Docs"
         },
         {
           "id": "director",

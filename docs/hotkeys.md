@@ -12,8 +12,12 @@ On new installs it's the right Option key. If you set Cadence up before version 
 | **Tap twice** (within 350 ms) | Say or type a job for your agents. See [Talk](#/talk). |
 | **Tap once** while Talk is listening | Sends the job. |
 | **Tap twice and keep holding** | Say the job. It sends when you let go. |
-| **Tap three times** | Every agent on one screen, with the mic on. See [Triple tap](#/triple-tap). |
+| **Tap three times** | Say or type one message for all of your agents. See [Triple tap](#/triple-tap). |
 | A quick tap, or a shortcut like `⌥←` | Nothing. Cadence needs a hold of at least 200 ms. |
+
+## See every agent
+
+Press `⌃⌘↩` in any app to put every agent on one screen, and again to close it. Turn it off in **Settings → General → See every agent**. See [See every agent](#/overview).
 
 ## Change the key
 

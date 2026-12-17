@@ -12,6 +12,7 @@ The rarer settings are under **Advanced**, at the bottom of a section.
 |---|---|---|
 | **Talk shortcut** | Right Option, **Hold to talk** | The key you hold to dictate and tap twice to talk to agents. Click **Change** to pick another. **Tap to start and stop** saves you holding it. See [Hotkeys](#/hotkeys). |
 | **Talk opens ready to** | **Speak** | **Speak** starts the mic. **Type** puts the cursor in the box. |
+| **See every agent** | On | `⌃⌘↩` puts every agent on one screen. Turn it off if another app uses those keys. See [See every agent](#/overview). |
 | **Permissions** | | Shows whether Microphone, Accessibility and Input Monitoring are allowed, with a button for each one that isn't. |
 | **What you use Cadence for** | What you picked in setup | Ticks on or off: dictation, agents, iPhone, more than one computer. |
 | **Set up again** | | Starts setup from the beginning. |

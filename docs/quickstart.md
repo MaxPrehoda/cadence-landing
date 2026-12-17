@@ -54,6 +54,7 @@ More in [Dictation](#/dictation).
 ## Next
 
 - [Agents and CLIs](#/agents-and-clis): tabs, splits and the other agents Cadence runs.
-- [Triple tap](#/triple-tap): every agent on one screen.
+- [Triple tap](#/triple-tap): one message to all of your agents.
+- [See every agent](#/overview): all of them on one screen.
 - [Director](#/director): ask about all your agents at once.
 - [Privacy](#/privacy): what stays on your Mac and what goes to Claude.

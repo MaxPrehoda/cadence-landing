@@ -10,7 +10,8 @@
 - Dictation: hold Option in any app and speak, and the words appear at the cursor. Speech becomes text on the Mac with NVIDIA Parakeet (1.88% of words wrong on clean speech, text ready in about 330 ms at p95, in our own tests). Audio is not uploaded
 - Suggested answers: Cadence learns how you answer your agents and marks its guess. Press Return if it's right
 - Toolbar: a thin strip on the edge of the screen with one dot per agent (blue working, amber needs you, green done)
-- Triple tap: tap Option three times to see every agent on one screen
+- Triple tap: tap Option three times to send one message to every agent, and untick any that should not get it
+- See every agent: press Control-Command-Return to put every agent on one screen
 - Director: a Claude session that can see every agent and tell you what each is doing, or start, message and stop them
 - Sets: put a group of agents away and they keep running
 - Agents on Linux servers, over SSH through herdr

@@ -1,52 +1,35 @@
 # Triple tap
 
-Tap Option three times to see every agent on one screen, with the microphone on. Answer the ones that are stuck without opening each one.
+Tap Option three times to send one message to all of your agents. "Commit what you have and stop." "The API moved to v2." "Write down where you are."
+
+## Send to every agent
+
+1. Tap Option three times. The same pill as [Talk](#/talk) opens, marked **All agents**.
+2. Say or type the message, then press `Return`. If you're speaking, tapping Option once works too.
+3. Your open agents appear under it, all ticked, with six seconds on the clock. Untick any that shouldn't get it.
+4. When the time is up, everyone still ticked gets your exact words.
 
 Each tap must come within 350 milliseconds of the last. On new installs it's the right Option key. If you picked a different key, tap that one.
 
-## Keys
-
 | To | Do this |
 |---|---|
-| Move between agents | Arrow keys |
-| Give an agent the whole screen | Click its tile, or press `Return` on it |
-| Send what you said or typed | `⌘Return` |
-| Go back one step | `Esc` |
-| Leave | `Esc` from the main view, **End session**, or tap Option |
+| Leave an agent out | Untick it |
+| Get more time | Move over the list or untick something. The clock starts again at six seconds |
+| Send now | `Return` |
+| Change the message | `Esc`. Nothing is sent and your words are still there |
 
-Leaving turns the microphone off and puts you back in the app you were in. Your agents keep working.
+If you untick everyone, the clock stops and nothing goes out.
 
-## What you see
+## Who gets it
 
-- **A tile for every agent.** Busy agents get more room, and so do ones waiting on you. Each tile says what the agent is doing, like "Editing sign-in.svelte". Bigger tiles show its latest output.
-- **A summary across the top.** It lists what finished, what your agents decided, and who is **Held up** waiting on you.
-- **A request box at the top right.** Speak or type into it, and your request goes to the right agent, the same way [Talk](#/talk) does it.
+Every agent open in Cadence gets it, working or idle. If one can't be reached, the pill names it and says why.
 
-Tiles change size every few seconds, but never while you're pointing at them.
+These are left out:
 
-## Answer someone who's stuck
+- **A terminal agent waiting on your answer.** Your message could be taken as the answer, like saying yes to a permission request. Answer it first.
+- **A terminal agent that's still starting.**
+- **Claude Code open in another app.** Cadence can't type into it. The list says how many there are.
 
-Find the agent under **Held up**.
+## Only want one agent?
 
-- **Answer here** opens its tile full screen with a message box ready.
-- **Jump in** leaves triple tap and opens the agent itself.
-
-## Work with one agent
-
-Every tile has these:
-
-- **Message box**: type and press `Return`. If the tile is too small to show one, open it full screen.
-- **Talk**: what you say goes straight to this agent until you click **Back to Director**.
-- **Full screen**: shows all its recent output.
-- **End**: stops the agent, after you confirm.
-
-## When it sends
-
-When what you said sounds finished, a five-second countdown starts. Then it sends.
-
-- Keep talking, or edit the text, to stop the countdown.
-- Click **Keep talking** to hold it until you send it yourself.
-- Turn off **Auto-send** to always send it yourself.
-- Click **Mute** to turn the mic off and only type.
-
-Threw one away by mistake? Open **Draft history** and click **Restore draft**.
+Tap twice. [Talk](#/talk) gives the task to the right one.
