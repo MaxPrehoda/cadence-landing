@@ -164,7 +164,7 @@ module.exports = async function handler(req, res) {
                 });
             }
             const reply = {
-                token: tokenFor(key, lic, until, plan, renewing),
+                token: tokenFor(key, lic, until, plan, renewing, status),
                 plan,
                 email: lic.email,
                 renews: until || null,

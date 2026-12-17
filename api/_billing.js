@@ -266,12 +266,41 @@ async function liveStatus(key, lic) {
 // asleep across the renewal date doesn't lock its phone out. One that is
 // cancelled or behind on payment never gets past the paid period plus three
 // days of grace.
-function tokenFor(key, lic, until, plan, renewing) {
+//
+// `paid` and `since` are for the relay, which gives each license a monthly
+// budget for what our servers do (cadence-relay/lib/budget.js): how far the
+// person has paid, so a new month opens only with a payment, and when the key
+// was made, for the plans that have nothing to pay.
+function tokenFor(key, lic, until, plan, renewing, status) {
     const now = Math.floor(Date.now() / 1000);
     let exp = now + 14 * DAY;
     // A trial stops when it says it does; a late payment gets three days.
     if (until && !renewing) exp = Math.min(exp, until + ((plan || lic.plan) === 'trial' ? 0 : 3 * DAY));
-    return signToken({ v: 1, lid: licenseId(key), email: lic.email, plan: plan || lic.plan, iat: now, exp });
+    const claims = { v: 1, lid: licenseId(key), email: lic.email, plan: plan || lic.plan, iat: now, exp };
+    const since = Number(lic.issued) || Math.floor(Date.parse(lic.created) / 1000) || 0;
+    if (since) claims.since = since;
+    const paid = paidThrough(claims.plan, until, status || lic.status);
+    if (paid) claims.paid = paid;
+    return signToken(claims);
+}
+
+// How far a subscription is paid. Stripe moves the period on when it tries
+// the card, not when the card goes through: while a payment is late, what is
+// paid for ended one period earlier.
+function paidThrough(plan, until, status) {
+    if (!PLANS[plan] || !until) return 0;
+    if (status === 'active' || status === 'trialing') return until;
+    return monthsBefore(until, /yearly$/.test(plan) ? 12 : 1);
+}
+
+function monthsBefore(seconds, n) {
+    const d = new Date(seconds * 1000);
+    const day = d.getUTCDate();
+    d.setUTCDate(1);
+    d.setUTCMonth(d.getUTCMonth() - n);
+    const last = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate();
+    d.setUTCDate(Math.min(day, last));
+    return Math.floor(d.getTime() / 1000);
 }
 
 // ---------------------------------------------------------------------------

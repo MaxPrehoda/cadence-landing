@@ -626,6 +626,48 @@ test('a renewal Stripe already took is seen at the next check and the token runs
     assert.ok(near(await tokenDays(key), 14));
 });
 
+// ---- what the relay's monthly budget goes by ----------------------------------------
+
+const claimsOf = async (key) => verifyToken((await activate(key)).body.token);
+const utc = (s) => Date.parse(`${s}T09:00:00Z`) / 1000;
+
+test('the token says how far a subscription is paid, and when the key was made', async () => {
+    const { key, sub } = await twoDaysLeft();
+    const claims = await claimsOf(key);
+    assert.equal(claims.paid, sub.items.data[0].current_period_end);
+    assert.ok(Math.abs(claims.since - now()) < 5);
+    const cancelled = await twoDaysLeft((s) => (s.cancel_at_period_end = true));
+    assert.equal((await claimsOf(cancelled.key)).paid, cancelled.sub.items.data[0].current_period_end, 'cancelled, but paid to the end');
+});
+
+test('a renewal whose payment is late is not paid for: the date stays where it was', async () => {
+    for (const [plan, end, was] of [
+        ['monthly', '2027-03-31', '2027-02-28'],
+        ['monthly', '2027-02-14', '2027-01-14'],
+        ['yearly', '2028-02-29', '2027-02-28'],
+        ['plus_monthly', '2027-01-09', '2026-12-09'],
+    ]) {
+        const { session, key } = await buy(plan);
+        const sub = world.stripe.subscriptions[session.subscription];
+        sub.status = 'past_due';
+        sub.items.data[0].current_period_end = utc(end);
+        await event('customer.subscription.updated', sub);
+        assert.equal((await claimsOf(key)).paid, utc(was), `${plan} ${end}`);
+    }
+});
+
+test('keys with nothing to pay carry the day they were made and no paid date', async () => {
+    const { key } = await buy('monthly');
+    world.kv.get(`lic:${key}`).set('plan', 'comp').set('created', '2026-10-30T10:00:00.000Z').delete('issued');
+    const comp = await claimsOf(key);
+    assert.equal(comp.paid, undefined);
+    assert.equal(comp.since, Date.parse('2026-10-30T10:00:00.000Z') / 1000);
+    const trial = await call(license, { method: 'POST', body: { trial: true, device: 'a'.repeat(32) }, headers: { 'x-forwarded-for': freshIp() } });
+    const claims = verifyToken(trial.body.token);
+    assert.equal(claims.paid, undefined);
+    assert.equal(claims.since, claims.iat);
+});
+
 // ---- review S1: Stripe unreachable is not "not paid" ------------------------------
 
 test('Stripe unreachable long past the renewal date: the answer is "try later", never "not paid"', async () => {
