@@ -31,6 +31,13 @@ export function install() {
     };
     const run = ([cmd, k, ...a]) => {
         switch (cmd) {
+            case 'EVAL': {
+                if (!k.includes("prev ~= ARGV[1]")) throw new Error('unexpected Redis script');
+                const [, path, prev, next] = a;
+                if ((live(path) ?? '') !== prev) return 0;
+                kv.set(path, next);
+                return 1;
+            }
             case 'GET': return live(k) ?? null;
             case 'SET': {
                 const nx = a.includes('NX');
