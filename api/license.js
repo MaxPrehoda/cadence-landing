@@ -65,10 +65,10 @@ function sessionFresh(lic) {
 // anyone their license: the app keeps what it had and asks again.
 async function accountOf(key, body) {
     try {
-        return await accountFor(key, normalizeComputer(body.computer));
+        return await accountFor(key, normalizeComputer(body.computer), body.remove);
     } catch (e) {
         console.error('account', e.message);
-        return null;
+        return undefined;
     }
 }
 
@@ -175,8 +175,9 @@ module.exports = async function handler(req, res) {
             if (iphone) reply.iphone_url = iphone;
             const account = plan === 'trial' ? null : await accountOf(key, body);
             if (account) reply.account = account;
+            if (account === null && normalizeComputer(body.computer)) reply.account_denied = true;
             // Who else is on the account, asked often: no new token needed.
-            if (body.roster === true) return res.status(200).json({ account: account || null });
+            if (body.roster === true) return res.status(200).json({ account: account || null, account_denied: reply.account_denied });
             return res.status(200).json(reply);
         }
 

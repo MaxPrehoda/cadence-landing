@@ -413,15 +413,24 @@ if prev ~= ARGV[1] then return 0 end
 redis.call('SET', KEYS[1], ARGV[2])
 return 1`;
 
-async function accountFor(key, computer) {
+async function accountFor(key, computer, remove) {
     if (!computer) return null;
     const path = 'acct:v2:' + digest(key);
     const { id, name, proof } = computer;
+    const targets = Array.isArray(remove) ? remove.filter(t => typeof t === 'string' && COMPUTER_RE.test(t) && t !== id) : [];
     for (let attempt = 0; attempt < 6; attempt++) {
         const [prev] = await kv([['GET', path]]);
         const state = prev ? JSON.parse(prev) : { secret: crypto.randomBytes(32).toString('hex'), members: {} };
         const member = state.members[id];
-        if (member && member.proof !== proof) return null;
+        // A removed laptop may still know the license. After removal only
+        // surviving installation proofs may fetch keys, even under a new ID.
+        if (member ? member.proof !== proof : state.closed || targets.length) return null;
+        if (targets.some(t => state.members[t])) {
+            for (const t of targets) delete state.members[t];
+            state.closed = true;
+            state.secret = crypto.randomBytes(32).toString('hex');
+            state.generation = (state.generation || 1) + 1;
+        }
         const now = Math.floor(Date.now() / 1000);
         state.members[id] = { proof, name, seen: now };
         const [saved] = await kv([['EVAL', SAVE_ACCOUNT, 1, path, prev || '', JSON.stringify(state)]]);
@@ -429,7 +438,7 @@ async function accountFor(key, computer) {
         const computers = Object.entries(state.members)
             .filter(([, m]) => now - m.seen <= COMPUTER_STALE)
             .map(([id, m]) => ({ id, name: m.name, last_seen: m.seen }));
-        return { version: 2, secret: state.secret, computers };
+        return { version: 2, generation: state.generation || 1, secret: state.secret, computers };
     }
     throw new Error('account busy');
 }

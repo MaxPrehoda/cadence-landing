@@ -1087,3 +1087,22 @@ test('buying during a trial gives a paid license of its own', async () => {
     assert.equal(paid.status, 200);
     assert.equal(paid.body.plan, 'yearly');
 });
+
+test('removal rotates the secret once and closes enrollment even with a copied license', async () => {
+    const { key } = await buy('monthly');
+    const poll = (computer, remove = []) => activate(key, { computer, roster: true, remove });
+    const a = await poll(mac(1));
+    await Promise.all([poll(mac(2)), poll(mac(3))]);
+    const stranger = await poll(mac(4), [mac(1).id]);
+    assert.equal(stranger.body.account, null);
+    const b = await poll(mac(1), [mac(2).id]);
+    assert.notEqual(b.body.account.secret, a.body.account.secret);
+    assert.deepEqual(b.body.account.computers.map(c => c.id).sort(), [mac(1).id, mac(3).id]);
+    for (const computer of [mac(2), mac(4), { ...mac(1), proof: mac(2).proof }]) {
+        const denied = await poll(computer);
+        assert.equal(denied.body.account, null);
+        assert.equal(denied.body.account_denied, true);
+    }
+    assert.equal((await poll(mac(3))).body.account.secret, b.body.account.secret);
+    assert.equal((await poll(mac(1), [mac(2).id])).body.account.secret, b.body.account.secret);
+});
