@@ -235,6 +235,11 @@
 </tr>
 </tbody></table></div>
 <p>To wait longer than 60 seconds, change <strong>Undo close time</strong> in <strong>Settings → Terminal</strong>. The limit is 600.</p>
+<h2>See an agent as a chat</h2>
+<p>A Claude Code agent in a terminal can show as a chat instead. Hover it in the sidebar, click <strong>⋯</strong>, then <strong>Show as a chat</strong>. <strong>Show as a terminal</strong> switches back.</p>
+<p>It&#39;s the same agent in the same place. What you write in the chat is typed into its terminal, and its questions show as buttons. Cadence remembers your choice for each agent.</p>
+<p>This works with Claude Code on this computer for now. Other agents show as terminals.</p>
+<p>If your agents open in another app, like Ghostty, the chat opens in the Cadence window and clicking the agent still opens your app.</p>
 <h2>Two ways to run Claude Code</h2>
 <p>When you pick <strong>Claude Code</strong>, choose <strong>Terminal</strong> or <strong>Cadence chat</strong>:</p>
 <div class="table-wrap"><table>
@@ -247,13 +252,13 @@
 </thead>
 <tbody><tr>
 <td>Looks like</td>
-<td>Claude Code as you know it</td>
-<td>A chat window</td>
+<td>Claude Code as you know it, or a chat (above)</td>
+<td>A chat</td>
 </tr>
 <tr>
 <td>Opens in</td>
 <td>A tab in the Cadence window</td>
-<td>The panel beside the toolbar</td>
+<td>A tab in the Cadence window, or the panel beside the toolbar</td>
 </tr>
 <tr>
 <td>Permission requests</td>
@@ -273,7 +278,7 @@
 </tbody></table></div>
 <p>A git worktree is a second copy of your repo on its own branch. Two agents can work at once without changing each other&#39;s files.</p>
 <p>The <a href="/docs/director">Director</a> also starts its agents as Cadence chats. Talk can reach those, and each one gets its own copy unless you turn off <strong>Settings → AI → Use separate working folders for sessions</strong>.</p>
-<p>The copies are in <code>~/.cadence/worktrees/</code>, on branches named <code>cadence/&lt;name&gt;-&lt;id&gt;</code>. Ending an agent commits what it was working on and removes the copy. The branch stays, so you can review and merge it. <strong>Agents board</strong> in the toolbar&#39;s <strong>⋯</strong> menu shows each branch and its changes.</p>
+<p>The copies are in <code>~/.cadence/worktrees/</code>, on branches named <code>cadence/&lt;name&gt;-&lt;id&gt;</code>. Ending an agent commits what it was working on and removes the copy. The branch stays, so you can review and merge it. To see what an agent changed, hover it in the sidebar, click <strong>⋯</strong>, then <strong>Show what it changed</strong>.</p>
 <h2>Names</h2>
 <p>Each agent is named for its work in 2 to 6 words, like &quot;Landing page download button&quot;. Haiku, a small Claude model, writes the name and changes it if the work changes. If Claude Code names its own session, Cadence uses that.</p>
 <p>Agents also have a short name, like <code>claude-2</code>. Say it in <a href="/docs/talk">Talk</a> to pick that agent. To rename a tab, double-click it.</p>

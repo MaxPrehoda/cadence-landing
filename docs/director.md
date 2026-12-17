@@ -5,7 +5,7 @@ Ask the Director what your agents are doing, or have it hand out work. It's a Cl
 ## Ask it something
 
 - **Out loud**: tap Option twice and ask "what is everyone working on?" [Talk](#/talk) sends questions about your agents to the Director, and the answer opens in a panel.
-- **By typing**: open the [Inbox](#/inbox) and click **Director** in the list of agents.
+- **By typing**: click **Director** in the sidebar of the Cadence window, or in the [Inbox](#/inbox)'s list of agents.
 
 It starts the first time you need it and remembers the conversation.
 

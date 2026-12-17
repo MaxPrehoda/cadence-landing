@@ -158,7 +158,6 @@ Pick which connection each job tries first. **Automatic** uses Cadence's own ord
 | **Session permissions** | Ask first | **Ask first**: agents ask before they act. **Edit files**: they edit freely and ask for the rest. **Full access**: they don't ask. The Inbox panel shows the same switch as **Ask / Edits / Auto**. |
 | **Allow reading and searching without asking** | On | Lets agents read files and search, including the web. |
 | **Use separate working folders for sessions** | On | Each agent works on its own Git branch, in `~/.cadence/worktrees/`. |
-| **Open the dashboard when a session starts** | Off | Opens the Agents board, on your second display if you have one. |
 
 **Spoken replies and requests**
 
@@ -262,8 +261,6 @@ Change settings in the app where you can. To edit `settings.json` by hand, quit 
 | `agent_permission_mode` | `"ask"` |
 | `agent_auto_allow_reads` | `true` |
 | `agents_use_worktree` | `true` |
-| `dashboard_auto_open` | `false` |
-| `dashboard_monitor_preference` | `"secondary"` |
 | `tts_enabled` | `true` |
 | `tts_voice` | `"Samantha"` |
 | `tts_rate` | `190` |

@@ -52,14 +52,24 @@ To change a key, open **Settings → Terminal → Keyboard shortcuts**.
 
 To wait longer than 60 seconds, change **Undo close time** in **Settings → Terminal**. The limit is 600.
 
+## See an agent as a chat
+
+A Claude Code agent in a terminal can show as a chat instead. Hover it in the sidebar, click **⋯**, then **Show as a chat**. **Show as a terminal** switches back.
+
+It's the same agent in the same place. What you write in the chat is typed into its terminal, and its questions show as buttons. Cadence remembers your choice for each agent.
+
+This works with Claude Code on this computer for now. Other agents show as terminals.
+
+If your agents open in another app, like Ghostty, the chat opens in the Cadence window and clicking the agent still opens your app.
+
 ## Two ways to run Claude Code
 
 When you pick **Claude Code**, choose **Terminal** or **Cadence chat**:
 
 | | Terminal (default) | Cadence chat |
 |---|---|---|
-| Looks like | Claude Code as you know it | A chat window |
-| Opens in | A tab in the Cadence window | The panel beside the toolbar |
+| Looks like | Claude Code as you know it, or a chat (above) | A chat |
+| Opens in | A tab in the Cadence window | A tab in the Cadence window, or the panel beside the toolbar |
 | Permission requests | Claude Code's own options | **Allow** or **Deny**, and your reason goes back with a Deny |
 | Talk and the Director can give it work | Yes | No, it only hears from you |
 | Can work in its own copy of a repo | No | Yes, if you tick **Work in a separate git worktree** |
@@ -68,7 +78,7 @@ A git worktree is a second copy of your repo on its own branch. Two agents can w
 
 The [Director](#/director) also starts its agents as Cadence chats. Talk can reach those, and each one gets its own copy unless you turn off **Settings → AI → Use separate working folders for sessions**.
 
-The copies are in `~/.cadence/worktrees/`, on branches named `cadence/<name>-<id>`. Ending an agent commits what it was working on and removes the copy. The branch stays, so you can review and merge it. **Agents board** in the toolbar's **⋯** menu shows each branch and its changes.
+The copies are in `~/.cadence/worktrees/`, on branches named `cadence/<name>-<id>`. Ending an agent commits what it was working on and removes the copy. The branch stays, so you can review and merge it. To see what an agent changed, hover it in the sidebar, click **⋯**, then **Show what it changed**.
 
 ## Names
 

@@ -34,7 +34,7 @@ Dots after a thin divider are Claude Code running in another app, like Terminal.
 
 A dot opens its agent in the Cadence window. To use another app, open **Settings → Terminal → Open agents in** and pick one, such as Terminal, iTerm, Ghostty, Warp or VS Code. **Try it** shows what a click will do.
 
-Agents you started as a Cadence chat always open in the panel beside the toolbar.
+Agents you started as a Cadence chat open in the panel beside the toolbar. They're also in the Cadence window's sidebar, where they get a whole tab.
 
 ## See what each agent is doing
 
@@ -49,7 +49,6 @@ Rest the pointer on the dots for about half a second. A list opens with each age
 ## The ⋯ menu
 
 - **Open Cadence**: opens the main window.
-- **Agents board**: shows your Cadence chat agents in a larger window, as **Chat** or **Board**.
 - **New agent…**: starts one. See [Agents and CLIs](#/agents-and-clis).
 - **Take Cadence with you…**: pairs your [iPhone](#/iphone).
 - **Keep this Mac awake**: **Off**, **On**, **1 hour** or **Agents**. **Agents** turns itself off once no agent has worked or waited on you for 10 minutes. A MacBook with its lid closed still sleeps, unless it's plugged in with an external display.
