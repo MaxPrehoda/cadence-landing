@@ -10,7 +10,12 @@
 # What it does, and nothing else:
 #   1. Installs herdr (https://herdr.dev), the open-source terminal runtime
 #      the agents run in, with herdr's own installer, unless it is here.
-#   2. Given a public key, lets the Mac it belongs to sign in over SSH: the
+#   2. Installs herdr's own hooks for the coding CLIs that are on this box
+#      (`herdr integration install claude`, codex, ...). From inside a herdr
+#      pane a hook tells herdr which session runs there, so the Mac can
+#      follow it; outside herdr it does nothing. herdr writes it into the
+#      CLI's own config and keeps what is already there.
+#   3. Given a public key, lets the Mac it belongs to sign in over SSH: the
 #      key goes into ~/.ssh/authorized_keys once, marked "cadence".
 #
 # The Mac connects to this box over SSH, as you would. Nothing here connects
@@ -51,7 +56,28 @@ if [ -z "$herdr_bin" ]; then
 fi
 say "herdr is here: $("$herdr_bin" --version 2>/dev/null || printf '%s' "$herdr_bin")"
 
-# 2. The Mac's key
+# 2. herdr's hooks for the coding CLIs here
+# herdr names every CLI it has a hook for and says which are in place. Each
+# one that is not is offered to herdr, which installs it only where that CLI
+# is: for the rest it says so and changes nothing. A herdr too old to have
+# integrations prints nothing here, and nothing is done.
+"$herdr_bin" integration status 2>/dev/null | while IFS= read -r line; do
+	case "$line" in
+	*": current"*) continue ;;
+	*": not installed"* | *": outdated"*) ;;
+	*) continue ;;
+	esac
+	target=${line%%:*}
+	target=${target%% *}
+	case "$target" in
+	"" | *[!a-z0-9-]*) continue ;;
+	esac
+	if "$herdr_bin" integration install "$target" >/dev/null 2>&1; then
+		say "herdr can follow $target sessions here now."
+	fi
+done
+
+# 3. The Mac's key
 if [ $# -ge 2 ]; then
 	kind=$1
 	key=$2
@@ -76,7 +102,7 @@ elif [ $# -eq 1 ]; then
 	fail "that is not an SSH public key"
 fi
 
-# 3. What to type on the Mac
+# 4. What to type on the Mac
 say ""
 say "Done. In Cadence on your Mac, add this box as:  $(id -un)@<its address>"
 say "(it calls itself $(hostname 2>/dev/null || uname -n))"
