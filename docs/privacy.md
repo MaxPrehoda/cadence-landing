@@ -44,7 +44,7 @@ These use the Claude Code login on your Mac, or the sign-in you set under **Clau
 Claude picks which agent gets your request. To do that, it gets:
 
 - your words as text, never audio, and your last few requests
-- each agent's name, summary, folder, last request and latest output, including Claude Code you opened outside Cadence
+- each agent's name, summary, folder, last request and latest output, including Claude Code you opened outside Cadence and agents on computers you've linked
 - the app and window in front, and a screenshot of the display your pointer is on
 - the names of your project folders, including the ones in `~/Developer`
 - the names and descriptions of your Claude Code skills

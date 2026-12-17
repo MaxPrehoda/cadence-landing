@@ -2,7 +2,7 @@
 
 Your agents' questions all show up in one list. Answer one with a single key and the agent carries on.
 
-Click **Inbox** at the top of the [toolbar](#/toolbar) to open it. In the Cadence window, agents waiting for you are also listed under **Needs you** in the sidebar. Press `⌘J` to go to the next one.
+Click **Inbox** at the top of the [toolbar](#/toolbar) to open it. In the Cadence window, agents waiting for you are also listed under **Needs you** in the sidebar. Press `⌘J` to go to the next one. An Inbox icon with a number beside an agent or project is finished work waiting for you. Click it to open the Inbox there.
 
 ## What shows up
 

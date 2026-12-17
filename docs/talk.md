@@ -54,7 +54,7 @@ Ask for a Claude Code skill in plain words ("grill me on this plan") or by name 
 
 To choose an agent, Haiku gets:
 
-- each agent's name, recap, status, folder, last request and latest output, including Claude Code you opened in other terminals
+- each agent's name, recap, status, folder, last request and latest output, including Claude Code you opened in other terminals and agents on computers you've linked
 - your last few requests and where they went
 - the app and window in front of you
 - a screenshot of the display your pointer is on
@@ -72,6 +72,7 @@ Press `Return` and the same conversation reopens in Cadence, with the same model
 
 ## If nothing is sent
 
+- **That agent is waiting on your answer**: your words could be taken as the answer, like saying yes to a permission request. Answer it in the [Inbox](#/inbox) first, then send again.
 - **Didn't catch that**: Cadence heard no words. Tap twice and try again.
 - **Couldn't choose an agent**: Cadence couldn't get an answer from Claude or Codex. The pill says why. Say the agent's name with your request and it goes straight there.
 

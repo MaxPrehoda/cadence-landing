@@ -22,7 +22,7 @@ If you untick everyone, the clock stops and nothing goes out.
 
 ## Who gets it
 
-Every agent open in Cadence gets it, working or idle. If one can't be reached, the pill names it and says why.
+Every agent open in Cadence gets it, working or idle, including agents on computers you've linked. If one can't be reached, the pill names it and says why.
 
 These are left out:
 
