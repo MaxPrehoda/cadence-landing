@@ -54,7 +54,7 @@
     </header>
     <main class="legal">
         <h1>Privacy policy</h1>
-        <p class="stamp">Last updated: October 14, 2026</p>
+        <p class="stamp">Last updated: December 16, 2026</p>
         <article class="prose">
             <p>
                 At Cadence, we believe privacy is a fundamental right. This policy explains how we handle your data.
@@ -68,7 +68,7 @@
                     <li><strong>Voice stays local.</strong> Audio capture, speech-to-text, and Text Polish run on your Mac. Your audio is not uploaded.</li>
                     <li><strong>Agent features use your own Claude Code login.</strong> Routing, titles, recaps, the Director, and Claude Code agents send text (and screenshots you attach) to Anthropic through the <code>claude</code> CLI you are signed in to. Other agent CLIs talk to their own providers.</li>
                     <li><strong>Optional features use your own API key.</strong> Cloud Polish and the Intent Engine contact Anthropic only if you add an Anthropic API key and turn them on.</li>
-                    <li><strong>The phone relay can't read your data.</strong> Everything it stores and passes along is end-to-end encrypted. The one exception is an agent you choose to continue in the cloud, which runs in a private sandbox that can read that agent.</li>
+                    <li><strong>The phone relay can't read your data.</strong> Everything it stores and passes along is end-to-end encrypted. There are two exceptions: an agent you choose to continue in the cloud, which runs in a private sandbox that can read that agent, and words you have written in a style on the iPhone keyboard.</li>
                     <li><strong>No Cadence account.</strong> No user profiles.</li>
                     <li><strong>Anonymous usage counts, on by default.</strong> Which features were used and how often, never content and no ID. Turn it off in Settings → General.</li>
                     <li><strong>Minimal website analytics.</strong> This website uses Vercel Web Analytics (privacy-friendly, no cookies).</li>
@@ -124,6 +124,13 @@
                 When the iPhone companion is available, it will reach your Mac directly on the same Wi-Fi, or through a relay
                 from anywhere else. With the relay, your Mac dials out (no open ports), and every request and reply is
                 end-to-end encrypted with AES-256-GCM using a key derived from your pairing. The relay only sees ciphertext.
+            </p>
+            <p>
+                <strong>Writing styles on the iPhone keyboard:</strong> when you dictate in a style, or have something you typed
+                rewritten in one, those words, the style's instructions and your saved vocabulary go to Cadence's server, which has an
+                AI service write them and sends them back. This works with your Mac off. Neither our server nor the AI service keeps
+                them, and they aren't used for training. If you don't use a style, your words don't go there. If you have paired a
+                Mac, it also leaves an encrypted copy of your styles at the relay that only your phone can open.
             </p>
 
             <h3>Continue in the Cloud</h3>
@@ -211,7 +218,7 @@
                 <li><strong>Providers of other agent CLIs</strong> you choose to run</li>
                 <li><strong>Hugging Face</strong> (one-time downloads of speech and Text Polish models)</li>
                 <li><strong>GitHub</strong> (app downloads and update checks)</li>
-                <li><strong>Vercel</strong> (website analytics, the optional phone relay, and sandboxes for agents you continue in the cloud)</li>
+                <li><strong>Vercel</strong> (website analytics, the optional phone relay, sandboxes for agents you continue in the cloud, and the AI services that write in a style for the iPhone keyboard)</li>
             </ul>
             <p>
                 We do NOT use:
@@ -230,7 +237,8 @@
             </p>
             <p>
                 <strong>No Cadence Cloud Sync:</strong> We don't sync your settings to a Cadence server. The only data Cadence keeps
-                off your Mac is the encrypted agent copies described under Continue in the Cloud, and only while the phone relay is on.
+                off your Mac is the encrypted agent copies described under Continue in the Cloud and the encrypted copy of your writing
+                styles for a paired iPhone, and only while the phone relay is on.
             </p>
             <p>
                 <strong>Security:</strong> Cadence acts only with the macOS permissions you grant, and the phone relay is
