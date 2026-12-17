@@ -31,7 +31,7 @@
     "description": "Run Claude Code on a Linux server: install it and sign in over SSH, keep agents running with tmux or herdr, and answer them from your Mac or phone.",
     "image": "https://www.cadencevoice.ai/art/og.png",
     "datePublished": "2026-10-19",
-    "dateModified": "2026-12-16",
+    "dateModified": "2026-12-17",
     "inLanguage": "en-US",
     "proficiencyLevel": "Intermediate",
     "keywords": "run Claude Code on a remote server, Claude Code VPS, manage Claude Code on a VPS from Mac, Claude Code SSH, Claude Code tmux server, herdr remote machine, herdr machine add, coding agents on a server",
@@ -111,7 +111,7 @@
             "name": "Does Claude Code keep running after I disconnect from SSH?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Only if you start it inside tmux, screen or herdr. In a plain SSH window, it ends when the connection drops."
+                "text": "Only if you start it inside tmux, screen or herdr, or from Cadence. In a plain SSH window, it ends when the connection drops."
             }
         },
         {
@@ -119,7 +119,7 @@
             "name": "Can Cadence start agents on my server?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "There's no button for it. Start and end them on the server, inside herdr. You can also ask a Claude Code agent in Cadence to start one there. You answer and message them from your Mac."
+                "text": "Yes. Click the arrow beside New agent, then On a server. You pick the folder, or a repository to clone, and the agent. You can also ask a Claude Code agent in Cadence to start one there."
             }
         }
     ]
@@ -158,7 +158,7 @@
 
     <p class="guide-dek">On a server, your agents keep working when you close your laptop. Here's how to install Claude Code over SSH, keep it running, and find out on your Mac when it needs you.</p>
 
-    <p class="stamp">Last updated: <time datetime="2026-12-16">December 16, 2026</time> · Cadence Labs</p>
+    <p class="stamp">Last updated: <time datetime="2026-12-17">December 17, 2026</time> · Cadence Labs</p>
 
     <div class="answer panel">
         <p class="label">Short answer</p>
@@ -175,7 +175,7 @@
             <li><a href="#tmux">Keep sessions running with tmux</a></li>
             <li><a href="#herdr">See the server's agents from your Mac with herdr</a></li>
             <li><a href="#waiting">Know when a server agent needs you</a></li>
-            <li><a href="#cadence">Answer server agents from Cadence</a></li>
+            <li><a href="#cadence">Run and answer server agents from Cadence</a></li>
             <li><a href="#security">Keep the server safe</a></li>
             <li><a href="#questions">Common questions</a></li>
         </ol>
@@ -251,24 +251,27 @@ herdr machine list</code></pre>
             <li><strong>herdr</strong>, if you keep it open on your Mac with the server connected.</li>
         </ul>
 
-        <h2 id="cadence">Answer server agents from Cadence</h2>
-        <p><a href="/">Cadence</a> is a free Mac app that puts all your coding agents in one window, including the ones on your servers. You answer their questions with one key. Cadence reaches a server over your Mac's own SSH, through herdr.</p>
+        <h2 id="cadence">Run and answer server agents from Cadence</h2>
+        <p><a href="/">Cadence</a> is a free Mac app that puts all your coding agents in one window, including the ones on your servers. From 0.26 it sets the server up for you and starts agents there.</p>
         <ol>
-            <li>Install herdr on your Mac if it isn't there: <code>curl -fsSL https://herdr.dev/install.sh | sh</code>.</li>
-            <li>In Cadence, open <strong>Settings → iPhone &amp; computers → Advanced → A server over SSH</strong>. Copy the command it shows. Your Mac's public SSH key is already in it:
-<pre><code>curl -fsSL https://cadencevoice.ai/machine.sh | sh -s -- ssh-ed25519 AAAA...</code></pre></li>
-            <li>Run it on the server.</li>
-            <li>Back in Cadence, enter the server's SSH address, such as <code>you@203.0.113.7</code> or <code>devbox</code>, and click <strong>Add</strong>.</li>
-            <li>On the server, run <code>herdr</code>, then start <code>claude</code> or <code>codex</code> inside it.</li>
+            <li>In Cadence, open <strong>Settings → iPhone &amp; computers → Linux servers</strong>.</li>
+            <li>Pick a server from your SSH settings, or type its address, such as <code>you@203.0.113.7</code>. Click <strong>Add</strong>.</li>
+            <li>In the Cadence window, click the arrow beside <strong>New agent</strong>, then <strong>On a server…</strong>. Pick a folder or clone a repository, choose the agent and click <strong>Start</strong>.</li>
         </ol>
-        <p>The <a href="/machine.sh">command's script</a> installs herdr, unless it's there, and adds your Mac's public key to <code>~/.ssh/authorized_keys</code>, marked <code>cadence</code>. Nothing on the server connects to Cadence or your phone, and no token or password is involved.</p>
-        <p>You can now answer the server's agents and message them from your Mac. With the <a href="/guides/claude-code-on-iphone#cadence">iPhone app</a>, in private beta, you can do it from your phone while your Mac is awake and running Cadence.</p>
-        <h3>If it doesn't connect</h3>
+        <p>If the server has no Claude Code yet, or isn't signed in, the same window has a button for each. Tick <strong>On its own branch</strong> to give the agent its own copy of the repository, so two agents don't edit the same files.</p>
+        <p>The agent opens in a tab, like one on your Mac. You type in it, answer its questions with one key, drop files on it, and open the web page it's serving in your Mac's browser. With the <a href="/guides/claude-code-on-iphone#cadence">iPhone app</a>, in private beta, you can answer it from your phone while your Mac is awake and running Cadence.</p>
+        <h3>What Cadence puts on the server</h3>
+        <p>One program of about 10 MB, copied over your own SSH into <code>~/.cadence/bin</code>. It needs no sudo. It keeps your agents running when your Mac sleeps or the connection drops. Where the server uses systemd, it also starts again when the server restarts, and Claude Code and Codex sessions pick up where they were. Nothing on the server connects to Cadence or your phone. It works on x86_64 and ARM64.</p>
+        <p>To take it off, remove the server in Settings, then run this on the server. It ends the agents running there:</p>
+<pre><code>~/.cadence/bin/cadence-runtime service remove
+~/.cadence/bin/cadence-runtime call server.stop
+rm -rf ~/.cadence/bin ~/.local/state/cadence</code></pre>
+        <h3>If it can't sign in</h3>
         <ul>
-            <li>If the server is new to your Mac, run <code>ssh</code> to it once in Terminal and accept its host key.</li>
-            <li>If your Mac has no SSH key in <code>~/.ssh</code>, <code>ssh you@server</code> has to work from Terminal some other way, such as a key agent.</li>
+            <li>Click <strong>Sign in</strong>. A terminal opens, asks for the server's password once and lets your Mac's key in. Then click <strong>Try again</strong>.</li>
+            <li>If the server takes no password, Cadence shows a command to run on it instead, from its web console. The <a href="/machine.sh">command's script</a> only adds your Mac's public key to <code>~/.ssh/authorized_keys</code>.</li>
         </ul>
-        <p>Removing a server in Settings leaves its agents running.</p>
+        <p>If your agents run in herdr on your Mac, Cadence reaches servers through herdr instead. The same settings page shows the steps. Removing a server in Settings leaves its agents running.</p>
 
         <h2 id="security">Keep the server safe</h2>
         <ul>
@@ -290,11 +293,11 @@ herdr machine list</code></pre>
         </div>
         <div class="qa">
             <h3>Does Claude Code keep running after I disconnect from SSH?</h3>
-            <p>Only if you start it inside tmux, screen or herdr. In a plain SSH window, it ends when the connection drops.</p>
+            <p>Only if you start it inside tmux, screen or herdr, or from Cadence. In a plain SSH window, it ends when the connection drops.</p>
         </div>
         <div class="qa">
             <h3>Can Cadence start agents on my server?</h3>
-            <p>There's no button for it. Start and end them on the server, inside herdr. You can also ask a Claude Code agent in Cadence to start one there. You answer and message them from your Mac.</p>
+            <p>Yes. Click the arrow beside <strong>New agent</strong>, then <strong>On a server…</strong>. You pick the folder, or a repository to clone, and the agent. You can also ask a Claude Code agent in Cadence to start one there.</p>
         </div>
     </article>
 

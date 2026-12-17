@@ -18,6 +18,10 @@
 #   3. Given a public key, lets the Mac it belongs to sign in over SSH: the
 #      key goes into ~/.ssh/authorized_keys once, marked "cadence".
 #
+# With --key-only before the key it does only step 3. That is what a Mac
+# that runs its agents in Cadence's own terminal shows: it copies what the
+# box needs over SSH itself, once it can sign in.
+#
 # The Mac connects to this box over SSH, as you would. Nothing here connects
 # to Cadence, its relay or your phone, and no token or password is involved.
 set -eu
@@ -28,13 +32,20 @@ fail() {
 	exit 1
 }
 
+key_only=
+if [ "${1:-}" = --key-only ]; then
+	key_only=1
+	shift
+	[ $# -ge 2 ] || fail "--key-only needs your Mac's public SSH key after it"
+fi
+
 case "$(uname -s)" in
 Linux | Darwin) ;;
 *) fail "this box runs $(uname -s); Cadence connects to Linux and macOS boxes" ;;
 esac
 case "$(uname -m)" in
 x86_64 | amd64 | aarch64 | arm64) ;;
-*) fail "herdr has no build for $(uname -m)" ;;
+*) fail "Cadence has no build for $(uname -m)" ;;
 esac
 
 find_herdr() {
@@ -46,22 +57,23 @@ find_herdr() {
 }
 
 # 1. herdr
-herdr_bin=$(find_herdr)
-if [ -z "$herdr_bin" ]; then
+herdr_bin=
+[ -n "$key_only" ] || herdr_bin=$(find_herdr)
+if [ -z "$herdr_bin" ] && [ -z "$key_only" ]; then
 	command -v curl >/dev/null 2>&1 || fail "curl is needed to install herdr"
 	say "Installing herdr..."
 	curl -fsSL https://herdr.dev/install.sh | sh
 	herdr_bin=$(find_herdr)
 	[ -n "$herdr_bin" ] || fail "herdr did not install; see https://herdr.dev/docs/install"
 fi
-say "herdr is here: $("$herdr_bin" --version 2>/dev/null || printf '%s' "$herdr_bin")"
+[ -n "$key_only" ] || say "herdr is here: $("$herdr_bin" --version 2>/dev/null || printf '%s' "$herdr_bin")"
 
 # 2. herdr's hooks for the coding CLIs here
 # herdr names every CLI it has a hook for and says which are in place. Each
 # one that is not is offered to herdr, which installs it only where that CLI
 # is: for the rest it says so and changes nothing. A herdr too old to have
 # integrations prints nothing here, and nothing is done.
-"$herdr_bin" integration status 2>/dev/null | while IFS= read -r line; do
+[ -n "$key_only" ] || "$herdr_bin" integration status 2>/dev/null | while IFS= read -r line; do
 	case "$line" in
 	*": current"*) continue ;;
 	*": not installed"* | *": outdated"*) ;;
@@ -92,9 +104,11 @@ if [ $# -ge 2 ]; then
 	umask 077
 	mkdir -p "$HOME/.ssh"
 	touch "$HOME/.ssh/authorized_keys"
-	if grep -qF "$kind $key" "$HOME/.ssh/authorized_keys"; then
+	if grep -qF -- "$kind $key" "$HOME/.ssh/authorized_keys"; then
 		say "Your Mac could already sign in here."
 	else
+		# A last line with no end would swallow the key.
+		[ -z "$(tail -c 1 "$HOME/.ssh/authorized_keys")" ] || echo >>"$HOME/.ssh/authorized_keys"
 		printf '%s %s cadence\n' "$kind" "$key" >>"$HOME/.ssh/authorized_keys"
 		say "Your Mac can sign in here now."
 	fi
@@ -106,4 +120,8 @@ fi
 say ""
 say "Done. In Cadence on your Mac, add this box as:  $(id -un)@<its address>"
 say "(it calls itself $(hostname 2>/dev/null || uname -n))"
-say "Run your agents here inside herdr: start herdr, then claude or codex in a pane."
+if [ -n "$key_only" ]; then
+	say "Cadence sets up the rest from your Mac."
+else
+	say "Run your agents here inside herdr: start herdr, then claude or codex in a pane."
+fi

@@ -187,7 +187,7 @@ Pick which connection each job tries first. **Automatic** uses Cadence's own ord
 | **Continue in the cloud** | Off | Shows up with Pro and a paired phone. See [Continue in the cloud](#/cloud). |
 | **Other computers** | | Show a code here and type it on the other computer. It works once, for 10 minutes. Each then sees the other's agents. Needs Pro. |
 | **Cadence Drive** | Off | One folder on all your computers. Needs Pro. See [Cadence Drive](#/drive). |
-| **A server over SSH** (Advanced) | | Shows agents running on a computer that doesn't have Cadence. |
+| **Linux servers** | | Adds a server by its SSH address. Cadence sets it up, and you can start agents on it. |
 | **Let phones connect on Wi-Fi** (Advanced) | Off, until you pair a phone | Also shows this Mac's address and port (8756). |
 
 With Cadence Drive on, you also get **Show Drive in the toolbar**, **Save agent briefs** and **Share skills with every agent** (all on), and **Turn off on this Mac**.
