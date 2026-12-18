@@ -13,7 +13,7 @@ test('every published doc has a search result and all section links resolve once
     for (const id of pages) {
         const page = read(id + '.html');
         for (const s of sections.filter(s => s.id === id && s.at)) {
-            assert.equal(page.split('id="' + s.at + '"').length, 2, id + '#' + s.at);
+            assert.equal(page.split(' id="' + s.at + '"').length, 2, id + '#' + s.at);
         }
     }
 });
