@@ -22,10 +22,10 @@
 const REPO = 'MaxPrehoda/cadence-landing';
 const FALLBACK = `https://github.com/${REPO}/releases/latest`;
 
-// Cadence for Windows isn't released. While this is false, /download/windows
+// Windows releases ship independently. While this is false, /download/windows
 // leads to the waitlist page even if a release happens to carry a test
 // installer. scripts/windows-launch.mjs sets it (and the one in platform.js).
-const WINDOWS_LIVE = false;
+const WINDOWS_LIVE = true;
 const WINDOWS_PAGE = '/windows';
 
 // The untested Windows preview. It is a GitHub pre-release with its own tag,
@@ -34,7 +34,7 @@ const WINDOWS_PAGE = '/windows';
 // Windows browser that asks for plain /download still lands on the page, where
 // the warnings are, not on an installer. scripts/windows-preview.mjs sets both
 // (and the flag in platform.js).
-const WINDOWS_PREVIEW = true;
+const WINDOWS_PREVIEW = false;
 const WINDOWS_PREVIEW_TAG = 'windows-preview';
 
 const isMacDmg = (a) => /aarch64|arm64/.test(a.name) && a.name.endsWith('.dmg');
@@ -54,6 +54,13 @@ function wantedOs(req) {
 module.exports = async function handler(req, res) {
     const os = wantedOs(req);
     const windows = os === 'windows' || os === 'windows-preview';
+    if (windows && WINDOWS_LIVE) {
+        // A newer Mac-only tag must not break Windows downloads.
+        res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=300');
+        res.statusCode = 302;
+        res.setHeader('Location', `https://github.com/${REPO}/releases/download/v0.28.4/Cadence_0.28.4_x64-setup.exe`);
+        return res.end();
+    }
     const preview = os === 'windows-preview' && WINDOWS_PREVIEW && !WINDOWS_LIVE && !!WINDOWS_PREVIEW_TAG;
     if (windows && !WINDOWS_LIVE && !preview) {
         res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=300');

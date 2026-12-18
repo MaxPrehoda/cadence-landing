@@ -3,25 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadence for Windows: early preview</title>
+    <title>Cadence for Windows 0.28.4</title>
 
-    <meta name="description" content="An early preview of Cadence for Windows 11. It hasn't been tested on a real PC yet. How to install it, what to try and what's missing.">
+    <meta name="description" content="Download Cadence 0.28.4 for Windows 11 x64. Find installation steps and verify the installer checksum.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://www.cadencevoice.ai/windows">
     <meta name="theme-color" content="#0b0b0c">
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Cadence">
-    <meta property="og:title" content="Cadence for Windows: early preview">
-    <meta property="og:description" content="An early preview of Cadence for Windows 11. It hasn't been tested on a real PC yet. How to install it, what to try and what's missing.">
+    <meta property="og:title" content="Cadence for Windows 0.28.4">
+    <meta property="og:description" content="Download Cadence 0.28.4 for Windows 11 x64. Find installation steps and verify the installer checksum.">
     <meta property="og:url" content="https://www.cadencevoice.ai/windows">
     <meta property="og:image" content="https://www.cadencevoice.ai/art/og.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Cadence for Windows: early preview">
-    <meta name="twitter:description" content="An early preview of Cadence for Windows 11. It hasn't been tested on a real PC yet. How to install it, what to try and what's missing.">
+    <meta name="twitter:title" content="Cadence for Windows 0.28.4">
+    <meta name="twitter:description" content="Download Cadence 0.28.4 for Windows 11 x64. Find installation steps and verify the installer checksum.">
     <meta name="twitter:image" content="https://www.cadencevoice.ai/art/og.png">
 
     <link rel="icon" type="image/png" href="/icon.png">
@@ -31,9 +31,9 @@
     {
         "@context": "https://schema.org",
         "@type": "WebPage",
-        "name": "Cadence for Windows: early preview",
+        "name": "Cadence for Windows 0.28.4",
         "url": "https://www.cadencevoice.ai/windows",
-        "description": "An early preview of Cadence for Windows 11. It hasn't been tested on a real PC yet. How to install it, what to try and what's missing.",
+        "description": "Download Cadence 0.28.4 for Windows 11 x64. Find installation steps and verify the installer checksum.",
         "isPartOf": { "@type": "WebSite", "name": "Cadence", "url": "https://www.cadencevoice.ai/" },
         "publisher": { "@type": "Organization", "name": "Cadence Labs", "url": "https://www.cadencevoice.ai/" }
     }
@@ -70,7 +70,7 @@
     <script>
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
         document.addEventListener('click', (e) => { if (e.target.closest('a[href="/download/mac"]')) window.va('event', { name: 'download', data: { arch: 'arm64' } }); });
-        document.addEventListener('click', (e) => { if (e.target.closest('a[href="/download/windows-preview"]')) window.va('event', { name: 'download', data: { arch: 'windows-x64-preview' } }); });
+        document.addEventListener('click', (e) => { if (e.target.closest('a[href="/download/windows"]')) window.va('event', { name: 'download', data: { arch: 'windows-x64' } }); });
     </script>
     <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -90,67 +90,39 @@
 <section class="top">
     <div class="top-copy">
         <h1>Cadence for Windows</h1>
-        <p>An early preview. It hasn't been tested on a real PC yet.</p>
-        <a class="btn" id="win-dl" href="/download/windows-preview">Download the preview</a>
+        <p>Version 0.28.4 · 44.1 MB</p>
+        <a class="btn" id="win-dl" href="/download/windows">Download for Windows</a>
         <p class="fine"><span id="win-file">For Windows 11 on Intel and AMD</span><span id="win-size"></span><span id="win-date"></span></p>
     </div>
     <div class="deck">
         <div class="sky"><img src="/art/evening.png" alt="" width="1920" height="1623" data-loop="/art/evening.webp"></div>
         <div class="deck-in win">
-            <p class="note"><b>Don't use it for real work yet.</b> It may not start. The installer isn't signed, so Windows will warn you about it.</p>
+            <p class="note"><b>The installer is unsigned.</b> Windows SmartScreen may show a warning. Verify the file before opening it.</p>
             <section>
-                <h2>Install it</h2>
+                <h2>Install Cadence</h2>
                 <ol>
-                    <li>Download the installer. If your browser says the file isn't commonly downloaded, choose <b>Keep</b>.</li>
-                    <li>Run it. Windows says “Windows protected your PC”. Click <b>More info</b>, then <b>Run anyway</b>.</li>
-                    <li>Open Cadence from the Start menu and follow the setup.</li>
+                    <li>Download <b>Cadence_0.28.4_x64-setup.exe</b>.</li>
+                    <li>In PowerShell, open your download folder and run <code>Get-FileHash .\Cadence_0.28.4_x64-setup.exe</code>.</li>
+                    <li>If the hash matches the value below, open the installer and follow the prompts. Launch Cadence from the Start menu.</li>
                 </ol>
+                <details><summary>SHA-256</summary><code style="overflow-wrap:anywhere">2a56ec443a7f34cd071d020774e54732b529990bfe212e722e442f855543a662</code></details>
             </section>
-            <div class="two-col">
-                <section>
-                    <h2>What to try</h2>
-                    <p>We built these for Windows but haven't run them there.</p>
-                    <ul>
-                        <li>Hold <b>Alt</b> and speak. Your words should appear in the app you're in.</li>
-                        <li>Run Claude Code in Cadence and answer its questions there.</li>
-                        <li>Tap <b>Alt</b> twice and say a task for an agent.</li>
-                        <li>Open apps and move windows by voice.</li>
-                    </ul>
-                </section>
-                <section>
-                    <h2>What's missing</h2>
-                    <p>These aren't in this build.</p>
-                    <ul>
-                        <li>Claude Code in the cloud</li>
-                        <li>Agents you start in your own terminal</li>
-                        <li>Closing a group of terminal windows and bringing them back</li>
-                        <li>Mail and iMessage by voice, and Split view</li>
-                        <li>Updates that install themselves</li>
-                    </ul>
-                </section>
-            </div>
+            <section>
+                <h2>Inside the workspace</h2>
+                <p>Open projects from the sidebar, start sessions in Director and work in Terminal. Cloud mirroring depends on server support. Some external terminal controls differ from macOS.</p>
+            </section>
             <div class="qs">
-                <details><summary>Is the installer safe?</summary><p>Windows can't tell who made it, because we don't have a Windows signing certificate yet. Only install it if you downloaded it here or from <a href="https://github.com/MaxPrehoda/cadence-landing/releases/tag/windows-preview">our release page</a>.</p></details>
+                <details><summary>Is the installer safe?</summary><p>Windows can't tell who made it, because we don't have a Windows signing certificate yet. Only install it if you downloaded it here or from <a href="https://github.com/MaxPrehoda/cadence-landing/releases/tag/v0.28.4">our release page</a>.</p></details>
                 <details><summary>What PC do I need?</summary><p>Windows 11 on an Intel or AMD PC. There's no build for Windows 10 or ARM. To run agents, install Claude Code for Windows and sign in to it.</p></details>
                 <details><summary>Does it cost anything?</summary><p>No, and you don't need an account. Don't buy Plus or Pro for it. We haven't tried them on Windows.</p></details>
-                <details><summary>Something broke. What do I do?</summary><p>Email <a href="mailto:support@cadencevoice.ai?subject=Windows%20preview">support@cadencevoice.ai</a>. Tell us what you did and what happened, and attach the log file. To find it, paste this into File Explorer's address bar:</p><p><code>%LOCALAPPDATA%\com.cadence.app\logs\cadence.log</code></p></details>
+                <details><summary>Something broke. What do I do?</summary><p>Email <a href="mailto:support@cadencevoice.ai?subject=Windows%200.28.4">support@cadencevoice.ai</a>. Tell us what you did and what happened, and attach the log file. To find it, paste this into File Explorer's address bar:</p><p><code>%LOCALAPPDATA%\com.cadence.app\logs\cadence.log</code></p></details>
                 <details><summary>How do I remove it?</summary><p>Open Settings → Apps → Installed apps, find Cadence and click Uninstall.</p></details>
             </div>
         </div>
     </div>
 </section>
-<section class="after wait" aria-labelledby="wait-h">
-    <h2 id="wait-h">Rather wait?</h2>
-    <p>We'll email you once, when the tested version is ready.</p>
-        <form class="form-row" id="waitlist" novalidate>
-            <label class="sr" for="wl-email">Email address</label>
-            <input id="wl-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required>
-            <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <button type="submit" class="btn" id="wl-btn">Tell me when it's ready</button>
-        </form>
-        <p class="form-msg" id="wl-msg" role="status" aria-live="polite">One email, the day it's ready. Nothing else.</p>
-</section>
-<p class="after">Have a Mac? <a href="/download/mac">Download Cadence for Mac</a>. That version is finished.</p>
+
+<p class="after">Have a Mac? <a href="/download/mac">Download Cadence for Mac</a>.</p>
 </main>
 
     <footer>
@@ -158,61 +130,7 @@
         <ul><li><a href="/docs.html">Docs</a></li><li><a href="/drive">Drive</a></li><li><a href="/guides">Guides</a></li><li><a href="/compare">Compare</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/blog/">Writing</a></li><li><a href="/changelog.html">Changelog</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="mailto:support@cadencevoice.ai">Support</a></li></ul>
     </footer>
 
-    <script>
-    /* Show the preview's file name, size and date, read from its GitHub
-       release. If that fails the generic line stays. */
-    fetch('https://api.github.com/repos/MaxPrehoda/cadence-landing/releases/tags/windows-preview')
-        .then((r) => (r.ok ? r.json() : null))
-        .then((rel) => {
-            const a = rel && (rel.assets || []).find((x) => /x64|x86_64/.test(x.name) && /-setup\.exe$/.test(x.name));
-            if (!a) return;
-            document.getElementById('win-file').textContent = a.name;
-            document.getElementById('win-size').textContent = ' · ' + (a.size / 1048576).toFixed(1) + ' MB';
-            document.getElementById('win-date').textContent = ' · ' + new Date(rel.published_at || a.created_at).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
-        })
-        .catch(() => {});
 
-    /* Windows waitlist: POST /api/waitlist with list "windows". If the store
-       isn't connected, fall back to a prefilled email so no sign-up is lost. */
-    (() => {
-        const form = document.getElementById('waitlist');
-        const email = document.getElementById('wl-email');
-        const btn = document.getElementById('wl-btn');
-        const msg = document.getElementById('wl-msg');
-        const say = (t, cls) => { msg.className = 'form-msg ' + (cls || ''); msg.innerHTML = t; };
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const v = email.value.trim();
-            if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) {
-                email.setAttribute('aria-invalid', 'true'); email.focus();
-                return say('That email doesn’t look right.', 'err');
-            }
-            email.removeAttribute('aria-invalid');
-            btn.disabled = true; btn.textContent = 'Adding you…';
-            try {
-                const r = await fetch('/api/waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email: v, list: 'windows', company: form.company.value }) });
-                const j = await r.json().catch(() => ({}));
-                if (r.ok) {
-                    form.classList.add('done');
-                    say(j.already ? 'You’re already on the list. We’ll email you when it’s ready.' : 'You’re on the list. We’ll email you once, when Cadence for Windows is tested and ready.', 'ok');
-                    if (window.va) window.va('event', { name: 'waitlist_join', data: { list: 'windows' } });
-                    return;
-                }
-                if (r.status === 422) { email.setAttribute('aria-invalid', 'true'); throw { shown: 'That email doesn’t look right.' }; }
-                throw { fallback: true };
-            } catch (err) {
-                btn.disabled = false; btn.textContent = 'Tell me when it\u2019s ready';
-                if (err && err.shown) return say(err.shown, 'err');
-                const a = document.createElement('a');
-                a.href = 'mailto:support@cadencevoice.ai?subject=' + encodeURIComponent('Windows waitlist') + '&body=' + encodeURIComponent('Please add ' + v + ' to the Windows waitlist.');
-                a.textContent = 'Email us';
-                msg.className = 'form-msg err';
-                msg.replaceChildren('The waitlist is down for a moment. ', a, ' and we’ll add you by hand.');
-            }
-        });
-    })();
-    </script>
 <script src="/art-anim.js" defer></script>
 </body>
 </html>

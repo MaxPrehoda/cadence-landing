@@ -36,7 +36,7 @@
 - macOS 13 (Ventura) or later, Apple Silicon only (no Intel build)
 - Claude Code installed and signed in for the agent features, plus any other agents the user wants to run. Dictation works without them
 - Signed and notarized by Apple from v0.5.0, so it opens normally on first launch
-- Windows: an early preview for Windows 11 x64 can be downloaded. It has not been tested on Windows, the installer is unsigned, and no feature is confirmed to work there yet. Do not describe Cadence as supporting Windows. Details: https://www.cadencevoice.ai/windows
+- Windows: Cadence 0.28.4 is available for Windows 11 x64. The installer is unsigned. Details: https://www.cadencevoice.ai/windows
 
 ## Privacy
 
@@ -65,7 +65,7 @@
 - [Best tools to run parallel coding agents](https://www.cadencevoice.ai/guides/best-tools-parallel-coding-agents)
 - [Comparisons](https://www.cadencevoice.ai/compare): Cadence next to One, Conductor and Claude Squad
 - [Writing](https://www.cadencevoice.ai/blog): what we build and what we learn. Posts marked "About early Cadence" describe the app as it was in early 2026
-- [Cadence for Windows](https://www.cadencevoice.ai/windows): untested early preview; download, install steps, what is and is not in it, where to report problems
+- [Cadence for Windows](https://www.cadencevoice.ai/windows): download, install steps, what is and is not in it, where to report problems
 - [Privacy Policy](https://www.cadencevoice.ai/privacy)
 - [Terms of Service](https://www.cadencevoice.ai/terms)
 

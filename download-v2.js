@@ -3,7 +3,9 @@ async function loadDownloadLinks() {
     const REPO = 'MaxPrehoda/cadence-landing';
 
     try {
-        const response = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`);
+        const windows = navigator.userAgentData?.platform === 'Windows' || /Windows NT/.test(navigator.userAgent);
+        const release = windows ? 'tags/v0.28.4' : 'latest';
+        const response = await fetch(`https://api.github.com/repos/${REPO}/releases/${release}`);
         if (!response.ok) throw new Error('Release not found');
 
         const data = await response.json();
@@ -85,7 +87,7 @@ function populateCard(arch, asset, version, releaseDate, releaseUrl, labelOverri
 // the page (nav, hero, try, setup, pro, footer, lighthouse).
 document.addEventListener('click', (event) => {
     const link = event.target.closest('a[id^="download-"], a[href="/download"]');
-    if (link && window.va) {
+    if (link && link.getAttribute('href') !== '/download/windows' && window.va) {
         const where = window.cadenceWhere ? window.cadenceWhere(link) : 'page';
         window.va('event', { name: 'download', data: { arch: link.id ? link.id.replace('download-', '') : 'arm64', where } });
     }

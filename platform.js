@@ -16,8 +16,8 @@
 // nothing is lost: vercel.json sends a Windows browser that asks for
 // /download to /download/windows, which answers the same way.
 (() => {
-    const WINDOWS_LIVE = false;
-    const WINDOWS_PREVIEW = true;
+    const WINDOWS_LIVE = true;
+    const WINDOWS_PREVIEW = false;
 
     const ua = navigator.userAgent || '';
     const hinted = navigator.userAgentData && navigator.userAgentData.platform;
