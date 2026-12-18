@@ -6,14 +6,18 @@
 //   node scripts/build-docs.mjs
 //
 // docs.html is the template: the regions between <!--DOC:...--> markers are
-// replaced. Output: docs/<id>.html (served at /docs/<id> via cleanUrls) and
-// docs.html itself (served at /docs, showing the first doc). Re-run after
+// replaced. Output: docs/<id>.html (served at /docs/<id> via cleanUrls),
+// docs.html itself (served at /docs, showing the first doc) and
+// docs/search.json, the text the search box looks through. Re-run after
 // editing docs/*.md or docs/index.json. The browser keeps working as before:
 // it reuses the pre-rendered article on first load and fetches .md after.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 import { marked } from 'marked';
+
+const { finishDoc, plainText } = createRequire(import.meta.url)('../docs/finish.js');
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://www.cadencevoice.ai';
@@ -63,7 +67,7 @@ function page(item, idx, { canonicalPath }) {
     const title = item.seoTitle || `${item.title} · Cadence Docs`;
     const desc = item.description || describe(md);
     const url = `${SITE}${canonicalPath}`;
-    const body = marked.parse(md).replace(/<table>/g, '<div class="table-wrap"><table>').replace(/<\/table>/g, '</table></div>');
+    const body = finishDoc(marked.parse(md));
     const ld = [
         {
             '@context': 'https://schema.org', '@type': 'TechArticle', headline: item.title, description: desc,
@@ -105,15 +109,29 @@ function page(item, idx, { canonicalPath }) {
     html = swap(html, 'FOOT', footHtml(idx));
     html = html.replace(/(<article id="article" class="prose" data-doc=")[^"]*(")/, `$1${item.id}$2`);
     html = html.replace(/(id="mobile-current">)[^<]*(<)/, `$1${esc(item.title)}$2`);
-    return { html, title, desc };
+    return { html, title, desc, body };
 }
 
-const report = [];
+// What search looks through: one entry per heading, its text cut into the
+// lines a reader sees (a paragraph, a list item, a table row), so a result can
+// show the line the word is on.
+function entries(item, body) {
+    return body.replace(/<h1>[\s\S]*?<\/h1>/, '').split(/(?=<h[23] id=")/).map((part) => {
+        const h = part.match(/^<h[23] id="([^"]+)">([\s\S]*?)<\/h[23]>/);
+        const text = part.replace(/^<h[23][\s\S]*?<\/h[23]>/, '').replace(/<thead>[\s\S]*?<\/thead>/g, '').replace(/<figcaption>[\s\S]*?<\/figcaption>/g, '')
+            .replace(/<t[dh]>\s*<\/t[dh]>/g, '').replace(/<tr>([\s\S]*?)<\/tr>/g, (_, row) => row.trim().replace(/<\/t[dh]>\s*<t[dh]>/, ': ').replace(/<\/t[dh]>\s*<t[dh]>/g, ' · ').replace(/\. · /g, ' · ') + '\n').replace(/<\/(p|li|tr|pre|blockquote|h1)>|<(ul|ol)>/g, '\n');
+        return { id: item.id, page: item.title, at: h ? h[1] : '', head: h ? plainText(h[2]) : '', lines: plainText(text).split('\n').map((l) => l.replace(/\s+/g, ' ').replace(/^[:\s]+/, '').replace(/([.?!]): /g, '$1 ').trim()).filter(Boolean) };
+    }).filter((e) => e.head || e.lines.length);
+}
+
+const report = [], search = [];
 flat.forEach((item, idx) => {
-    const { html, title, desc } = page(item, idx, { canonicalPath: `/docs/${item.id}` });
+    const { html, title, desc, body } = page(item, idx, { canonicalPath: `/docs/${item.id}` });
     writeFileSync(join(ROOT, `docs/${item.id}.html`), html);
+    search.push(...entries(item, body));
     report.push(`${String(title.length).padStart(3)} ${String(desc.length).padStart(3)}  /docs/${item.id}  ${title}`);
 });
+writeFileSync(join(ROOT, 'docs/search.json'), `[\n${search.map((e) => JSON.stringify(e)).join(',\n')}\n]\n`);
 // /docs shows the first doc; its canonical points at that doc's own URL.
 writeFileSync(join(ROOT, 'docs.html'), page(flat[0], 0, { canonicalPath: `/docs/${flat[0].id}` }).html);
 console.log('title desc  url\n' + report.join('\n'));
