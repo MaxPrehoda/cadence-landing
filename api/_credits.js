@@ -54,7 +54,10 @@ async function includedPro(key, lic, plan, until, status) {
 async function revokePro(key) {
     // A refund must still invalidate an already-issued grant when purchases
     // are paused. Only the preview relay may receive this signed tombstone.
-    if (process.env.VERCEL_ENV !== 'preview' || !process.env.CADENCE_CREDITS_RELAY) return;
+    if (process.env.VERCEL_ENV !== 'preview') return;
+    // Configuration can disappear after a grant. Return a retryable webhook
+    // failure until the preview endpoint acknowledges the revocation.
+    if (!process.env.CADENCE_CREDITS_RELAY) throw Error('missing preview relay');
     if (!/^https:\/\/[a-z0-9.-]+$/.test(process.env.CADENCE_CREDITS_RELAY)) throw Error('invalid preview relay');
     await deliver({ kind: 'revoke_pro', license_id: licenseId(key) });
 }

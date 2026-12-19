@@ -191,7 +191,10 @@ module.exports = async function handler(req, res) {
                 if (!key) break;
                 const sub = await stripe('GET', `subscriptions/${subId}`);
                 const latest = typeof sub.latest_invoice === 'string' ? sub.latest_invoice : sub.latest_invoice?.id;
-                if (latest && latest !== (await invoiceForPayment(obj, pi))) {
+                // A prior delivery may have revoked locally and then lost the
+                // relay response. Finish that revocation even after renewal.
+                const revoked = (await getLicense(key))?.status === 'revoked';
+                if (!revoked && latest && latest !== (await invoiceForPayment(obj, pi))) {
                     console.log('[stripe-webhook] refund of an earlier subscription payment; license left on');
                     break;
                 }
