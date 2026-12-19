@@ -1,0 +1,140 @@
+import test, { beforeEach } from 'node:test';
+import assert from 'node:assert/strict';
+import { createHmac } from 'node:crypto';
+import { install, call, signedEvent } from './mocks.mjs';
+import checkout from '../api/credits-checkout.js';
+import webhook from '../api/stripe-webhook.js';
+import billing from '../api/_billing.js';
+import credits from '../api/_credits.js';
+
+const key = 'CAD-AAAA-BBBB-CCCC-DDDD';
+const lid = billing.licenseId(key);
+const request_id = 'fixture_request_01';
+const body = { key, kind: 'topup', consent: true, request_id };
+const metadata = { product: credits.PRODUCT, kind: 'topup', lid, request_id };
+const pi = { id: 'pi_test', object: 'payment_intent', livemode: false, status: 'succeeded',
+    currency: 'usd', amount_received: 1000, metadata };
+const invoice = { id: 'in_test', object: 'invoice', livemode: false, status: 'paid',
+    parent: { subscription_details: { metadata: { ...metadata, kind: 'monthly' } } },
+    currency: 'usd', amount_paid: 1000, lines: { data: [{ amount: 1000, period: { start: 1900000000, end: 1902600000 } }] } };
+let world, deliveries, outage;
+
+beforeEach(async () => {
+    world = install();
+    Object.assign(process.env, { CADENCE_CREDITS: 'test', VERCEL_ENV: 'preview',
+        CADENCE_CREDITS_RELAY: 'https://relay.test', CADENCE_CREDITS_SECRET: 'x'.repeat(32) });
+    await billing.setLicense(key, { plan: 'monthly', customer: 'cus_test', status: 'active', period_end: 2100000000 });
+    deliveries = [];
+    outage = false;
+    const fake = global.fetch;
+    global.fetch = async (url, init) => {
+        if (url !== 'https://relay.test/api/credits/payment') return fake(url, init);
+        const time = init.headers['x-credits-time'];
+        assert.equal(init.headers['x-credits-signature'], createHmac('sha256', 'x'.repeat(32))
+            .update(time + '.' + init.body).digest('hex'));
+        deliveries.push(JSON.parse(init.body));
+        return Response.json({ ok: !outage }, { status: outage ? 503 : 200 });
+    };
+});
+const buy = overrides => call(checkout, { method: 'POST', body: { ...body, ...overrides } });
+const event = (type, obj) => call(webhook, signedEvent(type, obj));
+
+test('explicit consent, active Pro, test credentials and preview required', async () => {
+    assert.equal((await buy({ consent: false })).status, 400);
+    await billing.setLicense(key, { plan: 'comp' });
+    assert.equal((await buy()).status, 403);
+    process.env.VERCEL_ENV = 'production';
+    assert.equal((await buy()).status, 404);
+    process.env.VERCEL_ENV = 'preview';
+    process.env.STRIPE_SECRET_KEY = 'sk_live_fixture';
+    assert.equal((await buy()).status, 404);
+    assert.equal(world.stripe.calls.length, 0);
+});
+
+test('server prices both purchases, only opaque license ID sent, concurrent monthly purchase blocked', async () => {
+    assert.equal((await buy({ amount: 1 })).status, 200);
+    assert.equal((await buy({ kind: 'monthly', request_id: 'fixture_request_02' })).status, 200);
+    assert.equal((await buy({ kind: 'monthly', request_id: 'fixture_request_03' })).status, 409);
+    const [one, monthly] = Object.values(world.stripe.sessions);
+    assert.equal(one.request['line_items[0][price_data][unit_amount]'], '1000');
+    assert.equal(one.request['payment_intent_data[metadata][lid]'], lid);
+    assert.equal(monthly.request['subscription_data[metadata][lid]'], lid);
+    assert.equal(monthly.request['line_items[0][price_data][recurring][interval]'], 'month');
+    assert.ok(!JSON.stringify(world.stripe.sessions).includes(key));
+    assert.equal(deliveries.length, 0);
+});
+
+test('unsigned, unpaid, wrong amount and live events cannot fund use', async () => {
+    const forged = signedEvent('payment_intent.succeeded', pi);
+    forged.raw += ' ';
+    assert.equal((await call(webhook, forged)).status, 400);
+    await event('checkout.session.completed', { ...pi, payment_status: 'unpaid' });
+    await event('payment_intent.succeeded', { ...pi, livemode: true });
+    assert.equal((await event('payment_intent.succeeded', { ...pi, amount_received: 1 })).status, 500);
+    assert.equal(deliveries.length, 0);
+});
+
+test('relay outage returns retryable failure, same intent has stable receipt across event IDs', async () => {
+    outage = true;
+    assert.equal((await event('payment_intent.succeeded', pi)).status, 500);
+    outage = false;
+    assert.equal((await event('payment_intent.succeeded', pi)).status, 200);
+    assert.deepEqual(deliveries[0], deliveries[1]);
+    assert.deepEqual(deliveries[1], { license_id: lid, payment_id: pi.id, kind: 'topup',
+        expires_at: null, grant_micros: 6400000, reversed_micros: 0 });
+});
+
+test('recurring receipt uses line period, refund and dispute target the same invoice', async () => {
+    world.stripe.payment_intents.pi_test = { ...pi, metadata: {}, invoice: invoice.id };
+    world.stripe.invoices[invoice.id] = invoice;
+    assert.equal((await event('invoice.paid', invoice)).status, 200);
+    await event('charge.refunded', { livemode: false, payment_intent: pi.id, amount_refunded: 250 });
+    await event('charge.dispute.created', { livemode: false, payment_intent: pi.id });
+    assert.deepEqual(deliveries.map(d => d.payment_id), [invoice.id, invoice.id, invoice.id]);
+    assert.equal(deliveries[0].expires_at, 1902600000000);
+    assert.deepEqual(deliveries.map(d => d.reversed_micros), [0, 1600000, 6400000]);
+    assert.equal((await billing.getLicense(key)).status, 'active');
+});
+
+test('pooled funding and standalone domestic card fees clear 25% at full use', () => {
+    for (const recurring of [false, true]) {
+        const gross = credits.PRICE_CENTS / 100;
+        const usage = credits.GRANT / 1e6;
+        const fees = 0.30 + gross * (0.029 + (recurring ? 0.007 : 0));
+        const margin = (gross - fees - usage * 1.055) / gross;
+        assert.ok(margin >= 0.25);
+        console.log(recurring ? 'monthly' : 'topup', (margin * 100).toFixed(2) + '%');
+    }
+});
+
+for (const kind of ['monthly', 'topup']) {
+    test(kind + ' binds kind and reuses the original session beyond Stripe retention', async t => {
+        t.mock.timers.enable({ apis: ['Date'], now: Date.UTC(2026, 11, 19) });
+        const first = await buy({ kind });
+        assert.equal(first.status, 200);
+        assert.equal((await buy({ kind: kind === 'monthly' ? 'topup' : 'monthly' })).status, 409);
+        assert.deepEqual((await buy({ kind })).body, first.body);
+        const session = Object.values(world.stripe.sessions)[0];
+        session.status = 'complete';
+        session.payment_status = 'paid';
+        t.mock.timers.tick(25 * 3600000);
+        assert.equal((await buy({ kind })).status, 409);
+        assert.equal(Object.keys(world.stripe.sessions).length, 1);
+    });
+}
+
+test('lost session mapping recovers by metadata, unknown past 23 hours fails closed', async t => {
+    t.mock.timers.enable({ apis: ['Date'], now: Date.UTC(2026, 11, 19) });
+    const first = await buy();
+    // The shared Checkout mock does not copy customer into a new session.
+    Object.values(world.stripe.sessions)[0].customer = 'cus_test';
+    const field = 'credits:test:request:' + lid + ':' + request_id + ':session';
+    world.kv.delete(field);
+    t.mock.timers.tick(25 * 3600000);
+    assert.deepEqual((await buy()).body, first.body);
+    assert.ok(world.kv.has(field));
+    world.kv.delete(field);
+    world.stripe.sessions = {};
+    assert.equal((await buy()).body.error, 'checkout_review_required');
+    assert.equal(world.stripe.calls.filter(c => c.method === 'POST').length, 1);
+});

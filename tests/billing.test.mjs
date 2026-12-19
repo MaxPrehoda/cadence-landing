@@ -326,7 +326,7 @@ test('Plus is not for sale until its price is set', async () => {
 test('an opened dispute changes nothing; a lost one revokes the license and stops the subscription', async () => {
     const { session, key } = await buy('monthly');
     const sub = world.stripe.subscriptions[session.subscription];
-    world.stripe.payment_intents.pi_sub = { id: 'pi_sub', customer: session.customer, metadata: {} };
+    invoiceFor(session, 'sub');
     const dispute = { id: 'du_1', payment_intent: 'pi_sub', reason: 'fraudulent', status: 'needs_response' };
 
     assert.equal((await event('charge.dispute.created', dispute)).status, 200);
@@ -1065,4 +1065,31 @@ test('buying during a trial gives a paid license of its own', async () => {
     const paid = await activate(key, { device: DEVICE });
     assert.equal(paid.status, 200);
     assert.equal(paid.body.plan, 'yearly');
+});
+
+
+test('a customer match alone cannot revoke a Pro license on a lost dispute', async () => {
+    const { session, key } = await buy('monthly');
+    world.stripe.payment_intents.pi_unknown = { id: 'pi_unknown', customer: session.customer, metadata: {} };
+    await event('charge.dispute.closed', { payment_intent: 'pi_unknown', status: 'lost' });
+    assert.equal(lic(key).status, 'active');
+    assert.equal(world.stripe.subscriptions[session.subscription].status, 'active');
+});
+
+test('disabled credits request redelivery without cancelling Pro for top-up or monthly disputes', async () => {
+    const { session, key } = await buy('monthly');
+    delete process.env.CADENCE_CREDITS;
+    const product = load('_credits').PRODUCT;
+    const lid = load('_billing').licenseId(key);
+    const pi = { id: 'pi_credit', object: 'payment_intent', customer: session.customer, livemode: false };
+    world.stripe.payment_intents.pi_credit = { ...pi, metadata: { product, lid, kind: 'topup' } };
+    const dispute = { id: 'du_credit', status: 'lost', payment_intent: pi.id, livemode: false };
+    assert.equal((await event('charge.dispute.closed', dispute)).status, 500);
+    world.stripe.payment_intents.pi_credit = { ...pi, metadata: {} };
+    world.stripe.invoices.in_credit = { id: 'in_credit', object: 'invoice', pi: pi.id, livemode: false,
+        parent: { subscription_details: { metadata: { product, lid, kind: 'monthly' } } } };
+    assert.equal((await event('charge.dispute.closed', dispute)).status, 500);
+    assert.equal(lic(key).status, 'active');
+    assert.equal(world.stripe.subscriptions[session.subscription].status, 'active');
+    assert.equal(world.stripe.calls.filter(c => c.method === 'DELETE').length, 0);
 });
