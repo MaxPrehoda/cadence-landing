@@ -115,15 +115,45 @@ test('recurring receipt uses line period, refund and dispute target the same inv
     assert.equal((await billing.getLicense(key)).status, 'active');
 });
 
-test('pooled funding and standalone domestic card fees clear 25% at full use', () => {
+// Synthetic fee assumptions only. All amounts are integer USD micros.
+// The shared service cost includes the face value of any included AI grant.
+function feeFixture(gross, serviceCost, inference, recurring, pooled = true) {
+    const card = 300_000 + Math.ceil(gross * (recurring ? 360 : 290) / 10_000);
+    const funding = Math.max(pooled ? 0 : 800_000, Math.ceil(inference * 550 / 10_000));
+    const retained = gross - card - serviceCost - funding;
+    return { card, funding, retained, meetsQuarter: 4 * retained >= gross };
+}
+
+test('separate $10 top-up and legacy $10 recurring add-on under synthetic pooled fees', t => {
+    const gross = credits.PRICE_CENTS * 10_000;
+    const usage = credits.GRANT;
+    assert.equal(gross, 10_000_000);
     for (const recurring of [false, true]) {
-        const gross = credits.PRICE_CENTS / 100;
-        const usage = credits.GRANT / 1e6;
-        const fees = 0.30 + gross * (0.029 + (recurring ? 0.007 : 0));
-        const margin = (gross - fees - usage * 1.055) / gross;
-        assert.ok(margin >= 0.25);
-        console.log(recurring ? 'monthly' : 'topup', (margin * 100).toFixed(2) + '%');
+        const result = feeFixture(gross, usage, usage, recurring);
+        assert.equal(result.retained, recurring ? 2_588_000 : 2_658_000);
+        assert.equal(result.meetsQuarter, true);
+        assert.equal(feeFixture(gross, usage, usage, recurring, false).meetsQuarter, false);
+        t.diagnostic(JSON.stringify({ product: recurring ? 'legacy add-on' : 'top-up', gross, usage, ...result }));
     }
+});
+
+test('$20 Pro includes the fixture grant once inside the shared $13 cap', t => {
+    const gross = 20_000_000;
+    const cap = 13_000_000;
+    const grant = 100_000; // Same synthetic input as tests/pro-credits.mjs. No default allowance.
+    const result = feeFixture(gross, cap, grant, true);
+    assert.deepEqual(result, { card: 1_020_000, funding: 5_500, retained: 5_974_500, meetsQuarter: true });
+    const otherAtTarget = 13_980_000 - grant - result.funding;
+    assert.equal(feeFixture(gross, otherAtTarget + grant, grant, true).retained, 5_000_000);
+    assert.equal(feeFixture(gross, otherAtTarget + grant + 1, grant, true).meetsQuarter, false);
+    t.diagnostic(JSON.stringify({ product: 'Pro monthly fixture', gross, cap, grant, ...result }));
+});
+
+test('$200 annual fixture cannot inherit the monthly margin at twelve full caps', t => {
+    const gross = 200_000_000;
+    const result = feeFixture(gross, 12 * 13_000_000, 12 * 100_000, true);
+    assert.deepEqual(result, { card: 7_500_000, funding: 66_000, retained: 36_434_000, meetsQuarter: false });
+    t.diagnostic(JSON.stringify({ product: 'annual sensitivity only', gross, ...result }));
 });
 
 test('legacy monthly binding cannot reopen or be converted to a top-up', async () => {
