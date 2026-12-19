@@ -25,26 +25,31 @@ export async function paidCreditFixture(payment) {
   const key = "CAD-AAAA-BBBB-CCCC-DDDD";
   const license = { customer: "cus_chat", plan: "monthly", status: "active",
     period_end: Math.floor(Date.now() / 1000) + 86400 };
+  const otherKey = "CAD-EEEE-FFFF-GGGG-HHHH";
+  const otherLicense = { ...license, customer: "cus_second" };
   await billing.setLicense(key, license);
-  const token = k => billing.tokenFor(k, license, license.period_end, license.plan, true);
+  await billing.setLicense(otherKey, otherLicense);
+  const token = (k, claims) => billing.tokenFor(k, claims, license.period_end, license.plan, true);
   return {
     publicKey: world.publicKey.export({ type: "spki", format: "der" }).subarray(-32).toString("hex"),
-    token: token(key), otherToken: token("CAD-EEEE-FFFF-GGGG-HHHH"),
+    token: token(key, license), otherToken: token(otherKey, otherLicense),
     licenseId: billing.licenseId(key),
-    async fund() {
+    async fund(other = false) {
+      const initial = deliveries;
+      const customer = other ? otherLicense.customer : license.customer;
       const result = await call(checkout, { method: "POST",
-        body: { key, request_id: randomUUID(), kind: "topup", consent: true } });
+        body: { key: other ? otherKey : key, request_id: randomUUID(), kind: "topup", consent: true } });
       assert.equal(result.status, 200);
-      const [session] = Object.values(world.stripe.sessions);
-      const id = "pi_chat_fixture";
-      Object.assign(session, { customer: license.customer, livemode: false, status: "complete", payment_intent: id });
-      const paid = { id, customer: license.customer, livemode: false, metadata: session.metadata,
+      const session = Object.values(world.stripe.sessions).find(row => row.status === "open");
+      const id = other ? "pi_second_fixture" : "pi_chat_fixture";
+      Object.assign(session, { customer, livemode: false, status: "complete", payment_intent: id });
+      const paid = { id, customer, livemode: false, metadata: session.metadata,
         object: "payment_intent", currency: "usd", amount_received: 1000, status: "succeeded" };
       for (let i = 0; i < 2; i++) {
         const response = await call(webhook, signedEvent("payment_intent.succeeded", paid));
         assert.equal(response.status, 200);
       }
-      assert.ok(deliveries > 0);
+      assert.ok(deliveries > initial);
     },
   };
 }
