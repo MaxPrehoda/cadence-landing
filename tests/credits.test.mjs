@@ -40,7 +40,14 @@ const buy = overrides => call(checkout, { method: 'POST', body: { ...body, ...ov
 const event = (type, obj) => call(webhook, signedEvent(type, obj));
 
 async function completed(kind) {
-    assert.equal((await buy({ kind })).status, 200);
+    if (kind === 'monthly') {
+        // A previously completed subscription can still send refunds.
+        const binding = credits.requestKey(lid, request_id);
+        const id = 'cs_test_legacy';
+        world.kv.set(binding, JSON.stringify({ kind, customer: 'cus_test' }));
+        world.kv.set(binding + ':session', id);
+        world.stripe.sessions[id] = { id, mode: 'subscription', metadata: { ...metadata, kind } };
+    } else assert.equal((await buy({ kind })).status, 200);
     return Object.assign(Object.values(world.stripe.sessions)[0], {
         customer: 'cus_test', livemode: false, status: 'complete',
         payment_intent: kind === 'topup' ? pi.id : null,
@@ -60,15 +67,16 @@ test('explicit consent, active Pro, test credentials and preview required', asyn
     assert.equal(world.stripe.calls.length, 0);
 });
 
-test('server prices both purchases, only opaque license ID sent, concurrent monthly purchase blocked', async () => {
+test('only one-time top-ups can open Checkout, using an opaque license ID', async () => {
     assert.equal((await buy({ amount: 1 })).status, 200);
-    assert.equal((await buy({ kind: 'monthly', request_id: 'fixture_request_02' })).status, 200);
-    assert.equal((await buy({ kind: 'monthly', request_id: 'fixture_request_03' })).status, 409);
-    const [one, monthly] = Object.values(world.stripe.sessions);
+    assert.equal((await buy({ kind: 'monthly', request_id: 'fixture_request_02' })).status, 400);
+    assert.equal((await buy({ kind: 'monthly', request_id: 'fixture_request_03' })).status, 400);
+    const [one] = Object.values(world.stripe.sessions);
+    assert.equal(Object.keys(world.stripe.sessions).length, 1);
     assert.equal(one.request['line_items[0][price_data][unit_amount]'], '1000');
     assert.equal(one.request['payment_intent_data[metadata][lid]'], lid);
-    assert.equal(monthly.request['subscription_data[metadata][lid]'], lid);
-    assert.equal(monthly.request['line_items[0][price_data][recurring][interval]'], 'month');
+    assert.equal(one.mode, 'payment');
+    assert.doesNotMatch(JSON.stringify(one.request), /recurring|subscription_data/);
     assert.ok(!JSON.stringify(world.stripe.sessions).includes(key));
     assert.equal(deliveries.length, 0);
 });
@@ -118,21 +126,26 @@ test('pooled funding and standalone domestic card fees clear 25% at full use', (
     }
 });
 
-for (const kind of ['monthly', 'topup']) {
-    test(kind + ' binds kind and reuses the original session beyond Stripe retention', async t => {
-        t.mock.timers.enable({ apis: ['Date'], now: Date.UTC(2026, 11, 19) });
-        const first = await buy({ kind });
-        assert.equal(first.status, 200);
-        assert.equal((await buy({ kind: kind === 'monthly' ? 'topup' : 'monthly' })).status, 409);
-        assert.deepEqual((await buy({ kind })).body, first.body);
-        const session = Object.values(world.stripe.sessions)[0];
-        session.status = 'complete';
-        session.payment_status = 'paid';
-        t.mock.timers.tick(25 * 3600000);
-        assert.equal((await buy({ kind })).status, 409);
-        assert.equal(Object.keys(world.stripe.sessions).length, 1);
-    });
-}
+test('legacy monthly binding cannot reopen or be converted to a top-up', async () => {
+    await completed('monthly');
+    assert.equal((await buy({ kind: 'monthly' })).status, 400);
+    assert.equal((await buy()).status, 409);
+    assert.equal(world.stripe.calls.length, 0);
+});
+
+test('top-up reuses the original session beyond Stripe retention', async t => {
+    t.mock.timers.enable({ apis: ['Date'], now: Date.UTC(2026, 11, 19) });
+    const first = await buy();
+    assert.equal(first.status, 200);
+    assert.equal((await buy({ kind: 'monthly' })).status, 400);
+    assert.deepEqual((await buy()).body, first.body);
+    const session = Object.values(world.stripe.sessions)[0];
+    session.status = 'complete';
+    session.payment_status = 'paid';
+    t.mock.timers.tick(25 * 3600000);
+    assert.equal((await buy()).status, 409);
+    assert.equal(Object.keys(world.stripe.sessions).length, 1);
+});
 
 test('lost session mapping recovers by metadata, unknown past 23 hours fails closed', async t => {
     t.mock.timers.enable({ apis: ['Date'], now: Date.UTC(2026, 11, 19) });

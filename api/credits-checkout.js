@@ -1,5 +1,5 @@
 const { SITE, allow, callerId, getLicense, kv, licenseId, normalizeKey, readJson, stripe } = require('./_billing');
-const { PRODUCT, PRICE_CENTS, monthlyKey, requestKey, enabled } = require('./_credits');
+const { PRODUCT, PRICE_CENTS, requestKey, enabled } = require('./_credits');
 
 // Stripe may prune v1 idempotency keys after 24 hours. Keep the binding
 // permanently, even for closed sessions. Recover a lost response by metadata.
@@ -22,13 +22,12 @@ module.exports = async function handler(req, res) {
     const body = await readJson(req).catch(() => null);
     const key = normalizeKey(body?.key);
     const { kind, request_id, consent } = body || {};
-    if (!key || consent !== true || !['monthly', 'topup'].includes(kind) ||
+    if (!key || consent !== true || kind !== 'topup' ||
         typeof request_id !== 'string' || !/^[\w-]{16,128}$/.test(request_id)) return fail(400, 'invalid_checkout');
     try {
         const lic = await getLicense(key);
         if (!lic?.customer || !['monthly', 'yearly'].includes(lic.plan) ||
             lic.status !== 'active' || !(Number(lic.period_end) > Date.now() / 1000)) return fail(403, 'paid_pro_required');
-        const monthly = kind === 'monthly';
         const lid = licenseId(key);
         const metadata = { product: PRODUCT, lid, kind, request_id };
         const binding = requestKey(lid, request_id);
@@ -42,7 +41,7 @@ module.exports = async function handler(req, res) {
         if (!created) {
             const session = await previousSession(binding, metadata, lic.customer);
             if (session) {
-                if (session.status !== 'open' || !session.url || !/^cs_test_/.test(session.id))
+                if (session.mode !== 'payment' || session.metadata?.kind !== 'topup' || session.status !== 'open' || !session.url || !/^cs_test_/.test(session.id))
                     return fail(409, 'checkout_closed');
                 return res.status(200).json({ url: session.url });
             }
@@ -51,19 +50,13 @@ module.exports = async function handler(req, res) {
             if (now - prior.at >= 23 * 3600000) return fail(409, 'checkout_review_required');
             if (now - prior.at < 30000) return fail(409, 'checkout_in_progress');
         }
-        if (monthly) {
-            const lock = monthlyKey(lid);
-            const [, owner] = await kv([['SET', lock, request_id, 'NX'], ['GET', lock]]);
-            if (owner !== request_id) return fail(409, 'subscription_pending_or_active');
-        }
         const session = await stripe('POST', 'checkout/sessions', {
-            mode: monthly ? 'subscription' : 'payment', customer: lic.customer,
+            mode: 'payment', customer: lic.customer,
             payment_method_types: ['card'], metadata,
-            [monthly ? 'subscription_data' : 'payment_intent_data']: { metadata },
+            payment_intent_data: { metadata },
             line_items: [{ quantity: 1, price_data: {
                 currency: 'usd', unit_amount: PRICE_CENTS,
-                recurring: monthly ? { interval: 'month' } : undefined,
-                product_data: { name: monthly ? 'Cadence monthly model use' : 'Cadence model use' },
+                product_data: { name: 'Cadence model use' },
             } }],
             success_url: SITE + '/?credits=return', cancel_url: SITE + '/?credits=cancel',
         }, { idempotencyKey: PRODUCT + '-' + lid + '-' + request_id });
