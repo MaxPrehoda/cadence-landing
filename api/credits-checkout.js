@@ -1,5 +1,5 @@
 const { SITE, allow, callerId, getLicense, kv, licenseId, normalizeKey, readJson, stripe } = require('./_billing');
-const { PRODUCT, PRICE_CENTS, monthlyKey, enabled } = require('./_credits');
+const { PRODUCT, PRICE_CENTS, monthlyKey, requestKey, enabled } = require('./_credits');
 
 // Stripe may prune v1 idempotency keys after 24 hours. Keep the binding
 // permanently, even for closed sessions. Recover a lost response by metadata.
@@ -31,7 +31,7 @@ module.exports = async function handler(req, res) {
         const monthly = kind === 'monthly';
         const lid = licenseId(key);
         const metadata = { product: PRODUCT, lid, kind, request_id };
-        const binding = 'credits:test:request:' + lid + ':' + request_id;
+        const binding = requestKey(lid, request_id);
         const now = Date.now();
         const [created, raw] = await kv([
             ['SET', binding, JSON.stringify({ kind, customer: lic.customer, at: now }), 'NX'],

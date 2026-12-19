@@ -12,10 +12,10 @@ const lid = billing.licenseId(key);
 const request_id = 'fixture_request_01';
 const body = { key, kind: 'topup', consent: true, request_id };
 const metadata = { product: credits.PRODUCT, kind: 'topup', lid, request_id };
-const pi = { id: 'pi_test', object: 'payment_intent', livemode: false, status: 'succeeded',
+const pi = { customer: 'cus_test', id: 'pi_test', object: 'payment_intent', livemode: false, status: 'succeeded',
     currency: 'usd', amount_received: 1000, metadata };
-const invoice = { id: 'in_test', object: 'invoice', livemode: false, status: 'paid',
-    parent: { subscription_details: { metadata: { ...metadata, kind: 'monthly' } } },
+const invoice = { customer: 'cus_test', id: 'in_test', object: 'invoice', livemode: false, status: 'paid',
+    parent: { subscription_details: { subscription: 'sub_fixture', metadata: { ...metadata, kind: 'monthly' } } },
     currency: 'usd', amount_paid: 1000, lines: { data: [{ amount: 1000, period: { start: 1900000000, end: 1902600000 } }] } };
 let world, deliveries, outage;
 
@@ -38,6 +38,15 @@ beforeEach(async () => {
 });
 const buy = overrides => call(checkout, { method: 'POST', body: { ...body, ...overrides } });
 const event = (type, obj) => call(webhook, signedEvent(type, obj));
+
+async function completed(kind) {
+    assert.equal((await buy({ kind })).status, 200);
+    return Object.assign(Object.values(world.stripe.sessions)[0], {
+        customer: 'cus_test', livemode: false, status: 'complete',
+        payment_intent: kind === 'topup' ? pi.id : null,
+        subscription: kind === 'monthly' ? 'sub_fixture' : null,
+    });
+}
 
 test('explicit consent, active Pro, test credentials and preview required', async () => {
     assert.equal((await buy({ consent: false })).status, 400);
@@ -75,6 +84,7 @@ test('unsigned, unpaid, wrong amount and live events cannot fund use', async () 
 });
 
 test('relay outage returns retryable failure, same intent has stable receipt across event IDs', async () => {
+    await completed('topup');
     outage = true;
     assert.equal((await event('payment_intent.succeeded', pi)).status, 500);
     outage = false;
@@ -85,6 +95,7 @@ test('relay outage returns retryable failure, same intent has stable receipt acr
 });
 
 test('recurring receipt uses line period, refund and dispute target the same invoice', async () => {
+    await completed('monthly');
     world.stripe.payment_intents.pi_test = { ...pi, metadata: {}, invoice: invoice.id };
     world.stripe.invoices[invoice.id] = invoice;
     assert.equal((await event('invoice.paid', invoice)).status, 200);
@@ -137,4 +148,31 @@ test('lost session mapping recovers by metadata, unknown past 23 hours fails clo
     world.stripe.sessions = {};
     assert.equal((await buy()).body.error, 'checkout_review_required');
     assert.equal(world.stripe.calls.filter(c => c.method === 'POST').length, 1);
+});
+
+
+test('payment requires matching license, request, kind, customer and Checkout intent', async () => {
+    const paid = obj => event('payment_intent.succeeded', obj);
+    assert.equal((await paid(pi)).status, 500);
+    const session = await completed('topup');
+    for (const bad of [
+        { customer: 'cus_other' }, { customer: null }, { id: 'pi_other' },
+        { metadata: { ...metadata, request_id: 'missing_request_01' } },
+        { metadata: { ...metadata, lid: '1234567890abcdef' } },
+    ]) assert.equal((await paid({ ...pi, ...bad })).status, 500);
+    assert.equal((await event('invoice.paid', invoice)).status, 500);
+    session.customer = 'cus_other';
+    assert.equal((await paid(pi)).status, 500);
+    assert.equal(deliveries.length, 0);
+});
+
+test('recurring grant matches the Checkout subscription on every invoice', async () => {
+    const session = await completed('monthly');
+    assert.equal((await event('invoice.paid', { ...invoice, customer: 'cus_other' })).status, 500);
+    session.subscription = 'sub_other';
+    assert.equal((await event('invoice.paid', invoice)).status, 500);
+    assert.equal(deliveries.length, 0);
+    session.subscription = 'sub_fixture';
+    assert.equal((await event('invoice.paid', { ...invoice, id: 'in_renewal' })).status, 200);
+    assert.equal(deliveries.length, 1);
 });

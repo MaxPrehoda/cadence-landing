@@ -6,6 +6,7 @@ const { stripe, kv } = require('./_billing');
 const PRODUCT = 'cadence-credits-test-v1';
 const PRICE_CENTS = 1000;
 const GRANT = 6_400_000;
+const requestKey = (lid, id) => 'credits:test:request:' + lid + ':' + id;
 const monthlyKey = lid => 'credits:test:monthly:' + lid;
 
 function enabled() {
@@ -30,8 +31,40 @@ async function deliver(receipt) {
 const invoiceMetadata = invoice => invoice.parent?.subscription_details?.metadata ??
     invoice.subscription_details?.metadata;
 
-// Returning true skips the Pro refund/dispute path, which can otherwise
-// revoke every license associated with the same Stripe customer.
+const objectId = value => typeof value === 'string' ? value : value?.id;
+
+// Stripe signatures authenticate events. Checkout metadata alone cannot
+// establish that this license bought the payment or subscription.
+async function verifyPurchase(meta, payment) {
+    const customer = objectId(payment.customer);
+    if (!/^[a-f0-9]{16}$/.test(meta.lid) || !/^[\w-]{16,128}$/.test(meta.request_id) ||
+        !['monthly', 'topup'].includes(meta.kind) || !/^cus_[\w]+$/.test(customer))
+        throw new Error('invalid credit binding');
+    const binding = requestKey(meta.lid, meta.request_id);
+    const [raw, sessionId] = await kv([['GET', binding], ['GET', binding + ':session']]);
+    const prior = raw && JSON.parse(raw);
+    if (!prior || prior.customer !== customer || prior.kind !== meta.kind || !/^cs_test_[\w]+$/.test(sessionId))
+        throw new Error('missing or mismatched credit purchase');
+    const session = await stripe('GET', 'checkout/sessions/' + sessionId);
+    const saved = session.metadata;
+    const monthly = meta.kind === 'monthly';
+    if (session.id !== sessionId || session.livemode !== false || objectId(session.customer) !== customer ||
+        session.mode !== (monthly ? 'subscription' : 'payment') || saved?.product !== PRODUCT ||
+        saved.lid !== meta.lid || saved.kind !== meta.kind || saved.request_id !== meta.request_id)
+        throw new Error('credit session mismatch');
+    if (payment.object === 'checkout.session') {
+        if (payment.id !== sessionId || session.status !== 'expired') throw new Error('credit expiry mismatch');
+        return;
+    }
+    const subscription = payment.object === 'subscription' ? payment.id :
+        objectId(payment.parent?.subscription_details?.subscription ?? payment.subscription);
+    const matches = monthly
+        ? subscription && subscription === objectId(session.subscription)
+        : payment.id && payment.id === objectId(session.payment_intent);
+    if (!matches || session.status !== 'complete') throw new Error('credit payment mismatch');
+}
+
+// Returning true keeps credit events separate from Pro license billing.
 async function creditEvent(type, obj, invoiceForPayment) {
     // Routing is independent of availability. Never let a disabled credit
     // event enter the Pro handler or acknowledge it before it can be applied.
@@ -45,6 +78,7 @@ async function creditEvent(type, obj, invoiceForPayment) {
         if (meta?.product !== PRODUCT) return false;
         requireDelivery();
         if (meta.kind === 'monthly') {
+            await verifyPurchase(meta, obj);
             // A delayed cancellation must never unlock a newer subscription.
             await kv([['EVAL', "if redis.call('get',KEYS[1]) == ARGV[1] then return redis.call('del',KEYS[1]) end return 0",
                 1, monthlyKey(meta.lid), meta.request_id]]);
@@ -82,6 +116,7 @@ async function creditEvent(type, obj, invoiceForPayment) {
     if (!valid || payment.livemode !== false || payment.currency !== 'usd' ||
         meta.kind !== (monthly ? 'monthly' : 'topup') || !/^[a-f0-9]{16}$/.test(meta.lid) ||
         !Number.isInteger(refund) || refund < 0 || refund > PRICE_CENTS) throw new Error('invalid credit payment');
+    await verifyPurchase(meta, payment);
     await deliver({
         license_id: meta.lid, payment_id: payment.id, kind: meta.kind,
         expires_at: monthly ? line.period.end * 1000 : null,
@@ -90,4 +125,4 @@ async function creditEvent(type, obj, invoiceForPayment) {
     return true;
 }
 
-module.exports = { PRODUCT, PRICE_CENTS, GRANT, monthlyKey, enabled, creditEvent };
+module.exports = { PRODUCT, PRICE_CENTS, GRANT, monthlyKey, requestKey, enabled, creditEvent };
