@@ -194,13 +194,21 @@ function licenseId(key) {
 
 const b64url = (buf) => Buffer.from(buf).toString('base64url');
 
-function signToken(claims) {
+function signPayload(payload) {
     const der = Buffer.from(process.env.CADENCE_LICENSE_SIGNING_KEY || '', 'base64');
     if (der.length === 0) throw Object.assign(new Error('signing key not configured'), { status: 503 });
     const priv = crypto.createPrivateKey({ key: der, format: 'der', type: 'pkcs8' });
+    return b64url(crypto.sign(null, Buffer.from(payload), priv));
+}
+
+// This signed string cannot be parsed as a license token.
+function signCreditRevocation(lid, time) {
+    return signPayload('cadence:preview:revoke-pro:v1:' + lid + ':' + time);
+}
+
+function signToken(claims) {
     const payload = b64url(JSON.stringify(claims));
-    const sig = crypto.sign(null, Buffer.from(payload), priv);
-    return `${payload}.${b64url(sig)}`;
+    return `${payload}.${signPayload(payload)}`;
 }
 
 // Why a license isn't paid, for the app to say something true about it.
@@ -748,6 +756,7 @@ module.exports = {
     licenseId,
     liveStatus,
     tokenFor,
+    signCreditRevocation,
     TRIAL_DAYS,
     startTrial,
     revokeLicense,

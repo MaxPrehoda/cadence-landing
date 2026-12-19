@@ -1,7 +1,7 @@
 // Test purchases of Cadence service. Stripe decides whether a payment
 // succeeded. The relay deduplicates by payment intent or paid invoice.
 const { createHmac } = require('node:crypto');
-const { stripe, kv, licenseId, subFields } = require('./_billing');
+const { stripe, kv, licenseId, subFields, signCreditRevocation } = require('./_billing');
 
 const PRODUCT = 'cadence-credits-test-v1';
 const PRICE_CENTS = 1000;
@@ -35,10 +35,14 @@ async function includedPro(key, lic, plan, until, status) {
             !/^in_[\w]+$/.test(id)) return;
         const invoice = await stripe('GET', 'invoices/' + id);
         const subscription = invoice.parent?.subscription_details?.subscription ?? invoice.subscription;
-        if (invoice.id !== id || invoice.livemode !== false || invoice.status !== 'paid' ||
+        const expected = plan === 'yearly' ? 20000 : 2000;
+        if (invoice.currency !== 'usd' || invoice.paid_out_of_band === true ||
+            invoice.amount_paid !== expected || invoice.id !== id || invoice.livemode !== false || invoice.status !== 'paid' ||
             !Number.isSafeInteger(invoice.amount_paid) || invoice.amount_paid <= 0 ||
             objectId(invoice.customer) !== lic.customer || objectId(subscription) !== sub.id ||
-            !invoice.lines?.data?.some(line => line.period?.end === until && line.amount > 0 &&
+            !invoice.lines?.data?.some(line => line.period?.end === until && line.amount === expected &&
+                Number.isSafeInteger(line.period.start) && line.period.start > 0 &&
+                line.period.start <= Date.now() / 1000 &&
                 objectId(line.pricing?.price_details?.price ?? line.price) === sub.items.data[0].price.id)) return;
         return Number(configured);
     } catch {
@@ -48,13 +52,19 @@ async function includedPro(key, lic, plan, until, status) {
 }
 
 async function revokePro(key) {
-    if (enabled()) await deliver({ kind: 'revoke_pro', license_id: licenseId(key) });
+    // A refund must still invalidate an already-issued grant when purchases
+    // are paused. Only the preview relay may receive this signed tombstone.
+    if (process.env.VERCEL_ENV !== 'preview' || !process.env.CADENCE_CREDITS_RELAY) return;
+    if (!/^https:\/\/[a-z0-9.-]+$/.test(process.env.CADENCE_CREDITS_RELAY)) throw Error('invalid preview relay');
+    await deliver({ kind: 'revoke_pro', license_id: licenseId(key) });
 }
 
 async function deliver(receipt) {
     const body = JSON.stringify(receipt);
     const time = String(Date.now());
-    const signature = createHmac('sha256', process.env.CADENCE_CREDITS_SECRET)
+    const signature = receipt.kind === 'revoke_pro'
+        ? signCreditRevocation(receipt.license_id, time)
+        : createHmac('sha256', process.env.CADENCE_CREDITS_SECRET)
         .update(time + '.' + body).digest('hex');
     const response = await fetch(process.env.CADENCE_CREDITS_RELAY + '/api/credits/payment', {
         method: 'POST', redirect: 'error', signal: AbortSignal.timeout(8000), body,
