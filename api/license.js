@@ -142,8 +142,9 @@ module.exports = async function handler(req, res) {
                     message: `This license is already on ${macs}, which is as many as it covers. Remove it from one of them (Settings → Pro → Remove from this Mac) and try again.`,
                 });
             }
+            const included = await require('./_credits').includedPro(key, lic, plan, until, status);
             const reply = {
-                token: tokenFor(key, lic, until, plan, renewing, status),
+                token: tokenFor(key, lic, until, plan, renewing, status, included),
                 plan,
                 email: lic.email,
                 renews: until || null,

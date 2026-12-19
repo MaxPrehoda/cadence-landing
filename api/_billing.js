@@ -271,7 +271,7 @@ async function liveStatus(key, lic) {
 // budget for what our servers do (cadence-relay/lib/budget.js): how far the
 // person has paid, so a new month opens only with a payment, and when the key
 // was made, for the plans that have nothing to pay.
-function tokenFor(key, lic, until, plan, renewing, status) {
+function tokenFor(key, lic, until, plan, renewing, status, included) {
     const now = Math.floor(Date.now() / 1000);
     let exp = now + 14 * DAY;
     // A trial stops when it says it does; a late payment gets three days.
@@ -281,6 +281,7 @@ function tokenFor(key, lic, until, plan, renewing, status) {
     if (since) claims.since = since;
     const paid = paidThrough(claims.plan, until, status || lic.status);
     if (paid) claims.paid = paid;
+    if (included) claims.ai_micros = included;
     return signToken(claims);
 }
 
@@ -344,6 +345,8 @@ async function revokeLicense(key, reason) {
     if (lic.status !== 'revoked') {
         await setLicense(key, { status: 'revoked', revoked_reason: reason, revoked_at: new Date().toISOString() });
     }
+    // A retry after a lost receipt must deliver the same tombstone.
+    await require('./_credits').revokePro(key);
     return lic;
 }
 

@@ -1,7 +1,7 @@
 // Test purchases of Cadence service. Stripe decides whether a payment
 // succeeded. The relay deduplicates by payment intent or paid invoice.
 const { createHmac } = require('node:crypto');
-const { stripe, kv } = require('./_billing');
+const { stripe, kv, licenseId, subFields } = require('./_billing');
 
 const PRODUCT = 'cadence-credits-test-v1';
 const PRICE_CENTS = 1000;
@@ -14,6 +14,41 @@ function enabled() {
         /^(sk|rk)_test_/.test(process.env.STRIPE_SECRET_KEY || '') &&
         process.env.CADENCE_CREDITS_SECRET?.length >= 32 &&
         /^https:\/\/[a-z0-9.-]+$/.test(process.env.CADENCE_CREDITS_RELAY || '');
+}
+
+// A normal Pro refresh works for existing customers. Never infer a paid
+// month from a grace period, trial or a successful Checkout redirect.
+async function includedPro(key, lic, plan, until, status) {
+    const configured = process.env.CADENCE_PRO_CREDIT_MICROS;
+    if (!enabled() || !/^[1-9]\d{0,7}$/.test(configured) || status !== 'active' ||
+        (plan !== 'monthly' && !(plan === 'yearly' && process.env.CADENCE_PRO_CREDIT_YEARLY === 'test')) ||
+        !(until > Date.now() / 1000) || !/^sub_[\w]+$/.test(lic.subscription) ||
+        !/^cus_[\w]+$/.test(lic.customer)) return;
+    try {
+        const [owner] = await kv([['GET', 'lic:sub:' + lic.subscription]]);
+        if (owner !== key) return;
+        const sub = await stripe('GET', 'subscriptions/' + lic.subscription);
+        const fields = subFields(sub);
+        const id = objectId(sub.latest_invoice);
+        if (sub.id !== lic.subscription || sub.livemode !== false || objectId(sub.customer) !== lic.customer ||
+            fields.plan !== plan || fields.status !== 'active' || fields.period_end !== until ||
+            !/^in_[\w]+$/.test(id)) return;
+        const invoice = await stripe('GET', 'invoices/' + id);
+        const subscription = invoice.parent?.subscription_details?.subscription ?? invoice.subscription;
+        if (invoice.id !== id || invoice.livemode !== false || invoice.status !== 'paid' ||
+            !Number.isSafeInteger(invoice.amount_paid) || invoice.amount_paid <= 0 ||
+            objectId(invoice.customer) !== lic.customer || objectId(subscription) !== sub.id ||
+            !invoice.lines?.data?.some(line => line.period?.end === until && line.amount > 0 &&
+                objectId(line.pricing?.price_details?.price ?? line.price) === sub.items.data[0].price.id)) return;
+        return Number(configured);
+    } catch {
+        // Credit verification cannot interrupt an ordinary paid Pro refresh.
+        console.warn('[credits] subscription receipt unavailable');
+    }
+}
+
+async function revokePro(key) {
+    if (enabled()) await deliver({ kind: 'revoke_pro', license_id: licenseId(key) });
 }
 
 async function deliver(receipt) {
@@ -125,4 +160,4 @@ async function creditEvent(type, obj, invoiceForPayment) {
     return true;
 }
 
-module.exports = { PRODUCT, PRICE_CENTS, GRANT, monthlyKey, requestKey, enabled, creditEvent };
+module.exports = { includedPro, revokePro, PRODUCT, PRICE_CENTS, GRANT, monthlyKey, requestKey, enabled, creditEvent };
