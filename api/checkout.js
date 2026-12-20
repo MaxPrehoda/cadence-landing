@@ -36,6 +36,11 @@ module.exports = async function handler(req, res) {
         res.setHeader('Allow', 'GET');
         return res.status(405).json({ error: 'method_not_allowed' });
     }
+    // Credit purchases belong to the authenticated credits-checkout POST.
+    // Never turn a misrouted top-up or add-on into a new subscription.
+    if (Object.hasOwn(req.query, 'kind')) {
+        return res.status(400).json({ error: 'invalid_checkout_kind' });
+    }
     const plan = String(req.query.plan || '');
     const spec = PLANS[plan];
     const price = spec && process.env[spec.env];

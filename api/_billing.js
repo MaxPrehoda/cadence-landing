@@ -194,13 +194,27 @@ function licenseId(key) {
 
 const b64url = (buf) => Buffer.from(buf).toString('base64url');
 
-function signToken(claims) {
+function signPayload(payload) {
     const der = Buffer.from(process.env.CADENCE_LICENSE_SIGNING_KEY || '', 'base64');
     if (der.length === 0) throw Object.assign(new Error('signing key not configured'), { status: 503 });
     const priv = crypto.createPrivateKey({ key: der, format: 'der', type: 'pkcs8' });
+    return b64url(crypto.sign(null, Buffer.from(payload), priv));
+}
+
+// This signed string cannot be parsed as a license token.
+function signCreditRevocation(lid, time) {
+    return signPayload('cadence:preview:revoke-pro:v1:' + lid + ':' + time);
+}
+
+// The relay's fresh entitlement check. Its own domain keeps a statement
+// from ever verifying as a license token or a revocation.
+function signCreditEntitlement(statement) {
+    return signPayload('cadence:preview:credit-entitlement:v1:' + statement);
+}
+
+function signToken(claims) {
     const payload = b64url(JSON.stringify(claims));
-    const sig = crypto.sign(null, Buffer.from(payload), priv);
-    return `${payload}.${b64url(sig)}`;
+    return `${payload}.${signPayload(payload)}`;
 }
 
 // Why a license isn't paid, for the app to say something true about it.
@@ -271,7 +285,7 @@ async function liveStatus(key, lic) {
 // budget for what our servers do (cadence-relay/lib/budget.js): how far the
 // person has paid, so a new month opens only with a payment, and when the key
 // was made, for the plans that have nothing to pay.
-function tokenFor(key, lic, until, plan, renewing, status) {
+function tokenFor(key, lic, until, plan, renewing, status, included) {
     const now = Math.floor(Date.now() / 1000);
     let exp = now + 14 * DAY;
     // A trial stops when it says it does; a late payment gets three days.
@@ -281,6 +295,7 @@ function tokenFor(key, lic, until, plan, renewing, status) {
     if (since) claims.since = since;
     const paid = paidThrough(claims.plan, until, status || lic.status);
     if (paid) claims.paid = paid;
+    if (included) claims.ai_micros = included;
     return signToken(claims);
 }
 
@@ -344,6 +359,8 @@ async function revokeLicense(key, reason) {
     if (lic.status !== 'revoked') {
         await setLicense(key, { status: 'revoked', revoked_reason: reason, revoked_at: new Date().toISOString() });
     }
+    // A retry after a lost receipt must deliver the same tombstone.
+    await require('./_credits').revokePro(key);
     return lic;
 }
 
@@ -745,6 +762,8 @@ module.exports = {
     licenseId,
     liveStatus,
     tokenFor,
+    signCreditRevocation,
+    signCreditEntitlement,
     TRIAL_DAYS,
     startTrial,
     revokeLicense,

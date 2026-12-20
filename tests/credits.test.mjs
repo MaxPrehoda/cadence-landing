@@ -1,0 +1,221 @@
+import test, { beforeEach } from 'node:test';
+import assert from 'node:assert/strict';
+import { createHmac } from 'node:crypto';
+import { install, call, signedEvent } from './mocks.mjs';
+import checkout from '../api/credits-checkout.js';
+import webhook from '../api/stripe-webhook.js';
+import billing from '../api/_billing.js';
+import credits from '../api/_credits.js';
+
+const key = 'CAD-AAAA-BBBB-CCCC-DDDD';
+const lid = billing.licenseId(key);
+const request_id = 'fixture_request_01';
+const body = { key, kind: 'topup', consent: true, request_id };
+const metadata = { product: credits.PRODUCT, kind: 'topup', lid, request_id };
+const pi = { customer: 'cus_test', id: 'pi_test', object: 'payment_intent', livemode: false, status: 'succeeded',
+    currency: 'usd', amount_received: 1000, metadata };
+const invoice = { customer: 'cus_test', id: 'in_test', object: 'invoice', livemode: false, status: 'paid',
+    parent: { subscription_details: { subscription: 'sub_fixture', metadata: { ...metadata, kind: 'monthly' } } },
+    currency: 'usd', amount_paid: 1000, lines: { data: [{ amount: 1000, period: { start: 1900000000, end: 1902600000 } }] } };
+let world, deliveries, outage;
+
+beforeEach(async () => {
+    world = install();
+    Object.assign(process.env, { CADENCE_CREDITS: 'test', VERCEL_ENV: 'preview',
+        CADENCE_CREDITS_RELAY: 'https://relay.test', CADENCE_CREDITS_SECRET: 'x'.repeat(32) });
+    await billing.setLicense(key, { plan: 'monthly', customer: 'cus_test', status: 'active', period_end: 2100000000 });
+    deliveries = [];
+    outage = false;
+    const fake = global.fetch;
+    global.fetch = async (url, init) => {
+        if (url !== 'https://relay.test/api/credits/payment') return fake(url, init);
+        const time = init.headers['x-credits-time'];
+        assert.equal(init.headers['x-credits-signature'], createHmac('sha256', 'x'.repeat(32))
+            .update(time + '.' + init.body).digest('hex'));
+        deliveries.push(JSON.parse(init.body));
+        return Response.json({ ok: !outage }, { status: outage ? 503 : 200 });
+    };
+});
+const buy = overrides => call(checkout, { method: 'POST', body: { ...body, ...overrides } });
+const event = (type, obj) => call(webhook, signedEvent(type, obj));
+
+async function completed(kind) {
+    if (kind === 'monthly') {
+        // A previously completed subscription can still send refunds.
+        const binding = credits.requestKey(lid, request_id);
+        const id = 'cs_test_legacy';
+        world.kv.set(binding, JSON.stringify({ kind, customer: 'cus_test' }));
+        world.kv.set(binding + ':session', id);
+        world.stripe.sessions[id] = { id, mode: 'subscription', metadata: { ...metadata, kind } };
+    } else assert.equal((await buy({ kind })).status, 200);
+    return Object.assign(Object.values(world.stripe.sessions)[0], {
+        customer: 'cus_test', livemode: false, status: 'complete',
+        payment_intent: kind === 'topup' ? pi.id : null,
+        subscription: kind === 'monthly' ? 'sub_fixture' : null,
+    });
+}
+
+test('explicit consent, active Pro, test credentials and preview required', async () => {
+    assert.equal((await buy({ consent: false })).status, 400);
+    await billing.setLicense(key, { plan: 'comp' });
+    assert.equal((await buy()).status, 403);
+    process.env.VERCEL_ENV = 'production';
+    assert.equal((await buy()).status, 404);
+    process.env.VERCEL_ENV = 'preview';
+    process.env.STRIPE_SECRET_KEY = 'sk_live_fixture';
+    assert.equal((await buy()).status, 404);
+    assert.equal(world.stripe.calls.length, 0);
+});
+
+test('only one-time top-ups can open Checkout, using an opaque license ID', async () => {
+    assert.equal((await buy({ amount: 1 })).status, 200);
+    assert.equal((await buy({ kind: 'monthly', request_id: 'fixture_request_02' })).status, 400);
+    assert.equal((await buy({ kind: 'monthly', request_id: 'fixture_request_03' })).status, 400);
+    const [one] = Object.values(world.stripe.sessions);
+    assert.equal(Object.keys(world.stripe.sessions).length, 1);
+    assert.equal(one.request['line_items[0][price_data][unit_amount]'], '1000');
+    assert.equal(one.request['payment_intent_data[metadata][lid]'], lid);
+    assert.equal(one.mode, 'payment');
+    assert.doesNotMatch(JSON.stringify(one.request), /recurring|subscription_data/);
+    assert.ok(!JSON.stringify(world.stripe.sessions).includes(key));
+    assert.equal(deliveries.length, 0);
+});
+
+test('unsigned, unpaid, wrong amount and live events cannot fund use', async () => {
+    const forged = signedEvent('payment_intent.succeeded', pi);
+    forged.raw += ' ';
+    assert.equal((await call(webhook, forged)).status, 400);
+    await event('checkout.session.completed', { ...pi, payment_status: 'unpaid' });
+    await event('payment_intent.succeeded', { ...pi, livemode: true });
+    assert.equal((await event('payment_intent.succeeded', { ...pi, amount_received: 1 })).status, 500);
+    assert.equal(deliveries.length, 0);
+});
+
+test('relay outage returns retryable failure, same intent has stable receipt across event IDs', async () => {
+    await completed('topup');
+    outage = true;
+    assert.equal((await event('payment_intent.succeeded', pi)).status, 500);
+    outage = false;
+    assert.equal((await event('payment_intent.succeeded', pi)).status, 200);
+    assert.deepEqual(deliveries[0], deliveries[1]);
+    assert.deepEqual(deliveries[1], { license_id: lid, payment_id: pi.id, kind: 'topup',
+        expires_at: null, grant_micros: 6400000, reversed_micros: 0 });
+});
+
+test('recurring receipt uses line period, refund and dispute target the same invoice', async () => {
+    await completed('monthly');
+    world.stripe.payment_intents.pi_test = { ...pi, metadata: {}, invoice: invoice.id };
+    world.stripe.invoices[invoice.id] = invoice;
+    assert.equal((await event('invoice.paid', invoice)).status, 200);
+    await event('charge.refunded', { livemode: false, payment_intent: pi.id, amount_refunded: 250 });
+    await event('charge.dispute.created', { livemode: false, payment_intent: pi.id });
+    assert.deepEqual(deliveries.map(d => d.payment_id), [invoice.id, invoice.id, invoice.id]);
+    assert.equal(deliveries[0].expires_at, 1902600000000);
+    assert.deepEqual(deliveries.map(d => d.reversed_micros), [0, 1600000, 6400000]);
+    assert.equal((await billing.getLicense(key)).status, 'active');
+});
+
+// Synthetic fee assumptions only. All amounts are integer USD micros.
+// The shared service cost includes the face value of any included AI grant.
+function feeFixture(gross, serviceCost, inference, recurring, pooled = true) {
+    const card = 300_000 + Math.ceil(gross * (recurring ? 360 : 290) / 10_000);
+    const funding = Math.max(pooled ? 0 : 800_000, Math.ceil(inference * 550 / 10_000));
+    const retained = gross - card - serviceCost - funding;
+    return { card, funding, retained, meetsQuarter: 4 * retained >= gross };
+}
+
+test('separate $10 top-up and legacy $10 recurring add-on under synthetic pooled fees', t => {
+    const gross = credits.PRICE_CENTS * 10_000;
+    const usage = credits.GRANT;
+    assert.equal(gross, 10_000_000);
+    for (const recurring of [false, true]) {
+        const result = feeFixture(gross, usage, usage, recurring);
+        assert.equal(result.retained, recurring ? 2_588_000 : 2_658_000);
+        assert.equal(result.meetsQuarter, true);
+        assert.equal(feeFixture(gross, usage, usage, recurring, false).meetsQuarter, false);
+        t.diagnostic(JSON.stringify({ product: recurring ? 'legacy add-on' : 'top-up', gross, usage, ...result }));
+    }
+});
+
+test('$20 Pro includes the fixture grant once inside the shared $13 cap', t => {
+    const gross = 20_000_000;
+    const cap = 13_000_000;
+    const grant = 100_000; // Same synthetic input as tests/pro-credits.mjs. No default allowance.
+    const result = feeFixture(gross, cap, grant, true);
+    assert.deepEqual(result, { card: 1_020_000, funding: 5_500, retained: 5_974_500, meetsQuarter: true });
+    const otherAtTarget = 13_980_000 - grant - result.funding;
+    assert.equal(feeFixture(gross, otherAtTarget + grant, grant, true).retained, 5_000_000);
+    assert.equal(feeFixture(gross, otherAtTarget + grant + 1, grant, true).meetsQuarter, false);
+    t.diagnostic(JSON.stringify({ product: 'Pro monthly fixture', gross, cap, grant, ...result }));
+});
+
+test('$200 annual fixture cannot inherit the monthly margin at twelve full caps', t => {
+    const gross = 200_000_000;
+    const result = feeFixture(gross, 12 * 13_000_000, 12 * 100_000, true);
+    assert.deepEqual(result, { card: 7_500_000, funding: 66_000, retained: 36_434_000, meetsQuarter: false });
+    t.diagnostic(JSON.stringify({ product: 'annual sensitivity only', gross, ...result }));
+});
+
+test('legacy monthly binding cannot reopen or be converted to a top-up', async () => {
+    await completed('monthly');
+    assert.equal((await buy({ kind: 'monthly' })).status, 400);
+    assert.equal((await buy()).status, 409);
+    assert.equal(world.stripe.calls.length, 0);
+});
+
+test('top-up reuses the original session beyond Stripe retention', async t => {
+    t.mock.timers.enable({ apis: ['Date'], now: Date.UTC(2026, 11, 19) });
+    const first = await buy();
+    assert.equal(first.status, 200);
+    assert.equal((await buy({ kind: 'monthly' })).status, 400);
+    assert.deepEqual((await buy()).body, first.body);
+    const session = Object.values(world.stripe.sessions)[0];
+    session.status = 'complete';
+    session.payment_status = 'paid';
+    t.mock.timers.tick(25 * 3600000);
+    assert.equal((await buy()).status, 409);
+    assert.equal(Object.keys(world.stripe.sessions).length, 1);
+});
+
+test('lost session mapping recovers by metadata, unknown past 23 hours fails closed', async t => {
+    t.mock.timers.enable({ apis: ['Date'], now: Date.UTC(2026, 11, 19) });
+    const first = await buy();
+    // The shared Checkout mock does not copy customer into a new session.
+    Object.values(world.stripe.sessions)[0].customer = 'cus_test';
+    const field = 'credits:test:request:' + lid + ':' + request_id + ':session';
+    world.kv.delete(field);
+    t.mock.timers.tick(25 * 3600000);
+    assert.deepEqual((await buy()).body, first.body);
+    assert.ok(world.kv.has(field));
+    world.kv.delete(field);
+    world.stripe.sessions = {};
+    assert.equal((await buy()).body.error, 'checkout_review_required');
+    assert.equal(world.stripe.calls.filter(c => c.method === 'POST').length, 1);
+});
+
+
+test('payment requires matching license, request, kind, customer and Checkout intent', async () => {
+    const paid = obj => event('payment_intent.succeeded', obj);
+    assert.equal((await paid(pi)).status, 500);
+    const session = await completed('topup');
+    for (const bad of [
+        { customer: 'cus_other' }, { customer: null }, { id: 'pi_other' },
+        { metadata: { ...metadata, request_id: 'missing_request_01' } },
+        { metadata: { ...metadata, lid: '1234567890abcdef' } },
+    ]) assert.equal((await paid({ ...pi, ...bad })).status, 500);
+    assert.equal((await event('invoice.paid', invoice)).status, 500);
+    session.customer = 'cus_other';
+    assert.equal((await paid(pi)).status, 500);
+    assert.equal(deliveries.length, 0);
+});
+
+test('recurring grant matches the Checkout subscription on every invoice', async () => {
+    const session = await completed('monthly');
+    assert.equal((await event('invoice.paid', { ...invoice, customer: 'cus_other' })).status, 500);
+    session.subscription = 'sub_other';
+    assert.equal((await event('invoice.paid', invoice)).status, 500);
+    assert.equal(deliveries.length, 0);
+    session.subscription = 'sub_fixture';
+    assert.equal((await event('invoice.paid', { ...invoice, id: 'in_renewal' })).status, 200);
+    assert.equal(deliveries.length, 1);
+});

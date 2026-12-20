@@ -24,7 +24,6 @@ const {
     setLicense,
     normalizeKey,
     revokeLicense,
-    keysForCustomer,
     licenseFromSession,
     sendPurchaseEmail,
     purchaseEmailOwed,
@@ -76,19 +75,20 @@ async function subscriptionForPayment(charge, pi) {
     return sub ? (typeof sub === 'string' ? sub : sub.id) : null;
 }
 
-// The Cadence licenses a disputed or refunded charge paid for.
-async function keysForPayment(paymentIntentId, customerId) {
-    let customer = customerId;
-    if (paymentIntentId) {
-        const pi = await stripe('GET', `payment_intents/${paymentIntentId}`);
-        if (pi.metadata?.product === 'cadence-pro') {
-            const key = normalizeKey(pi.metadata.license_key);
-            const [exists] = key ? await kv([['EXISTS', `lic:${key}`]]) : [0];
-            return exists ? [key] : [];
-        }
-        customer = customer || pi.customer;
+// A customer can pay for several unrelated products. A dispute may
+// affect only the license named by this payment or its billed subscription.
+async function keysForPayment(dispute) {
+    if (!dispute.payment_intent) return [];
+    const pi = await stripe('GET', `payment_intents/${dispute.payment_intent}`);
+    if (pi.metadata?.product === 'cadence-pro') {
+        const key = normalizeKey(pi.metadata.license_key);
+        const [exists] = key ? await kv([['EXISTS', `lic:${key}`]]) : [0];
+        return exists ? [key] : [];
     }
-    return typeof customer === 'string' ? keysForCustomer(customer) : [];
+    if (pi.metadata?.product) return [];
+    const subId = await subscriptionForPayment(dispute, pi);
+    const [key] = subId ? await kv([['GET', `lic:sub:${subId}`]]) : [null];
+    return key ? [key] : [];
 }
 
 module.exports = async function handler(req, res) {
@@ -114,6 +114,9 @@ module.exports = async function handler(req, res) {
     const obj = event.data?.object || {};
 
     try {
+        if (await require('./_credits').creditEvent(event.type, obj, invoiceForPayment)) {
+            return res.status(200).json({ received: true });
+        }
         switch (event.type) {
             case 'checkout.session.completed':
             case 'checkout.session.async_payment_succeeded': {
@@ -188,7 +191,10 @@ module.exports = async function handler(req, res) {
                 if (!key) break;
                 const sub = await stripe('GET', `subscriptions/${subId}`);
                 const latest = typeof sub.latest_invoice === 'string' ? sub.latest_invoice : sub.latest_invoice?.id;
-                if (latest && latest !== (await invoiceForPayment(obj, pi))) {
+                // A prior delivery may have revoked locally and then lost the
+                // relay response. Finish that revocation even after renewal.
+                const revoked = (await getLicense(key))?.status === 'revoked';
+                if (!revoked && latest && latest !== (await invoiceForPayment(obj, pi))) {
                     console.log('[stripe-webhook] refund of an earlier subscription payment; license left on');
                     break;
                 }
@@ -199,14 +205,14 @@ module.exports = async function handler(req, res) {
                 break;
             }
             case 'charge.dispute.created': {
-                const keys = await keysForPayment(obj.payment_intent, null);
+                const keys = await keysForPayment(obj);
                 if (keys.length) {
                     console.error('[stripe-webhook] DISPUTE OPENED on a Cadence Pro payment', obj.id, obj.reason, 'answer it in Stripe');
                 }
                 break;
             }
             case 'charge.dispute.closed': {
-                const keys = await keysForPayment(obj.payment_intent, null);
+                const keys = await keysForPayment(obj);
                 if (!keys.length) break;
                 console.log('[stripe-webhook] dispute closed', obj.id, obj.status);
                 if (obj.status !== 'lost') break;
