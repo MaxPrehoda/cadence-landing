@@ -7,6 +7,7 @@ import { install, call } from './mocks.mjs';
 const require = createRequire(import.meta.url);
 const SECRET = 'x'.repeat(32);
 const DOMAIN = 'cadence:preview:credit-entitlement:v1:';
+const QUERY = 'cadence:preview:credit-entitlement-query:v1:';
 const key = 'CAD-AAAA-BBBB-CCCC-DDDD';
 const nonce = '0b6d2a4e-6f0e-4c1b-9a59-2f4e1c8b7d3a';
 let world, billing, endpoint, license, lid;
@@ -23,9 +24,9 @@ beforeEach(async () => {
         status: 'active', period_end: Math.floor(Date.now() / 1000) + 20 * 86400 });
 });
 
-function ask(input = { license_id: lid, nonce, action: 'hold' }, { time = String(Date.now()), secret = SECRET, raw } = {}) {
+function ask(input = { license_id: lid, nonce, action: 'hold' }, { time = String(Date.now()), secret = SECRET, raw, domain = QUERY } = {}) {
     const body = raw ?? JSON.stringify(input);
-    const signature = crypto.createHmac('sha256', secret).update(time + '.' + body).digest('hex');
+    const signature = crypto.createHmac('sha256', secret).update(domain + time + '.' + body).digest('hex');
     return call(endpoint, { method: 'POST', raw: body, headers: { 'x-credits-time': time, 'x-credits-signature': signature } });
 }
 
@@ -107,6 +108,8 @@ test('an unknown relay id, or an index pointing at another license, gets no stat
 test('only the relay holding the shared secret, with a current time, is answered', async () => {
     remember();
     assert.equal((await ask(undefined, { secret: 'y'.repeat(32) })).status, 401);
+    // A MAC in the credit-delivery framing (no query domain) is not a query.
+    assert.equal((await ask(undefined, { domain: '' })).status, 401);
     assert.equal((await ask(undefined, { time: String(Date.now() - 61_000) })).status, 401);
     assert.equal((await ask(undefined, { time: String(Date.now() + 61_000) })).status, 401);
     const raw = JSON.stringify({ license_id: lid, nonce, action: 'hold' });
@@ -114,7 +117,7 @@ test('only the relay holding the shared secret, with a current time, is answered
     assert.equal(r.status, 401);
     // A signature over a different body does not carry over.
     const time = String(Date.now());
-    const other = crypto.createHmac('sha256', SECRET).update(time + '.' + raw.replace('hold', 'read')).digest('hex');
+    const other = crypto.createHmac('sha256', SECRET).update(QUERY + time + '.' + raw.replace('hold', 'read')).digest('hex');
     assert.equal((await call(endpoint, { method: 'POST', raw, headers: { 'x-credits-time': time, 'x-credits-signature': other } })).status, 401);
 });
 

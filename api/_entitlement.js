@@ -14,6 +14,9 @@ const SKEW_MS = 60_000;
 const ACTIONS = new Set(['pro_grant', 'hold', 'read']);
 const CREDIT_PLANS = new Set(['monthly', 'yearly']);
 const lidKey = (lid) => 'lic:lid:' + lid;
+// The same secret signs credit deliveries to the relay. A query's MAC
+// carries its own domain, so neither can ever stand in for the other.
+const QUERY_DOMAIN = 'cadence:preview:credit-entitlement-query:v1:';
 
 function enabled() {
     return process.env.CADENCE_CREDITS === 'test' && process.env.VERCEL_ENV === 'preview' &&
@@ -26,14 +29,13 @@ async function rememberLicense(key) {
     if (enabled()) await kv([['SET', lidKey(licenseId(key)), key]]);
 }
 
-// The same shared secret and framing as credit deliveries to the relay.
 function authentic(headers, raw) {
     const time = headers['x-credits-time'];
     const given = headers['x-credits-signature'];
     if (!/^\d{13}$/.test(time || '') || Math.abs(Date.now() - Number(time)) > SKEW_MS ||
         !/^[a-f0-9]{64}$/.test(given || '')) return false;
     const expected = crypto.createHmac('sha256', process.env.CADENCE_CREDITS_SECRET)
-        .update(time + '.' + raw).digest();
+        .update(QUERY_DOMAIN + time + '.' + raw).digest();
     return crypto.timingSafeEqual(expected, Buffer.from(given, 'hex'));
 }
 
