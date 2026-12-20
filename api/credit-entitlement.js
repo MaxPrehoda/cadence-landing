@@ -2,7 +2,7 @@
 //
 //   POST /api/credit-entitlement  { license_id, nonce, action }
 //        headers x-credits-time, x-credits-signature (HMAC of "time.body")
-//     -> 200 { statement, signature }  the signed answer, active true or false
+//     -> 200 { statement, signature }  the signed answer: active, and revoked for a refund or dispute
 //        404 unknown license id; 401 bad or stale signature; 503 status unknown
 const { readRaw } = require('./_billing');
 const { authentic, enabled, query, statementFor } = require('./_entitlement');

@@ -47,16 +47,18 @@ function query(raw) {
 }
 
 // Spending needs a paid Pro subscription in good standing right now. A
-// late payment, a trial, a comp or Plus is not entitled to credits.
+// late payment, a trial, a comp or Plus is not entitled to credits, and
+// only a refund or a lost dispute marks the license revoked.
 async function statementFor({ license_id, nonce, action }) {
     const [key] = await kv([['GET', lidKey(license_id)]]);
     const lic = key && await getLicense(key);
     if (!lic || licenseId(key) !== license_id) return null;
     const live = await liveStatus(key, lic);
-    const active = live.paid === true && CREDIT_PLANS.has(live.plan) && live.status === 'active';
+    const revoked = lic.status === 'revoked';
+    const active = !revoked && live.paid === true && CREDIT_PLANS.has(live.plan) && live.status === 'active';
     const iat = Date.now();
     const statement = Buffer.from(JSON.stringify({
-        v: 1, license_id, nonce, action, active, iat, exp: iat + LIFETIME_MS,
+        v: 1, license_id, nonce, action, active, revoked, iat, exp: iat + LIFETIME_MS,
     })).toString('base64url');
     return { statement, signature: signCreditEntitlement(statement) };
 }

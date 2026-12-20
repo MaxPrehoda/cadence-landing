@@ -54,7 +54,8 @@ test('an active monthly subscription gets a signed, nonce-bound, 30-second state
         assert.equal(r.status, 200);
         assert.equal(r.headers['Cache-Control'], 'no-store');
         const claims = verified(r.body);
-        assert.deepEqual({ ...claims, iat: 0, exp: 0 }, { v: 1, license_id: lid, nonce, action, active: true, iat: 0, exp: 0 });
+        assert.deepEqual({ ...claims, iat: 0, exp: 0 },
+            { v: 1, license_id: lid, nonce, action, active: true, revoked: false, iat: 0, exp: 0 });
         assert.ok(claims.iat >= before && claims.iat <= Date.now());
         assert.equal(claims.exp - claims.iat, 30_000);
     }
@@ -68,20 +69,23 @@ test('the statement cannot verify as a license token or a revocation', async () 
     assert.equal(crypto.verify(null, Buffer.from('cadence:preview:revoke-pro:v1:' + body.statement), world.publicKey, signature), false);
 });
 
-for (const [name, fields] of [
-    ['a refunded license', { status: 'revoked', revoked_reason: 'refunded' }],
-    ['a late payment inside its grace days', { status: 'past_due' }],
-    ['Plus', { plan: 'plus_monthly' }],
-    ['a trial', { plan: 'trial', subscription: '' }],
-    ['a comp', { plan: 'comp', subscription: '' }],
-    ['a cancelled subscription', { status: 'canceled' }],
+for (const [name, fields, revoked] of [
+    ['a refunded license', { status: 'revoked', revoked_reason: 'refunded' }, true],
+    ['a lost dispute', { status: 'revoked', revoked_reason: 'disputed' }, true],
+    ['a late payment inside its grace days', { status: 'past_due' }, false],
+    ['Plus', { plan: 'plus_monthly' }, false],
+    ['a trial', { plan: 'trial', subscription: '' }, false],
+    ['a comp', { plan: 'comp', subscription: '' }, false],
+    ['a cancelled subscription', { status: 'canceled' }, false],
 ]) {
-    test(`${name} is answered, signed, as not entitled`, async () => {
+    test(`${name} is answered, signed, as not entitled${revoked ? ' and revoked' : ''}`, async () => {
         remember();
         await billing.setLicense(key, fields);
         const r = await ask();
         assert.equal(r.status, 200);
-        assert.equal(verified(r.body).active, false);
+        const claims = verified(r.body);
+        assert.equal(claims.active, false);
+        assert.equal(claims.revoked, revoked);
     });
 }
 
