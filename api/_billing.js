@@ -206,6 +206,12 @@ function signCreditRevocation(lid, time) {
     return signPayload('cadence:preview:revoke-pro:v1:' + lid + ':' + time);
 }
 
+// The relay's fresh entitlement check. Its own domain keeps a statement
+// from ever verifying as a license token or a revocation.
+function signCreditEntitlement(statement) {
+    return signPayload('cadence:preview:credit-entitlement:v1:' + statement);
+}
+
 function signToken(claims) {
     const payload = b64url(JSON.stringify(claims));
     return `${payload}.${signPayload(payload)}`;
@@ -757,6 +763,7 @@ module.exports = {
     liveStatus,
     tokenFor,
     signCreditRevocation,
+    signCreditEntitlement,
     TRIAL_DAYS,
     startTrial,
     revokeLicense,

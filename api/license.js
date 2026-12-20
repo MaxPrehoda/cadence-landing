@@ -143,6 +143,7 @@ module.exports = async function handler(req, res) {
                 });
             }
             const included = await require('./_credits').includedPro(key, lic, plan, until, status);
+            await require('./_entitlement').rememberLicense(key);
             const reply = {
                 token: tokenFor(key, lic, until, plan, renewing, status, included),
                 plan,
