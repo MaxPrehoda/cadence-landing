@@ -15,6 +15,8 @@ const LISTS = new Set(['iphone', 'windows']);
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,255}\.[^\s@]{2,}$/;
 
 function creds() {
+    // A site running test credits must not add to the real lists.
+    if (process.env.CADENCE_CREDITS === 'test' && process.env.VERCEL_ENV !== 'production') return null;
     const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
     const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
     return url && token ? { url: url.replace(/\/$/, ''), token } : null;

@@ -1,7 +1,7 @@
 // Test purchases of Cadence service. Stripe decides whether a payment
 // succeeded. The relay deduplicates by payment intent or paid invoice.
 const { createHmac } = require('node:crypto');
-const { stripe, kv, licenseId, subFields, signCreditRevocation } = require('./_billing');
+const { stripe, kv, testMode, testStore, licenseId, subFields, signCreditRevocation } = require('./_billing');
 
 const PRODUCT = 'cadence-credits-test-v1';
 const PRICE_CENTS = 1000;
@@ -12,7 +12,7 @@ const requestKey = (lid, id) => 'credits:test:request:' + lid + ':' + id;
 const monthlyKey = lid => 'credits:test:monthly:' + lid;
 
 function enabled() {
-    return process.env.CADENCE_CREDITS === 'test' && process.env.VERCEL_ENV !== 'production' &&
+    return testMode() && testStore() !== null &&
         /^(sk|rk)_test_/.test(process.env.STRIPE_SECRET_KEY || '') &&
         process.env.CADENCE_CREDITS_SECRET?.length >= 32 &&
         /^https:\/\/[a-z0-9.-]+$/.test(process.env.CADENCE_CREDITS_RELAY || '');

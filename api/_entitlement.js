@@ -7,7 +7,7 @@
 // Upstash keys:
 //   lic:lid:<license id>  the license key behind the relay's short id (written on a paid refresh)
 const crypto = require('node:crypto');
-const { getLicense, kv, licenseId, liveStatus, signCreditEntitlement } = require('./_billing');
+const { getLicense, kv, testMode, testStore, licenseId, liveStatus, signCreditEntitlement } = require('./_billing');
 
 const LIFETIME_MS = 30_000;
 const SKEW_MS = 60_000;
@@ -19,7 +19,7 @@ const lidKey = (lid) => 'lic:lid:' + lid;
 const QUERY_DOMAIN = 'cadence:preview:credit-entitlement-query:v1:';
 
 function enabled() {
-    return process.env.CADENCE_CREDITS === 'test' && process.env.VERCEL_ENV === 'preview' &&
+    return testMode() && process.env.VERCEL_ENV === 'preview' && testStore() !== null &&
         process.env.CADENCE_CREDITS_SECRET?.length >= 32;
 }
 

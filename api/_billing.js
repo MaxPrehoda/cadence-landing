@@ -137,10 +137,42 @@ function subFields(sub) {
 // Upstash
 // ---------------------------------------------------------------------------
 
+// Test credits never touch customers' licenses. A preview inherits the live
+// store's settings, so test mode reads only its own two variables, refuses
+// an address that any live variable also names, and asks the database itself
+// whether it is the test one. That key is set there by hand, never live.
+const TEST_MARK = 'cu:credits:test-database';
+const testMode = () => process.env.CADENCE_CREDITS === 'test' && process.env.VERCEL_ENV !== 'production';
+const hostOf = (url) => { try { return new URL(url).hostname; } catch { return null; } };
+const noStore = (why) => Object.assign(new Error(why), { status: 503 });
+
+function testStore() {
+    const url = process.env.CADENCE_TEST_KV_URL;
+    const token = process.env.CADENCE_TEST_KV_TOKEN;
+    const live = ['KV_REST_API_URL', 'UPSTASH_REDIS_REST_URL', 'KV_URL', 'REDIS_URL'].map((name) => hostOf(process.env[name]));
+    if (!url || !token || !hostOf(url) || live.includes(hostOf(url))) return null;
+    return { url, token };
+}
+
+let marked;
 async function kv(commands) {
-    const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-    const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
-    if (!url || !token) throw Object.assign(new Error('store not configured'), { status: 503 });
+    if (!testMode()) {
+        const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
+        const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+        if (!url || !token) throw noStore('store not configured');
+        return pipeline({ url, token }, commands);
+    }
+    const store = testStore();
+    if (!store) throw noStore('test store not configured');
+    if (marked !== store.url) {
+        const [mark] = await pipeline(store, [['GET', TEST_MARK]]);
+        if (mark !== 'yes') throw noStore('not a test store');
+        marked = store.url;
+    }
+    return pipeline(store, commands);
+}
+
+async function pipeline({ url, token }, commands) {
     const r = await fetch(`${url.replace(/\/$/, '')}/pipeline`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
@@ -755,6 +787,8 @@ module.exports = {
     periodEnd,
     subFields,
     kv,
+    testMode,
+    testStore,
     getLicense,
     setLicense,
     newKey,

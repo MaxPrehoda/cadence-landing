@@ -10,6 +10,7 @@ export function install() {
         kv: new Map(),
         expires: new Map(),
         kvDown: false,
+        stores: [], // the database host of every call, in order
         stripe: { sessions: {}, subscriptions: {}, payment_intents: {}, customers: {}, invoices: {}, calls: [], refuse: null },
         emails: [],
         emailFails: false,
@@ -143,9 +144,12 @@ export function install() {
     const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
     globalThis.fetch = async (url, init = {}) => {
         const u = new URL(String(url));
-        if (u.host === 'kv.test') {
+        if (['kv.test', 'test-kv.test', 'unmarked-kv.test'].includes(u.host)) {
+            world.stores.push(u.host);
             if (world.kvDown) return json(500, {});
             return json(200, JSON.parse(init.body).map((c) => {
+                // Only the test database says that it is one.
+                if (c[1] === 'cu:credits:test-database') return { result: u.host === 'test-kv.test' ? 'yes' : null };
                 try { return { result: run(c) }; } catch (e) { return { error: e.message }; }
             }));
         }
@@ -170,6 +174,8 @@ export function install() {
     Object.assign(process.env, {
         KV_REST_API_URL: 'https://kv.test',
         KV_REST_API_TOKEN: 't',
+        CADENCE_TEST_KV_URL: 'https://test-kv.test',
+        CADENCE_TEST_KV_TOKEN: 't',
         STRIPE_SECRET_KEY: 'sk_test_x',
         STRIPE_WEBHOOK_SECRET: WEBHOOK_SECRET,
         CADENCE_PRICE_MONTHLY: 'price_monthly',
