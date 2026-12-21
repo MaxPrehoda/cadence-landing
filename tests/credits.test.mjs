@@ -199,17 +199,65 @@ test('top-up reuses the original session beyond Stripe retention', async t => {
 test('Stripe sends the person to the credits page: this test site in a preview, www otherwise', async t => {
     const env = { ...process.env };
     t.after(() => { process.env = env; });
-    const sent = [];
+    let n = 0;
     for (const [name, host] of [['cadence-landing-test-abc-defy.vercel.app', 'https://cadence-landing-test-abc-defy.vercel.app'],
         ['evil.example/x', 'https://www.cadencevoice.ai'], ['', 'https://www.cadencevoice.ai']]) {
         process.env.VERCEL_URL = name;
-        const before = world.stripe.calls.length;
-        assert.equal((await buy({ request_id: 'return-page-' + sent.length + '-0123456789' })).status, 200);
-        const made = world.stripe.calls.slice(before).find(c => c.method === 'POST' && /checkout\/sessions$/.test(c.path));
-        sent.push(made);
-        assert.equal(made.params.success_url, host + '/pro/credits?paid=1');
-        assert.equal(made.params.cancel_url, host + '/pro/credits');
+        assert.equal((await buy({ request_id: 'return-page-0123456789-' + ++n })).status, 200);
+        const made = Object.values(world.stripe.sessions).at(-1);
+        assert.equal(made.request.success_url, host + '/pro/credits?paid=1');
+        assert.equal(made.request.cancel_url, host + '/pro/credits');
+        made.status = 'complete';
     }
+    assert.equal(Object.keys(world.stripe.sessions).length, 3);
+});
+
+const mac = n => ({ request_id: 'computer_request_' + n });
+const pages = () => Object.values(world.stripe.sessions);
+
+test('two computers on one license share one payment page, and both hear that it was paid', async () => {
+    const one = await buy(mac(1));
+    const two = await buy(mac(2));
+    assert.equal(one.status, 200);
+    assert.deepEqual([two.status, two.body], [200, one.body]);
+    assert.equal(pages().length, 1);
+    pages()[0].status = 'complete';
+    for (const n of [1, 2]) assert.deepEqual((await buy(mac(n))).body, { error: 'checkout_paid' });
+    // A new purchase after that is a page of its own.
+    const three = await buy(mac(3));
+    assert.equal(three.status, 200);
+    assert.notEqual(three.body.url, one.body.url);
+    assert.equal(pages().length, 2);
+});
+
+test('an expired page is replaced once, however many computers ask at the same time', async () => {
+    assert.equal((await buy(mac(1))).status, 200);
+    pages()[0].status = 'expired';
+    const answers = await Promise.all([2, 3, 4, 5].map(n => buy(mac(n))));
+    assert.equal(pages().filter(s => s.status === 'open').length, 1);
+    const { url } = pages().at(-1);
+    for (const a of answers) assert.ok(a.status === 200 ? a.body.url === url : a.body.error === 'checkout_in_progress');
+});
+
+test('two computers asking for the first page at the same time open one', async () => {
+    const answers = await Promise.all([1, 2, 3].map(n => buy(mac(n))));
+    assert.equal(pages().length, 1);
+    assert.ok(answers.some(a => a.status === 200));
+    for (const a of answers) assert.ok(a.status === 200 || a.body.error === 'checkout_in_progress');
+});
+
+test('a page that failed to open holds up another computer for 30 seconds, then gives way', async t => {
+    t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
+    world.stripe.refuse = ({ method }) => method === 'POST' && { status: 500, message: 'down' };
+    assert.equal((await buy(mac(1))).status, 503);
+    world.stripe.refuse = null;
+    assert.deepEqual((await buy(mac(2))).body, { error: 'checkout_in_progress' });
+    t.mock.timers.tick(31000);
+    const two = await buy(mac(2));
+    assert.equal(two.status, 200);
+    // The first computer's retry gets that page, not a second one.
+    assert.deepEqual((await buy(mac(1))).body, two.body);
+    assert.equal(pages().length, 1);
 });
 
 test('lost session mapping recovers by metadata, unknown past 23 hours fails closed', async t => {

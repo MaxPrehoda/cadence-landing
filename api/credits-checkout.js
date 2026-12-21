@@ -1,9 +1,9 @@
 const { SITE, allow, callerId, getLicense, kv, licenseId, normalizeKey, readJson, stripe } = require('./_billing');
-const { PRODUCT, PRICE_CENTS, GRANT, requestKey, enabled } = require('./_credits');
+const { PRODUCT, PRICE_CENTS, GRANT, openKey, requestKey, enabled } = require('./_credits');
 
 // Where Stripe sends the person afterwards. A test site is not www, so it
 // sends them to itself.
-const page = () => (process.env.VERCEL_ENV === 'preview' && /^[a-z0-9-]+\.vercel\.app$/.test(process.env.VERCEL_URL || '')
+const returnPage = () => (process.env.VERCEL_ENV === 'preview' && /^[a-z0-9-]+\.vercel\.app$/.test(process.env.VERCEL_URL || '')
     ? 'https://' + process.env.VERCEL_URL : SITE) + '/pro/credits';
 
 // Stripe may prune v1 idempotency keys after 24 hours. Keep the binding
@@ -16,6 +16,30 @@ async function previousSession(binding, meta, customer) {
         s.metadata.lid === meta.lid && s.metadata.request_id === meta.request_id);
     if (found) await kv([['SET', binding + ':session', found.id, 'NX']]);
     return found;
+}
+
+const payable = s => s?.status === 'open' && s.url && s.mode === 'payment' && /^cs_test_/.test(s.id);
+const REPLACE = "if redis.call('get',KEYS[1]) == ARGV[1] then redis.call('set',KEYS[1],ARGV[2]) return 1 end return 0";
+
+// A license has one payment page at a time, whichever computer asks: two open
+// pages could both be paid. Answers { session } with the page that is already
+// open, { wait } while another request may still be opening one, or {} when
+// this request may open its own.
+async function claimPage(lid, request_id, now) {
+    const open = openKey(lid);
+    const mine = request_id + ' ' + now;
+    const [first, held] = await kv([['SET', open, mine, 'NX'], ['GET', open]]);
+    if (first) return {};
+    const [holder, at] = held.split(' ');
+    if (holder !== request_id) {
+        const theirs = requestKey(lid, holder);
+        const [raw] = await kv([['GET', theirs]]);
+        const session = raw && await previousSession(theirs, { lid, request_id: holder }, JSON.parse(raw).customer);
+        if (payable(session)) return { session };
+        if (!session && now - at < 30000) return { wait: true };
+    }
+    const [taken] = await kv([['EVAL', REPLACE, 1, open, held, mine]]);
+    return taken === 1 ? {} : { wait: true };
 }
 
 module.exports = async function handler(req, res) {
@@ -63,6 +87,14 @@ module.exports = async function handler(req, res) {
             if (now - prior.at >= 23 * 3600000) return fail(409, 'checkout_review_required');
             if (now - prior.at < 30000) return fail(409, 'checkout_in_progress');
         }
+        const page = await claimPage(lid, request_id, now);
+        if (page.wait) return fail(409, 'checkout_in_progress');
+        if (page.session) {
+            // This request now stands for that page, so asking again after it
+            // was paid says so instead of opening another.
+            await kv([['SET', binding + ':session', page.session.id, 'NX']]);
+            return res.status(200).json({ url: page.session.url });
+        }
         const session = await stripe('POST', 'checkout/sessions', {
             mode: 'payment', customer: lic.customer,
             payment_method_types: ['card'], metadata,
@@ -71,7 +103,7 @@ module.exports = async function handler(req, res) {
                 currency: 'usd', unit_amount: PRICE_CENTS,
                 product_data: { name: 'Cadence model use' },
             } }],
-            success_url: page() + '?paid=1', cancel_url: page(),
+            success_url: returnPage() + '?paid=1', cancel_url: returnPage(),
         }, { idempotencyKey: PRODUCT + '-' + lid + '-' + request_id });
         if (!/^cs_test_/.test(session.id) || !session.url) return fail(502, 'invalid_session');
         await kv([['SET', binding + ':session', session.id, 'NX']]);

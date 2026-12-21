@@ -9,6 +9,9 @@ const PRICE_CENTS = 1000;
 // is the margin, taken here once; the relay charges the vendor's price.
 const GRANT = 6_900_000;
 const requestKey = (lid, id) => 'credits:test:request:' + lid + ':' + id;
+// The license's latest payment page: the request that owns it and when it was
+// claimed, so two computers share one page (credits-checkout.js).
+const openKey = lid => 'credits:test:open:' + lid;
 const monthlyKey = lid => 'credits:test:monthly:' + lid;
 
 function enabled() {
@@ -175,4 +178,4 @@ async function creditEvent(type, obj, invoiceForPayment) {
     return true;
 }
 
-module.exports = { includedPro, revokePro, PRODUCT, PRICE_CENTS, GRANT, monthlyKey, requestKey, enabled, creditEvent };
+module.exports = { includedPro, revokePro, PRODUCT, PRICE_CENTS, GRANT, monthlyKey, openKey, requestKey, enabled, creditEvent };

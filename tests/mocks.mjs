@@ -67,6 +67,15 @@ export function install() {
                 const lim = a.indexOf('LIMIT');
                 return lim >= 0 ? hit.slice(Number(a[lim + 1]), Number(a[lim + 1]) + Number(a[lim + 2])) : hit;
             }
+            // The one script the site runs: replace a value only while it is
+            // still the one that was read.
+            case 'EVAL': {
+                if (!/get.*== ARGV\[1\].*'set',KEYS\[1\],ARGV\[2\]/.test(k)) throw new Error('mock store: unknown script');
+                const [, name, was, next] = a;
+                if (live(name) !== was) return 0;
+                kv.set(name, next);
+                return 1;
+            }
             case 'ZREMRANGEBYSCORE': {
                 const z = live(k); if (!z) return 0;
                 const max = Number(a[1]); let n = 0;
