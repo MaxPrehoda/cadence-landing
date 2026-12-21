@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadence 0.28.1 release notes</title>
 
-    <meta name="description" content="- New Macs no longer join an account automatically. Existing links keep working. - If Cadence can’t read your settings, you can try again, copy the error…">
+    <meta name="description" content="New Macs no longer join an account by themselves, recordings are saved only when you turn that on, and Cadence asks before using a skill that arrives…">
     <meta name="author" content="Cadence Labs">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://www.cadencevoice.ai/blog/releases/cadence-0-28-1">
@@ -14,7 +14,7 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Cadence">
     <meta property="og:title" content="Cadence 0.28.1 release notes">
-    <meta property="og:description" content="- New Macs no longer join an account automatically. Existing links keep working. - If Cadence can’t read your settings, you can try again, copy the error…">
+    <meta property="og:description" content="New Macs no longer join an account by themselves, recordings are saved only when you turn that on, and Cadence asks before using a skill that arrives…">
     <meta property="og:url" content="https://www.cadencevoice.ai/blog/releases/cadence-0-28-1">
     <meta property="og:image" content="https://www.cadencevoice.ai/art/og.png">
     <meta property="og:image:width" content="1200">
@@ -25,13 +25,13 @@
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Cadence 0.28.1 release notes">
-    <meta name="twitter:description" content="- New Macs no longer join an account automatically. Existing links keep working. - If Cadence can’t read your settings, you can try again, copy the error…">
+    <meta name="twitter:description" content="New Macs no longer join an account by themselves, recordings are saved only when you turn that on, and Cadence asks before using a skill that arrives…">
     <meta name="twitter:image" content="https://www.cadencevoice.ai/art/og.png">
 
     <meta name="theme-color" content="#0b0b0c">
     <link rel="icon" type="image/png" href="/icon.png">
 
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Cadence 0.28.1 release notes","description":"- New Macs no longer join an account automatically. Existing links keep working. - If Cadence can’t read your settings, you can try again, copy the error…","image":"https://www.cadencevoice.ai/art/og.png","datePublished":"2026-12-18T01:03:20Z","dateModified":"2026-12-18T01:03:20Z","inLanguage":"en-US","articleSection":"Releases","author":{"@type":"Organization","name":"Cadence Labs","url":"https://www.cadencevoice.ai/blog"},"publisher":{"@type":"Organization","name":"Cadence","logo":{"@type":"ImageObject","url":"https://www.cadencevoice.ai/icon.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.cadencevoice.ai/blog/releases/cadence-0-28-1"},"isPartOf":{"@type":"Blog","@id":"https://www.cadencevoice.ai/blog","name":"Cadence Labs"},"about":{"@type":"SoftwareApplication","name":"Cadence","softwareVersion":"0.28.1","operatingSystem":"macOS 13+","applicationCategory":"DeveloperApplication"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Cadence 0.28.1 release notes","description":"New Macs no longer join an account by themselves, recordings are saved only when you turn that on, and Cadence asks before using a skill that arrives…","image":"https://www.cadencevoice.ai/art/og.png","datePublished":"2026-12-18T01:03:20Z","dateModified":"2026-12-18T01:03:20Z","inLanguage":"en-US","articleSection":"Releases","author":{"@type":"Organization","name":"Cadence Labs","url":"https://www.cadencevoice.ai/blog"},"publisher":{"@type":"Organization","name":"Cadence","logo":{"@type":"ImageObject","url":"https://www.cadencevoice.ai/icon.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.cadencevoice.ai/blog/releases/cadence-0-28-1"},"isPartOf":{"@type":"Blog","@id":"https://www.cadencevoice.ai/blog","name":"Cadence Labs"},"about":{"@type":"SoftwareApplication","name":"Cadence","softwareVersion":"0.28.1","operatingSystem":"macOS 13+","applicationCategory":"DeveloperApplication"}}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cadence","item":"https://www.cadencevoice.ai/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://www.cadencevoice.ai/blog"},{"@type":"ListItem","position":3,"name":"Cadence 0.28.1","item":"https://www.cadencevoice.ai/blog/releases/cadence-0-28-1"}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,12 +62,18 @@
 <article class="article">
     <p class="meta"><time datetime="2026-12-17">Dec 17, 2026</time></p>
     <h1 class="article-title">What's new in Cadence 0.28.1</h1>
-    <p class="article-dek">- New Macs no longer join an account automatically. Existing links keep working.
-- If Cadence can’t read your settings, you can try again, copy the error details or start fresh. Cadence keeps the original files.
-- Cadence saves recordings only when you turn on Save recordings. Turning it off stops an active recording. New recordings are kept for up to seven days and use up to 500 MB. Older recordings stay until you choose to delete them.
-- When a skill arrives from another computer through Drive, Cadence asks before using it. If someone changes it remotely, Cadence asks again.</p>
+    <p class="article-dek">New Macs no longer join an account by themselves, recordings are saved only when you turn that on, and Cadence asks before using a skill that arrives through Drive.</p>
     <div class="article-body prose">
-        <p>Details are on the <a href="https://github.com/MaxPrehoda/cadence-landing/releases/tag/v0.28.1" target="_blank" rel="noopener">GitHub release</a>.</p>
+        <h2>Changed</h2>
+        <ul>
+        <li><strong>A new Mac no longer joins an account automatically.</strong> Links you set up before this update keep working.</li>
+        <li><strong>Recordings are saved only when Save recordings is on.</strong> Turning the setting off stops a recording in progress. New recordings are kept for up to seven days and use up to 500 MB. Older recordings stay until you delete them.</li>
+        <li><strong>Cadence asks before using a skill from another computer.</strong> When a skill arrives through Drive, Cadence asks before using the skill. If the skill is changed from another computer, Cadence asks again.</li>
+        </ul>
+        <h2>Fixed</h2>
+        <ul>
+        <li><strong>Unreadable settings no longer block Cadence.</strong> If Cadence can&#39;t read your settings, you can try again, copy the error details or start with fresh settings. Cadence keeps the original files.</li>
+        </ul>
     </div>
     <div class="release-get panel">
         <div>

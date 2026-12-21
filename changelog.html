@@ -79,10 +79,10 @@
                         <a href="https://github.com/MaxPrehoda/cadence-landing/releases/tag/v0.29.2" target="_blank" rel="noopener">Download</a>
                     </span>
                 </div>
-                <p class="lede">Notices and the dock no longer get cut in half when they sit over a terminal pane.</p>
+                <p class="lede">Notices and the row of minimized panes are no longer half-hidden behind a terminal.</p>
                 <h3>Fixed</h3>
                 <ul>
-                <li>A notice or the dock that overlaps a terminal pane is drawn whole and centred. Before, the terminal could cover one half of it.</li>
+                <li><strong>Notices stay fully visible over a terminal.</strong> A notice at the bottom of the window, or the row of minimized panes, could have one half covered by the terminal pane behind it. Cadence now draws both in full.</li>
                 </ul>
             </section>
 
@@ -95,19 +95,19 @@
                         <a href="https://github.com/MaxPrehoda/cadence-landing/releases/tag/v0.29.1" target="_blank" rel="noopener">Download</a>
                     </span>
                 </div>
-                <p class="lede">If macOS closes a window&#39;s page in the background, Cadence now loads it again by itself, and text, focus rings and names are clearer for everyone who relies on contrast, the keyboard or a screen reader.</p>
+                <p class="lede">A Cadence window that goes blank now reloads itself, and text, focus rings and screen-reader names are clearer.</p>
                 <h3>Changed</h3>
                 <ul>
-                <li>Secondary text, the danger red, the soft blue on machine chips and the green and amber in highlighted code read at 4.5:1 in every theme, on hovered rows too.</li>
-                <li>The composer&#39;s key hints keep their contrast in every theme.</li>
-                <li>Focus rings are visible on Settings fields, the Drive search, the project head, New session and the Pro buttons.</li>
-                <li>An idle agent is drawn as a ring that stands out from its background, and each agent row says its state to a screen reader.</li>
-                <li>The sidebar&#39;s Inbox chips and More are easier to hit, and screen readers hear the sidebar rows, Drive search, presence cards, folder carets and the terminal&#39;s Commands button by the words they show.</li>
+                <li><strong>Dim text and coloured labels are easier to read.</strong> Secondary text, red warning text, the blue labels that name a computer, and the green and amber in highlighted code now meet the 4.5:1 contrast standard in every theme, including on the row under the pointer.</li>
+                <li><strong>Key hints are readable in every theme.</strong> The key hints under the message box keep their contrast in light and dark themes.</li>
+                <li><strong>Keyboard focus is easier to see.</strong> A visible ring marks the focused control in Settings fields, Drive search, the project heading, New session and the Pro buttons.</li>
+                <li><strong>An idle agent&#39;s ring stands out.</strong> The ring that marks an idle agent is drawn so that it stands out from the sidebar, and each agent row announces the agent&#39;s state to VoiceOver.</li>
+                <li><strong>Sidebar controls are easier to click and to hear.</strong> The Inbox chips and the More button have larger click areas. VoiceOver reads the sidebar rows, Drive search, presence cards, folder arrows and the terminal&#39;s Commands button by their visible names.</li>
                 </ul>
                 <h3>Fixed</h3>
                 <ul>
-                <li>A window whose content went blank after the Mac sat locked now reloads on its own, and the status line says that it did.</li>
-                <li>Gemini&#39;s own setup text no longer appears in a chat as if you had sent it.</li>
+                <li><strong>A blank window reloads itself.</strong> macOS can close a window&#39;s content while the Mac sits locked, which left the Cadence window blank. Cadence now reloads the window and says so in the status line.</li>
+                <li><strong>Gemini&#39;s setup text no longer appears as your message.</strong> A Gemini chat showed the text that Gemini prints while starting as if you had sent it.</li>
                 </ul>
             </section>
 
@@ -120,23 +120,23 @@
                         <a href="https://github.com/MaxPrehoda/cadence-landing/releases/tag/v0.29.0" target="_blank" rel="noopener">Download</a>
                     </span>
                 </div>
-                <p class="lede">Long Claude Code chats stay quick and easy to read, Drive keeps your work safe through conflicts and restarts, and Cadence follows your Reduce Motion and contrast needs everywhere.</p>
+                <p class="lede">Long Claude Code chats open and update faster, Drive keeps files safe through conflicts and restarts, and Reduce Motion and contrast settings apply across the whole app.</p>
                 <h3>New</h3>
                 <ul>
-                <li>Find code in Drive by what it defines: search knows functions, types and declarations in each language, Rust included.</li>
-                <li>A tool&#39;s code and diffs now appear with the tool call, laid out by language and file, and a group of tool calls says how many failed.</li>
-                <li>When a turn fails, the chat shows the reason as an error instead of as the agent&#39;s reply.</li>
-                <li>A message that is only a code block shows as code.</li>
+                <li><strong>Drive search finds code by what it defines.</strong> Search for the name of a function, type or declaration, and Drive finds where it is defined. Rust is included.</li>
+                <li><strong>A tool call shows its code and diffs.</strong> In a chat, each tool call shows the code it ran and the changes it made, laid out by language and file. A group of tool calls shows how many of them failed.</li>
+                <li><strong>A failed turn shows its reason as an error.</strong> Before, the chat showed the reason as if it were the agent&#39;s reply.</li>
+                <li><strong>Code-only messages.</strong> A message that contains only a code block is shown as code.</li>
                 </ul>
                 <h3>Changed</h3>
                 <ul>
-                <li>Long Claude Code sessions open and update faster: Cadence reads only what is new, and a streaming reply redraws just its last part.</li>
-                <li>The chat keeps following the latest reply when the window or the reply changes size, and opening a tool group or folding a long reply keeps your place.</li>
-                <li>The same notice repeated in a row shows once, with a count.</li>
-                <li>Keep Both now survives a restart, restoring from Trash never overwrites a file, and files that several agents add to keep every writer&#39;s lines in order.</li>
-                <li>In the Drive tab, columns sort the way their arrows point, the file menu works again, Escape cancels a new folder or a rename without leaving the tab, and screen readers hear the sort order and field names.</li>
-                <li>Dim text meets 4.5:1 contrast in every theme, focus rings are easier to see, and diff lines read clearly in light themes.</li>
-                <li>Reduce Motion now also turns off the remaining fades and transitions in chat, Drive, Talk and the Send All countdown.</li>
+                <li><strong>Long Claude Code chats open and update faster.</strong> Cadence reads only the new part of a long session, and a streaming reply redraws only its last part.</li>
+                <li><strong>The chat stays on the latest reply.</strong> When the window or the reply changes size, the chat keeps the newest reply in view. Opening a tool group or folding a long reply keeps your place.</li>
+                <li><strong>Repeated notices are combined.</strong> The same notice shown several times in a row appears once, with a count.</li>
+                <li><strong>Drive conflicts and restores are safer.</strong> If you choose Keep Both for a conflict, both copies are still there after Cadence restarts. Restoring a file from Trash never overwrites another file. When several agents add lines to the same file, Drive keeps each agent&#39;s lines in order.</li>
+                <li><strong>The Drive tab&#39;s controls work as shown.</strong> Columns sort in the direction of their arrows, and the file menu opens again. Escape cancels a new folder or a rename without leaving the tab. VoiceOver reads the sort order and the field names.</li>
+                <li><strong>Text is easier to read.</strong> Dim text meets the 4.5:1 contrast standard in every theme, focus rings are easier to see, and diff lines are readable in light themes.</li>
+                <li><strong>Reduce Motion covers more of the app.</strong> With Reduce Motion on in macOS, Cadence also turns off the remaining fades and transitions in chat, Drive, Talk and the Send All countdown.</li>
                 </ul>
             </section>
 
@@ -149,24 +149,20 @@
                         <a href="https://github.com/MaxPrehoda/cadence-landing/releases/tag/v0.28.5" target="_blank" rel="noopener">Download</a>
                     </span>
                 </div>
-                <p class="lede">Read the full message before it sends, retry failed deliveries and control which alerts reach your phone.</p>
+                <p class="lede">Read a Send All message in full before it sends, retry only the deliveries that failed, and choose which alerts reach your phone.</p>
                 <h3>New</h3>
                 <ul>
-                <li><p>Open the tab menu to find tabs hidden off either edge of the window.</p>
-                </li>
-                <li><p>Dismissed an idea by mistake? Choose Undo within eight seconds, before leaving the view.</p>
-                </li>
-                <li><p>Choose Everything, Only questions or Off for phone alerts without changing desktop notifications.</p>
-                </li>
-                <li><p>Search inside the <a href="https://www.cadencevoice.ai/docs/introduction">Cadence docs</a> and jump straight to the matching section.</p>
-                </li>
+                <li><strong>A menu for hidden tabs.</strong> When tabs run off either edge of the window, the tab menu lists them.</li>
+                <li><strong>Undo for a dismissed idea.</strong> After you dismiss an idea, Undo brings the idea back for eight seconds, as long as you stay in the same view.</li>
+                <li><strong>Phone alert choices.</strong> Choose Everything, Only questions or Off for alerts on your phone. Desktop notifications are not affected.</li>
+                <li><strong>Search in the docs.</strong> Search the <a href="https://www.cadencevoice.ai/docs/introduction">Cadence docs</a> and go straight to the matching section.</li>
                 </ul>
                 <h3>Changed</h3>
                 <ul>
-                <li>Stop a pending automatic answer from the terminal or the sidebar, even when the pane is narrow.</li>
-                <li>Read the full Send All message above the recipients. The text wraps and the countdown continues.</li>
-                <li>Retry just the agents that failed. If an agent timed out, check its session first to avoid sending twice.</li>
-                <li>When you bring a cloud session back to your Mac, the new cloud runner keeps follow-up messages in order until the Mac accepts them.</li>
+                <li><strong>An automatic answer can be stopped from a narrow pane.</strong> You can stop a pending automatic answer from the terminal or the sidebar, even when the pane is narrow.</li>
+                <li><strong>Send All shows the whole message.</strong> The full message appears above the list of recipients, with long lines wrapped. The countdown keeps running while you read.</li>
+                <li><strong>Retry reaches only the agents that failed.</strong> After a Send All, you can retry only the agents that didn&#39;t get the message. If an agent timed out, check its session before you retry, so the message isn&#39;t sent twice.</li>
+                <li><strong>Follow-up messages stay in order when a cloud session comes home.</strong> When you bring a cloud session back to your Mac, the cloud runner holds your follow-up messages in order until the Mac accepts them.</li>
                 </ul>
             </section>
 
@@ -179,7 +175,13 @@
                         <a href="https://github.com/MaxPrehoda/cadence-landing/releases/tag/v0.28.4" target="_blank" rel="noopener">Download</a>
                     </span>
                 </div>
-
+                <p class="lede">The sidebar has one New session button for chats, coding tools and terminals.</p>
+                <h3>Changed</h3>
+                <ul>
+                <li><strong>One button starts a session.</strong> Click <strong>New session</strong> in the sidebar to open the coding tool you used last. If you last started a chat, the button reads <strong>New chat</strong>.</li>
+                <li><strong>The arrow beside the button lists the other choices.</strong> Use the arrow to start a chat, pick a coding tool or open a plain terminal. Under <strong>More options</strong> you can choose a folder, write a first message or start a session on a server.</li>
+                <li><strong>⌘T is unchanged.</strong> ⌘T still opens a terminal directly.</li>
+                </ul>
             </section>
 
             <section class="rel" id="v0.28.3">
@@ -191,7 +193,18 @@
                         <a href="https://github.com/MaxPrehoda/cadence-landing/releases/tag/v0.28.3" target="_blank" rel="noopener">Download</a>
                     </span>
                 </div>
-
+                <p class="lede">Cadence now lists the agents you already have running in other apps and terminals.</p>
+                <h3>New</h3>
+                <ul>
+                <li><strong>Agents from other apps appear in the sidebar.</strong> The sidebar and the Agents panel list agents that are running outside Cadence, under <strong>Other apps and terminals</strong>. Click an agent to switch to it. The agent keeps running where you started it.</li>
+                <li><strong>Cadence finds agents in any terminal.</strong> Cadence detects running Codex, Claude Code, Hermes and other supported command-line agents in Terminal, Rex and other terminal apps. Detection doesn&#39;t depend on shell startup files, works in zsh and fish, and works with custom project folders.</li>
+                <li><strong>Idle Claude Code sessions are listed.</strong> Claude Code sessions that sit idle in another terminal are shown by default.</li>
+                <li><strong>Desktop apps are listed once.</strong> Choosing Claude, Codex or Hermes brings that app to the front. When an app keeps its conversations private, Cadence lists the app as one entry. Cadence does not import closed chats.</li>
+                </ul>
+                <h3>Changed</h3>
+                <ul>
+                <li><strong>Herdr agents stay visible.</strong> If you choose Cadence for new terminals, the agents already running in Herdr stay in the list.</li>
+                </ul>
             </section>
 
             <section class="rel" id="v0.28.2">
@@ -203,8 +216,27 @@
                         <a href="https://github.com/MaxPrehoda/cadence-landing/releases/tag/v0.28.2" target="_blank" rel="noopener">Download</a>
                     </span>
                 </div>
-                <p class="lede">Fixes from our UI review, mostly in the Inbox, Drive and the terminal.</p>
-
+                <p class="lede">Fixes from a review of the Inbox, Drive, the terminal and setup.</p>
+                <h3>Changed</h3>
+                <ul>
+                <li><strong>Drive conflicts are settled part by part.</strong> When a file was changed in two places, you choose for each changed part, not for the whole file at once. The file and its changed lines are shown separately from the approval question.</li>
+                <li><strong>Closing work asks first.</strong> Closing a branch with a busy agent, or several panes at once, asks for confirmation. After closing, a countdown shows how long you can still undo.</li>
+                <li><strong>Bulk cleanup skips busy agents.</strong> Ending a busy agent asks for confirmation.</li>
+                <li><strong>Automatic answers are shown.</strong> When Cadence answers a question for an agent, the answer appears above that agent&#39;s terminal for four seconds.</li>
+                <li><strong>Hands-free speech needs &quot;Hey Cadence&quot;.</strong> Cadence types or runs a spoken command only after it hears &quot;Hey Cadence&quot;, and types into the place where you started speaking.</li>
+                <li><strong>Full access needs its own confirmation.</strong> Giving an agent full access asks you to confirm that step separately.</li>
+                <li><strong>Setup explains Plus.</strong> Setup says what Plus covers on the iPhone and away from home.</li>
+                </ul>
+                <h3>Fixed</h3>
+                <ul>
+                <li><strong>A held number key answers one question.</strong> Holding a number key in the Inbox could answer two questions at once.</li>
+                <li><strong>Multi-part questions open in full.</strong> Every part is answered before the answer goes back to the agent.</li>
+                <li><strong>The Inbox moves to the next question after you answer.</strong> Undo stays available, in the Agents panel too.</li>
+                <li><strong>An edit to a queued message stays with its chat.</strong> The draft you had before the edit comes back afterwards.</li>
+                <li><strong>Status words.</strong> Agent status words are readable in light themes.</li>
+                <li><strong>Work names.</strong> Each agent&#39;s work name is used everywhere the agent is shown.</li>
+                <li><strong>License recovery.</strong> The license recovery screen no longer shows checkout buttons.</li>
+                </ul>
             </section>
 
             <section class="rel" id="v0.28.1">
@@ -216,11 +248,17 @@
                         <a href="https://github.com/MaxPrehoda/cadence-landing/releases/tag/v0.28.1" target="_blank" rel="noopener">Download</a>
                     </span>
                 </div>
-                <p class="lede">- New Macs no longer join an account automatically. Existing links keep working.
-            - If Cadence can’t read your settings, you can try again, copy the error details or start fresh. Cadence keeps the original files.
-            - Cadence saves recordings only when you turn on Save recordings. Turning it off stops an active recording. New recordings are kept for up to seven days and use up to 500 MB. Older recordings stay until you choose to delete them.
-            - When a skill arrives from another computer through Drive, Cadence asks before using it. If someone changes it remotely, Cadence asks again.</p>
-
+                <p class="lede">New Macs no longer join an account by themselves, recordings are saved only when you turn that on, and Cadence asks before using a skill that arrives through Drive.</p>
+                <h3>Changed</h3>
+                <ul>
+                <li><strong>A new Mac no longer joins an account automatically.</strong> Links you set up before this update keep working.</li>
+                <li><strong>Recordings are saved only when Save recordings is on.</strong> Turning the setting off stops a recording in progress. New recordings are kept for up to seven days and use up to 500 MB. Older recordings stay until you delete them.</li>
+                <li><strong>Cadence asks before using a skill from another computer.</strong> When a skill arrives through Drive, Cadence asks before using the skill. If the skill is changed from another computer, Cadence asks again.</li>
+                </ul>
+                <h3>Fixed</h3>
+                <ul>
+                <li><strong>Unreadable settings no longer block Cadence.</strong> If Cadence can&#39;t read your settings, you can try again, copy the error details or start with fresh settings. Cadence keeps the original files.</li>
+                </ul>
             </section>
 
             <section class="rel" id="v0.28.0">
@@ -232,13 +270,20 @@
                         <a href="https://github.com/MaxPrehoda/cadence-landing/releases/tag/v0.28.0" target="_blank" rel="noopener">Download</a>
                     </span>
                 </div>
-                <p class="lede">- Talk can find a project even when you have more than 80 folders. Named projects and recent work come first.
-            - Inbox remembers what you wrote for each question. Undo brings your reply back. If someone answers elsewhere while you’re typing or taking back a reply, you can copy your text.
-            - Drive asks you to review a conflict again if the file changed while you were deciding. When two agents work on the same project in the cloud, Cadence brings both sets of changes home. If they don’t fit together, it saves the other work on a separate branch.
-            - Smart commands check where the keyboard is before sending a shortcut. Adding to an Obsidian note preserves the existing text.
-            - Plugins can provide tabs, pane headers, the command palette, the toolbar and Inbox. When a plugin replaces Inbox, number keys can’t approve a hidden card.
-            - Cadence can send alerts to more than one paired phone. One phone’s connection trouble no longer puts another phone’s alerts on hold.</p>
-
+                <p class="lede">Talk finds a project among many folders, the Inbox keeps your drafts, Drive handles conflicts more carefully, and plugins can add to more of the window.</p>
+                <h3>New</h3>
+                <ul>
+                <li><strong>Plugins can add to more of Cadence.</strong> A plugin can provide tabs, pane headers, command palette entries, toolbar items and an Inbox. When a plugin replaces the Inbox, number keys can&#39;t approve a card you can&#39;t see.</li>
+                <li><strong>Alerts reach more than one phone.</strong> Cadence can send alerts to every paired phone. A connection problem on one phone no longer holds up alerts to the others.</li>
+                </ul>
+                <h3>Changed</h3>
+                <ul>
+                <li><strong>Talk finds a project among more than 80 folders.</strong> Named projects and recent work are listed first.</li>
+                <li><strong>The Inbox keeps what you wrote for each question.</strong> Undo brings a reply back. If someone answers from another place while you are typing or taking a reply back, you can copy your text.</li>
+                <li><strong>Drive asks again when a file changes during a conflict.</strong> If the file changed while you were deciding, Drive asks you to review the conflict again.</li>
+                <li><strong>Cloud work from two agents comes home together.</strong> When two agents work on the same project in the cloud, Cadence brings both sets of changes back to your Mac. If the changes don&#39;t fit together, Cadence saves the second agent&#39;s work on a separate branch.</li>
+                <li><strong>Smart commands check where the keyboard is.</strong> A smart command checks where the keyboard focus is before it sends a shortcut. Adding to an Obsidian note keeps the note&#39;s existing text.</li>
+                </ul>
             </section>
 
             <section class="rel" id="v0.27.2">
@@ -250,15 +295,21 @@
                         <a href="https://github.com/MaxPrehoda/cadence-landing/releases/tag/v0.27.2" target="_blank" rel="noopener">Download</a>
                     </span>
                 </div>
-                <p class="lede">Pair your iPhone again after this update. The link between your phone and your Mac is now sealed on Wi-Fi too.</p>
+                <p class="lede">Pair your iPhone with your Mac again after this update. The connection between them is now encrypted on your own Wi-Fi too.</p>
                 <h3>New</h3>
                 <ul>
-                <li><strong>Start an agent as a chat or a terminal.</strong> Click the arrow beside <strong>New agent</strong>, or the <strong>+</strong> on a project, and pick <strong>Open as a terminal</strong> or <strong>Open as a chat</strong>. Cadence remembers your choice. Chats work with Claude Code for now.</li>
-                <li><strong>See what you&#39;ve used this month.</strong> With Cadence Pro, Settings shows how much of the month&#39;s Cadence servers you&#39;ve used, and says so plainly when a limit is reached.</li>
+                <li><strong>Start an agent as a chat or as a terminal.</strong> Click the arrow beside <strong>New agent</strong>, or the <strong>+</strong> on a project, and pick <strong>Open as a terminal</strong> or <strong>Open as a chat</strong>. Cadence remembers the choice. Chats work with Claude Code for now.</li>
+                <li><strong>Settings shows this month&#39;s usage.</strong> With Cadence Pro, Settings shows how much of the month&#39;s Cadence servers you have used, and says when you reach a limit.</li>
+                </ul>
+                <h3>Changed</h3>
+                <ul>
+                <li><strong>Phones must be paired again.</strong> Phones paired before this update stop working until they scan the new code. First update Cadence on your iPhone to 0.20.1 and let any agents you continued in the cloud come back to your Mac. Then install this update, open <strong>Settings → iPhone &amp; computers</strong> and scan the new code with each phone. A code typed by hand is longer than before.</li>
+                <li><strong>Wi-Fi traffic between phone and Mac is encrypted.</strong> Everything the phone and the Mac send each other on your own network is encrypted, the same as when you are away from home. Another person on the same Wi-Fi can&#39;t read the traffic or take over the connection.</li>
+                <li><strong>Removing a phone removes its access at once.</strong> The key to your cloud agents changes too, so the removed phone can&#39;t reach them. If your Mac is offline, Settings shows the removal as pending and finishes it later.</li>
                 </ul>
                 <h3>Fixed</h3>
                 <ul>
-                <li><strong>Screenshots keep working after an update</strong>, without asking for permission each time.</li>
+                <li><strong>Screenshots keep working after an update.</strong> Cadence no longer needs a new permission for screenshots after each update.</li>
                 </ul>
             </section>
 
@@ -271,13 +322,13 @@
                         <a href="https://github.com/MaxPrehoda/cadence-landing/releases/tag/v0.27.1" target="_blank" rel="noopener">Download</a>
                     </span>
                 </div>
-                <p class="lede">&quot;No&quot; always means no.</p>
+                <p class="lede">A reply of &quot;no&quot; or &quot;stop&quot; can no longer approve an agent&#39;s command, and Stop ends the commands an agent started.</p>
                 <h3>Fixed</h3>
                 <ul>
-                <li><strong>&quot;No&quot; or &quot;stop&quot; can&#39;t approve a command.</strong> A reply like &quot;no&quot;, &quot;stop&quot; or &quot;yes, but not the tests&quot; could be taken as a yes when an agent was waiting for permission. Now only a clear yes approves it, and your reply always goes to the exact request you were answering.</li>
-                <li><strong>Stop really stops.</strong> Stopping or ending an agent also ends the commands it was running, so a deploy or a delete doesn&#39;t carry on after you press Stop.</li>
-                <li><strong>A message isn&#39;t lost or misread.</strong> If an agent is waiting on a question, a message from the toolbar&#39;s panel stays in the box and says why it wasn&#39;t sent.</li>
-                <li><strong>You&#39;re told when an update went in.</strong> The &quot;Updated to…&quot; message could be missing after Cadence updated itself. Now it shows.</li>
+                <li><strong>&quot;No&quot; and &quot;stop&quot; can&#39;t approve a command.</strong> When an agent was waiting for permission, a reply such as &quot;no&quot;, &quot;stop&quot; or &quot;yes, but not the tests&quot; could be read as approval. Now only a clear yes approves the command, and your reply goes to the exact request you were answering.</li>
+                <li><strong>Stop ends an agent&#39;s running commands.</strong> Stopping or ending an agent also ends the commands that agent started, so a deploy or a delete doesn&#39;t continue after you press Stop.</li>
+                <li><strong>A message to a waiting agent is kept.</strong> If an agent is waiting on a question, a message you send from the toolbar&#39;s panel stays in the message box, and the panel says why the message wasn&#39;t sent.</li>
+                <li><strong>The &quot;Updated to…&quot; notice appears.</strong> After Cadence updated itself, the notice that names the new version could be missing.</li>
                 </ul>
             </section>
 
@@ -290,29 +341,24 @@
                         <a href="https://github.com/MaxPrehoda/cadence-landing/releases/tag/v0.27.0" target="_blank" rel="noopener">Download</a>
                     </span>
                 </div>
-                <p class="lede">Chats are in the main window now. The separate Agents window is gone.</p>
+                <p class="lede">Chats now open in the main Cadence window, and the separate Agents window is removed.</p>
                 <h3>New</h3>
                 <ul>
-                <li><p><strong>Show an agent as a chat or a terminal.</strong> Hover an agent in the sidebar, click <strong>⋯</strong>, then <strong>Show as a chat</strong>. It&#39;s the same agent in the same place: what you type goes to its terminal, and you can switch back any time. Cadence remembers your choice.</p>
-                </li>
-                <li><p><strong>Every agent in the sidebar.</strong> Agents started by the Director or by voice are listed under their project with the rest, and open as a chat.</p>
-                </li>
-                <li><p><strong>The Director has its own page.</strong> Click <strong>Director</strong> in the sidebar to talk to it beside your terminals.</p>
-                </li>
-                <li><p><strong>Using Ghostty, iTerm, herdr or another terminal?</strong> Chats open in Cadence&#39;s window, and your agents still open in your own terminal.</p>
-                </li>
-                <li><p><strong>Pin Settings to the toolbar.</strong> In the toolbar&#39;s <strong>⋯</strong> menu, click the pin beside <strong>Settings</strong>.</p>
-                </li>
+                <li><strong>Show an agent as a chat or as a terminal.</strong> Hover an agent in the sidebar, click <strong>⋯</strong>, then <strong>Show as a chat</strong>. The agent itself doesn&#39;t change: what you type in the chat goes to the agent&#39;s terminal, and you can switch back at any time. Cadence remembers the choice. This works with Claude Code on this computer for now. Other agents stay terminals.</li>
+                <li><strong>Every agent is in the sidebar.</strong> Agents started by the Director or by voice are listed under their project with the others, and open as a chat.</li>
+                <li><strong>The Director has its own page.</strong> Click <strong>Director</strong> in the sidebar to talk to the Director beside your terminals.</li>
+                <li><strong>Chats work with other terminal apps.</strong> If you use Ghostty, iTerm, herdr or another terminal, chats open in the Cadence window and your agents still open in your own terminal.</li>
+                <li><strong>Settings can be pinned to the toolbar.</strong> In the toolbar&#39;s <strong>⋯</strong> menu, click the pin beside <strong>Settings</strong>.</li>
                 </ul>
                 <h3>Changed</h3>
                 <ul>
-                <li>The Agents window is removed, with its Board, lanes, teams and activity list, and the setting that opened it by itself.</li>
-                <li>&quot;Show diff for…&quot; opens what that agent changed in the main window.</li>
-                <li>In a chat, <strong>Allow</strong> and <strong>Deny</strong> answer exactly the request you&#39;re looking at, and its command is shown as plain text.</li>
+                <li><strong>The Agents window is removed.</strong> Its Board, lanes, teams and activity list are removed with it, and so is the setting that opened the window automatically.</li>
+                <li><strong>&quot;Show diff for…&quot; opens in the main window.</strong> The command shows what that agent changed.</li>
+                <li><strong>Allow and Deny answer the request on screen.</strong> In a chat, <strong>Allow</strong> and <strong>Deny</strong> answer exactly the request you are looking at, and the request&#39;s command is shown as plain text.</li>
                 </ul>
                 <h3>Fixed</h3>
                 <ul>
-                <li><strong>A working agent no longer shows as idle.</strong> Codex looked finished while it was still going, because it also reports small side tasks of its own. Claude Code looked idle after it tidied up a long conversation. Part of this starts only after <strong>Settings → Terminal → Restart</strong>.</li>
+                <li><strong>A working agent no longer shows as idle.</strong> Codex looked finished while it was still working, because Codex also reports small side tasks of its own. Claude Code looked idle after it shortened a long conversation. Part of this fix takes effect only after <strong>Settings → Terminal → Restart</strong>.</li>
                 </ul>
             </section>
 
@@ -325,19 +371,19 @@
                         <a href="https://github.com/MaxPrehoda/cadence-landing/releases/tag/v0.26.3" target="_blank" rel="noopener">Download</a>
                     </span>
                 </div>
-                <p class="lede">Updates that get out of your way.</p>
+                <p class="lede">Cadence downloads an update while you work and installs it when you quit.</p>
                 <h3>New</h3>
                 <ul>
-                <li><strong>Only a restart is left.</strong> Cadence downloads and checks a new version while you work. If one is ready when you quit, you&#39;ll have it the next time you open Cadence.</li>
-                <li><strong>It tells you if an update didn&#39;t go in,</strong> and why, with <strong>Try again</strong>.</li>
+                <li><strong>Updates install when you quit.</strong> Cadence downloads and checks a new version while you work. If a new version is ready when you quit, Cadence opens as that version next time. This starts with the update after 0.26.3.</li>
+                <li><strong>A failed update shows a notice.</strong> If an update fails to install, Cadence says why and offers <strong>Try again</strong>.</li>
                 </ul>
                 <h3>Fixed</h3>
                 <ul>
-                <li><strong>Install and relaunch</strong> could give you an older version than the newest one. It now looks again when you click, and Cadence checks every hour instead of every six.</li>
-                <li>If Cadence hung while quitting, it didn&#39;t update or reopen. Now it does.</li>
-                <li>If a new version doesn&#39;t start, the one you had comes back by itself.</li>
-                <li>Updating no longer leaves downloads or old copies behind, and clears out ones from before.</li>
-                <li>After an update, Cadence no longer keeps settings from the terminal it was once opened from.</li>
+                <li><strong>Install and relaunch installs the newest version.</strong> The button could install an older version than the newest one. Cadence now checks for the newest version again when you click, and checks for updates every hour, not every six hours.</li>
+                <li><strong>An update finishes after a stuck quit.</strong> If Cadence hung while quitting, the update wasn&#39;t installed and Cadence didn&#39;t reopen. Now Cadence installs the update and reopens.</li>
+                <li><strong>A version that won&#39;t start is rolled back.</strong> If a new version doesn&#39;t start, Cadence returns to the version you had.</li>
+                <li><strong>Old downloads are removed.</strong> Updating no longer leaves downloads or old copies of Cadence behind, and removes the ones that earlier updates left.</li>
+                <li><strong>Terminal settings no longer carry over.</strong> After an update, Cadence no longer keeps settings from the terminal that Cadence was once opened from.</li>
                 </ul>
             </section>
 
@@ -350,25 +396,25 @@
                         <a href="https://github.com/MaxPrehoda/cadence-landing/releases/tag/v0.26.2" target="_blank" rel="noopener">Download</a>
                     </span>
                 </div>
-                <p class="lede">Setting up Cadence on a new Mac works from start to finish, and Cadence says so when it can&#39;t hear you.</p>
+                <p class="lede">Setup on a new Mac now works from start to finish, and Talk says when it can&#39;t hear you.</p>
                 <h3>Changed</h3>
                 <ul>
-                <li><strong>One less permission.</strong> Cadence no longer asks for Input Monitoring, and turning on Accessibility works without a restart.</li>
-                <li><strong>The microphone for agents.</strong> If you use Cadence only for agents, setup now asks for the microphone, because you talk to them.</li>
-                <li><strong>&quot;Finish setting up&quot; shows above your terminals too,</strong> not only on Feed, Notes and Log. <strong>Hide</strong> puts it away until something new needs fixing.</li>
-                <li><strong>Codex installs on any Mac.</strong> It no longer needs npm or Homebrew.</li>
-                <li><strong>You see how big the downloads are</strong> before they start, and Cadence checks there is room for them.</li>
-                <li><strong>More time to sign in.</strong> Signing in to Claude or Codex waits 15 minutes, not 2, so you can create an account or pick a plan.</li>
-                <li><strong>Opened from the disk image?</strong> Cadence offers to move itself to Applications.</li>
-                <li><strong>Said no to controlling Terminal or another app?</strong> Cadence now shows which app, with a button to the right page in System Settings.</li>
+                <li><strong>Cadence asks for one less permission.</strong> Cadence no longer asks for Input Monitoring. Turning on Accessibility takes effect without a restart.</li>
+                <li><strong>Setup asks agent-only users for the microphone.</strong> If you use Cadence only for agents, setup now asks for microphone access, because you talk to agents.</li>
+                <li><strong>&quot;Finish setting up&quot; appears above terminals.</strong> The panel used to appear only on Feed, Notes and Log. <strong>Hide</strong> puts the panel away until something new needs attention.</li>
+                <li><strong>Codex installs on any Mac.</strong> Installing Codex no longer needs npm or Homebrew.</li>
+                <li><strong>Setup shows download sizes.</strong> You see how large each download is before it starts, and Cadence checks that the disk has room.</li>
+                <li><strong>Sign-in waits 15 minutes.</strong> Signing in to Claude or Codex used to time out after 2 minutes. The longer wait leaves time to create an account or pick a plan.</li>
+                <li><strong>Cadence offers to move to Applications.</strong> If you open Cadence from the disk image, Cadence offers to move itself to the Applications folder.</li>
+                <li><strong>A refused app permission is named.</strong> If you refused to let Cadence control Terminal or another app, Cadence shows which app, with a button that opens the right page in System Settings.</li>
                 </ul>
                 <h3>Fixed</h3>
                 <ul>
-                <li><strong>Your first agent starts.</strong> After Cadence installed Claude Code for you, new terminals said &quot;command not found: claude&quot;, even after a restart. Now they find it.</li>
-                <li><strong>Setup notices what it installed.</strong> &quot;Your agents&quot; no longer says &quot;Not installed&quot; about the Claude Code you just added.</li>
-                <li><strong>Talk tells you when it can&#39;t listen.</strong> With no microphone access, or before speech has downloaded, Talk, the microphone buttons and the menu bar looked like they were recording and your words were lost. Now they don&#39;t start, and they say why.</li>
-                <li><strong>&quot;Restart&quot; restarts right away.</strong> It could wait up to 10 minutes for a download and then close Cadence while you were busy. Now the download carries on after the restart.</li>
-                <li><strong>The last setup screen is honest.</strong> It shows what is still downloading or failed, including for people who only use agents.</li>
+                <li><strong>The first agent starts after setup.</strong> After Cadence installed Claude Code, new terminals said &quot;command not found: claude&quot;, even after a restart. New terminals now find Claude Code.</li>
+                <li><strong>Setup recognizes what it installed.</strong> &quot;Your agents&quot; no longer says &quot;Not installed&quot; for the Claude Code that setup just added.</li>
+                <li><strong>Talk says when it can&#39;t listen.</strong> Without microphone access, or before the speech model had downloaded, Talk, the microphone buttons and the menu bar looked as if they were recording, and your words were lost. Now they don&#39;t start, and each says why.</li>
+                <li><strong>Restart restarts at once.</strong> The <strong>Restart</strong> button could wait up to 10 minutes for a download and then close Cadence while you were busy. Now Cadence restarts immediately and the download continues afterwards.</li>
+                <li><strong>The last setup screen shows what is unfinished.</strong> The screen lists what is still downloading or has failed, also for people who use only agents.</li>
                 </ul>
             </section>
 
@@ -381,16 +427,16 @@
                         <a href="https://github.com/MaxPrehoda/cadence-landing/releases/tag/v0.26.1" target="_blank" rel="noopener">Download</a>
                     </span>
                 </div>
-                <p class="lede">A double-tap never answers an agent&#39;s question for you, and it now reaches agents on your other computers.</p>
+                <p class="lede">A double-tap can no longer answer an agent&#39;s permission question by accident, and double-tap and triple-tap now reach agents on your other computers.</p>
                 <h3>Changed</h3>
                 <ul>
-                <li><strong>Inbox, not &quot;Tray&quot;.</strong> Finished work in the sidebar now shows the Inbox icon and a count. Click it to open the Inbox at that work.</li>
+                <li><strong>The sidebar says Inbox, not Tray.</strong> Finished work in the sidebar shows the Inbox icon and a count. Click the icon to open the Inbox at that work.</li>
                 </ul>
                 <h3>Fixed</h3>
                 <ul>
-                <li><strong>No accidental approvals.</strong> If a terminal agent was waiting on a permission, a double-tapped request was typed in with Return, which could approve it. Now nothing is sent, and the pill says that agent is waiting on your answer. The same goes for sending a screenshot.</li>
-                <li><strong>&quot;No&quot; means no in the overview.</strong> With <strong>Answer here</strong>, typing &quot;no, use staging&quot; to a terminal agent at a permission could approve it. Now it says no, then passes on the rest.</li>
-                <li><strong>Agents on your other computers.</strong> Double-tap and triple-tap left them out. Now both include them. Update Cadence on both computers, so the other one can check for a question again before your words go in.</li>
+                <li><strong>A double-tap can&#39;t approve a permission.</strong> If a terminal agent was waiting on a permission, a request you sent with a double-tap was typed into the terminal with Return, which could approve the permission. Now Cadence sends nothing, and the pill says that the agent is waiting on your answer. The same applies when you send a screenshot.</li>
+                <li><strong>&quot;No&quot; is sent as no in the overview.</strong> With <strong>Answer here</strong>, typing &quot;no, use staging&quot; to a terminal agent that was waiting on a permission could approve the permission. Cadence now answers no first, then passes on the rest of your text.</li>
+                <li><strong>Double-tap and triple-tap include agents on other computers.</strong> Both used to leave those agents out. Update Cadence on both computers, so the other computer can check for a waiting question before your words are typed.</li>
                 </ul>
             </section>
 
@@ -403,20 +449,19 @@
                         <a href="https://github.com/MaxPrehoda/cadence-landing/releases/tag/v0.26.0" target="_blank" rel="noopener">Download</a>
                     </span>
                 </div>
-                <p class="lede">Run your coding agents on a Linux server, from the same window.</p>
+                <p class="lede">Run coding agents on a Linux server from the Cadence window.</p>
                 <h3>New</h3>
                 <ul>
-                <li><strong>Add a server by its address.</strong> Open <strong>Settings › iPhone &amp; computers › Linux servers</strong>, pick one from your SSH settings or type its address, and press <strong>Add</strong>. Cadence copies one small program into your home folder there, over your own SSH and without sudo. There&#39;s nothing to install by hand.</li>
-                <li><strong>Start agents on it.</strong> Click the arrow beside <strong>New agent</strong>, then <strong>On a server…</strong>. Choose a folder or clone a repository, pick the agent and write its first message. <strong>On its own branch</strong> gives the agent its own copy of the repository.</li>
-                <li><strong>They keep working without your Mac.</strong> Close the lid or lose the connection and the agent carries on. Cadence reconnects by itself. If the server restarts, your terminals come back, and Claude Code and Codex sessions pick up where they were. That part needs a server with systemd, as most have.</li>
-                <li><strong>Not signed in yet?</strong> If your Mac can&#39;t get into the server, <strong>Sign in</strong> opens a terminal that asks for the password once. If the server has no Claude Code or Codex, or they aren&#39;t signed in, there&#39;s a button for that too.</li>
+                <li><strong>Add a server by its address.</strong> Open <strong>Settings › iPhone &amp; computers › Linux servers</strong>, pick a server from your SSH settings or type its address, and press <strong>Add</strong>. Cadence copies one small program into your home folder on the server, over your own SSH connection and without sudo. You install nothing by hand. The server needs an x86_64 or ARM64 processor.</li>
+                <li><strong>Start agents on the server.</strong> Click the arrow beside <strong>New agent</strong>, then <strong>On a server…</strong>. Choose a folder or clone a repository, pick the agent and write its first message. <strong>On its own branch</strong> gives the agent its own copy of the repository. Agents use the server&#39;s own sign-ins, and none of your Mac&#39;s sign-ins are copied.</li>
+                <li><strong>Agents keep working without your Mac.</strong> If you close the lid or lose the connection, the agent keeps working and Cadence reconnects by itself. If the server restarts, your terminals come back, and Claude Code and Codex sessions continue where they stopped. Recovery after a server restart needs systemd, which most servers have.</li>
+                <li><strong>Sign in from Cadence.</strong> If your Mac can&#39;t log in to the server, <strong>Sign in</strong> opens a terminal that asks for the password once. If Claude Code or Codex is missing on the server, or isn&#39;t signed in, Cadence shows a button for that too.</li>
                 </ul>
                 <h3>Changed</h3>
                 <ul>
-                <li>Servers moved out of Advanced in Settings. If your agents run in herdr, servers still work through herdr, as before.</li>
-                <li>A project on a server has the same <strong>+</strong> in the sidebar as one on your Mac.</li>
+                <li><strong>Servers have their own place in Settings.</strong> The server settings moved out of Advanced. If your agents run in herdr, servers still work through herdr.</li>
+                <li><strong>A server project has the same + in the sidebar.</strong> The <strong>+</strong> on a server project works the same as on a project on your Mac.</li>
                 </ul>
-                <p>Servers need an x86_64 or ARM64 processor. Agents there use the server&#39;s own sign-ins: nothing of your Mac&#39;s is copied.</p>
             </section>
 
             <section class="rel" id="v0.25.8">

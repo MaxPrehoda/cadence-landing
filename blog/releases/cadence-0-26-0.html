@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadence 0.26.0 release notes</title>
 
-    <meta name="description" content="Run your coding agents on a Linux server, from the same window.">
+    <meta name="description" content="Run coding agents on a Linux server from the Cadence window.">
     <meta name="author" content="Cadence Labs">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://www.cadencevoice.ai/blog/releases/cadence-0-26-0">
@@ -14,7 +14,7 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Cadence">
     <meta property="og:title" content="Cadence 0.26.0 release notes">
-    <meta property="og:description" content="Run your coding agents on a Linux server, from the same window.">
+    <meta property="og:description" content="Run coding agents on a Linux server from the Cadence window.">
     <meta property="og:url" content="https://www.cadencevoice.ai/blog/releases/cadence-0-26-0">
     <meta property="og:image" content="https://www.cadencevoice.ai/art/og.png">
     <meta property="og:image:width" content="1200">
@@ -25,13 +25,13 @@
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Cadence 0.26.0 release notes">
-    <meta name="twitter:description" content="Run your coding agents on a Linux server, from the same window.">
+    <meta name="twitter:description" content="Run coding agents on a Linux server from the Cadence window.">
     <meta name="twitter:image" content="https://www.cadencevoice.ai/art/og.png">
 
     <meta name="theme-color" content="#0b0b0c">
     <link rel="icon" type="image/png" href="/icon.png">
 
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Cadence 0.26.0 release notes","description":"Run your coding agents on a Linux server, from the same window.","image":"https://www.cadencevoice.ai/art/og.png","datePublished":"2026-12-17T17:00:25Z","dateModified":"2026-12-17T17:00:25Z","inLanguage":"en-US","articleSection":"Releases","author":{"@type":"Organization","name":"Cadence Labs","url":"https://www.cadencevoice.ai/blog"},"publisher":{"@type":"Organization","name":"Cadence","logo":{"@type":"ImageObject","url":"https://www.cadencevoice.ai/icon.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.cadencevoice.ai/blog/releases/cadence-0-26-0"},"isPartOf":{"@type":"Blog","@id":"https://www.cadencevoice.ai/blog","name":"Cadence Labs"},"about":{"@type":"SoftwareApplication","name":"Cadence","softwareVersion":"0.26.0","operatingSystem":"macOS 13+","applicationCategory":"DeveloperApplication"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Cadence 0.26.0 release notes","description":"Run coding agents on a Linux server from the Cadence window.","image":"https://www.cadencevoice.ai/art/og.png","datePublished":"2026-12-17T17:00:25Z","dateModified":"2026-12-17T17:00:25Z","inLanguage":"en-US","articleSection":"Releases","author":{"@type":"Organization","name":"Cadence Labs","url":"https://www.cadencevoice.ai/blog"},"publisher":{"@type":"Organization","name":"Cadence","logo":{"@type":"ImageObject","url":"https://www.cadencevoice.ai/icon.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.cadencevoice.ai/blog/releases/cadence-0-26-0"},"isPartOf":{"@type":"Blog","@id":"https://www.cadencevoice.ai/blog","name":"Cadence Labs"},"about":{"@type":"SoftwareApplication","name":"Cadence","softwareVersion":"0.26.0","operatingSystem":"macOS 13+","applicationCategory":"DeveloperApplication"}}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cadence","item":"https://www.cadencevoice.ai/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://www.cadencevoice.ai/blog"},{"@type":"ListItem","position":3,"name":"Cadence 0.26.0","item":"https://www.cadencevoice.ai/blog/releases/cadence-0-26-0"}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,21 +62,20 @@
 <article class="article">
     <p class="meta"><time datetime="2026-12-17">Dec 17, 2026</time></p>
     <h1 class="article-title">What's new in Cadence 0.26.0</h1>
-    <p class="article-dek">Run your coding agents on a Linux server, from the same window.</p>
+    <p class="article-dek">Run coding agents on a Linux server from the Cadence window.</p>
     <div class="article-body prose">
         <h2>New</h2>
         <ul>
-        <li><strong>Add a server by its address.</strong> Open <strong>Settings › iPhone &amp; computers › Linux servers</strong>, pick one from your SSH settings or type its address, and press <strong>Add</strong>. Cadence copies one small program into your home folder there, over your own SSH and without sudo. There&#39;s nothing to install by hand.</li>
-        <li><strong>Start agents on it.</strong> Click the arrow beside <strong>New agent</strong>, then <strong>On a server…</strong>. Choose a folder or clone a repository, pick the agent and write its first message. <strong>On its own branch</strong> gives the agent its own copy of the repository.</li>
-        <li><strong>They keep working without your Mac.</strong> Close the lid or lose the connection and the agent carries on. Cadence reconnects by itself. If the server restarts, your terminals come back, and Claude Code and Codex sessions pick up where they were. That part needs a server with systemd, as most have.</li>
-        <li><strong>Not signed in yet?</strong> If your Mac can&#39;t get into the server, <strong>Sign in</strong> opens a terminal that asks for the password once. If the server has no Claude Code or Codex, or they aren&#39;t signed in, there&#39;s a button for that too.</li>
+        <li><strong>Add a server by its address.</strong> Open <strong>Settings › iPhone &amp; computers › Linux servers</strong>, pick a server from your SSH settings or type its address, and press <strong>Add</strong>. Cadence copies one small program into your home folder on the server, over your own SSH connection and without sudo. You install nothing by hand. The server needs an x86_64 or ARM64 processor.</li>
+        <li><strong>Start agents on the server.</strong> Click the arrow beside <strong>New agent</strong>, then <strong>On a server…</strong>. Choose a folder or clone a repository, pick the agent and write its first message. <strong>On its own branch</strong> gives the agent its own copy of the repository. Agents use the server&#39;s own sign-ins, and none of your Mac&#39;s sign-ins are copied.</li>
+        <li><strong>Agents keep working without your Mac.</strong> If you close the lid or lose the connection, the agent keeps working and Cadence reconnects by itself. If the server restarts, your terminals come back, and Claude Code and Codex sessions continue where they stopped. Recovery after a server restart needs systemd, which most servers have.</li>
+        <li><strong>Sign in from Cadence.</strong> If your Mac can&#39;t log in to the server, <strong>Sign in</strong> opens a terminal that asks for the password once. If Claude Code or Codex is missing on the server, or isn&#39;t signed in, Cadence shows a button for that too.</li>
         </ul>
         <h2>Changed</h2>
         <ul>
-        <li>Servers moved out of Advanced in Settings. If your agents run in herdr, servers still work through herdr, as before.</li>
-        <li>A project on a server has the same <strong>+</strong> in the sidebar as one on your Mac.</li>
+        <li><strong>Servers have their own place in Settings.</strong> The server settings moved out of Advanced. If your agents run in herdr, servers still work through herdr.</li>
+        <li><strong>A server project has the same + in the sidebar.</strong> The <strong>+</strong> on a server project works the same as on a project on your Mac.</li>
         </ul>
-        <p>Servers need an x86_64 or ARM64 processor. Agents there use the server&#39;s own sign-ins: nothing of your Mac&#39;s is copied.</p>
     </div>
     <div class="release-get panel">
         <div>

@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadence 0.29.1 release notes</title>
 
-    <meta name="description" content="If macOS closes a window's page in the background, Cadence now loads it again by itself, and text, focus rings and names are clearer for everyone who…">
+    <meta name="description" content="A Cadence window that goes blank now reloads itself, and text, focus rings and screen-reader names are clearer.">
     <meta name="author" content="Cadence Labs">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://www.cadencevoice.ai/blog/releases/cadence-0-29-1">
@@ -14,7 +14,7 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Cadence">
     <meta property="og:title" content="Cadence 0.29.1 release notes">
-    <meta property="og:description" content="If macOS closes a window's page in the background, Cadence now loads it again by itself, and text, focus rings and names are clearer for everyone who…">
+    <meta property="og:description" content="A Cadence window that goes blank now reloads itself, and text, focus rings and screen-reader names are clearer.">
     <meta property="og:url" content="https://www.cadencevoice.ai/blog/releases/cadence-0-29-1">
     <meta property="og:image" content="https://www.cadencevoice.ai/art/og.png">
     <meta property="og:image:width" content="1200">
@@ -25,13 +25,13 @@
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Cadence 0.29.1 release notes">
-    <meta name="twitter:description" content="If macOS closes a window's page in the background, Cadence now loads it again by itself, and text, focus rings and names are clearer for everyone who…">
+    <meta name="twitter:description" content="A Cadence window that goes blank now reloads itself, and text, focus rings and screen-reader names are clearer.">
     <meta name="twitter:image" content="https://www.cadencevoice.ai/art/og.png">
 
     <meta name="theme-color" content="#0b0b0c">
     <link rel="icon" type="image/png" href="/icon.png">
 
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Cadence 0.29.1 release notes","description":"If macOS closes a window's page in the background, Cadence now loads it again by itself, and text, focus rings and names are clearer for everyone who…","image":"https://www.cadencevoice.ai/art/og.png","datePublished":"2026-12-21T03:35:11Z","dateModified":"2026-12-21T03:35:11Z","inLanguage":"en-US","articleSection":"Releases","author":{"@type":"Organization","name":"Cadence Labs","url":"https://www.cadencevoice.ai/blog"},"publisher":{"@type":"Organization","name":"Cadence","logo":{"@type":"ImageObject","url":"https://www.cadencevoice.ai/icon.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.cadencevoice.ai/blog/releases/cadence-0-29-1"},"isPartOf":{"@type":"Blog","@id":"https://www.cadencevoice.ai/blog","name":"Cadence Labs"},"about":{"@type":"SoftwareApplication","name":"Cadence","softwareVersion":"0.29.1","operatingSystem":"macOS 13+","applicationCategory":"DeveloperApplication"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Cadence 0.29.1 release notes","description":"A Cadence window that goes blank now reloads itself, and text, focus rings and screen-reader names are clearer.","image":"https://www.cadencevoice.ai/art/og.png","datePublished":"2026-12-21T03:35:11Z","dateModified":"2026-12-21T03:35:11Z","inLanguage":"en-US","articleSection":"Releases","author":{"@type":"Organization","name":"Cadence Labs","url":"https://www.cadencevoice.ai/blog"},"publisher":{"@type":"Organization","name":"Cadence","logo":{"@type":"ImageObject","url":"https://www.cadencevoice.ai/icon.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.cadencevoice.ai/blog/releases/cadence-0-29-1"},"isPartOf":{"@type":"Blog","@id":"https://www.cadencevoice.ai/blog","name":"Cadence Labs"},"about":{"@type":"SoftwareApplication","name":"Cadence","softwareVersion":"0.29.1","operatingSystem":"macOS 13+","applicationCategory":"DeveloperApplication"}}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cadence","item":"https://www.cadencevoice.ai/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://www.cadencevoice.ai/blog"},{"@type":"ListItem","position":3,"name":"Cadence 0.29.1","item":"https://www.cadencevoice.ai/blog/releases/cadence-0-29-1"}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,20 +62,20 @@
 <article class="article">
     <p class="meta"><time datetime="2026-12-20">Dec 20, 2026</time></p>
     <h1 class="article-title">What's new in Cadence 0.29.1</h1>
-    <p class="article-dek">If macOS closes a window&#39;s page in the background, Cadence now loads it again by itself, and text, focus rings and names are clearer for everyone who relies on contrast, the keyboard or a screen reader.</p>
+    <p class="article-dek">A Cadence window that goes blank now reloads itself, and text, focus rings and screen-reader names are clearer.</p>
     <div class="article-body prose">
         <h2>Changed</h2>
         <ul>
-        <li>Secondary text, the danger red, the soft blue on machine chips and the green and amber in highlighted code read at 4.5:1 in every theme, on hovered rows too.</li>
-        <li>The composer&#39;s key hints keep their contrast in every theme.</li>
-        <li>Focus rings are visible on Settings fields, the Drive search, the project head, New session and the Pro buttons.</li>
-        <li>An idle agent is drawn as a ring that stands out from its background, and each agent row says its state to a screen reader.</li>
-        <li>The sidebar&#39;s Inbox chips and More are easier to hit, and screen readers hear the sidebar rows, Drive search, presence cards, folder carets and the terminal&#39;s Commands button by the words they show.</li>
+        <li><strong>Dim text and coloured labels are easier to read.</strong> Secondary text, red warning text, the blue labels that name a computer, and the green and amber in highlighted code now meet the 4.5:1 contrast standard in every theme, including on the row under the pointer.</li>
+        <li><strong>Key hints are readable in every theme.</strong> The key hints under the message box keep their contrast in light and dark themes.</li>
+        <li><strong>Keyboard focus is easier to see.</strong> A visible ring marks the focused control in Settings fields, Drive search, the project heading, New session and the Pro buttons.</li>
+        <li><strong>An idle agent&#39;s ring stands out.</strong> The ring that marks an idle agent is drawn so that it stands out from the sidebar, and each agent row announces the agent&#39;s state to VoiceOver.</li>
+        <li><strong>Sidebar controls are easier to click and to hear.</strong> The Inbox chips and the More button have larger click areas. VoiceOver reads the sidebar rows, Drive search, presence cards, folder arrows and the terminal&#39;s Commands button by their visible names.</li>
         </ul>
         <h2>Fixed</h2>
         <ul>
-        <li>A window whose content went blank after the Mac sat locked now reloads on its own, and the status line says that it did.</li>
-        <li>Gemini&#39;s own setup text no longer appears in a chat as if you had sent it.</li>
+        <li><strong>A blank window reloads itself.</strong> macOS can close a window&#39;s content while the Mac sits locked, which left the Cadence window blank. Cadence now reloads the window and says so in the status line.</li>
+        <li><strong>Gemini&#39;s setup text no longer appears as your message.</strong> A Gemini chat showed the text that Gemini prints while starting as if you had sent it.</li>
         </ul>
     </div>
     <div class="release-get panel">

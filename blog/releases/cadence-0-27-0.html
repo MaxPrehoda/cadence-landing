@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadence 0.27.0 release notes</title>
 
-    <meta name="description" content="Chats are in the main window now. The separate Agents window is gone.">
+    <meta name="description" content="Chats now open in the main Cadence window, and the separate Agents window is removed.">
     <meta name="author" content="Cadence Labs">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://www.cadencevoice.ai/blog/releases/cadence-0-27-0">
@@ -14,7 +14,7 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Cadence">
     <meta property="og:title" content="Cadence 0.27.0 release notes">
-    <meta property="og:description" content="Chats are in the main window now. The separate Agents window is gone.">
+    <meta property="og:description" content="Chats now open in the main Cadence window, and the separate Agents window is removed.">
     <meta property="og:url" content="https://www.cadencevoice.ai/blog/releases/cadence-0-27-0">
     <meta property="og:image" content="https://www.cadencevoice.ai/art/og.png">
     <meta property="og:image:width" content="1200">
@@ -25,13 +25,13 @@
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Cadence 0.27.0 release notes">
-    <meta name="twitter:description" content="Chats are in the main window now. The separate Agents window is gone.">
+    <meta name="twitter:description" content="Chats now open in the main Cadence window, and the separate Agents window is removed.">
     <meta name="twitter:image" content="https://www.cadencevoice.ai/art/og.png">
 
     <meta name="theme-color" content="#0b0b0c">
     <link rel="icon" type="image/png" href="/icon.png">
 
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Cadence 0.27.0 release notes","description":"Chats are in the main window now. The separate Agents window is gone.","image":"https://www.cadencevoice.ai/art/og.png","datePublished":"2026-12-17T19:40:23Z","dateModified":"2026-12-17T19:40:23Z","inLanguage":"en-US","articleSection":"Releases","author":{"@type":"Organization","name":"Cadence Labs","url":"https://www.cadencevoice.ai/blog"},"publisher":{"@type":"Organization","name":"Cadence","logo":{"@type":"ImageObject","url":"https://www.cadencevoice.ai/icon.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.cadencevoice.ai/blog/releases/cadence-0-27-0"},"isPartOf":{"@type":"Blog","@id":"https://www.cadencevoice.ai/blog","name":"Cadence Labs"},"about":{"@type":"SoftwareApplication","name":"Cadence","softwareVersion":"0.27.0","operatingSystem":"macOS 13+","applicationCategory":"DeveloperApplication"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Cadence 0.27.0 release notes","description":"Chats now open in the main Cadence window, and the separate Agents window is removed.","image":"https://www.cadencevoice.ai/art/og.png","datePublished":"2026-12-17T19:40:23Z","dateModified":"2026-12-17T19:40:23Z","inLanguage":"en-US","articleSection":"Releases","author":{"@type":"Organization","name":"Cadence Labs","url":"https://www.cadencevoice.ai/blog"},"publisher":{"@type":"Organization","name":"Cadence","logo":{"@type":"ImageObject","url":"https://www.cadencevoice.ai/icon.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.cadencevoice.ai/blog/releases/cadence-0-27-0"},"isPartOf":{"@type":"Blog","@id":"https://www.cadencevoice.ai/blog","name":"Cadence Labs"},"about":{"@type":"SoftwareApplication","name":"Cadence","softwareVersion":"0.27.0","operatingSystem":"macOS 13+","applicationCategory":"DeveloperApplication"}}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cadence","item":"https://www.cadencevoice.ai/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://www.cadencevoice.ai/blog"},{"@type":"ListItem","position":3,"name":"Cadence 0.27.0","item":"https://www.cadencevoice.ai/blog/releases/cadence-0-27-0"}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,30 +62,25 @@
 <article class="article">
     <p class="meta"><time datetime="2026-12-17">Dec 17, 2026</time></p>
     <h1 class="article-title">What's new in Cadence 0.27.0</h1>
-    <p class="article-dek">Chats are in the main window now. The separate Agents window is gone.</p>
+    <p class="article-dek">Chats now open in the main Cadence window, and the separate Agents window is removed.</p>
     <div class="article-body prose">
         <h2>New</h2>
         <ul>
-        <li><p><strong>Show an agent as a chat or a terminal.</strong> Hover an agent in the sidebar, click <strong>⋯</strong>, then <strong>Show as a chat</strong>. It&#39;s the same agent in the same place: what you type goes to its terminal, and you can switch back any time. Cadence remembers your choice.</p>
-        </li>
-        <li><p><strong>Every agent in the sidebar.</strong> Agents started by the Director or by voice are listed under their project with the rest, and open as a chat.</p>
-        </li>
-        <li><p><strong>The Director has its own page.</strong> Click <strong>Director</strong> in the sidebar to talk to it beside your terminals.</p>
-        </li>
-        <li><p><strong>Using Ghostty, iTerm, herdr or another terminal?</strong> Chats open in Cadence&#39;s window, and your agents still open in your own terminal.</p>
-        </li>
-        <li><p><strong>Pin Settings to the toolbar.</strong> In the toolbar&#39;s <strong>⋯</strong> menu, click the pin beside <strong>Settings</strong>.</p>
-        </li>
+        <li><strong>Show an agent as a chat or as a terminal.</strong> Hover an agent in the sidebar, click <strong>⋯</strong>, then <strong>Show as a chat</strong>. The agent itself doesn&#39;t change: what you type in the chat goes to the agent&#39;s terminal, and you can switch back at any time. Cadence remembers the choice. This works with Claude Code on this computer for now. Other agents stay terminals.</li>
+        <li><strong>Every agent is in the sidebar.</strong> Agents started by the Director or by voice are listed under their project with the others, and open as a chat.</li>
+        <li><strong>The Director has its own page.</strong> Click <strong>Director</strong> in the sidebar to talk to the Director beside your terminals.</li>
+        <li><strong>Chats work with other terminal apps.</strong> If you use Ghostty, iTerm, herdr or another terminal, chats open in the Cadence window and your agents still open in your own terminal.</li>
+        <li><strong>Settings can be pinned to the toolbar.</strong> In the toolbar&#39;s <strong>⋯</strong> menu, click the pin beside <strong>Settings</strong>.</li>
         </ul>
         <h2>Changed</h2>
         <ul>
-        <li>The Agents window is removed, with its Board, lanes, teams and activity list, and the setting that opened it by itself.</li>
-        <li>&quot;Show diff for…&quot; opens what that agent changed in the main window.</li>
-        <li>In a chat, <strong>Allow</strong> and <strong>Deny</strong> answer exactly the request you&#39;re looking at, and its command is shown as plain text.</li>
+        <li><strong>The Agents window is removed.</strong> Its Board, lanes, teams and activity list are removed with it, and so is the setting that opened the window automatically.</li>
+        <li><strong>&quot;Show diff for…&quot; opens in the main window.</strong> The command shows what that agent changed.</li>
+        <li><strong>Allow and Deny answer the request on screen.</strong> In a chat, <strong>Allow</strong> and <strong>Deny</strong> answer exactly the request you are looking at, and the request&#39;s command is shown as plain text.</li>
         </ul>
         <h2>Fixed</h2>
         <ul>
-        <li><strong>A working agent no longer shows as idle.</strong> Codex looked finished while it was still going, because it also reports small side tasks of its own. Claude Code looked idle after it tidied up a long conversation. Part of this starts only after <strong>Settings → Terminal → Restart</strong>.</li>
+        <li><strong>A working agent no longer shows as idle.</strong> Codex looked finished while it was still working, because Codex also reports small side tasks of its own. Claude Code looked idle after it shortened a long conversation. Part of this fix takes effect only after <strong>Settings → Terminal → Restart</strong>.</li>
         </ul>
     </div>
     <div class="release-get panel">

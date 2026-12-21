@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadence 0.28.2 release notes</title>
 
-    <meta name="description" content="Fixes from our UI review, mostly in the Inbox, Drive and the terminal.">
+    <meta name="description" content="Fixes from a review of the Inbox, Drive, the terminal and setup.">
     <meta name="author" content="Cadence Labs">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://www.cadencevoice.ai/blog/releases/cadence-0-28-2">
@@ -14,7 +14,7 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Cadence">
     <meta property="og:title" content="Cadence 0.28.2 release notes">
-    <meta property="og:description" content="Fixes from our UI review, mostly in the Inbox, Drive and the terminal.">
+    <meta property="og:description" content="Fixes from a review of the Inbox, Drive, the terminal and setup.">
     <meta property="og:url" content="https://www.cadencevoice.ai/blog/releases/cadence-0-28-2">
     <meta property="og:image" content="https://www.cadencevoice.ai/art/og.png">
     <meta property="og:image:width" content="1200">
@@ -25,13 +25,13 @@
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Cadence 0.28.2 release notes">
-    <meta name="twitter:description" content="Fixes from our UI review, mostly in the Inbox, Drive and the terminal.">
+    <meta name="twitter:description" content="Fixes from a review of the Inbox, Drive, the terminal and setup.">
     <meta name="twitter:image" content="https://www.cadencevoice.ai/art/og.png">
 
     <meta name="theme-color" content="#0b0b0c">
     <link rel="icon" type="image/png" href="/icon.png">
 
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Cadence 0.28.2 release notes","description":"Fixes from our UI review, mostly in the Inbox, Drive and the terminal.","image":"https://www.cadencevoice.ai/art/og.png","datePublished":"2026-12-18T03:06:42Z","dateModified":"2026-12-18T03:06:42Z","inLanguage":"en-US","articleSection":"Releases","author":{"@type":"Organization","name":"Cadence Labs","url":"https://www.cadencevoice.ai/blog"},"publisher":{"@type":"Organization","name":"Cadence","logo":{"@type":"ImageObject","url":"https://www.cadencevoice.ai/icon.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.cadencevoice.ai/blog/releases/cadence-0-28-2"},"isPartOf":{"@type":"Blog","@id":"https://www.cadencevoice.ai/blog","name":"Cadence Labs"},"about":{"@type":"SoftwareApplication","name":"Cadence","softwareVersion":"0.28.2","operatingSystem":"macOS 13+","applicationCategory":"DeveloperApplication"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Cadence 0.28.2 release notes","description":"Fixes from a review of the Inbox, Drive, the terminal and setup.","image":"https://www.cadencevoice.ai/art/og.png","datePublished":"2026-12-18T03:06:42Z","dateModified":"2026-12-18T03:06:42Z","inLanguage":"en-US","articleSection":"Releases","author":{"@type":"Organization","name":"Cadence Labs","url":"https://www.cadencevoice.ai/blog"},"publisher":{"@type":"Organization","name":"Cadence","logo":{"@type":"ImageObject","url":"https://www.cadencevoice.ai/icon.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.cadencevoice.ai/blog/releases/cadence-0-28-2"},"isPartOf":{"@type":"Blog","@id":"https://www.cadencevoice.ai/blog","name":"Cadence Labs"},"about":{"@type":"SoftwareApplication","name":"Cadence","softwareVersion":"0.28.2","operatingSystem":"macOS 13+","applicationCategory":"DeveloperApplication"}}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cadence","item":"https://www.cadencevoice.ai/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://www.cadencevoice.ai/blog"},{"@type":"ListItem","position":3,"name":"Cadence 0.28.2","item":"https://www.cadencevoice.ai/blog/releases/cadence-0-28-2"}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,9 +62,28 @@
 <article class="article">
     <p class="meta"><time datetime="2026-12-17">Dec 17, 2026</time></p>
     <h1 class="article-title">What's new in Cadence 0.28.2</h1>
-    <p class="article-dek">Fixes from our UI review, mostly in the Inbox, Drive and the terminal.</p>
+    <p class="article-dek">Fixes from a review of the Inbox, Drive, the terminal and setup.</p>
     <div class="article-body prose">
-        <p>Details are on the <a href="https://github.com/MaxPrehoda/cadence-landing/releases/tag/v0.28.2" target="_blank" rel="noopener">GitHub release</a>.</p>
+        <h2>Changed</h2>
+        <ul>
+        <li><strong>Drive conflicts are settled part by part.</strong> When a file was changed in two places, you choose for each changed part, not for the whole file at once. The file and its changed lines are shown separately from the approval question.</li>
+        <li><strong>Closing work asks first.</strong> Closing a branch with a busy agent, or several panes at once, asks for confirmation. After closing, a countdown shows how long you can still undo.</li>
+        <li><strong>Bulk cleanup skips busy agents.</strong> Ending a busy agent asks for confirmation.</li>
+        <li><strong>Automatic answers are shown.</strong> When Cadence answers a question for an agent, the answer appears above that agent&#39;s terminal for four seconds.</li>
+        <li><strong>Hands-free speech needs &quot;Hey Cadence&quot;.</strong> Cadence types or runs a spoken command only after it hears &quot;Hey Cadence&quot;, and types into the place where you started speaking.</li>
+        <li><strong>Full access needs its own confirmation.</strong> Giving an agent full access asks you to confirm that step separately.</li>
+        <li><strong>Setup explains Plus.</strong> Setup says what Plus covers on the iPhone and away from home.</li>
+        </ul>
+        <h2>Fixed</h2>
+        <ul>
+        <li><strong>A held number key answers one question.</strong> Holding a number key in the Inbox could answer two questions at once.</li>
+        <li><strong>Multi-part questions open in full.</strong> Every part is answered before the answer goes back to the agent.</li>
+        <li><strong>The Inbox moves to the next question after you answer.</strong> Undo stays available, in the Agents panel too.</li>
+        <li><strong>An edit to a queued message stays with its chat.</strong> The draft you had before the edit comes back afterwards.</li>
+        <li><strong>Status words.</strong> Agent status words are readable in light themes.</li>
+        <li><strong>Work names.</strong> Each agent&#39;s work name is used everywhere the agent is shown.</li>
+        <li><strong>License recovery.</strong> The license recovery screen no longer shows checkout buttons.</li>
+        </ul>
     </div>
     <div class="release-get panel">
         <div>

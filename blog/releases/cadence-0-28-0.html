@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadence 0.28.0 release notes</title>
 
-    <meta name="description" content="- Talk can find a project even when you have more than 80 folders. Named projects and recent work come first. - Inbox remembers what you wrote for each…">
+    <meta name="description" content="Talk finds a project among many folders, the Inbox keeps your drafts, Drive handles conflicts more carefully, and plugins can add to more of the window.">
     <meta name="author" content="Cadence Labs">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://www.cadencevoice.ai/blog/releases/cadence-0-28-0">
@@ -14,7 +14,7 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Cadence">
     <meta property="og:title" content="Cadence 0.28.0 release notes">
-    <meta property="og:description" content="- Talk can find a project even when you have more than 80 folders. Named projects and recent work come first. - Inbox remembers what you wrote for each…">
+    <meta property="og:description" content="Talk finds a project among many folders, the Inbox keeps your drafts, Drive handles conflicts more carefully, and plugins can add to more of the window.">
     <meta property="og:url" content="https://www.cadencevoice.ai/blog/releases/cadence-0-28-0">
     <meta property="og:image" content="https://www.cadencevoice.ai/art/og.png">
     <meta property="og:image:width" content="1200">
@@ -25,13 +25,13 @@
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Cadence 0.28.0 release notes">
-    <meta name="twitter:description" content="- Talk can find a project even when you have more than 80 folders. Named projects and recent work come first. - Inbox remembers what you wrote for each…">
+    <meta name="twitter:description" content="Talk finds a project among many folders, the Inbox keeps your drafts, Drive handles conflicts more carefully, and plugins can add to more of the window.">
     <meta name="twitter:image" content="https://www.cadencevoice.ai/art/og.png">
 
     <meta name="theme-color" content="#0b0b0c">
     <link rel="icon" type="image/png" href="/icon.png">
 
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Cadence 0.28.0 release notes","description":"- Talk can find a project even when you have more than 80 folders. Named projects and recent work come first. - Inbox remembers what you wrote for each…","image":"https://www.cadencevoice.ai/art/og.png","datePublished":"2026-12-17T23:46:34Z","dateModified":"2026-12-17T23:46:34Z","inLanguage":"en-US","articleSection":"Releases","author":{"@type":"Organization","name":"Cadence Labs","url":"https://www.cadencevoice.ai/blog"},"publisher":{"@type":"Organization","name":"Cadence","logo":{"@type":"ImageObject","url":"https://www.cadencevoice.ai/icon.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.cadencevoice.ai/blog/releases/cadence-0-28-0"},"isPartOf":{"@type":"Blog","@id":"https://www.cadencevoice.ai/blog","name":"Cadence Labs"},"about":{"@type":"SoftwareApplication","name":"Cadence","softwareVersion":"0.28.0","operatingSystem":"macOS 13+","applicationCategory":"DeveloperApplication"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Cadence 0.28.0 release notes","description":"Talk finds a project among many folders, the Inbox keeps your drafts, Drive handles conflicts more carefully, and plugins can add to more of the window.","image":"https://www.cadencevoice.ai/art/og.png","datePublished":"2026-12-17T23:46:34Z","dateModified":"2026-12-17T23:46:34Z","inLanguage":"en-US","articleSection":"Releases","author":{"@type":"Organization","name":"Cadence Labs","url":"https://www.cadencevoice.ai/blog"},"publisher":{"@type":"Organization","name":"Cadence","logo":{"@type":"ImageObject","url":"https://www.cadencevoice.ai/icon.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.cadencevoice.ai/blog/releases/cadence-0-28-0"},"isPartOf":{"@type":"Blog","@id":"https://www.cadencevoice.ai/blog","name":"Cadence Labs"},"about":{"@type":"SoftwareApplication","name":"Cadence","softwareVersion":"0.28.0","operatingSystem":"macOS 13+","applicationCategory":"DeveloperApplication"}}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cadence","item":"https://www.cadencevoice.ai/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://www.cadencevoice.ai/blog"},{"@type":"ListItem","position":3,"name":"Cadence 0.28.0","item":"https://www.cadencevoice.ai/blog/releases/cadence-0-28-0"}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,14 +62,21 @@
 <article class="article">
     <p class="meta"><time datetime="2026-12-17">Dec 17, 2026</time></p>
     <h1 class="article-title">What's new in Cadence 0.28.0</h1>
-    <p class="article-dek">- Talk can find a project even when you have more than 80 folders. Named projects and recent work come first.
-- Inbox remembers what you wrote for each question. Undo brings your reply back. If someone answers elsewhere while you’re typing or taking back a reply, you can copy your text.
-- Drive asks you to review a conflict again if the file changed while you were deciding. When two agents work on the same project in the cloud, Cadence brings both sets of changes home. If they don’t fit together, it saves the other work on a separate branch.
-- Smart commands check where the keyboard is before sending a shortcut. Adding to an Obsidian note preserves the existing text.
-- Plugins can provide tabs, pane headers, the command palette, the toolbar and Inbox. When a plugin replaces Inbox, number keys can’t approve a hidden card.
-- Cadence can send alerts to more than one paired phone. One phone’s connection trouble no longer puts another phone’s alerts on hold.</p>
+    <p class="article-dek">Talk finds a project among many folders, the Inbox keeps your drafts, Drive handles conflicts more carefully, and plugins can add to more of the window.</p>
     <div class="article-body prose">
-        <p>Details are on the <a href="https://github.com/MaxPrehoda/cadence-landing/releases/tag/v0.28.0" target="_blank" rel="noopener">GitHub release</a>.</p>
+        <h2>New</h2>
+        <ul>
+        <li><strong>Plugins can add to more of Cadence.</strong> A plugin can provide tabs, pane headers, command palette entries, toolbar items and an Inbox. When a plugin replaces the Inbox, number keys can&#39;t approve a card you can&#39;t see.</li>
+        <li><strong>Alerts reach more than one phone.</strong> Cadence can send alerts to every paired phone. A connection problem on one phone no longer holds up alerts to the others.</li>
+        </ul>
+        <h2>Changed</h2>
+        <ul>
+        <li><strong>Talk finds a project among more than 80 folders.</strong> Named projects and recent work are listed first.</li>
+        <li><strong>The Inbox keeps what you wrote for each question.</strong> Undo brings a reply back. If someone answers from another place while you are typing or taking a reply back, you can copy your text.</li>
+        <li><strong>Drive asks again when a file changes during a conflict.</strong> If the file changed while you were deciding, Drive asks you to review the conflict again.</li>
+        <li><strong>Cloud work from two agents comes home together.</strong> When two agents work on the same project in the cloud, Cadence brings both sets of changes back to your Mac. If the changes don&#39;t fit together, Cadence saves the second agent&#39;s work on a separate branch.</li>
+        <li><strong>Smart commands check where the keyboard is.</strong> A smart command checks where the keyboard focus is before it sends a shortcut. Adding to an Obsidian note keeps the note&#39;s existing text.</li>
+        </ul>
     </div>
     <div class="release-get panel">
         <div>

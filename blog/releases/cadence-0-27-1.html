@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadence 0.27.1 release notes</title>
 
-    <meta name="description" content="&quot;No&quot; always means no.">
+    <meta name="description" content="A reply of &quot;no&quot; or &quot;stop&quot; can no longer approve an agent's command, and Stop ends the commands an agent started.">
     <meta name="author" content="Cadence Labs">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://www.cadencevoice.ai/blog/releases/cadence-0-27-1">
@@ -14,7 +14,7 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Cadence">
     <meta property="og:title" content="Cadence 0.27.1 release notes">
-    <meta property="og:description" content="&quot;No&quot; always means no.">
+    <meta property="og:description" content="A reply of &quot;no&quot; or &quot;stop&quot; can no longer approve an agent's command, and Stop ends the commands an agent started.">
     <meta property="og:url" content="https://www.cadencevoice.ai/blog/releases/cadence-0-27-1">
     <meta property="og:image" content="https://www.cadencevoice.ai/art/og.png">
     <meta property="og:image:width" content="1200">
@@ -25,13 +25,13 @@
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Cadence 0.27.1 release notes">
-    <meta name="twitter:description" content="&quot;No&quot; always means no.">
+    <meta name="twitter:description" content="A reply of &quot;no&quot; or &quot;stop&quot; can no longer approve an agent's command, and Stop ends the commands an agent started.">
     <meta name="twitter:image" content="https://www.cadencevoice.ai/art/og.png">
 
     <meta name="theme-color" content="#0b0b0c">
     <link rel="icon" type="image/png" href="/icon.png">
 
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Cadence 0.27.1 release notes","description":"\"No\" always means no.","image":"https://www.cadencevoice.ai/art/og.png","datePublished":"2026-12-17T20:34:36Z","dateModified":"2026-12-17T20:34:36Z","inLanguage":"en-US","articleSection":"Releases","author":{"@type":"Organization","name":"Cadence Labs","url":"https://www.cadencevoice.ai/blog"},"publisher":{"@type":"Organization","name":"Cadence","logo":{"@type":"ImageObject","url":"https://www.cadencevoice.ai/icon.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.cadencevoice.ai/blog/releases/cadence-0-27-1"},"isPartOf":{"@type":"Blog","@id":"https://www.cadencevoice.ai/blog","name":"Cadence Labs"},"about":{"@type":"SoftwareApplication","name":"Cadence","softwareVersion":"0.27.1","operatingSystem":"macOS 13+","applicationCategory":"DeveloperApplication"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Cadence 0.27.1 release notes","description":"A reply of \"no\" or \"stop\" can no longer approve an agent's command, and Stop ends the commands an agent started.","image":"https://www.cadencevoice.ai/art/og.png","datePublished":"2026-12-17T20:34:36Z","dateModified":"2026-12-17T20:34:36Z","inLanguage":"en-US","articleSection":"Releases","author":{"@type":"Organization","name":"Cadence Labs","url":"https://www.cadencevoice.ai/blog"},"publisher":{"@type":"Organization","name":"Cadence","logo":{"@type":"ImageObject","url":"https://www.cadencevoice.ai/icon.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.cadencevoice.ai/blog/releases/cadence-0-27-1"},"isPartOf":{"@type":"Blog","@id":"https://www.cadencevoice.ai/blog","name":"Cadence Labs"},"about":{"@type":"SoftwareApplication","name":"Cadence","softwareVersion":"0.27.1","operatingSystem":"macOS 13+","applicationCategory":"DeveloperApplication"}}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cadence","item":"https://www.cadencevoice.ai/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://www.cadencevoice.ai/blog"},{"@type":"ListItem","position":3,"name":"Cadence 0.27.1","item":"https://www.cadencevoice.ai/blog/releases/cadence-0-27-1"}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,14 +62,14 @@
 <article class="article">
     <p class="meta"><time datetime="2026-12-17">Dec 17, 2026</time></p>
     <h1 class="article-title">What's new in Cadence 0.27.1</h1>
-    <p class="article-dek">&quot;No&quot; always means no.</p>
+    <p class="article-dek">A reply of &quot;no&quot; or &quot;stop&quot; can no longer approve an agent&#39;s command, and Stop ends the commands an agent started.</p>
     <div class="article-body prose">
         <h2>Fixed</h2>
         <ul>
-        <li><strong>&quot;No&quot; or &quot;stop&quot; can&#39;t approve a command.</strong> A reply like &quot;no&quot;, &quot;stop&quot; or &quot;yes, but not the tests&quot; could be taken as a yes when an agent was waiting for permission. Now only a clear yes approves it, and your reply always goes to the exact request you were answering.</li>
-        <li><strong>Stop really stops.</strong> Stopping or ending an agent also ends the commands it was running, so a deploy or a delete doesn&#39;t carry on after you press Stop.</li>
-        <li><strong>A message isn&#39;t lost or misread.</strong> If an agent is waiting on a question, a message from the toolbar&#39;s panel stays in the box and says why it wasn&#39;t sent.</li>
-        <li><strong>You&#39;re told when an update went in.</strong> The &quot;Updated to…&quot; message could be missing after Cadence updated itself. Now it shows.</li>
+        <li><strong>&quot;No&quot; and &quot;stop&quot; can&#39;t approve a command.</strong> When an agent was waiting for permission, a reply such as &quot;no&quot;, &quot;stop&quot; or &quot;yes, but not the tests&quot; could be read as approval. Now only a clear yes approves the command, and your reply goes to the exact request you were answering.</li>
+        <li><strong>Stop ends an agent&#39;s running commands.</strong> Stopping or ending an agent also ends the commands that agent started, so a deploy or a delete doesn&#39;t continue after you press Stop.</li>
+        <li><strong>A message to a waiting agent is kept.</strong> If an agent is waiting on a question, a message you send from the toolbar&#39;s panel stays in the message box, and the panel says why the message wasn&#39;t sent.</li>
+        <li><strong>The &quot;Updated to…&quot; notice appears.</strong> After Cadence updated itself, the notice that names the new version could be missing.</li>
         </ul>
     </div>
     <div class="release-get panel">

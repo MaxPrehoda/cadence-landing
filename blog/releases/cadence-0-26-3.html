@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadence 0.26.3 release notes</title>
 
-    <meta name="description" content="Updates that get out of your way.">
+    <meta name="description" content="Cadence downloads an update while you work and installs it when you quit.">
     <meta name="author" content="Cadence Labs">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://www.cadencevoice.ai/blog/releases/cadence-0-26-3">
@@ -14,7 +14,7 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Cadence">
     <meta property="og:title" content="Cadence 0.26.3 release notes">
-    <meta property="og:description" content="Updates that get out of your way.">
+    <meta property="og:description" content="Cadence downloads an update while you work and installs it when you quit.">
     <meta property="og:url" content="https://www.cadencevoice.ai/blog/releases/cadence-0-26-3">
     <meta property="og:image" content="https://www.cadencevoice.ai/art/og.png">
     <meta property="og:image:width" content="1200">
@@ -25,13 +25,13 @@
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Cadence 0.26.3 release notes">
-    <meta name="twitter:description" content="Updates that get out of your way.">
+    <meta name="twitter:description" content="Cadence downloads an update while you work and installs it when you quit.">
     <meta name="twitter:image" content="https://www.cadencevoice.ai/art/og.png">
 
     <meta name="theme-color" content="#0b0b0c">
     <link rel="icon" type="image/png" href="/icon.png">
 
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Cadence 0.26.3 release notes","description":"Updates that get out of your way.","image":"https://www.cadencevoice.ai/art/og.png","datePublished":"2026-12-17T19:39:58Z","dateModified":"2026-12-17T19:39:58Z","inLanguage":"en-US","articleSection":"Releases","author":{"@type":"Organization","name":"Cadence Labs","url":"https://www.cadencevoice.ai/blog"},"publisher":{"@type":"Organization","name":"Cadence","logo":{"@type":"ImageObject","url":"https://www.cadencevoice.ai/icon.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.cadencevoice.ai/blog/releases/cadence-0-26-3"},"isPartOf":{"@type":"Blog","@id":"https://www.cadencevoice.ai/blog","name":"Cadence Labs"},"about":{"@type":"SoftwareApplication","name":"Cadence","softwareVersion":"0.26.3","operatingSystem":"macOS 13+","applicationCategory":"DeveloperApplication"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Cadence 0.26.3 release notes","description":"Cadence downloads an update while you work and installs it when you quit.","image":"https://www.cadencevoice.ai/art/og.png","datePublished":"2026-12-17T19:39:58Z","dateModified":"2026-12-17T19:39:58Z","inLanguage":"en-US","articleSection":"Releases","author":{"@type":"Organization","name":"Cadence Labs","url":"https://www.cadencevoice.ai/blog"},"publisher":{"@type":"Organization","name":"Cadence","logo":{"@type":"ImageObject","url":"https://www.cadencevoice.ai/icon.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.cadencevoice.ai/blog/releases/cadence-0-26-3"},"isPartOf":{"@type":"Blog","@id":"https://www.cadencevoice.ai/blog","name":"Cadence Labs"},"about":{"@type":"SoftwareApplication","name":"Cadence","softwareVersion":"0.26.3","operatingSystem":"macOS 13+","applicationCategory":"DeveloperApplication"}}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cadence","item":"https://www.cadencevoice.ai/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://www.cadencevoice.ai/blog"},{"@type":"ListItem","position":3,"name":"Cadence 0.26.3","item":"https://www.cadencevoice.ai/blog/releases/cadence-0-26-3"}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,20 +62,20 @@
 <article class="article">
     <p class="meta"><time datetime="2026-12-17">Dec 17, 2026</time></p>
     <h1 class="article-title">What's new in Cadence 0.26.3</h1>
-    <p class="article-dek">Updates that get out of your way.</p>
+    <p class="article-dek">Cadence downloads an update while you work and installs it when you quit.</p>
     <div class="article-body prose">
         <h2>New</h2>
         <ul>
-        <li><strong>Only a restart is left.</strong> Cadence downloads and checks a new version while you work. If one is ready when you quit, you&#39;ll have it the next time you open Cadence.</li>
-        <li><strong>It tells you if an update didn&#39;t go in,</strong> and why, with <strong>Try again</strong>.</li>
+        <li><strong>Updates install when you quit.</strong> Cadence downloads and checks a new version while you work. If a new version is ready when you quit, Cadence opens as that version next time. This starts with the update after 0.26.3.</li>
+        <li><strong>A failed update shows a notice.</strong> If an update fails to install, Cadence says why and offers <strong>Try again</strong>.</li>
         </ul>
         <h2>Fixed</h2>
         <ul>
-        <li><strong>Install and relaunch</strong> could give you an older version than the newest one. It now looks again when you click, and Cadence checks every hour instead of every six.</li>
-        <li>If Cadence hung while quitting, it didn&#39;t update or reopen. Now it does.</li>
-        <li>If a new version doesn&#39;t start, the one you had comes back by itself.</li>
-        <li>Updating no longer leaves downloads or old copies behind, and clears out ones from before.</li>
-        <li>After an update, Cadence no longer keeps settings from the terminal it was once opened from.</li>
+        <li><strong>Install and relaunch installs the newest version.</strong> The button could install an older version than the newest one. Cadence now checks for the newest version again when you click, and checks for updates every hour, not every six hours.</li>
+        <li><strong>An update finishes after a stuck quit.</strong> If Cadence hung while quitting, the update wasn&#39;t installed and Cadence didn&#39;t reopen. Now Cadence installs the update and reopens.</li>
+        <li><strong>A version that won&#39;t start is rolled back.</strong> If a new version doesn&#39;t start, Cadence returns to the version you had.</li>
+        <li><strong>Old downloads are removed.</strong> Updating no longer leaves downloads or old copies of Cadence behind, and removes the ones that earlier updates left.</li>
+        <li><strong>Terminal settings no longer carry over.</strong> After an update, Cadence no longer keeps settings from the terminal that Cadence was once opened from.</li>
         </ul>
     </div>
     <div class="release-get panel">

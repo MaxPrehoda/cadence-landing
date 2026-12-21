@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadence 0.28.3 release notes</title>
 
-    <meta name="description" content="What's new in Cadence 0.28.3, the Mac app that puts Claude Code, Codex and your other coding agents in one Inbox.">
+    <meta name="description" content="Cadence now lists the agents you already have running in other apps and terminals.">
     <meta name="author" content="Cadence Labs">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://www.cadencevoice.ai/blog/releases/cadence-0-28-3">
@@ -14,7 +14,7 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Cadence">
     <meta property="og:title" content="Cadence 0.28.3 release notes">
-    <meta property="og:description" content="What's new in Cadence 0.28.3, the Mac app that puts Claude Code, Codex and your other coding agents in one Inbox.">
+    <meta property="og:description" content="Cadence now lists the agents you already have running in other apps and terminals.">
     <meta property="og:url" content="https://www.cadencevoice.ai/blog/releases/cadence-0-28-3">
     <meta property="og:image" content="https://www.cadencevoice.ai/art/og.png">
     <meta property="og:image:width" content="1200">
@@ -25,13 +25,13 @@
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Cadence 0.28.3 release notes">
-    <meta name="twitter:description" content="What's new in Cadence 0.28.3, the Mac app that puts Claude Code, Codex and your other coding agents in one Inbox.">
+    <meta name="twitter:description" content="Cadence now lists the agents you already have running in other apps and terminals.">
     <meta name="twitter:image" content="https://www.cadencevoice.ai/art/og.png">
 
     <meta name="theme-color" content="#0b0b0c">
     <link rel="icon" type="image/png" href="/icon.png">
 
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Cadence 0.28.3 release notes","description":"What's new in Cadence 0.28.3, the Mac app that puts Claude Code, Codex and your other coding agents in one Inbox.","image":"https://www.cadencevoice.ai/art/og.png","datePublished":"2026-12-18T04:06:19Z","dateModified":"2026-12-18T04:06:19Z","inLanguage":"en-US","articleSection":"Releases","author":{"@type":"Organization","name":"Cadence Labs","url":"https://www.cadencevoice.ai/blog"},"publisher":{"@type":"Organization","name":"Cadence","logo":{"@type":"ImageObject","url":"https://www.cadencevoice.ai/icon.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.cadencevoice.ai/blog/releases/cadence-0-28-3"},"isPartOf":{"@type":"Blog","@id":"https://www.cadencevoice.ai/blog","name":"Cadence Labs"},"about":{"@type":"SoftwareApplication","name":"Cadence","softwareVersion":"0.28.3","operatingSystem":"macOS 13+","applicationCategory":"DeveloperApplication"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Cadence 0.28.3 release notes","description":"Cadence now lists the agents you already have running in other apps and terminals.","image":"https://www.cadencevoice.ai/art/og.png","datePublished":"2026-12-18T04:06:19Z","dateModified":"2026-12-18T04:06:19Z","inLanguage":"en-US","articleSection":"Releases","author":{"@type":"Organization","name":"Cadence Labs","url":"https://www.cadencevoice.ai/blog"},"publisher":{"@type":"Organization","name":"Cadence","logo":{"@type":"ImageObject","url":"https://www.cadencevoice.ai/icon.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.cadencevoice.ai/blog/releases/cadence-0-28-3"},"isPartOf":{"@type":"Blog","@id":"https://www.cadencevoice.ai/blog","name":"Cadence Labs"},"about":{"@type":"SoftwareApplication","name":"Cadence","softwareVersion":"0.28.3","operatingSystem":"macOS 13+","applicationCategory":"DeveloperApplication"}}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cadence","item":"https://www.cadencevoice.ai/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://www.cadencevoice.ai/blog"},{"@type":"ListItem","position":3,"name":"Cadence 0.28.3","item":"https://www.cadencevoice.ai/blog/releases/cadence-0-28-3"}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,8 +62,19 @@
 <article class="article">
     <p class="meta"><time datetime="2026-12-17">Dec 17, 2026</time></p>
     <h1 class="article-title">What's new in Cadence 0.28.3</h1>
+    <p class="article-dek">Cadence now lists the agents you already have running in other apps and terminals.</p>
     <div class="article-body prose">
-        <p>Details are on the <a href="https://github.com/MaxPrehoda/cadence-landing/releases/tag/v0.28.3" target="_blank" rel="noopener">GitHub release</a>.</p>
+        <h2>New</h2>
+        <ul>
+        <li><strong>Agents from other apps appear in the sidebar.</strong> The sidebar and the Agents panel list agents that are running outside Cadence, under <strong>Other apps and terminals</strong>. Click an agent to switch to it. The agent keeps running where you started it.</li>
+        <li><strong>Cadence finds agents in any terminal.</strong> Cadence detects running Codex, Claude Code, Hermes and other supported command-line agents in Terminal, Rex and other terminal apps. Detection doesn&#39;t depend on shell startup files, works in zsh and fish, and works with custom project folders.</li>
+        <li><strong>Idle Claude Code sessions are listed.</strong> Claude Code sessions that sit idle in another terminal are shown by default.</li>
+        <li><strong>Desktop apps are listed once.</strong> Choosing Claude, Codex or Hermes brings that app to the front. When an app keeps its conversations private, Cadence lists the app as one entry. Cadence does not import closed chats.</li>
+        </ul>
+        <h2>Changed</h2>
+        <ul>
+        <li><strong>Herdr agents stay visible.</strong> If you choose Cadence for new terminals, the agents already running in Herdr stay in the list.</li>
+        </ul>
     </div>
     <div class="release-get panel">
         <div>
