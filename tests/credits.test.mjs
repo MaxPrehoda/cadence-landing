@@ -99,7 +99,7 @@ test('relay outage returns retryable failure, same intent has stable receipt acr
     assert.equal((await event('payment_intent.succeeded', pi)).status, 200);
     assert.deepEqual(deliveries[0], deliveries[1]);
     assert.deepEqual(deliveries[1], { license_id: lid, payment_id: pi.id, kind: 'topup',
-        expires_at: null, grant_micros: 6400000, reversed_micros: 0 });
+        expires_at: null, grant_micros: 6900000, reversed_micros: 0 });
 });
 
 test('recurring receipt uses line period, refund and dispute target the same invoice', async () => {
@@ -111,7 +111,7 @@ test('recurring receipt uses line period, refund and dispute target the same inv
     await event('charge.dispute.created', { livemode: false, payment_intent: pi.id });
     assert.deepEqual(deliveries.map(d => d.payment_id), [invoice.id, invoice.id, invoice.id]);
     assert.equal(deliveries[0].expires_at, 1902600000000);
-    assert.deepEqual(deliveries.map(d => d.reversed_micros), [0, 1600000, 6400000]);
+    assert.deepEqual(deliveries.map(d => d.reversed_micros), [0, 1725000, 6900000]);
     assert.equal((await billing.getLicense(key)).status, 'active');
 });
 

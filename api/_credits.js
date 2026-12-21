@@ -5,7 +5,9 @@ const { stripe, kv, licenseId, subFields, signCreditRevocation } = require('./_b
 
 const PRODUCT = 'cadence-credits-test-v1';
 const PRICE_CENTS = 1000;
-const GRANT = 6_400_000;
+// Max, 2026-12-21: $10 buys $6.90 of model use. What is left after Stripe's fee
+// is the margin, taken here once; the relay charges the vendor's price.
+const GRANT = 6_900_000;
 const requestKey = (lid, id) => 'credits:test:request:' + lid + ':' + id;
 const monthlyKey = lid => 'credits:test:monthly:' + lid;
 
