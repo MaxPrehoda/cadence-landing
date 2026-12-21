@@ -1,6 +1,11 @@
 const { SITE, allow, callerId, getLicense, kv, licenseId, normalizeKey, readJson, stripe } = require('./_billing');
 const { PRODUCT, PRICE_CENTS, GRANT, requestKey, enabled } = require('./_credits');
 
+// Where Stripe sends the person afterwards. A test site is not www, so it
+// sends them to itself.
+const page = () => (process.env.VERCEL_ENV === 'preview' && /^[a-z0-9-]+\.vercel\.app$/.test(process.env.VERCEL_URL || '')
+    ? 'https://' + process.env.VERCEL_URL : SITE) + '/pro/credits';
+
 // Stripe may prune v1 idempotency keys after 24 hours. Keep the binding
 // permanently, even for closed sessions. Recover a lost response by metadata.
 async function previousSession(binding, meta, customer) {
@@ -44,8 +49,13 @@ module.exports = async function handler(req, res) {
         if (!created) {
             const session = await previousSession(binding, metadata, lic.customer);
             if (session) {
-                if (session.mode !== 'payment' || session.metadata?.kind !== 'topup' || session.status !== 'open' || !session.url || !/^cs_test_/.test(session.id))
+                if (session.mode !== 'payment' || session.metadata?.kind !== 'topup' || !/^cs_test_/.test(session.id))
                     return fail(409, 'checkout_closed');
+                // Paid: the credits are on their way, so the app waits for them.
+                // Expired: nothing can be paid there now, so it may start another.
+                if (session.status === 'complete') return fail(409, 'checkout_paid');
+                if (session.status === 'expired') return fail(409, 'checkout_expired');
+                if (session.status !== 'open' || !session.url) return fail(409, 'checkout_closed');
                 return res.status(200).json({ url: session.url });
             }
             // No second create beyond Stripe's deduplication window, even
@@ -61,7 +71,7 @@ module.exports = async function handler(req, res) {
                 currency: 'usd', unit_amount: PRICE_CENTS,
                 product_data: { name: 'Cadence model use' },
             } }],
-            success_url: SITE + '/?credits=return', cancel_url: SITE + '/?credits=cancel',
+            success_url: page() + '?paid=1', cancel_url: page(),
         }, { idempotencyKey: PRODUCT + '-' + lid + '-' + request_id });
         if (!/^cs_test_/.test(session.id) || !session.url) return fail(502, 'invalid_session');
         await kv([['SET', binding + ':session', session.id, 'NX']]);

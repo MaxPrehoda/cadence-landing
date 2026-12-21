@@ -187,8 +187,29 @@ test('top-up reuses the original session beyond Stripe retention', async t => {
     session.status = 'complete';
     session.payment_status = 'paid';
     t.mock.timers.tick(25 * 3600000);
-    assert.equal((await buy()).status, 409);
+    // The app tells a paid checkout from one that can no longer be paid.
+    for (const [status, error] of [['complete', 'checkout_paid'], ['expired', 'checkout_expired'], ['other', 'checkout_closed']]) {
+        session.status = status;
+        const again = await buy();
+        assert.deepEqual([again.status, again.body], [409, { error }]);
+    }
     assert.equal(Object.keys(world.stripe.sessions).length, 1);
+});
+
+test('Stripe sends the person to the credits page: this test site in a preview, www otherwise', async t => {
+    const env = { ...process.env };
+    t.after(() => { process.env = env; });
+    const sent = [];
+    for (const [name, host] of [['cadence-landing-test-abc-defy.vercel.app', 'https://cadence-landing-test-abc-defy.vercel.app'],
+        ['evil.example/x', 'https://www.cadencevoice.ai'], ['', 'https://www.cadencevoice.ai']]) {
+        process.env.VERCEL_URL = name;
+        const before = world.stripe.calls.length;
+        assert.equal((await buy({ request_id: 'return-page-' + sent.length + '-0123456789' })).status, 200);
+        const made = world.stripe.calls.slice(before).find(c => c.method === 'POST' && /checkout\/sessions$/.test(c.path));
+        sent.push(made);
+        assert.equal(made.params.success_url, host + '/pro/credits?paid=1');
+        assert.equal(made.params.cancel_url, host + '/pro/credits');
+    }
 });
 
 test('lost session mapping recovers by metadata, unknown past 23 hours fails closed', async t => {
