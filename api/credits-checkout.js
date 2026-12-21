@@ -1,5 +1,5 @@
 const { SITE, allow, callerId, getLicense, kv, licenseId, normalizeKey, readJson, stripe } = require('./_billing');
-const { PRODUCT, PRICE_CENTS, requestKey, enabled } = require('./_credits');
+const { PRODUCT, PRICE_CENTS, GRANT, requestKey, enabled } = require('./_credits');
 
 // Stripe may prune v1 idempotency keys after 24 hours. Keep the binding
 // permanently, even for closed sessions. Recover a lost response by metadata.
@@ -17,6 +17,9 @@ module.exports = async function handler(req, res) {
     res.setHeader('Cache-Control', 'no-store');
     const fail = (status, error) => res.status(status).json({ error });
     if (!enabled()) return fail(404, 'disabled');
+    // What a top-up costs and buys, so the app never types a price of its own.
+    if (req.method === 'GET')
+        return res.status(200).json({ kind: 'topup', price_cents: PRICE_CENTS, grant_micros: GRANT });
     if (req.method !== 'POST') return fail(405, 'method_not_allowed');
     if (!(await allow('credits', callerId(req), 10, 60))) return fail(429, 'rate_limited');
     const body = await readJson(req).catch(() => null);

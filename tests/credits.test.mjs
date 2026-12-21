@@ -67,6 +67,20 @@ test('explicit consent, active Pro, test credentials and preview required', asyn
     assert.equal(world.stripe.calls.length, 0);
 });
 
+test('the offer is public, matches what is charged and granted, and is off with credits', async () => {
+    const offer = await call(checkout);
+    assert.equal(offer.status, 200);
+    assert.deepEqual(offer.body, { kind: 'topup', price_cents: 1000, grant_micros: 6900000 });
+    assert.equal(world.stripe.calls.length, 0);
+    await completed('topup');
+    await event('payment_intent.succeeded', pi);
+    assert.equal(Object.values(world.stripe.sessions)[0].request['line_items[0][price_data][unit_amount]'], String(offer.body.price_cents));
+    assert.equal(deliveries[0].grant_micros, offer.body.grant_micros);
+    process.env.CADENCE_CREDITS = '';
+    const off = await call(checkout);
+    assert.deepEqual([off.status, off.body], [404, { error: 'disabled' }]);
+});
+
 test('only one-time top-ups can open Checkout, using an opaque license ID', async () => {
     assert.equal((await buy({ amount: 1 })).status, 200);
     assert.equal((await buy({ kind: 'monthly', request_id: 'fixture_request_02' })).status, 400);
