@@ -3,6 +3,8 @@
   "cleanUrls": true,
   "trailingSlash": false,
 
+  "git": { "deploymentEnabled": { "swarm2/*": false } },
+
   "rewrites": [
     { "source": "/download/:os(mac|windows|windows-preview)", "destination": "/api/download?os=:os" },
     { "source": "/docs/:page([a-z0-9-]+)", "destination": "/docs" }
