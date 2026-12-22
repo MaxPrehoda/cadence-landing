@@ -1,6 +1,6 @@
 # Privacy
 
-Audio from your Mac's microphone never leaves your Mac. Your agents send your work to the AI tools you already use. Here's what Cadence keeps and sends.
+Audio from your Mac's microphone never leaves your Mac. Your agents send your work to the AI tools you already use. Messages you send with AI credits go through our server. Here's what Cadence keeps and sends.
 
 You don't make a Cadence account. Plus and Pro use a license key.
 
@@ -75,10 +75,24 @@ If Cadence can't read the text in a terminal pane, it takes a picture of the pan
 
 If one connection fails, Cadence may send the request to another one you've connected. With an Ollama model on your own Mac, the request stays there.
 
+## What goes through AI credits
+
+AI credits pay for replies from AI models inside Cadence, without your own account at the company that makes the model. These messages aren't end-to-end encrypted. Cadence's relay reads each one, so that it can pass it on and work out the cost.
+
+| | |
+|---|---|
+| **What is sent** | Your message, and the chat history, code and tool results that go with it |
+| **Who gets it** | The company behind the model you choose: OpenAI, Anthropic, Google or xAI. It goes there under Cadence's account, not yours. Cadence doesn't add your name, email or license key. |
+| **What the relay keeps for each reply** | The model and the company that ran it, when it started and ended, the most it could cost, what it cost, whether you were charged, and reference numbers. One of those is a fingerprint, a code worked out from the request, so that the relay can tell a repeated request from a new one. It doesn't contain the text. |
+| **What the relay keeps for your license** | Your credit balance, limits, top-ups and refunds |
+| **What the relay doesn't keep** | The text of your messages and of the replies. The chat is saved on your Mac. |
+
+The relay doesn't delete its records on its own. It also checks which country a request comes from, because some models aren't offered everywhere, and doesn't save that.
+
 ## Your iPhone
 
 - **On the same Wi-Fi**, your phone and your Mac talk directly. Only phones you've paired can see your agents or answer them. This traffic is not encrypted, so someone on the same network could read it. Use a Wi-Fi network you trust.
-- **Anywhere else**, messages go through Cadence's relay, a server that passes them along. They're end-to-end encrypted with AES-256-GCM, with a key made from your pairing. The relay can't read them.
+- **Anywhere else**, messages go through Cadence's relay, a server that passes them along. They're end-to-end encrypted with AES-256-GCM, with a key made from your pairing. The relay can't read them. If you use AI credits from your phone, your Mac then sends that message to the relay again, in a form it can read (see **What goes through AI credits** above).
 - **Notifications** go through the relay and Apple, also when you're on Wi-Fi. The agent's words are encrypted. The relay and Apple see only "An agent needs you" or "An agent finished".
 - **The live status on your Lock Screen** can't be encrypted. The relay and Apple see how many agents are working, waiting and done, and the name and status of one agent.
 
@@ -89,7 +103,7 @@ If you dictate on your phone with your Mac's speech model, the audio goes to you
 This is off until you turn it on, and it needs Pro. While it's on:
 
 - Your Mac keeps an encrypted copy of each Claude Code agent on Cadence's relay. The copy holds the repository's current commit, your uncommitted changes, the conversation, `~/.claude/CLAUDE.md`, the project's memory folder, a few Claude Code settings, your Git name and email, and your cloud sign-in to Claude. Each agent has its own key, made from your pairing. The relay can't read the copy.
-- When you tap **Continue in the cloud** on your phone, the relay is given that one agent's key. It passes the key to a private Vercel Sandbox in San Francisco. This is the only time the relay handles a key that opens your data. The sandbox opens that agent's copy and runs it with Claude Code, on your own Claude plan. It works on the files unencrypted.
+- When you tap **Continue in the cloud** on your phone, the relay is given that one agent's key. It passes the key to a private Vercel Sandbox in San Francisco. This is the only time the relay handles a key that opens your encrypted data. The sandbox opens that agent's copy and runs it with Claude Code, on your own Claude plan. It works on the files unencrypted.
 - When the agent comes home, Cadence deletes the sandbox and what the cloud saved.
 
 More in [Continue in the cloud](#/cloud).
@@ -100,13 +114,13 @@ These need Pro. Everything here is encrypted on your computer with AES-256-GCM b
 
 - **Linked computers** send each other their agents' names, output and messages.
 - **Cadence Drive** stores your files on the relay for your other devices, with their names encrypted too.
-- **Shared settings** are kept on the relay and copied to your other computers: your writing styles, words, voice commands, terminal look and AI keys.
+- **Shared settings**, on computers that an earlier version of Cadence put on one shared account, are kept on the relay and copied between them: your writing styles, words, voice commands, terminal look and AI keys.
 
-The keys come from a secret that Cadence's license server makes, keeps and gives to your computers. The relay never gets it. Computers you link by typing a code make their own key instead.
+Your computers usually work out the key for Cadence Drive from your license key, which Cadence's license server has too. Computers on a shared account use a secret that the license server made for them. The relay never gets either. Computers you link by typing a code make their own key instead.
 
 ## Your plan
 
-If you have Plus, Pro or the trial, the app checks in with `cadencevoice.ai` regularly. It sends your license key, an ID for this Mac, its name, and a scrambled ID for each paired iPhone. We keep the email you bought with. Stripe handles the payment.
+If you have Plus, Pro or the trial, the app checks in with `cadencevoice.ai` regularly. It sends your license key, an ID for this Mac and its name. We keep the email you bought with, your plan, its dates, and Stripe's numbers for you and your subscription. We keep the Mac's ID and name only while licenses are limited to a number of computers. For the trial we keep the Mac's ID, because each Mac gets one trial. Stripe handles the payment.
 
 ## Usage counts
 

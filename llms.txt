@@ -42,6 +42,7 @@
 
 - Audio stays on the Mac. Only the text goes to the user's agents
 - Agents talk to their own providers through the user's own sign-ins
+- Messages sent with AI credits go through Cadence's relay, which reads them to pass them to the company behind the chosen model (OpenAI, Anthropic, Google or xAI). It keeps a record of the charge, not the text
 - No Cadence account. The app sends anonymous usage counts (no content, no ID), which can be turned off in Settings
 
 ## Pages
