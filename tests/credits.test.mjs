@@ -138,17 +138,21 @@ function feeFixture(gross, serviceCost, inference, recurring, pooled = true) {
     return { card, funding, retained, meetsQuarter: 4 * retained >= gross };
 }
 
-test('separate $10 top-up and legacy $10 recurring add-on under synthetic pooled fees', t => {
-    const gross = credits.PRICE_CENTS * 10_000;
-    const usage = credits.GRANT;
-    assert.equal(gross, 10_000_000);
-    for (const recurring of [false, true]) {
-        const result = feeFixture(gross, usage, usage, recurring);
-        assert.equal(result.retained, recurring ? 2_588_000 : 2_658_000);
-        assert.equal(result.meetsQuarter, true);
-        assert.equal(feeFixture(gross, usage, usage, recurring, false).meetsQuarter, false);
-        t.diagnostic(JSON.stringify({ product: recurring ? 'legacy add-on' : 'top-up', gross, usage, ...result }));
-    }
+test('a $10 top-up keeps 25% after Stripe when the vendors are paid directly', t => {
+    // Max, 2026-12-21: $10 buys $6.90, which leaves $2.51 after Stripe's $0.59.
+    // Cadence pays each vendor with its own key, so there is no reseller's funding fee.
+    const gross = credits.PRICE_CENTS * 10_000, usage = credits.GRANT;
+    assert.deepEqual([gross, usage], [10_000_000, 6_900_000]);
+    const { card, retained: afterFunding, funding } = feeFixture(gross, usage, usage, false);
+    const retained = afterFunding + funding;
+    assert.deepEqual([card, retained], [590_000, 2_510_000]);
+    assert.ok(4 * retained >= gross);
+    // The most $10 can buy at that margin is $6.91.
+    assert.ok(4 * (retained - 10_000) >= gross);
+    assert.ok(4 * (retained - 10_001) < gross);
+    // Through a reseller that takes 5.5%, the same top-up would fall short of 25%.
+    assert.deepEqual([afterFunding, 4 * afterFunding >= gross], [2_130_500, false]);
+    t.diagnostic(JSON.stringify({ gross, usage, card, retained, throughReseller: afterFunding }));
 });
 
 test('$20 Pro includes the fixture grant once inside the shared $13 cap', t => {
