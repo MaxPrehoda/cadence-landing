@@ -120,7 +120,7 @@ The Stripe webhook endpoint must be sent: `checkout.session.completed`, `checkou
 
 A $10 top-up buys $6.90 of model use (`api/_credits.js`). Off until `CADENCE_CREDITS=live` is set in production, and it starts only among live settings (`api/_creditmode.js`): a live Stripe key, the live store, `CADENCE_CREDITS_RELAY=https://cadence-relay-pi.vercel.app`, and the same `CADENCE_CREDITS_SECRET` as the relay. `CADENCE_PRO_CREDIT_MICROS` is what paid monthly Pro includes, the same number as on the relay. Any test setting among them answers 503 `credits_refused` with its name.
 
-**The live Stripe webhook must also be sent `payment_intent.succeeded`**, or a paid top-up never becomes credits. Switch the relay on first, then the site. To stop selling, take `CADENCE_CREDITS` away and leave the rest: open payments are still credited and refunds still taken back.
+**The live Stripe webhook must also be sent `payment_intent.succeeded`**, or a paid top-up never becomes credits. Switch the relay on first, then the site. To stop selling, take `CADENCE_CREDITS` away here and leave the rest: open payments are still credited, refunds still taken back, and credits people have still work. To stop their use as well, take it away on the relay.
 
 ## Releases
 

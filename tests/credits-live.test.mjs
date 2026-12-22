@@ -189,7 +189,11 @@ test('the entitlement answer is asked for and signed under live names', async ()
     assert.equal(status, 200);
     const verifies = domain => crypto.verify(null, Buffer.from(domain + 'credit-entitlement:v1:' + body.statement), world.publicKey, Buffer.from(body.signature, 'base64url'));
     assert.deepEqual([verifies('cadence:live:'), verifies('cadence:preview:')], [true, false]);
+    // Switched off on the site, credits already bought can still be used.
     delete process.env.CADENCE_CREDITS;
+    assert.equal((await ask('cadence:live:')).status, 200);
+    // Without the live settings there is nothing to answer for.
+    process.env.CADENCE_CREDITS_RELAY = '';
     assert.equal((await ask('cadence:live:')).status, 404);
 });
 

@@ -20,8 +20,10 @@ const lidKey = (lid) => 'lic:lid:' + lid;
 const queryDomain = () => signingDomain() + 'credit-entitlement-query:v1:';
 
 function enabled() {
-    const { ledger, open } = creditMode();
-    if (ledger === 'live') return open;
+    const { ledger } = creditMode();
+    // Also when nothing new is sold: the relay asks before every use of credits
+    // people already have. The relay's own switch stops that.
+    if (ledger === 'live') return true;
     return ledger === 'test' && process.env.VERCEL_ENV === 'preview' && testStore() !== null &&
         process.env.CADENCE_CREDITS_SECRET?.length >= 32;
 }
