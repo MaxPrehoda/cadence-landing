@@ -1,48 +1,61 @@
-// Test purchases of Cadence service. Stripe decides whether a payment
+// Purchases of model credits, test or live (_creditmode.js). Stripe decides whether a payment
 // succeeded. The relay deduplicates by payment intent or paid invoice.
 const { createHmac } = require('node:crypto');
-const { stripe, kv, testMode, testStore, licenseId, subFields, signCreditRevocation } = require('./_billing');
+const { creditMode } = require('./_creditmode');
+const { stripe, kv, testStore, creditRefusal, licenseId, subFields, signCreditRevocation } = require('./_billing');
 
-const PRODUCT = 'cadence-credits-test-v1';
+// Test and live never share a product, a store key or a Stripe page.
+const PRODUCTS = { test: 'cadence-credits-test-v1', live: 'cadence-credits-v1' };
+const ledger = () => creditMode().ledger ?? 'test';
+const product = () => PRODUCTS[ledger()];
+const isCredits = meta => Object.values(PRODUCTS).includes(meta?.product);
+const isLive = () => ledger() === 'live';
+const isPage = id => (isLive() ? /^cs_live_[\w]+$/ : /^cs_test_[\w]+$/).test(id);
 const PRICE_CENTS = 1000;
 // Max, 2026-12-21: $10 buys $6.90 of model use. What is left after Stripe's fee
 // is the margin, taken here once; the relay charges the vendor's price.
 const GRANT = 6_900_000;
-const requestKey = (lid, id) => 'credits:test:request:' + lid + ':' + id;
+const requestKey = (lid, id) => 'credits:' + ledger() + ':request:' + lid + ':' + id;
 // The license's latest payment page: the request that owns it and when it was
 // claimed, so two computers share one page (credits-checkout.js).
-const openKey = lid => 'credits:test:open:' + lid;
-const monthlyKey = lid => 'credits:test:monthly:' + lid;
+const openKey = lid => 'credits:' + ledger() + ':open:' + lid;
+const monthlyKey = lid => 'credits:' + ledger() + ':monthly:' + lid;
 
-function enabled() {
-    return testMode() && testStore() !== null &&
+// Whether a purchase already made may be finished here: delivered or taken back.
+function ready() {
+    if (creditMode().ledger !== 'test') return creditMode().ledger === 'live';
+    return testStore() !== null &&
         /^(sk|rk)_test_/.test(process.env.STRIPE_SECRET_KEY || '') &&
         process.env.CADENCE_CREDITS_SECRET?.length >= 32 &&
         /^https:\/\/[a-z0-9.-]+$/.test(process.env.CADENCE_CREDITS_RELAY || '');
 }
+
+// Whether anything new may start: a payment page or a month's credits.
+const enabled = () => creditMode().open && ready();
 
 // A normal Pro refresh works for existing customers. Never infer a paid
 // month from a grace period, trial or a successful Checkout redirect.
 async function includedPro(key, lic, plan, until, status) {
     const configured = process.env.CADENCE_PRO_CREDIT_MICROS;
     if (!enabled() || !/^[1-9]\d{0,7}$/.test(configured) || status !== 'active' ||
-        (plan !== 'monthly' && !(plan === 'yearly' && process.env.CADENCE_PRO_CREDIT_YEARLY === 'test')) ||
+        (plan !== 'monthly' && !(plan === 'yearly' && process.env.CADENCE_PRO_CREDIT_YEARLY === ledger())) ||
         !(until > Date.now() / 1000) || !/^sub_[\w]+$/.test(lic.subscription) ||
         !/^cus_[\w]+$/.test(lic.customer)) return;
     try {
+        if (await creditRefusal()) return;
         const [owner] = await kv([['GET', 'lic:sub:' + lic.subscription]]);
         if (owner !== key) return;
         const sub = await stripe('GET', 'subscriptions/' + lic.subscription);
         const fields = subFields(sub);
         const id = objectId(sub.latest_invoice);
-        if (sub.id !== lic.subscription || sub.livemode !== false || objectId(sub.customer) !== lic.customer ||
+        if (sub.id !== lic.subscription || sub.livemode !== isLive() || objectId(sub.customer) !== lic.customer ||
             fields.plan !== plan || fields.status !== 'active' || fields.period_end !== until ||
             !/^in_[\w]+$/.test(id)) return;
         const invoice = await stripe('GET', 'invoices/' + id);
         const subscription = invoice.parent?.subscription_details?.subscription ?? invoice.subscription;
         const expected = plan === 'yearly' ? 20000 : 2000;
         if (invoice.currency !== 'usd' || invoice.paid_out_of_band === true ||
-            invoice.amount_paid !== expected || invoice.id !== id || invoice.livemode !== false || invoice.status !== 'paid' ||
+            invoice.amount_paid !== expected || invoice.id !== id || invoice.livemode !== isLive() || invoice.status !== 'paid' ||
             !Number.isSafeInteger(invoice.amount_paid) || invoice.amount_paid <= 0 ||
             objectId(invoice.customer) !== lic.customer || objectId(subscription) !== sub.id ||
             !invoice.lines?.data?.some(line => line.period?.end === until && line.amount === expected &&
@@ -58,12 +71,18 @@ async function includedPro(key, lic, plan, until, status) {
 
 async function revokePro(key) {
     // A refund must still invalidate an already-issued grant when purchases
-    // are paused. Only the preview relay may receive this signed tombstone.
-    if (process.env.VERCEL_ENV !== 'preview') return;
+    // are paused.
+    if (process.env.VERCEL_ENV === 'production') {
+        // A site that never sold credits has nothing to take back. One that is
+        // switched on among wrong settings fails, so Stripe delivers again.
+        const { ledger, refused } = creditMode();
+        if (refused) throw Error('credits refused: ' + refused);
+        if (ledger !== 'live') return;
+    } else if (process.env.VERCEL_ENV !== 'preview') return;
     // Configuration can disappear after a grant. Return a retryable webhook
-    // failure until the preview endpoint acknowledges the revocation.
-    if (!process.env.CADENCE_CREDITS_RELAY) throw Error('missing preview relay');
-    if (!/^https:\/\/[a-z0-9.-]+$/.test(process.env.CADENCE_CREDITS_RELAY)) throw Error('invalid preview relay');
+    // failure until the relay acknowledges the revocation.
+    if (!process.env.CADENCE_CREDITS_RELAY) throw Error('missing credits relay');
+    if (!/^https:\/\/[a-z0-9.-]+$/.test(process.env.CADENCE_CREDITS_RELAY)) throw Error('invalid credits relay');
     await deliver({ kind: 'revoke_pro', license_id: licenseId(key) });
 }
 
@@ -91,18 +110,18 @@ const objectId = value => typeof value === 'string' ? value : value?.id;
 async function verifyPurchase(meta, payment) {
     const customer = objectId(payment.customer);
     if (!/^[a-f0-9]{16}$/.test(meta.lid) || !/^[\w-]{16,128}$/.test(meta.request_id) ||
-        !['monthly', 'topup'].includes(meta.kind) || !/^cus_[\w]+$/.test(customer))
+        !(meta.kind === 'topup' || (meta.kind === 'monthly' && !isLive())) || !/^cus_[\w]+$/.test(customer))
         throw new Error('invalid credit binding');
     const binding = requestKey(meta.lid, meta.request_id);
     const [raw, sessionId] = await kv([['GET', binding], ['GET', binding + ':session']]);
     const prior = raw && JSON.parse(raw);
-    if (!prior || prior.customer !== customer || prior.kind !== meta.kind || !/^cs_test_[\w]+$/.test(sessionId))
+    if (!prior || prior.customer !== customer || prior.kind !== meta.kind || !isPage(sessionId))
         throw new Error('missing or mismatched credit purchase');
     const session = await stripe('GET', 'checkout/sessions/' + sessionId);
     const saved = session.metadata;
     const monthly = meta.kind === 'monthly';
-    if (session.id !== sessionId || session.livemode !== false || objectId(session.customer) !== customer ||
-        session.mode !== (monthly ? 'subscription' : 'payment') || saved?.product !== PRODUCT ||
+    if (session.id !== sessionId || session.livemode !== isLive() || objectId(session.customer) !== customer ||
+        session.mode !== (monthly ? 'subscription' : 'payment') || saved?.product !== product() ||
         saved.lid !== meta.lid || saved.kind !== meta.kind || saved.request_id !== meta.request_id)
         throw new Error('credit session mismatch');
     if (payment.object === 'checkout.session') {
@@ -121,15 +140,16 @@ async function verifyPurchase(meta, payment) {
 async function creditEvent(type, obj, invoiceForPayment) {
     // Routing is independent of availability. Never let a disabled credit
     // event enter the Pro handler or acknowledge it before it can be applied.
-    function requireDelivery() {
-        if (!enabled() || obj.livemode !== false) throw new Error('credit delivery disabled');
+    async function requireDelivery(meta) {
+        if (!ready() || meta.product !== product() || obj.livemode !== isLive() || await creditRefusal())
+            throw new Error('credit delivery disabled');
     }
     let payment = obj;
     let refund = 0;
     if (type === 'checkout.session.expired' || type === 'customer.subscription.deleted') {
         const meta = obj.metadata;
-        if (meta?.product !== PRODUCT) return false;
-        requireDelivery();
+        if (!isCredits(meta)) return false;
+        await requireDelivery(meta);
         if (meta.kind === 'monthly') {
             await verifyPurchase(meta, obj);
             // A delayed cancellation must never unlock a newer subscription.
@@ -142,7 +162,7 @@ async function creditEvent(type, obj, invoiceForPayment) {
         if (!obj.payment_intent) return false;
         const pi = await stripe('GET', 'payment_intents/' + obj.payment_intent);
         payment = pi;
-        if (pi.metadata?.product !== PRODUCT) {
+        if (!isCredits(pi.metadata)) {
             // Only test-mode purchases can be ours. The legacy live refund
             // handler has its own policy for restricted invoice permissions.
             if (obj.livemode !== false && pi.livemode !== false) return false;
@@ -157,8 +177,8 @@ async function creditEvent(type, obj, invoiceForPayment) {
 
     const monthly = payment.object === 'invoice' || Boolean(invoiceMetadata(payment));
     const meta = monthly ? invoiceMetadata(payment) : payment.metadata;
-    if (meta?.product !== PRODUCT) return false;
-    requireDelivery();
+    if (!isCredits(meta)) return false;
+    await requireDelivery(meta);
     const line = monthly && payment.lines?.data?.[0];
     const valid = monthly
         ? payment.status === 'paid' && payment.amount_paid === PRICE_CENTS && !payment.paid_out_of_band &&
@@ -166,7 +186,7 @@ async function creditEvent(type, obj, invoiceForPayment) {
           Number.isSafeInteger(line.period?.end) && line.period.end > line.period.start && /^in_/.test(payment.id)
         : payment.object === 'payment_intent' && payment.status === 'succeeded' &&
           payment.amount_received === PRICE_CENTS && /^pi_/.test(payment.id);
-    if (!valid || payment.livemode !== false || payment.currency !== 'usd' ||
+    if (!valid || payment.livemode !== isLive() || payment.currency !== 'usd' ||
         meta.kind !== (monthly ? 'monthly' : 'topup') || !/^[a-f0-9]{16}$/.test(meta.lid) ||
         !Number.isInteger(refund) || refund < 0 || refund > PRICE_CENTS) throw new Error('invalid credit payment');
     await verifyPurchase(meta, payment);
@@ -178,4 +198,4 @@ async function creditEvent(type, obj, invoiceForPayment) {
     return true;
 }
 
-module.exports = { includedPro, revokePro, PRODUCT, PRICE_CENTS, GRANT, monthlyKey, openKey, requestKey, enabled, creditEvent };
+module.exports = { includedPro, revokePro, PRODUCTS, product, isPage, PRICE_CENTS, GRANT, monthlyKey, openKey, requestKey, enabled, creditEvent };

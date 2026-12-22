@@ -11,7 +11,7 @@ const key = 'CAD-AAAA-BBBB-CCCC-DDDD';
 const lid = billing.licenseId(key);
 const request_id = 'fixture_request_01';
 const body = { key, kind: 'topup', consent: true, request_id };
-const metadata = { product: credits.PRODUCT, kind: 'topup', lid, request_id };
+const metadata = { product: credits.PRODUCTS.test, kind: 'topup', lid, request_id };
 const pi = { customer: 'cus_test', id: 'pi_test', object: 'payment_intent', livemode: false, status: 'succeeded',
     currency: 'usd', amount_received: 1000, metadata };
 const invoice = { customer: 'cus_test', id: 'in_test', object: 'invoice', livemode: false, status: 'paid',

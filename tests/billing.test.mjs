@@ -1079,7 +1079,7 @@ test('a customer match alone cannot revoke a Pro license on a lost dispute', asy
 test('disabled credits request redelivery without cancelling Pro for top-up or monthly disputes', async () => {
     const { session, key } = await buy('monthly');
     delete process.env.CADENCE_CREDITS;
-    const product = load('_credits').PRODUCT;
+    const product = load('_credits').PRODUCTS.test;
     const lid = load('_billing').licenseId(key);
     const pi = { id: 'pi_credit', object: 'payment_intent', customer: session.customer, livemode: false };
     world.stripe.payment_intents.pi_credit = { ...pi, metadata: { product, lid, kind: 'topup' } };

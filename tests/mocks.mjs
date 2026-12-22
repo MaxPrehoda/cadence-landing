@@ -97,7 +97,7 @@ export function install() {
         }
         let m;
         if (method === 'POST' && path === 'checkout/sessions') {
-            const id = `cs_test_${crypto.randomBytes(12).toString('hex')}`;
+            const id = `cs_${process.env.STRIPE_SECRET_KEY?.startsWith('sk_live_') ? 'live' : 'test'}_${crypto.randomBytes(12).toString('hex')}`;
             const metadata = {};
             for (const [k, v] of params) { const mm = /^metadata\[(.+)\]$/.exec(k); if (mm) metadata[mm[1]] = v; }
             const mode = params.get('mode');
@@ -158,7 +158,7 @@ export function install() {
             if (world.kvDown) return json(500, {});
             return json(200, JSON.parse(init.body).map((c) => {
                 // Only the test database says that it is one.
-                if (c[1] === 'cu:credits:test-database') return { result: u.host === 'test-kv.test' ? 'yes' : null };
+                if (c[1] === 'cu:credits:test-database') return { result: u.host === 'test-kv.test' ? 'yes' : world.liveMark ?? null };
                 try { return { result: run(c) }; } catch (e) { return { error: e.message }; }
             }));
         }

@@ -1,5 +1,5 @@
-const { SITE, allow, callerId, getLicense, kv, licenseId, normalizeKey, readJson, stripe } = require('./_billing');
-const { PRODUCT, PRICE_CENTS, GRANT, openKey, requestKey, enabled } = require('./_credits');
+const { SITE, allow, callerId, creditRefusal, getLicense, kv, licenseId, normalizeKey, readJson, stripe } = require('./_billing');
+const { product, isPage, PRICE_CENTS, GRANT, openKey, requestKey, enabled } = require('./_credits');
 
 // Where Stripe sends the person afterwards. A test site is not www, so it
 // sends them to itself.
@@ -12,13 +12,13 @@ async function previousSession(binding, meta, customer) {
     const [saved] = await kv([['GET', binding + ':session']]);
     if (saved) return stripe('GET', 'checkout/sessions/' + saved);
     const list = await stripe('GET', 'checkout/sessions', { customer, limit: 100 });
-    const found = list.data.find(s => s.metadata?.product === PRODUCT &&
+    const found = list.data.find(s => s.metadata?.product === product() &&
         s.metadata.lid === meta.lid && s.metadata.request_id === meta.request_id);
     if (found) await kv([['SET', binding + ':session', found.id, 'NX']]);
     return found;
 }
 
-const payable = s => s?.status === 'open' && s.url && s.mode === 'payment' && /^cs_test_/.test(s.id);
+const payable = s => s?.status === 'open' && s.url && s.mode === 'payment' && isPage(s.id);
 const REPLACE = "if redis.call('get',KEYS[1]) == ARGV[1] then redis.call('set',KEYS[1],ARGV[2]) return 1 end return 0";
 
 // A license has one payment page at a time, whichever computer asks: two open
@@ -45,6 +45,11 @@ async function claimPage(lid, request_id, now) {
 module.exports = async function handler(req, res) {
     res.setHeader('Cache-Control', 'no-store');
     const fail = (status, error) => res.status(status).json({ error });
+    const refused = await creditRefusal().catch(() => 'store_unavailable');
+    if (refused) {
+        console.error('[credits] refused to start:', refused);
+        return res.status(503).json({ error: 'credits_refused', reason: refused });
+    }
     if (!enabled()) return fail(404, 'disabled');
     // What a top-up costs and buys, so the app never types a price of its own.
     if (req.method === 'GET')
@@ -61,7 +66,7 @@ module.exports = async function handler(req, res) {
         if (!lic?.customer || !['monthly', 'yearly'].includes(lic.plan) ||
             lic.status !== 'active' || !(Number(lic.period_end) > Date.now() / 1000)) return fail(403, 'paid_pro_required');
         const lid = licenseId(key);
-        const metadata = { product: PRODUCT, lid, kind, request_id };
+        const metadata = { product: product(), lid, kind, request_id };
         const binding = requestKey(lid, request_id);
         const now = Date.now();
         const [created, raw] = await kv([
@@ -73,7 +78,7 @@ module.exports = async function handler(req, res) {
         if (!created) {
             const session = await previousSession(binding, metadata, lic.customer);
             if (session) {
-                if (session.mode !== 'payment' || session.metadata?.kind !== 'topup' || !/^cs_test_/.test(session.id))
+                if (session.mode !== 'payment' || session.metadata?.kind !== 'topup' || !isPage(session.id))
                     return fail(409, 'checkout_closed');
                 // Paid: the credits are on their way, so the app waits for them.
                 // Expired: nothing can be paid there now, so it may start another.
@@ -104,8 +109,8 @@ module.exports = async function handler(req, res) {
                 product_data: { name: 'Cadence model use' },
             } }],
             success_url: returnPage() + '?paid=1', cancel_url: returnPage(),
-        }, { idempotencyKey: PRODUCT + '-' + lid + '-' + request_id });
-        if (!/^cs_test_/.test(session.id) || !session.url) return fail(502, 'invalid_session');
+        }, { idempotencyKey: product() + '-' + lid + '-' + request_id });
+        if (!isPage(session.id) || !session.url) return fail(502, 'invalid_session');
         await kv([['SET', binding + ':session', session.id, 'NX']]);
         return res.status(200).json({ url: session.url });
     } catch {

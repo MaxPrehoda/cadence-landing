@@ -24,6 +24,7 @@
 
 const crypto = require('crypto');
 const mailer = require('./_email');
+const { creditMode, signingDomain } = require('./_creditmode');
 
 const PLANS = {
     plus_monthly: { env: 'CADENCE_PRICE_PLUS_MONTHLY', tier: 'Plus' },
@@ -172,6 +173,19 @@ async function kv(commands) {
     return pipeline(store, commands);
 }
 
+// Null when credits may answer here, or why not. A database that says it is a
+// test one never holds a customer's purchase. Asked once per instance.
+let unmarked = false;
+async function creditRefusal() {
+    const { ledger, refused } = creditMode();
+    if (refused) return refused;
+    if (ledger !== 'live' || unmarked) return null;
+    const [mark] = await kv([['GET', TEST_MARK]]);
+    if (mark !== null) return 'test_store';
+    unmarked = true;
+    return null;
+}
+
 async function pipeline({ url, token }, commands) {
     const r = await fetch(`${url.replace(/\/$/, '')}/pipeline`, {
         method: 'POST',
@@ -235,13 +249,13 @@ function signPayload(payload) {
 
 // This signed string cannot be parsed as a license token.
 function signCreditRevocation(lid, time) {
-    return signPayload('cadence:preview:revoke-pro:v1:' + lid + ':' + time);
+    return signPayload(signingDomain() + 'revoke-pro:v1:' + lid + ':' + time);
 }
 
 // The relay's fresh entitlement check. Its own domain keeps a statement
 // from ever verifying as a license token or a revocation.
 function signCreditEntitlement(statement) {
-    return signPayload('cadence:preview:credit-entitlement:v1:' + statement);
+    return signPayload(signingDomain() + 'credit-entitlement:v1:' + statement);
 }
 
 function signToken(claims) {
@@ -789,6 +803,7 @@ module.exports = {
     kv,
     testMode,
     testStore,
+    creditRefusal,
     getLicense,
     setLicense,
     newKey,

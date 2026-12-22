@@ -54,6 +54,17 @@ async function cancelSubscription(id, why) {
     }
 }
 
+// Ends a license that was refunded or lost to a dispute, and its subscription
+// with it. The relay may be away when it is told; Stripe then delivers again,
+// but nobody is charged for another month in the meantime.
+async function endLicense(key, reason, subscription, why) {
+    try {
+        return await revokeLicense(key, reason);
+    } finally {
+        if (subscription) await cancelSubscription(subscription, why);
+    }
+}
+
 // The invoice a charge paid. Older Stripe versions name it on the charge
 // or payment intent; newer ones only through invoice payments.
 async function invoiceForPayment(charge, pi) {
@@ -198,9 +209,8 @@ module.exports = async function handler(req, res) {
                     console.log('[stripe-webhook] refund of an earlier subscription payment; license left on');
                     break;
                 }
-                if (await revokeLicense(key, 'refunded')) {
+                if (await endLicense(key, 'refunded', sub.status !== 'canceled' && subId, 'payment refunded')) {
                     console.log('[stripe-webhook] refunded subscription turned off');
-                    if (sub.status !== 'canceled') await cancelSubscription(subId, 'payment refunded');
                 }
                 break;
             }
@@ -217,9 +227,8 @@ module.exports = async function handler(req, res) {
                 console.log('[stripe-webhook] dispute closed', obj.id, obj.status);
                 if (obj.status !== 'lost') break;
                 for (const key of keys) {
-                    const lic = await revokeLicense(key, 'disputed');
                     // Don't keep charging for a license that no longer works.
-                    if (lic?.subscription) await cancelSubscription(lic.subscription, 'dispute lost');
+                    await endLicense(key, 'disputed', (await getLicense(key))?.subscription, 'dispute lost');
                 }
                 break;
             }

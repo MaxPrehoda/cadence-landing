@@ -1,4 +1,4 @@
-// Fresh credit entitlement for the preview relay. Before each Pro grant,
+// Fresh credit entitlement for the relay. Before each Pro grant,
 // model reservation and balance read the relay asks here with a new nonce,
 // because a signed license token says what was true when it was issued, not
 // whether a refund has revoked it since. The answer lives 30 seconds and is
@@ -7,7 +7,8 @@
 // Upstash keys:
 //   lic:lid:<license id>  the license key behind the relay's short id (written on a paid refresh)
 const crypto = require('node:crypto');
-const { getLicense, kv, testMode, testStore, licenseId, liveStatus, signCreditEntitlement } = require('./_billing');
+const { creditMode, signingDomain } = require('./_creditmode');
+const { getLicense, kv, testStore, licenseId, liveStatus, signCreditEntitlement } = require('./_billing');
 
 const LIFETIME_MS = 30_000;
 const SKEW_MS = 60_000;
@@ -16,10 +17,12 @@ const CREDIT_PLANS = new Set(['monthly', 'yearly']);
 const lidKey = (lid) => 'lic:lid:' + lid;
 // The same secret signs credit deliveries to the relay. A query's MAC
 // carries its own domain, so neither can ever stand in for the other.
-const QUERY_DOMAIN = 'cadence:preview:credit-entitlement-query:v1:';
+const queryDomain = () => signingDomain() + 'credit-entitlement-query:v1:';
 
 function enabled() {
-    return testMode() && process.env.VERCEL_ENV === 'preview' && testStore() !== null &&
+    const { ledger, open } = creditMode();
+    if (ledger === 'live') return open;
+    return ledger === 'test' && process.env.VERCEL_ENV === 'preview' && testStore() !== null &&
         process.env.CADENCE_CREDITS_SECRET?.length >= 32;
 }
 
@@ -35,7 +38,7 @@ function authentic(headers, raw) {
     if (!/^\d{13}$/.test(time || '') || Math.abs(Date.now() - Number(time)) > SKEW_MS ||
         !/^[a-f0-9]{64}$/.test(given || '')) return false;
     const expected = crypto.createHmac('sha256', process.env.CADENCE_CREDITS_SECRET)
-        .update(QUERY_DOMAIN + time + '.' + raw).digest();
+        .update(queryDomain() + time + '.' + raw).digest();
     return crypto.timingSafeEqual(expected, Buffer.from(given, 'hex'));
 }
 
