@@ -89,6 +89,7 @@ test('only one-time top-ups can open Checkout, using an opaque license ID', asyn
     assert.equal(Object.keys(world.stripe.sessions).length, 1);
     assert.equal(one.request['line_items[0][price_data][unit_amount]'], '1000');
     assert.equal(one.request['payment_intent_data[metadata][lid]'], lid);
+    assert.equal(one.request['branding_settings[display_name]'], 'Cadence');
     assert.equal(one.mode, 'payment');
     assert.doesNotMatch(JSON.stringify(one.request), /recurring|subscription_data/);
     assert.ok(!JSON.stringify(world.stripe.sessions).includes(key));

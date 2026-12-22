@@ -109,7 +109,9 @@ module.exports = async function handler(req, res) {
                 product_data: { name: 'Cadence model use' },
             } }],
             success_url: returnPage() + '?paid=1', cancel_url: returnPage(),
-        }, { idempotencyKey: product() + '-' + lid + '-' + request_id });
+            // As in checkout.js: Cadence's name and icon, not the shared account's.
+            branding_settings: { display_name: 'Cadence', icon: { type: 'url', url: `${SITE}/icon.png` } },
+        }, { idempotencyKey: product() + '-' + lid + '-' + request_id, version: process.env.CADENCE_STRIPE_API_VERSION || undefined });
         if (!isPage(session.id) || !session.url) return fail(502, 'invalid_session');
         await kv([['SET', binding + ':session', session.id, 'NX']]);
         return res.status(200).json({ url: session.url });
