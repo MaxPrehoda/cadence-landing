@@ -124,6 +124,9 @@ export function install() {
             return { status: 200, body: sess };
         }
         if (method === 'GET' && (m = /^invoices\/(.+)$/.exec(path))) return S.invoices[m[1]] ? { status: 200, body: S.invoices[m[1]] } : notFound();
+        if (method === 'GET' && path === 'invoices') {
+            return { status: 200, body: { object: 'list', data: Object.values(S.invoices).filter((i) => i.customer === params.get('customer')) } };
+        }
         if (method === 'GET' && path === 'invoice_payments') {
             const pi = params.get('payment[payment_intent]');
             const data = Object.values(S.invoices).filter((i) => i.pi === pi).map((i) => ({ invoice: i.id }));

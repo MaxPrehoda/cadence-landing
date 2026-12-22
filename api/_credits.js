@@ -40,15 +40,18 @@ const PRO_MIN_CENTS = 1000;
 
 const sum = (list, of) => (list ?? []).reduce((n, item) => n + of(item), 0);
 const discounted = line => sum(line.discount_amounts, d => Math.abs(d.amount));
+// Tax that is part of the price, in Stripe's newer and older shape. Tax on top is in no line's amount.
+const taxInside = line => line.taxes ? sum(line.taxes, t => t.tax_behavior === 'inclusive' ? Math.abs(t.amount) : 0)
+    : sum(line.tax_amounts, t => t.inclusive ? Math.abs(t.amount) : 0);
 
-// Whether this paid invoice paid enough for Pro. Sales tax is not looked at.
+// Whether this paid invoice paid enough for Pro, before sales tax.
 // Credit from a plan change, on the invoice or on the customer's balance, was
 // paid earlier, so the price of Pro counts and not what the card was charged.
 // Stripe takes a coupon off the line, or prorates from the lowered price.
 function paidEnough(invoice, line, plan, from, until) {
     const lines = invoice.lines.data;
     const spread = sum(invoice.total_discount_amounts, d => d.amount) - sum(lines, discounted);
-    const pro = line.amount - discounted(line) - Math.max(0, spread);
+    const pro = line.amount - discounted(line) - taxInside(line) - Math.max(0, spread);
     const least = plan === 'yearly' ? 10 * PRO_MIN_CENTS : PRO_MIN_CENTS;
     const { start } = line.period;
     if (!(from < start)) return pro >= least;
@@ -57,9 +60,19 @@ function paidEnough(invoice, line, plan, from, until) {
     // left, what the earlier plan cost up to the change counts as well.
     const month = plan === 'yearly' ? (until - from) / 12 : until - from;
     const rest = until - start;
-    const unused = sum(lines.filter(l => l.amount < 0 && l.period?.end === until), l => Math.max(0, -l.amount - discounted(l)));
+    const unused = sum(lines.filter(l => l.amount < 0 && l.period?.end === until), l => Math.max(0, -l.amount - discounted(l) - taxInside(l)));
     const before = unused / rest * Math.max(0, month - rest);
     return Math.round(pro + before) >= Math.floor(least * Math.max(rest, month) / (until - from));
+}
+
+// Stripe also gives credit for the rest of a period nobody paid for: a renewal
+// fails, the plan is changed, and the new invoice is "paid" from that credit.
+// So credit counts only for a customer without an unpaid invoice. One written
+// off or voided was not paid either.
+async function creditWasPaid(invoice, customer) {
+    if (invoice.amount_paid === invoice.total && !invoice.lines.data.some(l => l.amount < 0)) return true;
+    const { data } = await stripe('GET', 'invoices', { customer, limit: 100 });
+    return data.every(i => i.status === 'paid' || i.status === 'draft' || i.total === 0);
 }
 
 // A normal Pro refresh works for existing customers. Never infer a paid
@@ -90,7 +103,8 @@ async function includedPro(key, lic, plan, until, status) {
             objectId(invoice.customer) !== lic.customer || objectId(subscription) !== sub.id ||
             !line || !Number.isSafeInteger(line.amount) || !Number.isSafeInteger(line.period.start) ||
             line.period.start <= 0 || line.period.start > Date.now() / 1000 ||
-            !paidEnough(invoice, line, plan, item.current_period_start ?? sub.current_period_start, until)) return;
+            !paidEnough(invoice, line, plan, item.current_period_start ?? sub.current_period_start, until) ||
+            !(await creditWasPaid(invoice, lic.customer))) return;
         return Number(configured);
     } catch {
         // Credit verification cannot interrupt an ordinary paid Pro refresh.

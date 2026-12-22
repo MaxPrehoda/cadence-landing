@@ -30,15 +30,17 @@ async function fixture(t, plan, cents) {
         items: { data: [{ price }] }, latest_invoice: 'in_preview',
     };
     t.after(() => assert.ok(world.stripe.calls.every(c => c.method === 'GET')));
-    return async ({ paid = cents, line = cents, discount = 0, tax = 0, credit = 0, at = 'both', change } = {}) => {
+    return async ({ paid = cents, line = cents, discount = 0, tax = 0, credit = 0, at = 'both', inside, change, before = [] } = {}) => {
+        for (const id of Object.keys(world.stripe.invoices)) delete world.stripe.invoices[id];
+        before.forEach((status, i) => { world.stripe.invoices['in_before' + i] = { id: 'in_before' + i, customer, status, total: 20000 }; });
         world.stripe.invoices.in_preview = {
             id: 'in_preview', status: 'paid', currency: 'usd', livemode: false, customer,
-            parent: { subscription_details: { subscription } }, amount_paid: paid,
+            parent: { subscription_details: { subscription } }, amount_paid: paid, total: cents - discount + tax - credit,
             total_discount_amounts: discount && at !== 'line' ? [{ amount: discount }] : [],
             total_taxes: tax ? [{ amount: tax }] : [],
             lines: { data: [
                 ...(credit ? [{ amount: -credit, pricing: { price_details: { price: 'price_plus_' + plan } }, period: { start, end } }] : []),
-                { amount: line, discount_amounts: discount && at !== 'invoice' ? [{ amount: discount }] : [],
+                { amount: line, discount_amounts: discount && at !== 'invoice' ? [{ amount: discount }] : [], ...inside,
                     pricing: { price_details: { price: price.id } }, period: { start, end } },
             ] },
         };
@@ -46,7 +48,7 @@ async function fixture(t, plan, cents) {
             const sub = world.stripe.subscriptions[subscription];
             delete sub.current_period_end;
             Object.assign(sub.items.data[0], { current_period_start: change.start, current_period_end: change.end });
-            Object.assign(world.stripe.invoices.in_preview, { amount_paid: change.paid, lines: { data: change.lines } });
+            Object.assign(world.stripe.invoices.in_preview, { amount_paid: change.paid, total: change.lines.reduce((n, l) => n + l.amount - (l.discount_amounts?.[0]?.amount ?? 0), 0), lines: { data: change.lines } });
             await billing.setLicense(key, { period_end: change.end });
         }
         const response = await call(license, { method: 'POST', body: { key } });
@@ -93,7 +95,19 @@ for (const [plan, cents] of [['monthly', 2000], ['yearly', 20000]]) {
             ['a cent below it', { paid: half - 1, discount: half + 1 }, false],
             ['a cent below it, lifted over it by tax', { paid: half - 1 + tax, discount: half + 1, tax }, false],
             ['100% off', { paid: 0, discount: cents }, false],
-            ['paid from credit of an earlier plan', { paid: 0 }, true],
+            // The price is set to include tax: the coupon leaves the least, but tax is in it.
+            ['tax inside the price', { inside: { taxes: [{ amount: tax, tax_behavior: 'inclusive' }] } }, true],
+            ['tax inside the least', { paid: half, discount: half, inside: { taxes: [{ amount: tax / 2, tax_behavior: 'inclusive' }] } }, false],
+            ['tax inside the least, older shape', { paid: half, discount: half, inside: { tax_amounts: [{ amount: tax / 2, inclusive: true }] } }, false],
+            ['tax on top of the least, named on the line', { paid: half + tax / 2, discount: half, tax: tax / 2, inside: { taxes: [{ amount: tax / 2, tax_behavior: 'exclusive' }] } }, true],
+            ['paid from credit of an earlier plan', { paid: 0, before: ['paid', 'draft'] }, true],
+            ['paid from credit of a renewal that failed', { paid: 0, before: ['paid', 'open'] }, false],
+            ['partly paid from it', { paid: half, before: ['open'] }, false],
+            ['paid from credit of a renewal written off', { paid: 0, before: ['uncollectible'] }, false],
+            ['paid from credit of a renewal voided', { paid: 0, before: ['void'] }, false],
+            ['credit of a renewal that failed, on the invoice', { credit: 500, paid: cents - 500, before: ['open'] }, false],
+            // Paid by card in full, nothing rests on credit.
+            ['paid in full after an older invoice was voided', { before: ['void'] }, true],
             ['100% off, with credit of an earlier plan left', { paid: 0, discount: cents, credit: 500 }, false],
         ]) {
             // Stripe names the discount on the line, on the invoice, or on both.
