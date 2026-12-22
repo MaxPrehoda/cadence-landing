@@ -35,7 +35,7 @@ const enabled = () => creditMode().open && ready();
 
 // Pro includes credits when what was paid for it, before tax, is at least this
 // much a month. A year needs ten times as much, as its price is ten months'.
-// Proposed December 21, 2026; Max decides the amount.
+// Decided by Max on December 21, 2026. The terms and the app say the same numbers.
 const PRO_MIN_CENTS = 1000;
 
 const sum = (list, of) => (list ?? []).reduce((n, item) => n + of(item), 0);
