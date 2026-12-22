@@ -38,7 +38,7 @@ beforeEach(async () => {
     const fake = globalThis.fetch;
     globalThis.fetch = async (url, init) => {
         if (String(url) !== RELAY + '/api/credits/payment') return fake(url, init);
-        deliveries.push({ ...JSON.parse(init.body), time: init.headers['x-credits-time'], signature: init.headers['x-credits-signature'] });
+        deliveries.push({ ...JSON.parse(init.body), time: init.headers['x-credits-time'], signature: init.headers['x-credits-signature'], body: init.body });
         return Response.json({ ok: !relayDown }, { status: relayDown ? 503 : 200 });
     };
 });
@@ -52,7 +52,7 @@ function pay(session, id = 'pi_live') {
     return world.stripe.payment_intents[id] = { id, object: 'payment_intent', livemode: true, status: 'succeeded', currency: 'usd',
         customer: 'cus_live', amount_received: 1000, metadata: session.metadata };
 }
-const plain = ({ time, signature, ...receipt }) => receipt;
+const plain = ({ time, signature, body, ...receipt }) => receipt;
 
 test('one switch among live settings starts live credits', async () => {
     assert.deepEqual(mode.creditMode(), { ledger: 'live', open: true, refused: null });
@@ -125,6 +125,9 @@ test('a live top-up is sold, delivered once per payment and taken back, under li
     assert.equal((await event('charge.refunded', { livemode: true, payment_intent: paid.id, amount_refunded: 500 })).status, 200);
     const receipt = { license_id: lid, payment_id: paid.id, kind: 'topup', expires_at: null, grant_micros: 6900000, reversed_micros: 0 };
     assert.deepEqual(deliveries.map(plain), [receipt, receipt, { ...receipt, reversed_micros: 3450000 }]);
+    // Signed as live: exactly what the relay checks (cadence-relay/routes/credits.js).
+    for (const { time, signature, body } of deliveries) assert.equal(signature,
+        crypto.createHmac('sha256', SECRET).update('cadence:live:credit-payment:v1:' + time + '.' + body).digest('hex'));
     assert.deepEqual([...world.kv.keys()].filter(name => name.startsWith('credits:') && !name.startsWith('credits:live:')), []);
     assert.deepEqual([...new Set(world.stores)], ['kv.test']);
 });
@@ -201,7 +204,7 @@ test('a refunded Pro is ended and its subscription cancelled even while the rela
     assert.equal(world.stripe.subscriptions.sub_live.status, 'canceled');
     relayDown = false;
     assert.equal((await refundPro()).status, 200);
-    const { time, signature, ...told } = deliveries.at(-1);
+    const { time, signature, body, ...told } = deliveries.at(-1);
     assert.deepEqual(told, { kind: 'revoke_pro', license_id: lid });
     assert.ok(crypto.verify(null, Buffer.from('cadence:live:revoke-pro:v1:' + lid + ':' + time), world.publicKey, Buffer.from(signature, 'base64url')));
 });

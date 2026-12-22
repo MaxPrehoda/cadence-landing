@@ -86,13 +86,17 @@ async function revokePro(key) {
     await deliver({ kind: 'revoke_pro', license_id: licenseId(key) });
 }
 
+// A live delivery says that it is live, so the live relay refuses a test one even
+// if both were given the same secret by mistake.
+const paymentDomain = () => (isLive() ? 'cadence:live:credit-payment:v1:' : '');
+
 async function deliver(receipt) {
     const body = JSON.stringify(receipt);
     const time = String(Date.now());
     const signature = receipt.kind === 'revoke_pro'
         ? signCreditRevocation(receipt.license_id, time)
         : createHmac('sha256', process.env.CADENCE_CREDITS_SECRET)
-        .update(time + '.' + body).digest('hex');
+        .update(paymentDomain() + time + '.' + body).digest('hex');
     const response = await fetch(process.env.CADENCE_CREDITS_RELAY + '/api/credits/payment', {
         method: 'POST', redirect: 'error', signal: AbortSignal.timeout(8000), body,
         headers: { 'content-type': 'application/json', 'x-credits-time': time, 'x-credits-signature': signature },
