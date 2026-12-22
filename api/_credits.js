@@ -33,6 +33,35 @@ function ready() {
 // Whether anything new may start: a payment page or a month's credits.
 const enabled = () => creditMode().open && ready();
 
+// Pro includes credits when what was paid for it, before tax, is at least this
+// much a month. A year needs ten times as much, as its price is ten months'.
+// Proposed December 21, 2026; Max decides the amount.
+const PRO_MIN_CENTS = 1000;
+
+const sum = (list, of) => (list ?? []).reduce((n, item) => n + of(item), 0);
+const discounted = line => sum(line.discount_amounts, d => Math.abs(d.amount));
+
+// Whether this paid invoice paid enough for Pro. Sales tax is not looked at.
+// Credit from a plan change, on the invoice or on the customer's balance, was
+// paid earlier, so the price of Pro counts and not what the card was charged.
+// Stripe takes a coupon off the line, or prorates from the lowered price.
+function paidEnough(invoice, line, plan, from, until) {
+    const lines = invoice.lines.data;
+    const spread = sum(invoice.total_discount_amounts, d => d.amount) - sum(lines, discounted);
+    const pro = line.amount - discounted(line) - Math.max(0, spread);
+    const least = plan === 'yearly' ? 10 * PRO_MIN_CENTS : PRO_MIN_CENTS;
+    const { start } = line.period;
+    if (!(from < start)) return pro >= least;
+    // Changed to Pro inside a period: Pro's line is for the rest of it. One
+    // month's credits need one month's money, so when less than a month is
+    // left, what the earlier plan cost up to the change counts as well.
+    const month = plan === 'yearly' ? (until - from) / 12 : until - from;
+    const rest = until - start;
+    const unused = sum(lines.filter(l => l.amount < 0 && l.period?.end === until), l => Math.max(0, -l.amount - discounted(l)));
+    const before = unused / rest * Math.max(0, month - rest);
+    return Math.round(pro + before) >= Math.floor(least * Math.max(rest, month) / (until - from));
+}
+
 // A normal Pro refresh works for existing customers. Never infer a paid
 // month from a grace period, trial or a successful Checkout redirect.
 async function includedPro(key, lic, plan, until, status) {
@@ -53,15 +82,15 @@ async function includedPro(key, lic, plan, until, status) {
             !/^in_[\w]+$/.test(id)) return;
         const invoice = await stripe('GET', 'invoices/' + id);
         const subscription = invoice.parent?.subscription_details?.subscription ?? invoice.subscription;
-        const expected = plan === 'yearly' ? 20000 : 2000;
-        if (invoice.currency !== 'usd' || invoice.paid_out_of_band === true ||
-            invoice.amount_paid !== expected || invoice.id !== id || invoice.livemode !== isLive() || invoice.status !== 'paid' ||
-            !Number.isSafeInteger(invoice.amount_paid) || invoice.amount_paid <= 0 ||
+        const item = sub.items.data[0];
+        const line = invoice.lines?.data?.find(l => l.period?.end === until && l.amount > 0 &&
+            objectId(l.pricing?.price_details?.price ?? l.price) === item.price.id);
+        if (invoice.currency !== 'usd' || invoice.paid_out_of_band === true || invoice.id !== id ||
+            invoice.livemode !== isLive() || invoice.status !== 'paid' ||
             objectId(invoice.customer) !== lic.customer || objectId(subscription) !== sub.id ||
-            !invoice.lines?.data?.some(line => line.period?.end === until && line.amount === expected &&
-                Number.isSafeInteger(line.period.start) && line.period.start > 0 &&
-                line.period.start <= Date.now() / 1000 &&
-                objectId(line.pricing?.price_details?.price ?? line.price) === sub.items.data[0].price.id)) return;
+            !line || !Number.isSafeInteger(line.amount) || !Number.isSafeInteger(line.period.start) ||
+            line.period.start <= 0 || line.period.start > Date.now() / 1000 ||
+            !paidEnough(invoice, line, plan, item.current_period_start ?? sub.current_period_start, until)) return;
         return Number(configured);
     } catch {
         // Credit verification cannot interrupt an ordinary paid Pro refresh.
@@ -202,4 +231,4 @@ async function creditEvent(type, obj, invoiceForPayment) {
     return true;
 }
 
-module.exports = { includedPro, revokePro, PRODUCTS, product, isPage, PRICE_CENTS, GRANT, monthlyKey, openKey, requestKey, enabled, creditEvent };
+module.exports = { includedPro, PRO_MIN_CENTS, revokePro, PRODUCTS, product, isPage, PRICE_CENTS, GRANT, monthlyKey, openKey, requestKey, enabled, creditEvent };

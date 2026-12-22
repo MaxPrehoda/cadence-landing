@@ -11,7 +11,7 @@ const customer = 'cus_preview';
 const subscription = 'sub_preview';
 const grant = 100000;
 
-// Signed preview claims only. No invoice variant here defines a new policy.
+// The rule for Pro's included credits (api/_credits.js), read from signed claims.
 async function fixture(t, plan, cents) {
     const world = install();
     Object.assign(process.env, {
@@ -30,15 +30,25 @@ async function fixture(t, plan, cents) {
         items: { data: [{ price }] }, latest_invoice: 'in_preview',
     };
     t.after(() => assert.ok(world.stripe.calls.every(c => c.method === 'GET')));
-    return async ({ paid = cents, line = cents, discount = 0, tax = 0 } = {}) => {
+    return async ({ paid = cents, line = cents, discount = 0, tax = 0, credit = 0, at = 'both', change } = {}) => {
         world.stripe.invoices.in_preview = {
             id: 'in_preview', status: 'paid', currency: 'usd', livemode: false, customer,
             parent: { subscription_details: { subscription } }, amount_paid: paid,
-            total_discount_amounts: discount ? [{ amount: discount }] : [],
+            total_discount_amounts: discount && at !== 'line' ? [{ amount: discount }] : [],
             total_taxes: tax ? [{ amount: tax }] : [],
-            lines: { data: [{ amount: line, pricing: { price_details: { price: price.id } },
-                period: { start, end } }] },
+            lines: { data: [
+                ...(credit ? [{ amount: -credit, pricing: { price_details: { price: 'price_plus_' + plan } }, period: { start, end } }] : []),
+                { amount: line, discount_amounts: discount && at !== 'invoice' ? [{ amount: discount }] : [],
+                    pricing: { price_details: { price: price.id } }, period: { start, end } },
+            ] },
         };
+        if (change) {
+            const sub = world.stripe.subscriptions[subscription];
+            delete sub.current_period_end;
+            Object.assign(sub.items.data[0], { current_period_start: change.start, current_period_end: change.end });
+            Object.assign(world.stripe.invoices.in_preview, { amount_paid: change.paid, lines: { data: change.lines } });
+            await billing.setLicense(key, { period_end: change.end });
+        }
         const response = await call(license, { method: 'POST', body: { key } });
         assert.equal(response.status, 200);
         const [payload, signature] = response.body.token.split('.');
@@ -46,7 +56,7 @@ async function fixture(t, plan, cents) {
         const claims = JSON.parse(Buffer.from(payload, 'base64url'));
         assert.equal(claims.lid, billing.licenseId(key));
         assert.equal(claims.plan, plan);
-        assert.equal(claims.paid, end);
+        assert.equal(claims.paid, change?.end ?? end);
         return claims;
     };
 }
@@ -67,37 +77,61 @@ for (const [plan, cents] of [['monthly', 2000], ['yearly', 20000]]) {
         }
     });
 
-    test(plan + ' preview invoice deltas preserve paid Pro and omit the allowance', async t => {
+    test(plan + ' Pro includes credits by what was paid before tax', async t => {
         const refresh = await fixture(t, plan, cents);
         if (plan === 'yearly') {
             assert.equal(Object.hasOwn(await refresh(), 'ai_micros'), false);
             process.env.CADENCE_PRO_CREDIT_YEARLY = 'test';
         }
-        assert.equal((await refresh()).ai_micros, grant);
-        for (const [name, variant] of [
-            ['discount', { paid: cents - 1, discount: 1 }],
-            ['exclusive tax', { paid: cents + 1, tax: 1 }],
-            ['discounted line', { line: cents - 1, paid: cents - 1, discount: 1 }],
-            ['adjusted line with unchanged total', { line: cents - 1, tax: 1 }],
-            ['fully discounted', { paid: 0, discount: cents }],
+        const half = cents / 2, tax = cents * 0.08;
+        for (const [name, variant, included] of [
+            ['full price', {}, true],
+            ['sales tax on top', { paid: cents + tax, tax }, true],
+            ['20% off', { paid: cents * 0.8, discount: cents * 0.2 }, true],
+            ['20% off and tax', { paid: cents * 0.8 + tax, discount: cents * 0.2, tax }, true],
+            ['exactly the least', { paid: half, discount: half }, true],
+            ['a cent below it', { paid: half - 1, discount: half + 1 }, false],
+            ['a cent below it, lifted over it by tax', { paid: half - 1 + tax, discount: half + 1, tax }, false],
+            ['100% off', { paid: 0, discount: cents }, false],
+            ['paid from credit of an earlier plan', { paid: 0 }, true],
+            ['100% off, with credit of an earlier plan left', { paid: 0, discount: cents, credit: 500 }, false],
         ]) {
-            const claims = await refresh(variant);
-            assert.equal(Object.hasOwn(claims, 'ai_micros'), false, name);
-            t.diagnostic(JSON.stringify({ plan, name, paid: variant.paid ?? cents, line: variant.line ?? cents,
-                paidPro: true, allowancePresent: Object.hasOwn(claims, 'ai_micros') }));
+            // Stripe names the discount on the line, on the invoice, or on both.
+            for (const at of ['line', 'invoice', 'both'])
+                assert.equal((await refresh({ ...variant, at })).ai_micros, included ? grant : undefined, name + ', ' + at);
         }
-        assert.equal((await refresh()).ai_micros, grant);
         process.env.CADENCE_CREDITS = 'off';
         assert.equal(Object.hasOwn(await refresh(), 'ai_micros'), false);
-    });
-
-    test(plan + ' exact amounts with offsetting discount and tax exercise the current amount check', async t => {
-        const refresh = await fixture(t, plan, cents);
-        if (plan === 'yearly') process.env.CADENCE_PRO_CREDIT_YEARLY = 'test';
-        // Characterize the existing equality check. Tax and discount metadata
-        // alone do not determine eligibility in this preview.
-        assert.equal((await refresh({ discount: 1, tax: 1 })).ai_micros, grant);
-        process.env.VERCEL_ENV = 'production';
-        assert.equal(Object.hasOwn(await refresh({ discount: 1, tax: 1 }), 'ai_micros'), false);
+        Object.assign(process.env, { CADENCE_CREDITS: 'test', VERCEL_ENV: 'production' });
+        assert.equal(Object.hasOwn(await refresh(), 'ai_micros'), false);
     });
 }
+
+// A change to Pro inside a running period, billed at once: Stripe takes back what
+// is unused of the old plan and bills Pro for the rest of the period.
+const DAY = 86400;
+for (const [name, { plan = 'monthly', days, left, old, off = 0, balance = 0, notYet }, included] of [
+    ['Plus to Pro in the middle of the month', { days: 30, left: 15, old: 500 }, true],
+    ['the same, 20% off', { days: 30, left: 15, old: 400, off: 0.2 }, true],
+    ['the same, 100% off', { days: 30, left: 15, old: 0, off: 1 }, false],
+    ['the same, with the difference paid from the balance', { days: 30, left: 15, old: 500, balance: 750 }, true],
+    ['Plus to Pro, the difference waiting for the next invoice', { days: 30, left: 15, old: 500, notYet: true }, false],
+    // 5 days: $4.17 for Plus so far and $3.33 for Pro are not a month of $10.
+    ['Plus to Pro for the last five days', { days: 30, left: 5, old: 500 }, false],
+    ['yearly Plus to yearly Pro after half a year', { plan: 'yearly', days: 360, left: 180, old: 5000 }, true],
+    ['the same, 60% off', { plan: 'yearly', days: 360, left: 180, old: 2000, off: 0.6 }, false],
+    ['yearly Plus to yearly Pro two months before the end', { plan: 'yearly', days: 360, left: 60, old: 5000 }, true],
+    ['yearly Plus to yearly Pro on the last day', { plan: 'yearly', days: 360, left: 1, old: 5000 }, false],
+]) for (const itemized of [false, true]) test(name + (itemized ? ', discounts named on the lines' : ''), async t => {
+    const refresh = await fixture(t, plan, 0);
+    process.env.CADENCE_PRO_CREDIT_YEARLY = 'test';
+    const now = Math.floor(Date.now() / 1000) - 60, end = now + left * DAY, start = end - days * DAY;
+    const share = left / days, list = (plan === 'yearly' ? 20000 : 2000) * share;
+    const line = (price, gross, cut) => ({ period: { start: now, end }, price: { id: price },
+        amount: Math.round(itemized ? gross : gross - cut), discount_amounts: itemized && cut ? [{ amount: Math.round(cut) }] : [] });
+    const paid = Math.round(list * (1 - off) - old * share);
+    const lines = notYet
+        ? [{ amount: old, price: { id: 'price_plus_' + plan }, period: { start, end } }]
+        : [line('price_plus_' + plan, -old * share, 0), line('price_' + plan, list, list * off)];
+    assert.equal((await refresh({ change: { start, end, lines, paid: Math.max(0, paid - balance) } })).ai_micros, included ? grant : undefined);
+});
