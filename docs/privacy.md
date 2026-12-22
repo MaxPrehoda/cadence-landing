@@ -100,13 +100,13 @@ These need Pro. Everything here is encrypted on your computer with AES-256-GCM b
 
 - **Linked computers** send each other their agents' names, output and messages.
 - **Cadence Drive** stores your files on the relay for your other devices, with their names encrypted too.
-- **Shared settings** are kept on the relay and copied to your other computers: your writing styles, words, voice commands, terminal look and AI keys.
+- **Shared settings**, on computers that an earlier version of Cadence put on one shared account, are kept on the relay and copied between them: your writing styles, words, voice commands, terminal look and AI keys.
 
-The keys come from a secret that Cadence's license server makes, keeps and gives to your computers. The relay never gets it. Computers you link by typing a code make their own key instead.
+Your computers usually work out the key for Cadence Drive from your license key, which Cadence's license server has too. Computers on a shared account use a secret that the license server made for them. The relay never gets either. Computers you link by typing a code make their own key instead.
 
 ## Your plan
 
-If you have Plus, Pro or the trial, the app checks in with `cadencevoice.ai` regularly. It sends your license key, an ID for this Mac, its name, and a scrambled ID for each paired iPhone. We keep the email you bought with. Stripe handles the payment.
+If you have Plus, Pro or the trial, the app checks in with `cadencevoice.ai` regularly. It sends your license key, an ID for this Mac and its name. We keep the email you bought with, your plan, its dates, and Stripe's numbers for you and your subscription. We keep the Mac's ID and name only while licenses are limited to a number of computers. For the trial we keep the Mac's ID, because each Mac gets one trial. Stripe handles the payment.
 
 ## Usage counts
 
