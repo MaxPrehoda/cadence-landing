@@ -67,7 +67,7 @@ If Cadence doesn't understand a request about windows, it asks Claude Haiku thro
 |---|---|
 | "take a note, call Dana about the budget" | Saves a note. A sticky note confirms it. |
 | "make a todo to clean my room" | Saves a to-do |
-| "hide indicator" / "show indicator" | Hides or shows the toolbar |
+| "hide the toolbar" / "show the toolbar" | Hides or shows it |
 | "stop speaking" / "be quiet" | Stops Cadence talking |
 
 Notes and to-dos are under **Notes** in the main window.

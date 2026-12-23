@@ -2,7 +2,7 @@
   "installation#what-you-need": "windows pc linux intel requirements compatible system disk space",
   "installation#download": "get install dmg",
   "installation#update": "upgrade new version latest",
-  "installation#plans-and-your-license-key": "cost price pricing how much is it free pay buy subscription subscribe trial cancel refund money back upgrade downgrade invoice receipt payment card transfer new mac lost forgot key activate",
+  "installation#plans-and-your-license-key": "cost price pricing how much is it free pay buy subscription subscribe trial cancel refund money back upgrade downgrade invoice receipt payment card transfer new mac lost forgot key activate after the free trial ends logout log out sign out",
   "installation#uninstall": "remove delete get rid of my data erase app",
   "installation#permissions": "allow accessibility input monitoring privacy security",
   "dictation#two-ways-to-dictate": "push to talk voice typing speech to text speak microphone",
@@ -34,5 +34,11 @@
   "iphone#pair-your-phone": "connect phone qr code link",
   "iphone#what-you-need": "android ipad ios watch",
   "drive#": "sync files two computers share between macs second mac folder",
-  "voice-commands#hear-when-an-agent-finishes": "sound sounds mute turn off notification spoken voice quiet"
+  "voice-commands#hear-when-an-agent-finishes": "sound sounds mute turn off notification spoken voice quiet",
+  "voice-commands#what-you-can-say": "notes note todo todos to-do reminder remember sticky",
+  "toolbar#the-menu": "battery keep awake two monitors second screen",
+  "troubleshooting#the-toolbar-is-gone": "hidden disappeared two monitors second screen missing",
+  "troubleshooting#my-iphone-cant-reach-my-mac": "wifi wi-fi network offline not connecting",
+  "settings#terminal": "font size bigger text light mode dark mode theme colors",
+  "drive#get-an-old-version-back": "undelete recover restore deleted lost file trash"
 }
