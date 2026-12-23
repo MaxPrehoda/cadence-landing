@@ -30,6 +30,7 @@ const {
     liveStatus,
     tokenFor,
     startTrial,
+    withTrial,
     allow,
     maxDevices,
     normalizeDevice,
@@ -145,7 +146,7 @@ module.exports = async function handler(req, res) {
             const included = await require('./_credits').includedPro(key, lic, plan, until, status);
             await require('./_entitlement').rememberLicense(key);
             const reply = {
-                token: tokenFor(key, lic, until, plan, renewing, status, included),
+                token: tokenFor(key, await withTrial(key, lic, device), until, plan, renewing, status, included),
                 plan,
                 email: lic.email,
                 renews: until || null,

@@ -12,7 +12,8 @@
 //
 // Upstash keys:
 //   lic:<key>             hash  email, plan, customer, subscription, status, period_end, cancel_at,
-//                               created, session, emailed, revoked_reason
+//                               created, session, emailed, revoked_reason,
+//                               after: the id of the trial this one was bought after
 //   lic:session:<id>      the key bought in that Checkout session
 //   lic:sub:<id>          the key a subscription belongs to
 //   lic:cust:<id>         set of keys a Stripe customer bought
@@ -21,6 +22,7 @@
 //   lic:dev:<key>         hash  device id -> { n: name, t: last seen, c: first seen } (device seats)
 //   rl:<name>:<id>        request counters for rate limits
 //   trial:dev:<device>    the trial key a Mac was given (kept for good: one trial per Mac)
+//   trial:next:<key>      the first license bought after that trial and used on its Mac
 
 const crypto = require('crypto');
 const mailer = require('./_email');
@@ -350,6 +352,7 @@ function tokenFor(key, lic, until, plan, renewing, status, included) {
     const paid = paidThrough(claims.plan, until, status || lic.status);
     if (paid) claims.paid = paid;
     if (included) claims.ai_micros = included;
+    if (/^[a-f0-9]{16}$/.test(lic.after || '')) claims.after = lic.after;
     return signToken(claims);
 }
 
@@ -404,6 +407,30 @@ async function startTrial(device) {
     }
     const [key] = await kv([['GET', `trial:dev:${device}`]]);
     return { key: normalizeKey(key), started: false };
+}
+
+// Somebody who buys after their trial gets a new license, and the relay keeps
+// their group chat under the old one. The token says which trial came before,
+// so that the chat goes along. Only for the first license that was bought
+// after the trial began and is used on the trial's own Mac: whoever gets that
+// Mac later is someone else. -> the license, with `after` when it has one
+async function withTrial(key, lic, device) {
+    if (!device || lic.plan === 'trial' || lic.after) return lic;
+    try {
+        const [kept] = await kv([['GET', `trial:dev:${device}`]]);
+        const trial = normalizeKey(kept);
+        const old = trial && (await getLicense(trial));
+        if (old?.plan !== 'trial' || old.device !== device || !(Number(lic.issued) >= Number(old.issued))) return lic;
+        const [, first] = await kv([['SET', `trial:next:${trial}`, key, 'NX'], ['GET', `trial:next:${trial}`]]);
+        if (first !== key) return lic;
+        const after = licenseId(trial);
+        await setLicense(key, { after });
+        return { ...lic, after };
+    } catch (e) {
+        // The license itself is fine. The next refresh tries again.
+        console.error('[billing] trial before a license', e.message);
+        return lic;
+    }
 }
 
 // Ends a license for good: 'refunded' or 'disputed'. Safe to repeat.
@@ -824,6 +851,7 @@ module.exports = {
     signPhoneGrant,
     TRIAL_DAYS,
     startTrial,
+    withTrial,
     revokeLicense,
     keysForCustomer,
     keysForEmail,

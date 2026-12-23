@@ -1004,6 +1004,7 @@ test('paid renewal works without an account lookup, including a client without a
 // ---- the free trial -------------------------------------------------------
 
 const DEVICE = 'mac-0123456789abcdef0123456789abcdef';
+const OTHER = 'mac-ffffffffffffffffffffffffffffffff';
 const startTrial = (device = DEVICE, extra = {}) =>
     call(license, { method: 'POST', body: { trial: true, device, device_name: 'Studio', ...extra }, headers: { 'x-forwarded-for': freshIp() } });
 
@@ -1071,6 +1072,40 @@ test('buying during a trial gives a paid license of its own', async () => {
     const paid = await activate(key, { device: DEVICE });
     assert.equal(paid.status, 200);
     assert.equal(paid.body.plan, 'yearly');
+});
+
+const idOf = (key) => crypto.createHash('sha256').update(key).digest('hex').slice(0, 16);
+const afterOf = async (key, device) => {
+    const r = await activate(key, device ? { device } : {});
+    assert.equal(r.status, 200);
+    return verifyToken(r.body.token).after;
+};
+
+test('the first license bought after a trial and used on its Mac names that trial, for good', async () => {
+    const trial = await startTrial();
+    assert.equal(verifyToken(trial.body.token).after, undefined);
+    const { key } = await buy('yearly', { email: 'sam@example.com' });
+    assert.equal(await afterOf(key), undefined, 'nobody said which Mac');
+    assert.equal(await afterOf(key, OTHER), undefined, 'another Mac');
+    assert.equal(await afterOf(key, DEVICE), idOf(trial.body.key));
+    assert.equal(await afterOf(key, OTHER), idOf(trial.body.key), 'on every Mac of that license from now on');
+    // Whoever gets the Mac later is someone else.
+    const next = await buy('monthly', { email: 'else@example.com' });
+    assert.equal(await afterOf(next.key, DEVICE), undefined);
+    assert.equal(await afterOf(key, DEVICE), idOf(trial.body.key));
+    // The trial's own token never names anything, and it is still that Mac's.
+    assert.equal(await afterOf(trial.body.key, DEVICE), undefined);
+});
+
+test('a license bought before the trial does not name it, and a second Mac\'s trial does not replace the first', async () => {
+    const { key } = await buy('yearly', { email: 'sam@example.com' });
+    world.kv.get(`lic:${key}`).set('issued', String(now() - 86400));
+    const trial = await startTrial();
+    assert.equal(await afterOf(key, DEVICE), undefined);
+    const later = await buy('yearly', { email: 'lee@example.com' });
+    assert.equal(await afterOf(later.key, DEVICE), idOf(trial.body.key));
+    await startTrial(OTHER);
+    assert.equal(await afterOf(later.key, OTHER), idOf(trial.body.key));
 });
 
 
