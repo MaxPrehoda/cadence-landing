@@ -137,7 +137,7 @@ module.exports = async function handler(req, res) {
             payment_intent_data: { metadata },
             line_items: [{ quantity: 1, price_data: {
                 currency: 'usd', unit_amount: PRICE_CENTS,
-                product_data: { name: 'Cadence model use' },
+                product_data: { name: 'Extra AI usage for Cadence' },
             } }],
             success_url: returnPage() + '?paid=1', cancel_url: returnPage(),
             // As in checkout.js: Cadence's name and icon, not the shared account's.

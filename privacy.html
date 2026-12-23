@@ -54,12 +54,12 @@
     </header>
     <main class="legal">
         <h1>Privacy policy</h1>
-        <p class="stamp">Last updated: December 16, 2026</p>
+        <p class="stamp">Last updated: December 22, 2026</p>
         <article class="prose">
             <p>
                 At Cadence, we believe privacy is a fundamental right. This policy explains how we handle your data.
                 Short version: your voice stays on your Mac, you don't make an account, the app sends anonymous usage counts you can turn off, and the agent
-                features talk to AI providers through logins and keys you already control. AI credits are the exception: those messages
+                features talk to AI providers through logins and keys you already control. Messages you send to AI models through Cadence Pro are the exception: they
                 go through our server, which reads them to pass them on.
             </p>
 
@@ -69,8 +69,8 @@
                     <li><strong>Voice stays local.</strong> Audio capture, speech-to-text, and Text Polish run on your Mac. Your audio is not uploaded.</li>
                     <li><strong>Agent features use your own Claude Code login.</strong> Routing, titles, recaps, the Director, and Claude Code agents send text (and screenshots you attach) to Anthropic through the <code>claude</code> CLI you are signed in to. Other agent CLIs talk to their own providers.</li>
                     <li><strong>Optional features use your own API key.</strong> Cloud Polish and the Intent Engine contact Anthropic only if you add an Anthropic API key and turn them on.</li>
-                    <li><strong>The relay can't read your data, with four exceptions.</strong> The rest of what your devices send through it is end-to-end encrypted. The exceptions are messages you send with AI credits, an agent you choose to continue in the cloud, which runs in a private sandbox that can read that agent, words you have written in a style on the iPhone keyboard, and the live status on your iPhone's Lock Screen, which shows how many agents are working and one agent's name and status.</li>
-                    <li><strong>AI credits go through our server.</strong> The relay reads each message you send with them and passes it to the company behind the model you choose: OpenAI, Anthropic, Google or xAI. It keeps a record of the charge, not the text.</li>
+                    <li><strong>The relay can't read your data, with four exceptions.</strong> The rest of what your devices send through it is end-to-end encrypted. The exceptions are messages you send to AI models through Cadence Pro, an agent you choose to continue in the cloud, which runs in a private sandbox that can read that agent, words you have written in a style on the iPhone keyboard, and the live status on your iPhone's Lock Screen, which shows how many agents are working and one agent's name and status.</li>
+                    <li><strong>AI models in Cadence Pro go through our server.</strong> The relay reads each message you send to them and passes it to the company behind the model you choose: OpenAI, Anthropic, Google or xAI. It keeps a record of the usage, not the text.</li>
                     <li><strong>No account to make.</strong> Plus and Pro use a license key. We keep the email you bought with and what we need to run your plan.</li>
                     <li><strong>Anonymous usage counts, on by default.</strong> Which features were used and how often, never content and no ID. Turn it off in Settings → General.</li>
                     <li><strong>Minimal website analytics.</strong> This website uses Vercel Web Analytics (privacy-friendly, no cookies).</li>
@@ -121,10 +121,10 @@
                 How Anthropic and other providers handle that data is governed by your agreement with them, not by this policy.
             </p>
 
-            <h3 id="ai-credits">AI Credits</h3>
+            <h3 id="ai-credits">AI Usage</h3>
             <p>
-                AI credits pay for replies from AI models inside Cadence, without your own account at the company that makes the
-                model. Messages you send with them are not end-to-end encrypted: <strong>our relay reads each one</strong>, so that
+                Cadence Pro includes replies from AI models inside Cadence, without your own account at the company that makes the
+                model. Older versions of Cadence call this AI credits. Messages you send this way are not end-to-end encrypted: <strong>our relay reads each one</strong>, so that
                 it can pass it on and work out the cost.
             </p>
             <ul>
@@ -138,7 +138,7 @@
                     ended, the most it could cost, what it cost, whether you were charged, and reference numbers. One of those is a
                     fingerprint, a code worked out from the request, so that the relay can tell a repeated request from a new one. It doesn't
                     contain the text.</li>
-                <li><strong>What it keeps for your license:</strong> your credit balance, your limits, your top-ups and your refunds</li>
+                <li><strong>What it keeps for your license:</strong> how much AI usage and extra usage you have left, your limits, your purchases and your refunds</li>
             </ul>
             <p>
                 The relay doesn't delete these records on its own. They are the history of what you paid for. It also checks which
@@ -167,8 +167,8 @@
                 The iPhone app is in beta on TestFlight. It reaches your Mac directly on the same Wi-Fi, or through a relay
                 from anywhere else. With the relay, your Mac dials out (no open ports), and every request and reply is
                 end-to-end encrypted with AES-256-GCM using a key derived from your pairing. The relay only sees ciphertext.
-                If you use AI credits from your phone, your Mac then sends that message to the relay again, in a form the relay can
-                read, as described under <a href="#ai-credits">AI Credits</a>.
+                If you send a message to one of these models from your phone, your Mac then sends that message to the relay again, in a form the relay can
+                read, as described under <a href="#ai-credits">AI Usage</a>.
             </p>
             <p>
                 <strong>Writing styles on the iPhone keyboard:</strong> when you dictate in a style, or have something you typed
@@ -251,7 +251,7 @@
             <ul>
                 <li><strong>Voice</strong> is transcribed locally and used only to type text or carry out the request you made</li>
                 <li><strong>Agent data</strong> goes to the providers described above, only to do what you asked</li>
-                <li><strong>Messages sent with AI credits</strong> go through our relay to the company behind the model, only to get the reply. The record of each charge is used to keep your balance and your history right.</li>
+                <li><strong>Messages sent to AI models through Cadence Pro</strong> go through our relay to the company behind the model, only to get the reply. The record of each reply is used to keep your AI usage and your history right.</li>
                 <li><strong>What we keep about your plan</strong> is used to check your license and send you your key</li>
                 <li><strong>Website analytics</strong> help us understand which pages are useful and improve the product</li>
             </ul>
@@ -262,12 +262,12 @@
             </p>
             <ul>
                 <li><strong>Anthropic</strong> (agent features through your Claude Code login; optional features through your API key)</li>
-                <li><strong>OpenAI, Anthropic, Google and xAI</strong> (replies you pay for with AI credits, through our relay)</li>
+                <li><strong>OpenAI, Anthropic, Google and xAI</strong> (replies from AI models in Cadence Pro, through our relay)</li>
                 <li><strong>Providers of other agent CLIs</strong> you choose to run</li>
                 <li><strong>Hugging Face</strong> (one-time downloads of speech and Text Polish models)</li>
                 <li><strong>GitHub</strong> (app downloads and update checks)</li>
                 <li><strong>Stripe</strong> (payments)</li>
-                <li><strong>Vercel</strong> (website analytics, the relay for the phone and for AI credits, sandboxes for agents you continue in the cloud, and the AI services that write in a style for the iPhone keyboard)</li>
+                <li><strong>Vercel</strong> (website analytics, the relay for the phone and for AI models in Cadence Pro, sandboxes for agents you continue in the cloud, and the AI services that write in a style for the iPhone keyboard)</li>
             </ul>
             <p>
                 We do NOT use:
@@ -298,12 +298,12 @@
             <p>
                 Your computers usually work out the key for Drive from your license key, which our license server has too. Computers
                 on a shared account use a secret that the license server made for them. The relay gets neither. The license server also
-                keeps what is listed under <a href="#your-plan">Your Plan</a>. If you use AI credits, the relay keeps the records of your
-                charges listed under <a href="#ai-credits">AI Credits</a>, which are not end-to-end encrypted.
+                keeps what is listed under <a href="#your-plan">Your Plan</a>. If you use AI models through Cadence Pro, the relay keeps the records of your
+                charges listed under <a href="#ai-credits">AI Usage</a>, which are not end-to-end encrypted.
             </p>
             <p>
                 <strong>Security:</strong> Cadence acts only with the macOS permissions you grant, and what
-                passes between your phone and your Mac through the relay is end-to-end encrypted. Messages sent with AI credits are
+                passes between your phone and your Mac through the relay is end-to-end encrypted. Messages sent to AI models through Cadence Pro are
                 not: the relay reads them. A sandbox you continue an agent in can read only that agent.
             </p>
 
@@ -312,7 +312,7 @@
                 Under GDPR, CCPA, and similar privacy laws, you have the right to:
             </p>
             <ul>
-                <li><strong>Access</strong> your data (what Cadence keeps on your Mac is in the folder above; for what we keep about your plan, your AI credits or a waitlist, write to us at the address below)</li>
+                <li><strong>Access</strong> your data (what Cadence keeps on your Mac is in the folder above; for what we keep about your plan, your AI usage or a waitlist, write to us at the address below)</li>
                 <li><strong>Delete</strong> your data (uninstall the app and delete its Application Support folder; for what we keep on our servers, write to us at the address below)</li>
                 <li><strong>Opt out</strong> of usage counts in the app (Settings → General → Send anonymous usage counts) and of website analytics (browser extensions, or disable JavaScript on our website)</li>
             </ul>

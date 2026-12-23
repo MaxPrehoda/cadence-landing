@@ -23,7 +23,7 @@ To remove a phone, open **Settings → iPhone & computers → Paired phones** on
 ## How it connects
 
 - **On the same Wi-Fi**, the phone talks straight to your Mac. It needs a key that only that phone has. This traffic is not encrypted, so use a Wi-Fi network you trust.
-- **Anywhere else**, it goes through Cadence's relay, a server that passes messages between your phone and your Mac. Those messages are end-to-end encrypted, so the relay can't read them. Messages you send with AI credits are the exception: your Mac sends them on through the relay, which reads them to pass them to the company behind the model.
+- **Anywhere else**, it goes through Cadence's relay, a server that passes messages between your phone and your Mac. Those messages are end-to-end encrypted, so the relay can't read them. Messages you send to AI models through Cadence Pro are the exception: your Mac sends them on through the relay, which reads them to pass them to the company behind the model.
 
 Notifications also pass through Apple. [Privacy](#/privacy) says what each one can see.
 
