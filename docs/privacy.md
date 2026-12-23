@@ -91,7 +91,7 @@ The relay doesn't delete its records on its own. It also checks which country a 
 
 ## Your iPhone
 
-- **On the same Wi-Fi**, your phone and your Mac talk directly. Only phones you've paired can see your agents or answer them. This traffic is not encrypted, so someone on the same network could read it. Use a Wi-Fi network you trust.
+- **On the same Wi-Fi**, your phone and your Mac talk directly. Only phones you've paired can see your agents or answer them. What they send each other is encrypted with AES-256-GCM too, with a key made from your pairing, so nobody else on the network can read it. Only three things are open: that Cadence is running there, its version and your Mac's name.
 - **Anywhere else**, messages go through Cadence's relay, a server that passes them along. They're end-to-end encrypted with AES-256-GCM, with a key made from your pairing. The relay can't read them. If you send a message to one of these models from your phone, your Mac then sends that message to the relay again, in a form it can read (see **What goes through AI models in Cadence Pro** above).
 - **Notifications** go through the relay and Apple, also when you're on Wi-Fi. The agent's words are encrypted. The relay and Apple see only "An agent needs you" or "An agent finished".
 - **The live status on your Lock Screen** can't be encrypted. The relay and Apple see how many agents are working, waiting and done, and the name and status of one agent.
