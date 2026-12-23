@@ -88,7 +88,7 @@ Say something that isn't on the list, and an AI works out the steps and does the
 - "computer, translate this to French"
 - "computer, read my last three emails"
 
-> Smart commands run right away, without asking you first. They can run shell commands and send messages.
+Cadence shows you a card and waits for your yes before it runs a shell command, sends a message or an email, clicks in the browser, or opens a link or a file. The card shows exactly what will happen. Looking something up, typing at your cursor, opening an app, and saving a draft or an Obsidian note happen right away.
 
 To use them, connect an Anthropic API key in **Settings → AI**. To turn them off, go to **Settings → Voice commands → Smart commands**.
 

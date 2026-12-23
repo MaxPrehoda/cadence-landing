@@ -16,6 +16,12 @@ You need [Cadence Pro](/pricing), a [paired iPhone](#/iphone) and a Claude Pro o
 3. The agent picks up the same conversation, with your files as they were. It now says **Cloud**. Message it and answer it as usual.
 4. When your Mac wakes, the agent comes home with its changed files, its commits and the rest of the conversation. Anything you send on the way waits and runs on your Mac.
 
+## Give it folders from Cadence Drive
+
+With [Cadence Drive](#/drive) on, choose folders in **Settings → iPhone & computers → Drive folders for cloud agents**. An agent in the cloud can then read and edit them. None are chosen to begin with.
+
+Only text files go along, the newest first, up to 20 MB. Files named like secrets stay on your Mac. The agent's edits are merged when it comes home. If you both changed the same line, you keep both versions.
+
 ## What can go to the cloud
 
 | | What can go |
@@ -32,7 +38,7 @@ If an agent can't go, the app tells you why.
 It can read, edit, run commands and commit. But:
 
 - It can't push, pull or open pull requests. Its commits reach your Mac when it comes home.
-- It can't reach your other folders, local databases, MCP servers, or passwords and keys stored on your Mac.
+- It can't reach your other folders (except the Drive folders you chose), local databases, MCP servers, or passwords and keys stored on your Mac.
 - It doesn't have files that Git ignores. That often includes `.env`.
 - It stops after 15 minutes with nothing to do.
 

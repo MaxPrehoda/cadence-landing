@@ -12,6 +12,7 @@ The rarer settings are under **Advanced**, at the bottom of a section.
 |---|---|---|
 | **Talk shortcut** | Right Option, **Hold to talk** | The key you hold to dictate and tap twice to talk to agents. Click **Change** to pick another. **Tap to start and stop** saves you holding it. See [Hotkeys](#/hotkeys). |
 | **Talk opens ready to** | **Speak** | **Speak** starts the mic. **Type** puts the cursor in the box. |
+| **Screenshots go to** | **Ask** | Where a picture from the camera button goes. **Best match** sends it to the agent it's about. You get a moment to stop it. |
 | **See every agent** | On | `⌃⌘↩` puts every agent on one screen. Turn it off if another app uses those keys. See [See every agent](#/overview). |
 | **Permissions** | | Shows whether Microphone, Accessibility and Input Monitoring are allowed, with a button for each one that isn't. |
 | **What you use Cadence for** | What you picked in setup | Ticks on or off: dictation, agents, iPhone, more than one computer. |
@@ -54,7 +55,7 @@ See [Voice commands](#/voice-commands) for how to use these.
 | **Slack** | Not connected | Sends and reads messages by voice. |
 | **Chrome** | Not connected | Reads and clicks in Chrome by voice. |
 | **Chrome port** (Advanced) | 9222 | Change it only if you opened Chrome on another one. |
-| **Obsidian vault** (Advanced) | None | The folder your Obsidian notes are in. |
+| **Obsidian vault** (Advanced) | None | The folder for "create an Obsidian note called Ideas". "Take a note" saves in Cadence instead. |
 
 ## Terminal
 
@@ -142,7 +143,7 @@ See [Voice commands](#/voice-commands) for how to use these.
 
 **Cadence features**
 
-Pick which connection each job tries first. **Automatic** uses Cadence's own order. If your pick fails, Cadence may use another one you've connected.
+Pick which connection each job tries first. **Automatic** uses Cadence's own order. If your pick fails, Cadence may use another one you've connected. **Used today** shows what these jobs have used since midnight. Your agents are counted under **Usage**.
 
 | Setting | Default | What it does |
 |---|---|---|
@@ -181,9 +182,12 @@ Pick which connection each job tries first. **Automatic** uses Cadence's own ord
 |---|---|---|
 | **Pair a phone** | | **Show code** gives you a code to scan. See [iPhone](#/iphone). |
 | **Paired phones** | | **Remove** signs a phone out at once. |
+| **Notifications on my iPhone** | **Everything** | **Only questions** skips finished work. **Off** silences both. Your Inbox stays the same. |
 | **Control this computer from my phone** | Off | See and use this Mac's screen from your phone. |
 | **Let agents ask to see this screen** | Off | You approve each session and each action. A session ends after 3 minutes idle or 15 minutes in all. |
 | **Continue in the cloud** | Off | Shows up with Pro and a paired phone. See [Continue in the cloud](#/cloud). |
+| **Start new agents while this Mac is off** | Off | Shows up with **Continue in the cloud**. Keeps encrypted copies of the 5 folders you used last, so your phone can start Claude Code in one. |
+| **Drive folders for cloud agents** | None | Shows up with **Continue in the cloud** and Cadence Drive. An agent in the cloud can read and edit the folders you pick. |
 | **Other computers** | | Show a code here and type it on the other computer. It works once, for 10 minutes. Each then sees the other's agents. Needs Pro. |
 | **Cadence Drive** | Off | One folder on all your computers. Needs Pro. See [Cadence Drive](#/drive). |
 | **Linux servers** | | Adds a server by its SSH address. Cadence sets it up, and you can start agents on it. |
