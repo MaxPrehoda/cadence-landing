@@ -67,6 +67,11 @@
           "id": "drive",
           "title": "Cadence Drive",
           "seoTitle": "Cadence Drive: one folder on all your computers · Cadence Docs"
+        },
+        {
+          "id": "group-chat",
+          "title": "Group chat and AI usage",
+          "seoTitle": "Group chat: ask several AI models at once · Cadence Docs"
         }
       ]
     },
