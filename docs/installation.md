@@ -77,7 +77,7 @@ tccutil reset All com.cadence.app
 
 ## Update
 
-Cadence looks for a new version when it opens and every 6 hours. When one is ready, the toolbar and the Inbox say so. Click **Install and relaunch**.
+Cadence looks for a new version when it opens and every hour. When one is ready, the toolbar and the Inbox say so. Click **Install and relaunch**.
 
 - To check now, open **Settings → General** and click **Check now**.
 - To stop checking, turn off **Check for updates automatically** in the same place.
