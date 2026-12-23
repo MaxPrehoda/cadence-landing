@@ -150,6 +150,8 @@
         @media (hover: hover) { footer a:hover { color: #fff; } }
 
         @media (max-width: 700px) {
+            /* What a thumb taps is 44 px high. */
+            .nav .btn { height: 44px; } .nav nav a:not(.btn, .opt), .wordmark, footer a { display: inline-flex; align-items: center; min-height: 44px; } footer ul { gap: 0 22px; }
             .nav nav { gap: 18px; } .nav nav a.opt { display: none; }
             .sky { top: calc(var(--w) * -.428 - 84px); }
             .plans { grid-template-columns: minmax(0, 1fr); margin-top: 60px; padding: 0 12px; }

@@ -278,6 +278,8 @@
             .tile { min-height: 440px; }
         }
         @media (max-width: 700px) {
+            /* What a thumb taps is 44 px high. */
+            .nav .btn { height: 44px; } .nav nav a:not(.btn, .opt), .wordmark, footer a { display: inline-flex; align-items: center; min-height: 44px; } footer ul { gap: 0 22px; }
             .nav nav { gap: 18px; } .nav nav a.opt { display: none; }
             .window { padding: 0 12px; } .frame { aspect-ratio: 1360 / 1600; border-radius: 14px; }
                 .sky { top: calc(var(--w) * -.428 - 84px); }

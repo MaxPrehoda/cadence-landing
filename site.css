@@ -168,5 +168,7 @@ pre code { padding: 0; background: none; font-size: inherit; overflow-wrap: norm
     .prose th, .prose td { padding: 11px 13px; }
     .form-row { flex-direction: column; } .form-row input[type=email] { flex: none; }
     footer { margin-top: 80px; }
+    /* What a thumb taps is 44 px high. */
+    .nav .btn { height: 44px; } .nav nav a:not(.btn, .opt), .wordmark, footer a { display: inline-flex; align-items: center; min-height: 44px; } footer ul { gap: 0 22px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
