@@ -31,11 +31,11 @@ Every reply uses a part of what Pro includes in a month. Cadence shows it in per
 
 - Before you send, the group chat shows the most a round can use.
 - After a reply, you see what it used.
-- What you don't use ends when it resets, counted from your billing date.
+- It resets every month, counted from your billing date, also when you pay for a year. With a lifetime license it counts from the day the license was made. What you don't use ends then.
 
-**The free trial doesn't include AI usage,** so group chat starts with a paid Pro plan.
+**What includes it:** a paid Pro plan, if what you paid before tax is at least $10 for the month or $100 for the year, and every lifetime license. The free trial doesn't include it.
 
-Agents such as Claude Code and Codex run on your own accounts. They don't count here.
+Agents such as Claude Code and Codex run on your own accounts, and their messages don't count here. Only agents you [continue in the cloud](#/cloud) run on Cadence's servers: many hours there in one month can use up part of your AI usage too.
 
 ## See and limit your usage
 
@@ -46,11 +46,11 @@ Press **Edit limits** to set two monthly limits:
 - **Warn me at** shows a warning. Replies keep working.
 - **Stop at** stops every reply that could go past it, until the 1st of the next month or until you change it.
 
-Both count included and extra usage together. There is also a limit for one day, which resets at midnight Pacific time.
+Both count included and extra usage together, in percent of what Pro includes in a month. You can set more than 100% if you add extra usage. Replies still being written count at the most they can use. There is also a fixed limit for one day, which resets at midnight Pacific time.
 
 ## When your usage is empty
 
-New replies wait until the day it resets. You can also press **Add extra usage** in **Settings → Pro & usage**. You see the price and how much it adds before you pay. Extra usage carries over to the next month.
+New replies wait until the day it resets. You can also press **Add extra usage** in **Settings → Pro & usage**. You see the price and how much it adds before you pay. Extra usage is used after what Pro includes, and what is left carries over to the next month.
 
 ## Where your messages go
 
