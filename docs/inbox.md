@@ -28,6 +28,8 @@ Agents in a terminal word their own options, so a permission card can say someth
 | `V` | Speak a reply. Press again to stop |
 | `S` | Select part of the screen to send with your reply |
 | `P` | Show or hide the whole plan |
+| `N` | On a finished card, start the next step Cadence suggests |
+| `B` | On a finished card from another terminal, move that agent into Cadence |
 | `↑` | Open the agent |
 | `Esc` | Take back an answer in its first two seconds. Otherwise close the panel |
 | `⌘N` | Start a new agent |

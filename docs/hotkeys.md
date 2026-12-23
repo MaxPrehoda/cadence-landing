@@ -50,6 +50,8 @@ These work while the Inbox panel is in front.
 | `V` | Speak a reply |
 | `S` | Attach a picture of part of your screen |
 | `P` | Read the whole plan |
+| `N` | Start the next step Cadence suggests, on a finished card |
+| `B` | Move a finished agent from another terminal into Cadence |
 | `↑` | Open the agent's full thread |
 | `Esc` | Undo an answer within two seconds, or close |
 | `⌘N` | New agent |
