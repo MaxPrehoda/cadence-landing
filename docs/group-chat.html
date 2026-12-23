@@ -298,6 +298,9 @@
         }
         return html;
     };
+    // A screen reader says the column's name with each cell.
+    const baseCell = renderer.tablecell.bind(renderer);
+    renderer.tablecell = (text, flags) => baseCell(text, flags).replace(/^<th(?=[ >])/, '<th scope="col"');
     marked.use({ renderer });
 
     // The heading in an address: /docs/inbox#keys, or #/inbox/keys in a local preview.
