@@ -78,6 +78,18 @@ const TYPED = [
     ['punctuation', 'text-polish#pick-a-writing-style'],
     ['permissions', 'installation#permissions'],
     ['contact support', 'troubleshooting#still-stuck'],
+    ['password', 'troubleshooting#i-spoke-a-password-and-it-isnt-in-my-history'],
+    ['wifi', 'troubleshooting#my-iphone-cant-reach-my-mac'],
+    ['slow', 'troubleshooting#still-stuck'],
+    ['battery', 'toolbar#the-menu'],
+    ['after the trial', 'installation#plans-and-your-license-key'],
+    ['log out', 'installation#plans-and-your-license-key'],
+    ['notes', 'voice-commands#what-you-can-say'],
+    ['reminder', 'voice-commands#what-you-can-say'],
+    ['two monitors', 'troubleshooting#the-toolbar-is-gone'],
+    ['dark mode', 'settings#terminal'],
+    ['bigger text', 'settings#terminal'],
+    ['restore a deleted file', 'drive#get-an-old-version-back'],
     ['reset everything', 'troubleshooting#start-over-with-default-settings'],
 ];
 const index = search.prepareDocs(sections);
