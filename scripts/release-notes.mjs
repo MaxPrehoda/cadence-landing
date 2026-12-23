@@ -229,6 +229,7 @@ function postPage(rel, newer, older) {
     <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to the text</a>
 
 <header class="nav" id="nav">
     <div class="nav-in">
@@ -241,7 +242,7 @@ function postPage(rel, newer, older) {
     </div>
 </header>
 
-<main><article class="article">
+<main id="main"><article class="article">
     <p class="meta"><time datetime="${rel.date.ymd}">${rel.date.short}</time></p>
     <h1 class="article-title">What's new in Cadence ${esc(rel.version)}</h1>
 ${rel.dek ? `    <p class="article-dek">${rel.dek}</p>\n` : ''}    <div class="article-body prose">

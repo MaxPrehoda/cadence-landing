@@ -100,3 +100,11 @@ test("nothing that is only a div is made to be clicked", () => each((p) => p.see
   "onclick" in n.attrs && !/^(a|button|input|summary|label|select)$/.test(n.tag) && !("tabindex" in n.attrs && n.attrs.role)).map(short)));
 
 test("the tab key follows the page: no tabindex above 0", () => each((p) => p.nodes.filter((n) => +(n.attrs.tabindex ?? 0) > 0).map(short)));
+
+test("the first thing the keyboard reaches is the way past the menu", () => each((p) => {
+  const first = p.seen.find((n) => (n.tag === "a" && "href" in n.attrs) || n.tag === "button" || n.tag === "input");
+  if (!p.nodes.some((n) => n.tag === "nav")) return [];
+  return first?.attrs.class === "skip" && p.ids.get(first.attrs.href.slice(1))?.tag === "main" ? [] : [first ? short(first) : "nothing"];
+}));
+
+test("a table's headings say what they head", () => each((p) => p.seen.filter((n) => n.tag === "th" && !n.attrs.scope).map((n) => `th ${said(n)}`)));

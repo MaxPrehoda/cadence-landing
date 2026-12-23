@@ -139,6 +139,7 @@
     <script defer src="/platform.js"></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to the text</a>
 
 <header class="nav" id="nav">
     <div class="nav-in">
@@ -151,7 +152,7 @@
     </div>
 </header>
 
-<main class="guide">
+<main class="guide" id="main">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Cadence</a><span class="sep">/</span><a href="/guides">Guides</a><span class="sep">/</span><span>Multiple Claude Code agents</span></nav>
 
     <h1 class="guide-title">Run multiple Claude Code agents at once</h1>
@@ -187,7 +188,7 @@
         <h2 id="ways">Seven ways to do it</h2>
         <div class="table-wrap"><table>
             <thead>
-                <tr><th>Way</th><th>What it is</th><th>Where it runs</th><th>Works with other agents</th><th>Status</th></tr>
+                <tr><th scope="col">Way</th><th scope="col">What it is</th><th scope="col">Where it runs</th><th scope="col">Works with other agents</th><th scope="col">Status</th></tr>
             </thead>
             <tbody>
                 <tr><td><a href="#worktrees">A terminal per agent</a></td><td>You run each one in its own window</td><td>Your Mac</td><td>Yes</td><td>Stable</td></tr>
@@ -286,7 +287,7 @@ claude --bg "investigate the flaky settings test"   # dispatch from the shell</c
         <p>The <a href="/docs/toolbar">toolbar</a> has one dot per agent. Blue is working, amber needs you, green is done. Click <strong>Inbox</strong> there for one list of every question.</p>
         <div class="table-wrap"><table>
             <thead>
-                <tr><th>Key</th><th>What it does</th></tr>
+                <tr><th scope="col">Key</th><th scope="col">What it does</th></tr>
             </thead>
             <tbody>
                 <tr><td><kbd>1</kbd> to <kbd>9</kbd></td><td>Pick an answer</td></tr>

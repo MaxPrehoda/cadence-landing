@@ -88,6 +88,8 @@
         a { color: inherit; }
         ul { list-style: none; }
         :focus-visible { outline: 2px solid #8ab8ff; outline-offset: 3px; border-radius: 6px; }
+        .skip { position: fixed; left: 16px; top: 12px; z-index: 30; padding: 10px 16px; border-radius: 10px; background: #fff; color: #0b0b0c; font-weight: 600; text-decoration: none; }
+        .skip:not(:focus) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
         .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
         .sr, .hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -313,6 +315,7 @@
     </script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to the text</a>
 
 <header class="nav" id="nav">
     <div class="nav-in">
@@ -325,7 +328,7 @@
     </div>
 </header>
 
-<main>
+<main id="main">
 <section class="hero">
     <div class="hero-copy">
         <h1>Your whole agent<br>setup in one app.</h1>

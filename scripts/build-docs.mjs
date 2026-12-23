@@ -37,6 +37,9 @@ renderer.link = (href, title, text) => {
     const html = baseLink(href, title, text);
     return typeof href === 'string' && /^https?:/i.test(href) ? html.replace('<a ', '<a target="_blank" rel="noopener" ') : html;
 };
+// A screen reader says the column's name with each cell.
+const baseCell = renderer.tablecell.bind(renderer);
+renderer.tablecell = (text, flags) => baseCell(text, flags).replace(/^<th(?=[ >])/, '<th scope="col"');
 marked.use({ renderer });
 
 // First real paragraph, as plain text, trimmed at a word boundary.

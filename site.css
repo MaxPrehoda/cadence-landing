@@ -28,6 +28,8 @@ a { color: inherit; text-decoration-color: rgba(255,255,255,.4); text-decoration
 p, li, dd { text-wrap: pretty; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 2px solid #8ab8ff; outline-offset: 3px; border-radius: 6px; }
+.skip { position: fixed; left: 16px; top: 12px; z-index: 30; padding: 10px 16px; border-radius: 10px; background: #fff; color: #0b0b0c; font-weight: 600; text-decoration: none; }
+.skip:not(:focus) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .sr, .hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 h1, h2, h3 { font-weight: 600; text-wrap: balance; }
