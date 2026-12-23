@@ -56,6 +56,7 @@
 - [Guides](https://www.cadencevoice.ai/guides): how to run coding agents on a Mac, with and without Cadence
 - [Run multiple Claude Code agents at once](https://www.cadencevoice.ai/guides/run-multiple-claude-code-agents)
 - [Claude Code notifications on Mac](https://www.cadencevoice.ai/guides/claude-code-notifications-mac)
+- [Claude Code notification hook generator](https://www.cadencevoice.ai/guides/claude-code-hook-generator): makes the settings for a sound, banner or spoken alert
 - [Codex notifications on Mac](https://www.cadencevoice.ai/guides/codex-notifications-mac)
 - [Claude Code on iPhone](https://www.cadencevoice.ai/guides/claude-code-on-iphone)
 - [Run Claude Code on a remote server](https://www.cadencevoice.ai/guides/coding-agents-on-a-server)
@@ -64,6 +65,18 @@
 - [Offline dictation on a Mac](https://www.cadencevoice.ai/guides/offline-dictation-mac)
 - [A Mac app for herdr](https://www.cadencevoice.ai/guides/herdr-mac-app)
 - [Best tools to run parallel coding agents](https://www.cadencevoice.ai/guides/best-tools-parallel-coding-agents)
+- [Comparisons](https://www.cadencevoice.ai/compare): Cadence next to other apps, with prices and when to pick the other one
+- [Cadence vs Wispr Flow](https://www.cadencevoice.ai/compare/wispr-flow)
+- [Cadence vs Superwhisper](https://www.cadencevoice.ai/compare/superwhisper)
+- [Cadence vs Conductor](https://www.cadencevoice.ai/compare/conductor)
+- [Cadence vs cmux](https://www.cadencevoice.ai/compare/cmux)
+- [Cadence vs Claude Squad](https://www.cadencevoice.ai/compare/claude-squad)
+- [Cadence vs One](https://www.cadencevoice.ai/compare/one)
+- [Wispr Flow alternatives for Mac](https://www.cadencevoice.ai/compare/wispr-flow-alternatives)
+- [Superwhisper alternatives for Mac](https://www.cadencevoice.ai/compare/superwhisper-alternatives)
+- [Conductor alternatives](https://www.cadencevoice.ai/compare/conductor-alternatives)
+- [Wispr Flow vs Superwhisper](https://www.cadencevoice.ai/compare/wispr-flow-vs-superwhisper)
+- [Conductor vs cmux](https://www.cadencevoice.ai/compare/conductor-vs-cmux)
 - [Comparisons](https://www.cadencevoice.ai/compare): Cadence next to One, Conductor and Claude Squad
 - [Writing](https://www.cadencevoice.ai/blog): what we build and what we learn. Posts marked "About early Cadence" describe the app as it was in early 2026
 - [Cadence for Windows](https://www.cadencevoice.ai/windows): download, install steps, what is and is not in it, where to report problems
