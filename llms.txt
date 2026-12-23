@@ -77,6 +77,7 @@
 - [Conductor alternatives](https://www.cadencevoice.ai/compare/conductor-alternatives)
 - [Wispr Flow vs Superwhisper](https://www.cadencevoice.ai/compare/wispr-flow-vs-superwhisper)
 - [Conductor vs cmux](https://www.cadencevoice.ai/compare/conductor-vs-cmux)
+- [Conductor vs Paradev (formerly Superset)](https://www.cadencevoice.ai/compare/conductor-vs-paradev)
 - [Comparisons](https://www.cadencevoice.ai/compare): Cadence next to One, Conductor and Claude Squad
 - [Writing](https://www.cadencevoice.ai/blog): what we build and what we learn. Posts marked "About early Cadence" describe the app as it was in early 2026
 - [Cadence for Windows](https://www.cadencevoice.ai/windows): download, install steps, what is and is not in it, where to report problems
