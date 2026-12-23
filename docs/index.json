@@ -71,7 +71,8 @@
         {
           "id": "group-chat",
           "title": "Group chat and AI usage",
-          "seoTitle": "Group chat: ask several AI models at once · Cadence Docs"
+          "seoTitle": "Ask GPT, Claude, Gemini and Grok in one chat · Cadence Docs",
+          "description": "Ask GPT, Claude, Gemini and Grok one question in one chat. They answer one after the other, and each can build on the replies before it."
         }
       ]
     },

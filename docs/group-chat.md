@@ -10,7 +10,7 @@ Group chat comes with [Cadence Pro](/pricing). It uses the AI usage that Pro inc
 2. Choose a model and press **Add agent**. Do this for each model you want. Adding an agent sends nothing.
 3. Type your question and press Return.
 
-The models come from OpenAI, Anthropic, Google and xAI. Some may not be offered in your country.
+The models are GPT from OpenAI, Claude from Anthropic, Gemini from Google and Grok from xAI. Some may not be offered in your country.
 
 ## Choose who answers
 
