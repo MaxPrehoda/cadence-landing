@@ -37,7 +37,7 @@ The rarer settings are under **Advanced**, at the bottom of a section.
 | **Fixes for misheard words** | None | When Cadence hears one thing, it writes another. |
 | **Speech model** (Advanced) | Parakeet v2 (English) | What turns your speech into text. See [Dictation](#/dictation). |
 | **Custom writing styles** (Advanced) | None | Your own instructions, to use in any app. |
-| **Save recordings** (Advanced) | Off | Keeps the audio and text of your last 300 dictations on this Mac. |
+| **Save recordings** (Advanced) | Off | Keeps the audio and text of your last 300 dictations on this Mac. **Delete** removes all that are kept. |
 
 ## Voice commands
 

@@ -111,7 +111,7 @@
             "name": "Can Cadence give each agent its own git worktree like Claude Squad?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "For Claude Code in a Cadence chat, yes. Tick Work in a separate git worktree when you start the agent, and it gets its own branch in ~/.cadence/worktrees/. For terminal agents, make a worktree yourself and pick it as the agent's folder."
+                "text": "For Claude Code in a Cadence chat, yes. Tick Give it its own copy of the project when you start the agent, and it gets its own branch in ~/.cadence/worktrees/. For terminal agents, make a worktree yourself and pick it as the agent's folder."
             }
         }
     ]
@@ -183,7 +183,7 @@
             </thead>
             <tbody>
                 <tr><th scope="row">What it is</th><td>A Mac app: one window for all your agents, and one list of their questions</td><td>A terminal app (TUI) that runs each agent in its own tmux session and git worktree</td></tr>
-                <tr><th scope="row">Platform</th><td>macOS 13 or later, Apple Silicon only</td><td>macOS and Linux. Windows builds exist, but it needs tmux, and its installer points Windows users to WSL</td></tr>
+                <tr><th scope="row">Platform</th><td>macOS 13 or later on Apple Silicon, or Windows 11 x64</td><td>macOS and Linux. Windows builds exist, but it needs tmux, and its installer points Windows users to WSL</td></tr>
                 <tr><th scope="row">Price</th><td>Free. Plus is $5 a month, Pro is $20 a month</td><td>Free</td></tr>
                 <tr><th scope="row">Source code</th><td>Closed</td><td>Open source, AGPL-3.0 (about 8.6k GitHub stars)</td></tr>
                 <tr><th scope="row">Install</th><td>DMG or <code>brew install --cask maxprehoda/tap/cadence</code></td><td><code>brew install claude-squad</code> or an install script. Needs tmux and the GitHub CLI</td></tr>
@@ -264,13 +264,13 @@
         </div>
         <div class="qa">
             <h3>Can Cadence give each agent its own git worktree like Claude Squad?</h3>
-            <p>For Claude Code in a Cadence chat, yes. Tick <strong>Work in a separate git worktree</strong> when you start the agent, and it gets its own branch in <code>~/.cadence/worktrees/</code>. For terminal agents, make a worktree yourself and pick it as the agent's folder.</p>
+            <p>For Claude Code in a Cadence chat, yes. Tick <strong>Give it its own copy of the project</strong> when you start the agent, and it gets its own branch in <code>~/.cadence/worktrees/</code>. For terminal agents, make a worktree yourself and pick it as the agent's folder.</p>
         </div>
     </article>
 
     <aside class="try panel" aria-labelledby="try-cadence">
         <h2 id="try-cadence">Try Cadence</h2>
-        <p>All your agents in one window. When one needs an answer, press one key. Free, no account. macOS 13 or later on Apple Silicon.</p>
+        <p>All your agents in one window. When one needs an answer, press one key. Free, no account. macOS 13 or later on Apple Silicon, or Windows 11 x64.</p>
         <div class="row">
             <a class="btn" href="/download">Download for Mac</a>
             <code>brew install --cask maxprehoda/tap/cadence</code>
