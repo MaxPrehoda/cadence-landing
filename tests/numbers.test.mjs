@@ -45,7 +45,7 @@ const FACTS = [
     ['the copy of a quiet agent', 'three', 'relay/cloud.rs STALE_MS', /has been quiet for (\w+) days/g],
     ['Cadence looks for an update', 'hour', 'updater.rs CHECK_EVERY', /when it opens and every ((?:\d+ )?\w+)/g],
     ['recordings kept', '300', 'processor.rs save_recording', /audio and text of your last (\d+) dictations/g],
-    ['dictations in the history', '50', 'state.rs', /(?<!audio and text of your )last (\d+) dictations/g],
+    ['dictations in the history', '50', 'processor.rs, dictation_history', /(?<!audio and text of your )last (\d+) dictations/g],
     ['what Talk kept, in days', '7', 'continuous_review.rs KEEP_FOR', /is kept too, for (\d+) days/g],
     ['the speech model', '630 MB', 'the download', /speech model(?: once, about| \() ?(\d+ MB)/g],
     ['the model for Cleaned up', '1.1 GB', 'the download', /(?:tidies up your text \(|writing style downloads another )([\d.]+ GB)/g],
