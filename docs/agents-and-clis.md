@@ -5,19 +5,20 @@ Cadence runs the coding agents you already use, each in its own tab. Start one i
 ## Start an agent
 
 1. Click **⋯** on the [toolbar](#/toolbar) and choose **New agent…**. Or click **+** in the [Inbox](#/inbox) panel.
-2. Pick an agent.
-3. Type a **Folder**. Add a **First message** if you want.
+2. Pick an agent. Cadence starts with one that is installed on your computer and says when one is missing.
+3. Type a **Folder**, or leave it empty for your home folder. Add a **First message** if you want.
 4. Click **Start**.
 
 There are faster ways:
 
+- Click **New agent** above the sidebar in the Cadence window for the agent you used last, in the folder you're in. The arrow beside it offers **New agent as a chat**, **New agent in a terminal**, **Group chat** and **New terminal**.
 - Tap Option twice and say what you need. See [Talk](#/talk).
 - Rest the pointer on the toolbar's dots and click **New** for another agent of the same kind, in the folder you used last.
 - Press `⌘T` in the Cadence window for a new shell, and type `claude` or `codex` as you always do.
 
 ## Agents you can run
 
-Claude Code, Codex, OpenCode, Pi, Omp, Amp, Grok, Cursor, Copilot and Gemini.
+Claude Code, Codex, OpenCode, Pi, Omp, Amp, Grok, Cursor, Copilot, Gemini and Goose.
 
 Each one has to be installed and signed in on your Mac. **Settings → AI** can install Claude Code for you, and Codex if you have npm or Homebrew. Cadence doesn't manage their accounts or settings.
 
@@ -32,9 +33,9 @@ The sidebar lists your agents by project and branch. Anyone waiting for you is a
 | `⌘J` | Go to the next agent that needs you |
 | `⌘T` | Open a new tab |
 | `⌘D` / `⇧⌘D` | Split right / down |
-| `⇧⌘Return` | Make one pane fill the tab, or put it back |
-| `⌘F` / `⇧⌘F` | Search this pane / every pane |
-| `⌘W` / `⌥⌘W` | Close a pane / a tab |
+| `⇧⌘Return` | Make one terminal fill the tab, or put it back |
+| `⌘F` / `⇧⌘F` | Search this terminal / every terminal |
+| `⌘W` / `⌥⌘W` | Close a terminal / a tab |
 | `⇧⌘T` | Undo a close |
 | `⌘/` | Show or hide the sidebar |
 | `⇧⌘P` | Show every command |
@@ -46,7 +47,7 @@ To change a key, open **Settings → Terminal → Keyboard shortcuts**.
 | You do this | What happens |
 |---|---|
 | Close the window, quit Cadence or update it | The agent keeps running |
-| Close its tab or pane | The agent ends after 60 seconds. Press `⇧⌘T` before then to get it back |
+| Close its tab or terminal | The agent ends after 60 seconds. Press `⇧⌘T` before then to get it back |
 | End it from the toolbar or the Inbox | The agent ends right away |
 | Restart your Mac | Claude Code, Codex and Pi reopen their conversation when you open Cadence |
 
@@ -54,11 +55,11 @@ To wait longer than 60 seconds, change **Undo close time** in **Settings → Ter
 
 ## See an agent as a chat
 
-A Claude Code agent in a terminal can show as a chat instead. Hover it in the sidebar, click **⋯**, then **Show as a chat**. **Show as a terminal** switches back.
+An agent in a terminal can show as a chat instead. Hover it in the sidebar, click **⋯**, then **Show as a chat**. **Show as a terminal** switches back.
 
 It's the same agent in the same place. What you write in the chat is typed into its terminal, and its questions show as buttons. Cadence remembers your choice for each agent.
 
-This works with Claude Code on this computer for now. Other agents show as terminals.
+This works with Claude Code, Codex, OpenCode, Goose and Pi on this computer. Other agents show as terminals.
 
 If your agents open in another app, like Ghostty, the chat opens in the Cadence window and clicking the agent still opens your app.
 
@@ -76,7 +77,7 @@ When you pick **Claude Code**, choose **Terminal** or **Cadence chat**:
 
 A git worktree is a second copy of your repo on its own branch. Two agents can work at once without changing each other's files.
 
-The [Director](#/director) also starts its agents as Cadence chats. Talk can reach those, and each one gets its own copy unless you turn off **Settings → AI → Use separate working folders for sessions**.
+The [Director](#/director) also starts its agents as Cadence chats. Talk can reach those, and each one gets its own copy unless you turn off **Settings → AI → Give agents their own copy of the project**.
 
 The copies are in `~/.cadence/worktrees/`, on branches named `cadence/<name>-<id>`. Ending an agent commits what it was working on and removes the copy. The branch stays, so you can review and merge it. To see what an agent changed, hover it in the sidebar, click **⋯**, then **Show what it changed**.
 

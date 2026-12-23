@@ -19,7 +19,7 @@ The rarer settings are under **Advanced**, at the bottom of a section.
 | **Show the toolbar** | On | The small bar at the edge of your screen. |
 | **Notifications** | On | Tells you when an agent finishes or needs you. |
 | **Send anonymous usage counts** | On | Counts which features are used. Never your words, and no ID. See [Privacy](#/privacy). |
-| **Check for updates** | | **Check now** looks for a new version. |
+| **Check for updates now** | | Looks for a new version. |
 | **Check for updates automatically** | On | Checks when Cadence opens. You choose when to install. |
 | **Reset permissions** (Advanced) | | Clears Cadence's permissions and reopens it, so macOS asks again. Use it when macOS shows Cadence as allowed but it isn't working. |
 
@@ -92,7 +92,7 @@ See [Voice commands](#/voice-commands) for how to use these.
 | **Scrollback** | 10,000 lines | How far back you can scroll. Up to 200,000. |
 | **Left Option works as Meta** | On | Terminal programs get Left Option as the Meta key. Right Option still types symbols. |
 | **Copy when you select** | Off | Copies text as soon as you select it. |
-| **Undo close time** | 60 seconds | How long a closed pane keeps running, so you can bring it back. Up to 600. |
+| **Undo close time** | 60 seconds | How long a closed terminal keeps running, so you can bring it back. Up to 600. |
 | **Bell** | Mark the tab | Or nothing, or a beep. |
 
 **Window**
@@ -106,7 +106,7 @@ See [Voice commands](#/voice-commands) for how to use these.
 | **Group the sidebar by** | Project | Or computer, what agents are doing, or nothing. |
 | **Tabs** | Top | Top, bottom or hidden. |
 | **Status bar** | On | The line at the bottom with the folder, computer and theme. |
-| **Pane title bars** | On | The thin bar on each pane with its name and buttons. |
+| **Title bars** | On | The thin bar on each terminal with its name and buttons. |
 | **Density** | Comfortable | Compact fits more on screen. |
 
 **Shortcuts and commands**
@@ -155,18 +155,18 @@ Pick which connection each job tries first. **Automatic** uses Cadence's own ord
 
 | Setting | Default | What it does |
 |---|---|---|
-| **Session permissions** | Ask first | **Ask first**: agents ask before they act. **Edit files**: they edit freely and ask for the rest. **Full access**: they don't ask. The Inbox panel shows the same switch as **Ask / Edits / Auto**. |
+| **What agents may do** | Ask first | **Ask first**: agents ask before they act. **Edit files**: they edit freely and ask for the rest. **Full access**: they don't ask. The Inbox panel shows the same switch as **Ask / Edits / Auto**. |
 | **Allow reading and searching without asking** | On | Lets agents read files and search, including the web. |
-| **Use separate working folders for sessions** | On | Each agent works on its own Git branch, in `~/.cadence/worktrees/`. |
+| **Give agents their own copy of the project** | On | Each agent works on its own Git branch, in `~/.cadence/worktrees/`. |
 
 **Spoken replies and requests**
 
 | Setting | Default | What it does |
 |---|---|---|
-| **Read coding-session updates aloud** | On | You hear when an agent finishes or needs you. |
+| **Read agents' updates aloud** | On | You hear when an agent finishes or needs you. |
 | **Voice and speed** | Samantha, 190 words a minute | Any voice on your Mac. 120 to 300 words a minute. |
 | **Play replies on** | Same as your computer | Send them to headphones instead. |
-| **Use last session when no name is given** | On | Off: say the agent's name to send it a request. Dictation is never sent to an agent. |
+| **Send to the last agent if you say no name** | On | Off: say the agent's name to send it a request. Dictation is never sent to an agent. |
 
 **Advanced**
 

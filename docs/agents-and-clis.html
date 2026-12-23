@@ -186,18 +186,19 @@
 <h2 id="start-an-agent">Start an agent</h2>
 <ol>
 <li>Click <strong>⋯</strong> on the <a href="/docs/toolbar">toolbar</a> and choose <strong>New agent…</strong>. Or click <strong>+</strong> in the <a href="/docs/inbox">Inbox</a> panel.</li>
-<li>Pick an agent.</li>
-<li>Type a <strong>Folder</strong>. Add a <strong>First message</strong> if you want.</li>
+<li>Pick an agent. Cadence starts with one that is installed on your computer and says when one is missing.</li>
+<li>Type a <strong>Folder</strong>, or leave it empty for your home folder. Add a <strong>First message</strong> if you want.</li>
 <li>Click <strong>Start</strong>.</li>
 </ol>
 <p>There are faster ways:</p>
 <ul>
+<li>Click <strong>New agent</strong> above the sidebar in the Cadence window for the agent you used last, in the folder you&#39;re in. The arrow beside it offers <strong>New agent as a chat</strong>, <strong>New agent in a terminal</strong>, <strong>Group chat</strong> and <strong>New terminal</strong>.</li>
 <li>Tap Option twice and say what you need. See <a href="/docs/talk">Talk</a>.</li>
 <li>Rest the pointer on the toolbar&#39;s dots and click <strong>New</strong> for another agent of the same kind, in the folder you used last.</li>
 <li>Press <code>⌘T</code> in the Cadence window for a new shell, and type <code>claude</code> or <code>codex</code> as you always do.</li>
 </ul>
 <h2 id="agents-you-can-run">Agents you can run</h2>
-<p>Claude Code, Codex, OpenCode, Pi, Omp, Amp, Grok, Cursor, Copilot and Gemini.</p>
+<p>Claude Code, Codex, OpenCode, Pi, Omp, Amp, Grok, Cursor, Copilot, Gemini and Goose.</p>
 <p>Each one has to be installed and signed in on your Mac. <strong>Settings → AI</strong> can install Claude Code for you, and Codex if you have npm or Homebrew. Cadence doesn&#39;t manage their accounts or settings.</p>
 <p><strong>Local model</strong> runs an open model on your Mac, inside Claude Code&#39;s terminal. Cadence sets up Ollama (about 175 MB) and downloads the model. It&#39;s free, and less capable than Claude, so give it smaller tasks.</p>
 <h2 id="find-your-way-around-the-window">Find your way around the window</h2>
@@ -223,15 +224,15 @@
 </tr>
 <tr>
 <td><code>⇧⌘Return</code></td>
-<td>Make one pane fill the tab, or put it back</td>
+<td>Make one terminal fill the tab, or put it back</td>
 </tr>
 <tr>
 <td><code>⌘F</code> / <code>⇧⌘F</code></td>
-<td>Search this pane / every pane</td>
+<td>Search this terminal / every terminal</td>
 </tr>
 <tr>
 <td><code>⌘W</code> / <code>⌥⌘W</code></td>
-<td>Close a pane / a tab</td>
+<td>Close a terminal / a tab</td>
 </tr>
 <tr>
 <td><code>⇧⌘T</code></td>
@@ -260,7 +261,7 @@
 <td>The agent keeps running</td>
 </tr>
 <tr>
-<td>Close its tab or pane</td>
+<td>Close its tab or terminal</td>
 <td>The agent ends after 60 seconds. Press <code>⇧⌘T</code> before then to get it back</td>
 </tr>
 <tr>
@@ -274,9 +275,9 @@
 </tbody></table></div>
 <p>To wait longer than 60 seconds, change <strong>Undo close time</strong> in <strong>Settings → Terminal</strong>. The limit is 600.</p>
 <h2 id="see-an-agent-as-a-chat">See an agent as a chat</h2>
-<p>A Claude Code agent in a terminal can show as a chat instead. Hover it in the sidebar, click <strong>⋯</strong>, then <strong>Show as a chat</strong>. <strong>Show as a terminal</strong> switches back.</p>
+<p>An agent in a terminal can show as a chat instead. Hover it in the sidebar, click <strong>⋯</strong>, then <strong>Show as a chat</strong>. <strong>Show as a terminal</strong> switches back.</p>
 <p>It&#39;s the same agent in the same place. What you write in the chat is typed into its terminal, and its questions show as buttons. Cadence remembers your choice for each agent.</p>
-<p>This works with Claude Code on this computer for now. Other agents show as terminals.</p>
+<p>This works with Claude Code, Codex, OpenCode, Goose and Pi on this computer. Other agents show as terminals.</p>
 <p>If your agents open in another app, like Ghostty, the chat opens in the Cadence window and clicking the agent still opens your app.</p>
 <h2 id="two-ways-to-run-claude-code">Two ways to run Claude Code</h2>
 <p>When you pick <strong>Claude Code</strong>, choose <strong>Terminal</strong> or <strong>Cadence chat</strong>:</p>
@@ -315,7 +316,7 @@
 </tr>
 </tbody></table></div>
 <p>A git worktree is a second copy of your repo on its own branch. Two agents can work at once without changing each other&#39;s files.</p>
-<p>The <a href="/docs/director">Director</a> also starts its agents as Cadence chats. Talk can reach those, and each one gets its own copy unless you turn off <strong>Settings → AI → Use separate working folders for sessions</strong>.</p>
+<p>The <a href="/docs/director">Director</a> also starts its agents as Cadence chats. Talk can reach those, and each one gets its own copy unless you turn off <strong>Settings → AI → Give agents their own copy of the project</strong>.</p>
 <p>The copies are in <code>~/.cadence/worktrees/</code>, on branches named <code>cadence/&lt;name&gt;-&lt;id&gt;</code>. Ending an agent commits what it was working on and removes the copy. The branch stays, so you can review and merge it. To see what an agent changed, hover it in the sidebar, click <strong>⋯</strong>, then <strong>Show what it changed</strong>.</p>
 <h2 id="names">Names</h2>
 <p>Each agent is named for its work in 2 to 6 words, like &quot;Landing page download button&quot;. Haiku, a small Claude model, writes the name and changes it if the work changes. If Claude Code names its own session, Cadence uses that.</p>

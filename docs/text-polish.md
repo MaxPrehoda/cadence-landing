@@ -23,7 +23,7 @@ The model is Qwen 2.5 1.5B. It works while you're still talking, so it adds litt
 1. Open **Settings → AI** and connect one of these: Claude Code, Codex, an Anthropic, OpenAI, Gemini or xAI key, or an Ollama model.
 2. Go back to **Settings → Dictation** and choose **Rewritten to fit the app**.
 
-Cadence sends that AI the text of what you said. It also sends up to 3,000 characters from before your cursor, or from the terminal pane you're in, so your words fit. It never sends audio, or what's in a password field. With an Ollama model on your own Mac, nothing leaves it. See [Privacy](#/privacy).
+Cadence sends that AI the text of what you said. It also sends up to 3,000 characters from before your cursor, or from the terminal you're in, so your words fit. It never sends audio, or what's in a password field. With an Ollama model on your own Mac, nothing leaves it. See [Privacy](#/privacy).
 
 If that AI fails, Cadence tries another one you've connected, then cleans up the text on your Mac.
 
@@ -49,6 +49,6 @@ Which AI applies the style depends on your main one:
 
 ## Write your own style
 
-1. Open **Settings → Dictation → Advanced → Custom writing styles** and press **Add profile**.
+1. Open **Settings → Dictation → Advanced → Custom writing styles** and press **Add a style**.
 2. Give it a name and write what you want, like "Use short sentences and keep my wording."
 3. Choose it for any app under **App-specific styles**.

@@ -6,7 +6,7 @@ You need Cadence [installed](#/installation), with Claude Code signed in.
 
 ## 1. Start an agent
 
-1. Open Cadence and click **Start an agent**. If the window already has tabs in it, click **⋯** on the strip at the edge of your screen, then **New agent…**.
+1. Open Cadence and click **New agent**. If the window already has tabs in it, click **⋯** on the strip at the edge of your screen, then **New agent…**.
 2. Pick **Claude Code** and leave it on **Terminal**.
 3. Type a **Folder**, like `~/Developer/my-app`. Add a **First message** if you want.
 4. Click **Start Claude Code**.
