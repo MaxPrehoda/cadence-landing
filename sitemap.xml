@@ -158,7 +158,7 @@
     </url>
     <url>
         <loc>https://www.cadencevoice.ai/guides/offline-dictation-mac</loc>
-        <lastmod>2026-12-22</lastmod>
+        <lastmod>2026-12-23</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -170,7 +170,7 @@
     </url>
     <url>
         <loc>https://www.cadencevoice.ai/guides/voice-control-claude-code</loc>
-        <lastmod>2026-12-22</lastmod>
+        <lastmod>2026-12-23</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -455,31 +455,49 @@
     </url>
     <url>
         <loc>https://www.cadencevoice.ai/compare</loc>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-23</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
     </url>
     <url>
         <loc>https://www.cadencevoice.ai/compare/one</loc>
-        <lastmod>2026-12-22</lastmod>
+        <lastmod>2026-12-23</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://www.cadencevoice.ai/compare/conductor</loc>
-        <lastmod>2026-12-22</lastmod>
+        <lastmod>2026-12-23</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://www.cadencevoice.ai/compare/conductor-alternatives</loc>
+        <lastmod>2026-12-23</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://www.cadencevoice.ai/compare/cmux</loc>
+        <lastmod>2026-12-23</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://www.cadencevoice.ai/compare/wispr-flow</loc>
+        <lastmod>2026-12-23</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://www.cadencevoice.ai/compare/claude-squad</loc>
-        <lastmod>2026-12-22</lastmod>
+        <lastmod>2026-12-23</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://www.cadencevoice.ai/guides/best-tools-parallel-coding-agents</loc>
-        <lastmod>2026-12-22</lastmod>
+        <lastmod>2026-12-23</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -491,7 +509,7 @@
     </url>
     <url>
         <loc>https://www.cadencevoice.ai/guides/herdr-mac-app</loc>
-        <lastmod>2026-12-22</lastmod>
+        <lastmod>2026-12-23</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>

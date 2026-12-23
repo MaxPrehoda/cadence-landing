@@ -31,7 +31,7 @@
     "description": "Fourteen tools for running Claude Code, Codex and other coding agents at once, with prices, platforms and phone apps. Pick by what goes wrong for you.",
     "image": "https://www.cadencevoice.ai/art/og.png",
     "datePublished": "2026-10-19",
-    "dateModified": "2026-12-16",
+    "dateModified": "2026-12-23",
     "inLanguage": "en-US",
     "proficiencyLevel": "Beginner",
     "keywords": "best tools parallel coding agents, run multiple coding agents, parallel Claude Code agents, Conductor alternatives, Claude Squad alternatives, coding agent manager, AI agent orchestrator Mac",
@@ -158,7 +158,7 @@
 
     <p class="guide-dek">Run several coding agents at once and two things go wrong: they overwrite each other's files, or one sits waiting and you don't notice. Here are fourteen tools that fix one or both.</p>
 
-    <p class="stamp">Updated <time datetime="2026-12-16">December 16, 2026</time> · Cadence Labs</p>
+    <p class="stamp">Updated <time datetime="2026-12-23">December 23, 2026</time> · Cadence Labs</p>
 
     <div class="answer panel">
         <p class="label">Short answer</p>
@@ -199,7 +199,7 @@
              Vibe Island: https://vibeisland.app ; https://vibecoding.app/blog/vibe-island-review (independent review, 2026-08-29)
              Pushary: https://pushary.com ; https://pushary.com/pricing
              Not verified: Nimbalyst's iOS app in the App Store; Agentastic, Emdash, Vibe Island and Pushary voice features (none mentioned); Pushary source availability; Vibe Island Intel support and minimum macOS. -->
-        <p>We checked the other tools on October 19, 2026. "Not listed" means the tool's own site and docs didn't mention it. A worktree is a second copy of your project on its own branch.</p>
+        <p>We checked Conductor on December 23, 2026, and the other tools on October 19, 2026. "Not listed" means the tool's own site and docs didn't mention it. A worktree is a second copy of your project on its own branch.</p>
         <div class="table-wrap"><table class="wide">
             <thead>
                 <tr><th scope="col">Tool</th><th scope="col">Type</th><th scope="col">Platform</th><th scope="col">Price</th><th scope="col">Open source</th><th scope="col">Agents</th><th scope="col">Phone</th><th scope="col">Voice</th></tr>
@@ -207,7 +207,7 @@
             <tbody>
                 <tr><th scope="row"><a href="#anthropic">Claude Code (Anthropic)</a></th><td>Official</td><td>macOS, Windows, Linux</td><td>Included with Claude plans</td><td>No</td><td>Claude Code</td><td>Claude app (iOS, Android)</td><td>Not listed</td></tr>
                 <tr><th scope="row"><a href="#openai">Codex (OpenAI)</a></th><td>Official</td><td>ChatGPT desktop app on macOS and Windows; CLI</td><td>Included with ChatGPT plans</td><td>CLI yes (Apache-2.0); app no</td><td>Codex</td><td>ChatGPT app (Plus and up)</td><td>Not listed</td></tr>
-                <tr><th scope="row"><a href="#conductor">Conductor</a></th><td>Worktree app</td><td>macOS (Apple Silicon, Intel)</td><td>Free; Pro $50/mo; Teams $60/user/mo</td><td>No</td><td>Claude Code, Codex, OpenCode, Cursor; more in an experimental terminal mode</td><td>iPhone app for cloud workspaces (Pro)</td><td>Experimental, on-device (macOS 26)</td></tr>
+                <tr><th scope="row"><a href="#conductor">Conductor</a></th><td>Worktree app</td><td>macOS (Apple Silicon, Intel)</td><td>Free; cloud workspaces need a paid plan</td><td>No</td><td>Claude Code, Codex, OpenCode, Cursor; more in an experimental terminal mode</td><td>iPhone app for cloud workspaces (Pro)</td><td>Experimental, on-device (macOS 26)</td></tr>
                 <tr><th scope="row"><a href="#claude-squad">Claude Squad</a></th><td>Worktree app (terminal)</td><td>macOS, Linux</td><td>Free</td><td>Yes (AGPL-3.0)</td><td>Claude Code, Codex, Gemini, Aider, OpenCode, Amp, any CLI</td><td>Not listed</td><td>Not listed</td></tr>
                 <tr><th scope="row"><a href="#nimbalyst">Nimbalyst</a></th><td>Worktree app</td><td>macOS (Apple Silicon, Intel), Windows, Linux</td><td>Free app; team wiki $20/user/mo (free in beta)</td><td>Yes (MIT)</td><td>Claude Code, Codex; OpenCode, Copilot and Gemini in alpha</td><td>iOS companion app</td><td>Alpha, uses OpenAI</td></tr>
                 <tr><th scope="row"><a href="#agentastic">Agentastic.dev</a></th><td>Worktree app</td><td>macOS 14+ (Apple Silicon, Intel); CLI on Linux and WSL</td><td>Free, no sign-up</td><td>No</td><td>55 built in, including Claude Code, Codex, Gemini, Cursor, OpenCode, Aider</td><td>iPhone app (TestFlight beta)</td><td>Not listed</td></tr>
@@ -246,7 +246,7 @@
         <h2 id="worktrees">Apps that keep agents apart</h2>
         <p>Every task gets its own worktree and branch, so agents can't overwrite each other. Most of these apps also show you the changes and help you merge them or open a pull request.</p>
         <h3 id="conductor">Conductor</h3>
-        <p>A polished Mac app from Melty Labs. Each workspace has an agent chat, a review of the changes, pull requests and merge. Pro adds cloud workspaces, an iPhone app for them and collaboration. It needs a GitHub sign-in. See <a href="/compare/conductor">Cadence vs Conductor</a>.</p>
+        <p>A polished Mac app, now part of Meta. It announced a wind-down in November 2026 and took it back nine days later. Each workspace has an agent chat, a review of the changes, pull requests and merge. Pro adds cloud workspaces, an iPhone app for them and collaboration. It needs a GitHub sign-in. See <a href="/compare/conductor">Cadence vs Conductor</a>.</p>
         <h3 id="claude-squad">Claude Squad</h3>
         <p>A terminal app you run entirely from the keyboard. You look at each session's changes and push its branch with one key. It runs anywhere tmux does, including on a server over SSH. See <a href="/compare/claude-squad">Cadence vs Claude Squad</a>.</p>
         <h3 id="nimbalyst">Nimbalyst</h3>
@@ -328,7 +328,9 @@
 
     <div class="related">
         <p class="label">Comparisons and guides</p>
-        <a href="/compare">Cadence compared with One, Conductor and Claude Squad<span class="arrow" aria-hidden="true">→</span></a>
+        <a href="/compare/conductor-alternatives">Conductor alternatives<span class="arrow" aria-hidden="true">→</span></a>
+        <a href="/compare/cmux">Cadence vs cmux<span class="arrow" aria-hidden="true">→</span></a>
+        <a href="/compare">All comparisons<span class="arrow" aria-hidden="true">→</span></a>
         <a href="/guides/run-multiple-claude-code-agents">Run multiple Claude Code agents at once<span class="arrow" aria-hidden="true">→</span></a>
         <a href="/guides/herdr-mac-app">A Mac app for herdr<span class="arrow" aria-hidden="true">→</span></a>
     </div>

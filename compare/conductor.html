@@ -31,10 +31,10 @@
     "description": "Cadence and Conductor side by side. Conductor keeps each agent's changes apart and merges them. Cadence shows which agent is stuck. See which one fits you.",
     "image": "https://www.cadencevoice.ai/art/og.png",
     "datePublished": "2026-10-19",
-    "dateModified": "2026-12-16",
+    "dateModified": "2026-12-23",
     "inLanguage": "en-US",
     "proficiencyLevel": "Beginner",
-    "keywords": "Cadence vs Conductor, Conductor alternative, conductor.build alternative, Conductor Mac app coding agents, Conductor pricing, parallel Claude Code agents Mac",
+    "keywords": "Cadence vs Conductor, Conductor alternative, conductor.build alternative, Conductor Mac app coding agents, Conductor pricing, Conductor Meta, is Conductor shutting down, parallel Claude Code agents Mac",
     "author": {
         "@type": "Organization",
         "name": "Cadence Labs",
@@ -111,7 +111,15 @@
             "name": "Is Conductor free?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Its Free plan runs parallel agents in local workspaces, with your own subscriptions and keys. Cloud workspaces, the mobile app and collaboration need Pro at $50 a month."
+                "text": "Yes, on your own Mac, with your own subscriptions and keys. Cloud workspaces need a Pro, Teams or Enterprise plan."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Is Conductor shutting down?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. On November 4, 2026 it said it was joining Meta and would wind down. On November 13 it said it isn't shutting down, and it was still releasing new versions in December."
             }
         }
     ]
@@ -150,13 +158,13 @@
 
     <p class="guide-dek">Conductor keeps each agent's changes apart and helps you review and merge them. Cadence shows you which agent is stuck and lets you answer it with one key.</p>
 
-    <p class="stamp">Updated <time datetime="2026-12-16">December 16, 2026</time> · Cadence Labs</p>
+    <p class="stamp">Updated <time datetime="2026-12-23">December 23, 2026</time> · Cadence Labs</p>
 
     <div class="answer panel">
         <p class="label">Short answer</p>
         <p><strong>Pick Conductor</strong> if you want every task in its own copy of the project, with review, pull requests and merge in the same app.</p>
         <p><strong>Pick Cadence</strong> if your agents sit waiting because you didn't notice they had a question.</p>
-        <p>Both have a free plan and use the agent subscriptions you already pay for.</p>
+        <p>Both are free to start and use the agent subscriptions you already pay for. Conductor isn't shutting down. It announced a wind-down on November 4, 2026 and took it back on November 13.</p>
     </div>
 
     <nav class="toc" aria-label="On this page">
@@ -173,9 +181,9 @@
     <article class="guide-body prose">
         <h2 id="table">Side by side</h2>
         <p>A git worktree is a second copy of your project on its own branch. Agents in different worktrees can't overwrite each other's files.</p>
-        <!-- Sources, checked 2026-10-19:
-             Conductor: https://www.conductor.build/ (v0.91.0) ; https://www.conductor.build/docs ; https://www.conductor.build/docs/concepts/workspaces-and-branches ; https://www.conductor.build/docs/reference/big-terminal-mode ; https://www.conductor.build/docs/reference/harnesses ; https://www.conductor.build/docs/installation ; https://www.conductor.build/docs/faq ; https://www.conductor.build/pricing ; https://www.conductor.build/docs/reference/privacy ; https://www.conductor.build/docs/cloud/getting-started ; https://www.conductor.build/changelog/0.90.0-conductor-for-ios ; https://www.conductor.build/changelog/0.91.0-a-mostly-boring-update ; https://apps.apple.com/us/app/conductor-build/id6791228564 ; https://formulae.brew.sh/cask/conductor (Apple Silicon and Intel builds) ; https://www.conductor.build/terms (proprietary)
-             Not verified: Conductor's minimum macOS version; whether its iPhone app can control local (non-cloud) workspaces.
+        <!-- Sources, checked 2026-12-23:
+             Conductor: https://www.conductor.build/ ; https://www.conductor.build/docs ; https://www.conductor.build/docs/reference/big-terminal-mode ; https://www.conductor.build/docs/reference/harnesses ; https://www.conductor.build/docs/reference/remote-control ; https://www.conductor.build/docs/installation ; https://www.conductor.build/docs/faq ; https://www.conductor.build/docs/cloud/faq ; https://www.conductor.build/changelog/0.93.0-conductor-is-joining-meta ; https://www.conductor.build/changelog/0.94.2-conductor-is-back ; https://www.conductor.build/changelog/0.106.0-remote-control ; https://www.conductor.build/changelog (0.107.1, December 21) ; https://apps.apple.com/us/app/conductor-build/id6791228564 ; https://formulae.brew.sh/cask/conductor (Apple Silicon and Intel builds) ; https://www.conductor.build/terms (proprietary)
+             Not verified: Conductor's minimum macOS version, and its paid prices (its /pricing address now opens the home page).
              Cadence: /docs/agents-and-clis, /docs/inbox, /docs/talk, /docs/iphone, /blog/releases/cadence-0-5-7 -->
         <div class="table-wrap"><table>
             <thead>
@@ -184,24 +192,25 @@
             <tbody>
                 <tr><th scope="row">What it is</th><td>One window for all your coding agents, and one list of their questions</td><td>A workspace manager: one worktree, branch and agent chat per task, with review and merge</td></tr>
                 <tr><th scope="row">Mac</th><td>macOS 13 or later, Apple Silicon only</td><td>macOS, Apple Silicon or Intel. No Windows or Linux yet</td></tr>
-                <tr><th scope="row">Price</th><td>Free. Plus is $5 a month, Pro is $20 a month</td><td>Free for local workspaces. Pro $50 a month (cloud workspaces, mobile app, collaboration). Teams $60 per user a month. Enterprise on request</td></tr>
+                <tr><th scope="row">Price</th><td>Free. Plus is $5 a month, Pro is $20 a month</td><td>Free on your own Mac. Cloud workspaces need a Pro, Teams or Enterprise plan</td></tr>
                 <tr><th scope="row">Sign-in</th><td>None</td><td>GitHub (through <code>gh</code>) plus at least one agent provider</td></tr>
-                <tr><th scope="row">Agents</th><td>Claude Code, Codex, OpenCode, Pi, Omp, Amp, Grok, Cursor, Copilot and Gemini, in Cadence's own terminal</td><td>Claude Code, Codex, OpenCode and Cursor. Amp, Pi, Copilot, Gemini and other CLIs in an experimental terminal mode</td></tr>
+                <tr><th scope="row">Agents</th><td>Claude Code, Codex, OpenCode, Pi, Omp, Amp, Grok, Cursor, Copilot and Gemini, in Cadence's own terminal</td><td>Claude Code, Codex, Cursor, OpenCode, Muse Code and Antigravity. Amp, Copilot, Gemini and other CLIs in an experimental terminal mode</td></tr>
                 <tr><th scope="row">Worktrees</th><td>Optional for Claude Code in a Cadence chat. Terminal agents use the folder you choose</td><td>Automatic for every workspace</td></tr>
-                <tr><th scope="row">Review and merge</th><td>Cadence chats have Diff and History tabs. You merge with your own git tools</td><td>Diff review, pull requests, merge and archive built in</td></tr>
-                <tr><th scope="row">Questions and approvals</th><td>One list for every agent. Press <kbd>1</kbd> to <kbd>9</kbd>, type or speak, with two seconds to undo</td><td>In each workspace's chat, with desktop notifications</td></tr>
-                <tr><th scope="row">Voice</th><td>Tap <kbd>⌥</kbd> twice to give an agent work. Hold <kbd>⌥</kbd> to dictate into any app. Speech becomes text on your Mac</td><td>Experimental voice mode, transcribed on the Mac on macOS 26</td></tr>
-                <tr><th scope="row">Phone</th><td>iPhone app in a private beta, for the agents on your Mac. Plus on your own Wi-Fi, Pro from anywhere</td><td>iPhone app on the App Store (iOS 26 or later), for cloud workspaces, included with Pro</td></tr>
-                <tr><th scope="row">Cloud</th><td>With Pro, a Claude Code agent can keep going in the cloud. You start that from the iPhone app (private beta)</td><td>Cloud workspaces on Pro: agents keep working after you close the app</td></tr>
-                <tr><th scope="row">Your own servers</th><td>Start and answer agents on Linux servers, over SSH</td><td>Not covered in its docs</td></tr>
+                <tr><th scope="row">Review and merge</th><td>Cadence chats have Diff and History tabs. You merge with your own git tools</td><td>Diff review, pull requests and merge built in. <strong>Ship it</strong> has the agent open the pull request, fix failing checks and merge</td></tr>
+                <tr><th scope="row">Questions and approvals</th><td>One list for every agent. Press <kbd>1</kbd> to <kbd>9</kbd>, type or speak, with two seconds to undo</td><td>In each workspace's chat, with desktop notifications. A newer kind of chat, called a Conductor, runs your other agents and brings you their decisions</td></tr>
+                <tr><th scope="row">Voice</th><td>Tap <kbd>⌥</kbd> twice to give an agent work. Hold <kbd>⌥</kbd> to dictate into any app. Speech becomes text on your Mac</td><td>Press <kbd>⌥</kbd><kbd>V</kbd> and talk, on Apple Silicon with macOS 26 or later. Speech becomes text on the Mac</td></tr>
+                <tr><th scope="row">Phone</th><td>iPhone app in a private beta, for the agents on your Mac. Plus on your own Wi-Fi, Pro from anywhere</td><td>iPhone app on the App Store (iOS 26 or later). Pair it with your Mac, or use it with cloud workspaces</td></tr>
+                <tr><th scope="row">Cloud</th><td>With Pro, a Claude Code agent can keep going in the cloud. You start that from the iPhone app (private beta)</td><td>Cloud workspaces on the paid plans: agents keep working after you close your laptop</td></tr>
+                <tr><th scope="row">Your own servers</th><td>Start and answer agents on Linux servers, over SSH</td><td>Not in the docs we read</td></tr>
                 <tr><th scope="row">Source code</th><td>Closed</td><td>Closed</td></tr>
             </tbody>
         </table></div>
-        <p>The facts about Conductor come from <a href="https://www.conductor.build" rel="noopener">its site</a>, <a href="https://www.conductor.build/docs" rel="noopener">docs</a> and <a href="https://www.conductor.build/pricing" rel="noopener">pricing page</a>. We checked them on October 19, 2026.</p>
+        <p>The facts about Conductor come from <a href="https://www.conductor.build" rel="noopener">its site</a>, <a href="https://www.conductor.build/docs" rel="noopener">docs</a> and <a href="https://www.conductor.build/changelog" rel="noopener">changelog</a>. We checked them on December 23, 2026.</p>
 
         <h2 id="conductor">What Conductor does well</h2>
-        <p><a href="https://www.conductor.build" rel="noopener">Conductor</a>, from Melty Labs, makes a worktree and branch for every task. You chat with the agent, review its changes, open a pull request and merge, all in one window.</p>
-        <p>It comes with Claude Code, Codex and OpenCode, and runs Cursor through Cursor Agent. You use your own logins or API keys. Pro also adds multiplayer for up to five Pro users.</p>
+        <p><a href="https://www.conductor.build" rel="noopener">Conductor</a> makes a worktree and branch for every task. You chat with the agent, review its changes, open a pull request and merge, all in one window.</p>
+        <p>It comes with Claude Code, Codex, OpenCode and Muse Code, and runs Cursor through Cursor Agent. You use your own logins or API keys. With cloud workspaces, a team can share the same work.</p>
+        <p>Conductor joined Meta in November 2026. It first said the app would <a href="https://www.conductor.build/changelog/0.93.0-conductor-is-joining-meta" rel="noopener">wind down</a>, then on November 13 said it <a href="https://www.conductor.build/changelog/0.94.2-conductor-is-back" rel="noopener">isn't shutting down</a>. New versions were still coming out in December. If you're looking at other apps anyway, see our list of <a href="/compare/conductor-alternatives">Conductor alternatives</a>.</p>
         <p>If you want to go from a new task to a merged pull request without managing worktrees yourself, Conductor is a strong choice. Cadence does not try to replace it.</p>
 
         <h2 id="cadence">What Cadence does differently</h2>
@@ -230,7 +239,7 @@
         <ul>
             <li>you run agents in terminals and want to keep doing that;</li>
             <li>you run many agents and don't see when one is waiting;</li>
-            <li>you want to answer by voice, or from your iPhone;</li>
+            <li>you want to give out work by voice from any app, or dictate into other apps;</li>
             <li>you use several kinds of agent, or run some on your own Linux servers;</li>
             <li>you don't want to sign in to anything.</li>
         </ul>
@@ -247,7 +256,11 @@
         </div>
         <div class="qa">
             <h3>Is Conductor free?</h3>
-            <p>Its Free plan runs parallel agents in local workspaces, with your own subscriptions and keys. Cloud workspaces, the mobile app and collaboration need Pro at $50 a month.</p>
+            <p>Yes, on your own Mac, with your own subscriptions and keys. Cloud workspaces need a Pro, Teams or Enterprise plan.</p>
+        </div>
+        <div class="qa">
+            <h3>Is Conductor shutting down?</h3>
+            <p>No. On November 4, 2026 it said it was joining Meta and would wind down. On November 13 it said it isn't shutting down, and it was still releasing new versions in December.</p>
         </div>
     </article>
 
@@ -262,6 +275,8 @@
 
     <div class="related">
         <p class="label">More comparisons</p>
+        <a href="/compare/conductor-alternatives">Conductor alternatives<span class="arrow" aria-hidden="true">→</span></a>
+        <a href="/compare/cmux">Cadence vs cmux<span class="arrow" aria-hidden="true">→</span></a>
         <a href="/compare/one">Cadence vs One (getone.one)<span class="arrow" aria-hidden="true">→</span></a>
         <a href="/compare/claude-squad">Cadence vs Claude Squad<span class="arrow" aria-hidden="true">→</span></a>
         <a href="/guides/best-tools-parallel-coding-agents">Best tools to run parallel coding agents in 2026<span class="arrow" aria-hidden="true">→</span></a>
