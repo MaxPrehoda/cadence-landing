@@ -106,9 +106,14 @@ Each time, the AI gets the words you said, the app and window in front, the text
 
 Turn on **Settings → Voice commands → Listen for "Hey Cadence"**. Cadence then listens all the time. Your key still works.
 
+- "Hey Cadence, open Slack" opens Slack.
+- "Hey Cadence, see you tomorrow at nine" types "See you tomorrow at nine" where your cursor is.
+- Speech without "Hey Cadence" at the start is ignored. After a pause, say it again.
+
 It's off by default, and we suggest leaving it off:
 
-- The mic stays on, and Cadence types anything that isn't a command wherever your cursor is.
+- The mic stays on, and your Mac turns everything you say into text to look for "Hey Cadence".
+- Your words appear when you finish, not as you speak, also when you use your key.
 - It uses more battery, and it's less reliable in a noisy room.
 
 Your Mac does the listening. Audio isn't saved unless you turn on **Save recordings**.
