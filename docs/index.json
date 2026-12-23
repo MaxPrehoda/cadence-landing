@@ -109,6 +109,11 @@
           "seoTitle": "Cadence for iPhone · Cadence Docs"
         },
         {
+          "id": "computers",
+          "title": "Other computers",
+          "seoTitle": "Agents on your other computers and servers · Cadence Docs"
+        },
+        {
           "id": "cloud",
           "title": "Continue in the cloud",
           "seoTitle": "Continue in the cloud: keep Claude Code going · Cadence Docs"
