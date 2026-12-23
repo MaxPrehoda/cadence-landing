@@ -17,7 +17,7 @@ const { rewrites = [], redirects = [] } = JSON.parse(read('vercel.json'));
 const served = [...rewrites, ...redirects].filter(r => !r.has?.some(h => h.type === 'host'))
     .map(r => new RegExp('^' + r.source.replace(/\/:\w+\*/g, '(?:/.*)?').replace(/:\w+\(([^)]*)\)/g, '(?:$1)').replace(/(?<=\/):\w+/g, '[^/]+') + '$'));
 
-const pages = [...readdirSync(ROOT), ...readdirSync(join(ROOT, 'docs')).map(f => 'docs/' + f)].filter(f => f.endsWith('.html'));
+const pages = ['', 'docs/', 'compare/', 'guides/', 'blog/'].flatMap(d => readdirSync(join(ROOT, d)).map(f => d + f)).filter(f => f.endsWith('.html'));
 // Comments and scripts hold markup that isn't on the page.
 const shown = html => html.replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style|template)\b[\s\S]*?<\/\1>/g, '');
 const attr = (tag, name) => tag.match(new RegExp(`\\s${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`))?.slice(1).find(v => v !== undefined);
