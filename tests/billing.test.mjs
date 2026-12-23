@@ -1097,6 +1097,17 @@ test('the first license bought after a trial and used on its Mac names that tria
     assert.equal(await afterOf(trial.body.key, DEVICE), undefined);
 });
 
+test('a license bought long after the trial ended does not name it, and leaves it to nobody else either', async () => {
+    const trial = await startTrial();
+    const ended = (days) => world.kv.get(`lic:${trial.body.key}`).set('period_end', String(now() - days * 86400));
+    const { key } = await buy('yearly', { email: 'new@example.com' });
+    ended(61);
+    assert.equal(await afterOf(key, DEVICE), undefined);
+    assert.equal(world.kv.has(`trial:next:${trial.body.key}`), false);
+    ended(59);
+    assert.equal(await afterOf(key, DEVICE), idOf(trial.body.key));
+});
+
 test('a license bought before the trial does not name it, and a second Mac\'s trial does not replace the first', async () => {
     const { key } = await buy('yearly', { email: 'sam@example.com' });
     world.kv.get(`lic:${key}`).set('issued', String(now() - 86400));
