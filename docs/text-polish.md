@@ -38,7 +38,7 @@ Open **Settings → Dictation → App-specific styles**, add an app and choose i
 | **Formal** | Email and documents |
 | **Technical** | Editors. Keeps jargon and code terms. |
 | **A prompt for AI**, **A coding prompt**, **A research prompt** | Turning a spoken request into a clear prompt |
-| **Exactly as said** | Anywhere you want your own words, like a terminal |
+| **Exactly as I said it** | Anywhere you want your own words, like a terminal |
 | **Same as everywhere** | Pausing the app's own style |
 
 Which AI applies the style depends on your main one:

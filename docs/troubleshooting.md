@@ -26,7 +26,7 @@ Your words are on the clipboard. Press `⌘V` to paste them. Then:
 ## My words land in the wrong place
 
 1. Click in the text field before you speak. Cadence types wherever your cursor is.
-2. If it changes your punctuation in one app, open **Settings → Dictation → App-specific styles**, add that app and choose **Exactly as said**.
+2. If it changes your punctuation in one app, open **Settings → Dictation → App-specific styles**, add that app and choose **Exactly as I said it**.
 
 ## One word is always wrong
 
