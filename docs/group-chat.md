@@ -1,0 +1,59 @@
+# Group chat and AI usage
+
+Ask several AI models one question in one chat. They answer one after the other, and each can build on the replies before it.
+
+Group chat comes with [Cadence Pro](/pricing). It uses the AI usage that Pro includes every month, so you need no account with the companies behind the models.
+
+## Start a group chat
+
+1. In the Cadence window, press the arrow beside **New agent** and choose **Group chat…**.
+2. Choose a model and press **Add agent**. Do this for each model you want. Adding an agent sends nothing.
+3. Type your question and press Return.
+
+The models come from OpenAI, Anthropic, Google and xAI. Some may not be offered in your country.
+
+## Choose who answers
+
+The menu below the message box says who gets your message: all agents in order, or only the one you pick.
+
+- To end a round early, press **Stop after this reply**. The reply being written is finished, and the agents after it aren't asked.
+- To take an agent out, press **Manage**, then **Remove** beside its name. Its earlier replies stay in the chat.
+
+## Keep or start over
+
+Your chat is saved on your computer and is there when you open the group chat again. **New chat** starts an empty one. Until you send something in it, **Bring back the last chat** returns to the one before.
+
+A long chat can get full or become too long for a model. Cadence says so, and you start a new one.
+
+## What AI usage is
+
+Every reply uses a part of what Pro includes in a month. Cadence shows it in percent, for example **12% used**.
+
+- Before you send, the group chat shows the most a round can use.
+- After a reply, you see what it used.
+- It resets every month, counted from your billing date, also when you pay for a year. With a lifetime license it counts from the day the license was made. What you don't use ends then.
+
+**What includes it:** a paid Pro plan, if what you paid before tax is at least $10 for the month or $100 for the year, and every lifetime license. The free trial doesn't include it.
+
+Agents such as Claude Code and Codex run on your own accounts, and their messages don't count here. Only agents you [continue in the cloud](#/cloud) run on Cadence's servers: many hours there in one month can use up part of your AI usage too.
+
+## See and limit your usage
+
+Open **Settings → Pro & usage**. Under **AI usage** you see how much is used, the day it resets and what each reply used.
+
+Press **Edit limits** to set two monthly limits:
+
+- **Warn me at** shows a warning. Replies keep working.
+- **Stop at** stops every reply that could go past it, until the 1st of the next month or until you change it.
+
+Both count included and extra usage together, in percent of what Pro includes in a month. You can set more than 100% if you add extra usage. Replies still being written count at the most they can use. There is also a fixed limit for one day, which resets at midnight Pacific time.
+
+## When your usage is empty
+
+New replies wait until the day it resets. You can also press **Add extra usage** in **Settings → Pro & usage**. You see the price and how much it adds before you pay. Extra usage is used after what Pro includes, and what is left carries over to the next month.
+
+## Where your messages go
+
+Your message and the chat's history pass through Cadence to the company behind the model you chose. Cadence reads them to pass them on and doesn't keep the text. It keeps a record of each reply: the model, the times, how much it used and reference numbers.
+
+More on this is in [Privacy](#/privacy).

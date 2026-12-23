@@ -39,8 +39,8 @@ Every tile has these:
 
 - **Message box**: type and press `Return`. If the tile is too small to show one, open it full screen.
 - **Talk**: what you say goes straight to this agent until you click **Back to Director**.
-- **Full screen**: shows all its recent output.
-- **End**: stops the agent, after you confirm.
+- **Full screen**: shows all its recent output. **Open in its own window** leaves this screen and opens the agent itself.
+- **End**: stops the agent, after you confirm. Work it hasn't finished stops there.
 
 ## When it sends
 
@@ -51,4 +51,4 @@ When what you said sounds finished, a five-second countdown starts. Then it send
 - Turn off **Auto-send** to always send it yourself.
 - Click **Mute** to turn the mic off and only type.
 
-Threw one away by mistake? Open **Draft history** and click **Restore draft**.
+Threw one away by mistake? Click **Undo discard**. For an older one, open **Draft history** and click **Restore draft**. It goes back in the box, and the microphone is muted so nothing gets added.

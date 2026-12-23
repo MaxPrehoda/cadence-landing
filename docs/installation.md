@@ -5,7 +5,7 @@ Download Cadence, drag it to Applications and open it. Setup downloads a speech 
 ## What you need
 
 - macOS 13 (Ventura) or later.
-- A Mac with Apple Silicon (M1 or newer). There is no Intel version.
+- A Mac with Apple Silicon (M1 or newer). There is no Intel version. On a PC, get [Cadence for Windows 11](/windows).
 - About 1 GB of free space for the app and its speech model. The **Cleaned up** writing style downloads another 1.1 GB.
 
 To run agents you also need [Claude Code](https://docs.claude.com/en/docs/claude-code), installed and signed in. Setup can do both. Cadence uses that sign-in, so you don't need an API key. Any other agent, such as Codex or Gemini, must be installed and signed in too.
@@ -82,6 +82,17 @@ Cadence looks for a new version when it opens and every 6 hours. When one is rea
 - To check now, open **Settings → General** and click **Check now**.
 - To stop checking, turn off **Check for updates automatically** in the same place.
 - On 0.5.4 or older, download the new version and drag it into Applications yourself.
+
+## Plans and your license key
+
+Cadence is free, with no account. Plus is $5 a month and Pro is $20 a month. [See what's in each plan](/pricing).
+
+- **Buy a plan** in **Settings → Pro & usage**, and it turns on by itself. If you bought it on the website, paste your license key there.
+- **Move to another Mac.** Press **Remove from this Mac** on the old one, then paste the key on the new one.
+- **Switch or cancel** with **Manage billing** in the same place. Your plan stays on until the end of the time you paid for. Removing the key from a Mac doesn't cancel it.
+- **Lost your key?** [Get it back here](/pricing#lost-key).
+
+Refunds are covered in the [terms](/terms).
 
 ## Uninstall
 

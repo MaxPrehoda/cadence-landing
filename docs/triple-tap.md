@@ -14,6 +14,7 @@ Each tap must come within 350 milliseconds of the last. On new installs it's the
 | To | Do this |
 |---|---|
 | Leave an agent out | Untick it |
+| Tick everyone, or no one | **All** or **None** |
 | Get more time | Move over the list or untick something. The clock starts again at six seconds |
 | Send now | `Return` |
 | Change the message | `Esc`. Nothing is sent and your words are still there |

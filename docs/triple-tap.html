@@ -172,7 +172,7 @@
         <div class="hits" id="hits" aria-live="polite" hidden></div>
         <div id="toc"><!--DOC:TOC-->
             <div class="toc-section"><div class="toc-heading">Getting started</div><ul class="toc-list"><li><a class="toc-link" href="/docs/introduction" data-id="introduction">Introduction</a></li><li><a class="toc-link" href="/docs/installation" data-id="installation">Installation</a></li><li><a class="toc-link" href="/docs/quickstart" data-id="quickstart">Quickstart</a></li></ul></div>
-            <div class="toc-section"><div class="toc-heading">Agents</div><ul class="toc-list"><li><a class="toc-link" href="/docs/toolbar" data-id="toolbar">Toolbar</a></li><li><a class="toc-link" href="/docs/inbox" data-id="inbox">Inbox</a></li><li><a class="toc-link" href="/docs/talk" data-id="talk">Talk</a></li><li><a class="toc-link active" href="/docs/triple-tap" data-id="triple-tap">Triple tap</a></li><li><a class="toc-link" href="/docs/overview" data-id="overview">See every agent</a></li><li><a class="toc-link" href="/docs/director" data-id="director">Director</a></li><li><a class="toc-link" href="/docs/agents-and-clis" data-id="agents-and-clis">Agents and CLIs</a></li><li><a class="toc-link" href="/docs/sets" data-id="sets">Sets</a></li><li><a class="toc-link" href="/docs/drive" data-id="drive">Cadence Drive</a></li></ul></div>
+            <div class="toc-section"><div class="toc-heading">Agents</div><ul class="toc-list"><li><a class="toc-link" href="/docs/toolbar" data-id="toolbar">Toolbar</a></li><li><a class="toc-link" href="/docs/inbox" data-id="inbox">Inbox</a></li><li><a class="toc-link" href="/docs/talk" data-id="talk">Talk</a></li><li><a class="toc-link active" href="/docs/triple-tap" data-id="triple-tap">Triple tap</a></li><li><a class="toc-link" href="/docs/overview" data-id="overview">See every agent</a></li><li><a class="toc-link" href="/docs/director" data-id="director">Director</a></li><li><a class="toc-link" href="/docs/agents-and-clis" data-id="agents-and-clis">Agents and CLIs</a></li><li><a class="toc-link" href="/docs/sets" data-id="sets">Sets</a></li><li><a class="toc-link" href="/docs/drive" data-id="drive">Cadence Drive</a></li><li><a class="toc-link" href="/docs/group-chat" data-id="group-chat">Group chat and AI usage</a></li></ul></div>
             <div class="toc-section"><div class="toc-heading">Dictation</div><ul class="toc-list"><li><a class="toc-link" href="/docs/dictation" data-id="dictation">Dictation</a></li><li><a class="toc-link" href="/docs/hotkeys" data-id="hotkeys">Hotkeys</a></li><li><a class="toc-link" href="/docs/text-polish" data-id="text-polish">Text Polish</a></li></ul></div>
             <div class="toc-section"><div class="toc-heading">More</div><ul class="toc-list"><li><a class="toc-link" href="/docs/voice-commands" data-id="voice-commands">Voice commands</a></li><li><a class="toc-link" href="/docs/iphone" data-id="iphone">iPhone (beta)</a></li><li><a class="toc-link" href="/docs/cloud" data-id="cloud">Continue in the cloud</a></li></ul></div>
             <div class="toc-section"><div class="toc-heading">Reference</div><ul class="toc-list"><li><a class="toc-link" href="/docs/settings" data-id="settings">Settings reference</a></li><li><a class="toc-link" href="/docs/troubleshooting" data-id="troubleshooting">Troubleshooting</a></li><li><a class="toc-link" href="/docs/privacy" data-id="privacy">Privacy</a></li></ul></div><!--/DOC:TOC--></div>
@@ -201,6 +201,10 @@
 <tbody><tr>
 <td>Leave an agent out</td>
 <td>Untick it</td>
+</tr>
+<tr>
+<td>Tick everyone, or no one</td>
+<td><strong>All</strong> or <strong>None</strong></td>
 </tr>
 <tr>
 <td>Get more time</td>
@@ -240,6 +244,7 @@
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.0/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
 <script src="/docs/finish.js"></script>
+<script src="/docs/find.js"></script>
 
 <script>
 (() => {
@@ -482,37 +487,10 @@
     const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     const getIndex = () => asked || (asked = fetch('/docs/search.json')
         .then(r => r.ok ? r.json() : Promise.reject(new Error(r.status)))
-        .then(list => { index = list.map(e => ({ ...e, _page: e.page.toLowerCase(), _head: e.head.toLowerCase(), _text: e.lines.join('\n').toLowerCase() })); })
+        .then(list => { index = prepareDocs(list); })
         .catch(err => { asked = null; throw err; }));
 
-    // "permissions" also finds "permission".
-    const stem = (w) => w.length > 4 ? w.replace(/(?:es|s|ing|ed)$/, '') : w;
-    const wordsOf = (q) => q.toLowerCase().split(/\s+/).map(w => w.replace(/^["'“”‘’.,?!]+|["'“”‘’.,?!]+$/g, '')).filter(Boolean).map(stem);
-
-    function find(q) {
-        const words = wordsOf(q), phrase = q.trim().toLowerCase();
-        if (!words.length) return [];
-        const starts = (t, w) => new RegExp(`(^|[^a-z0-9])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`).test(t);
-        const found = [];
-        for (const e of index) {
-            let score = 0;
-            for (const w of words) {
-                const n = e._text.split(w).length - 1;
-                const s = (e._page.includes(w) ? (e.head ? 3 : 14) : 0) + (e._head.includes(w) ? 9 : 0) + Math.min(n, 3) + (n && starts(e._text, w) ? 2 : 0);
-                if (!s || (!n && !e._head.includes(w) && e.head)) { score = 0; break; }
-                score += s;
-            }
-            if (!score) continue;
-            if (stem(e._head) === words.join(' ') || stem(e._page) === words.join(' ')) score += 8;
-            if (words.length > 1 && (e._text.includes(phrase) || e._head.includes(phrase))) score += 8;
-            found.push({ e, score });
-        }
-        found.sort((a, b) => b.score - a.score);
-        // No more than two from one page at the top, so one page can't fill the list.
-        const seen = {}, top = [], rest = [];
-        for (const f of found) ((seen[f.e.id] = (seen[f.e.id] || 0) + 1) <= 2 ? top : rest).push(f.e);
-        return [...top, ...rest];
-    }
+    const find = (q) => findDocs(index, q); // docs/find.js
 
     // The words you typed, marked in a line that is cut to about two rows.
     function snippet(e, words) {

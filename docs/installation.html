@@ -172,7 +172,7 @@
         <div class="hits" id="hits" aria-live="polite" hidden></div>
         <div id="toc"><!--DOC:TOC-->
             <div class="toc-section"><div class="toc-heading">Getting started</div><ul class="toc-list"><li><a class="toc-link" href="/docs/introduction" data-id="introduction">Introduction</a></li><li><a class="toc-link active" href="/docs/installation" data-id="installation">Installation</a></li><li><a class="toc-link" href="/docs/quickstart" data-id="quickstart">Quickstart</a></li></ul></div>
-            <div class="toc-section"><div class="toc-heading">Agents</div><ul class="toc-list"><li><a class="toc-link" href="/docs/toolbar" data-id="toolbar">Toolbar</a></li><li><a class="toc-link" href="/docs/inbox" data-id="inbox">Inbox</a></li><li><a class="toc-link" href="/docs/talk" data-id="talk">Talk</a></li><li><a class="toc-link" href="/docs/triple-tap" data-id="triple-tap">Triple tap</a></li><li><a class="toc-link" href="/docs/overview" data-id="overview">See every agent</a></li><li><a class="toc-link" href="/docs/director" data-id="director">Director</a></li><li><a class="toc-link" href="/docs/agents-and-clis" data-id="agents-and-clis">Agents and CLIs</a></li><li><a class="toc-link" href="/docs/sets" data-id="sets">Sets</a></li><li><a class="toc-link" href="/docs/drive" data-id="drive">Cadence Drive</a></li></ul></div>
+            <div class="toc-section"><div class="toc-heading">Agents</div><ul class="toc-list"><li><a class="toc-link" href="/docs/toolbar" data-id="toolbar">Toolbar</a></li><li><a class="toc-link" href="/docs/inbox" data-id="inbox">Inbox</a></li><li><a class="toc-link" href="/docs/talk" data-id="talk">Talk</a></li><li><a class="toc-link" href="/docs/triple-tap" data-id="triple-tap">Triple tap</a></li><li><a class="toc-link" href="/docs/overview" data-id="overview">See every agent</a></li><li><a class="toc-link" href="/docs/director" data-id="director">Director</a></li><li><a class="toc-link" href="/docs/agents-and-clis" data-id="agents-and-clis">Agents and CLIs</a></li><li><a class="toc-link" href="/docs/sets" data-id="sets">Sets</a></li><li><a class="toc-link" href="/docs/drive" data-id="drive">Cadence Drive</a></li><li><a class="toc-link" href="/docs/group-chat" data-id="group-chat">Group chat and AI usage</a></li></ul></div>
             <div class="toc-section"><div class="toc-heading">Dictation</div><ul class="toc-list"><li><a class="toc-link" href="/docs/dictation" data-id="dictation">Dictation</a></li><li><a class="toc-link" href="/docs/hotkeys" data-id="hotkeys">Hotkeys</a></li><li><a class="toc-link" href="/docs/text-polish" data-id="text-polish">Text Polish</a></li></ul></div>
             <div class="toc-section"><div class="toc-heading">More</div><ul class="toc-list"><li><a class="toc-link" href="/docs/voice-commands" data-id="voice-commands">Voice commands</a></li><li><a class="toc-link" href="/docs/iphone" data-id="iphone">iPhone (beta)</a></li><li><a class="toc-link" href="/docs/cloud" data-id="cloud">Continue in the cloud</a></li></ul></div>
             <div class="toc-section"><div class="toc-heading">Reference</div><ul class="toc-list"><li><a class="toc-link" href="/docs/settings" data-id="settings">Settings reference</a></li><li><a class="toc-link" href="/docs/troubleshooting" data-id="troubleshooting">Troubleshooting</a></li><li><a class="toc-link" href="/docs/privacy" data-id="privacy">Privacy</a></li></ul></div><!--/DOC:TOC--></div>
@@ -186,7 +186,7 @@
 <h2 id="what-you-need">What you need</h2>
 <ul>
 <li>macOS 13 (Ventura) or later.</li>
-<li>A Mac with Apple Silicon (M1 or newer). There is no Intel version.</li>
+<li>A Mac with Apple Silicon (M1 or newer). There is no Intel version. On a PC, get <a href="/windows">Cadence for Windows 11</a>.</li>
 <li>About 1 GB of free space for the app and its speech model. The <strong>Cleaned up</strong> writing style downloads another 1.1 GB.</li>
 </ul>
 <p>To run agents you also need <a target="_blank" rel="noopener" href="https://docs.claude.com/en/docs/claude-code">Claude Code</a>, installed and signed in. Setup can do both. Cadence uses that sign-in, so you don&#39;t need an API key. Any other agent, such as Codex or Gemini, must be installed and signed in too.</p>
@@ -289,6 +289,15 @@
 <li>To stop checking, turn off <strong>Check for updates automatically</strong> in the same place.</li>
 <li>On 0.5.4 or older, download the new version and drag it into Applications yourself.</li>
 </ul>
+<h2 id="plans-and-your-license-key">Plans and your license key</h2>
+<p>Cadence is free, with no account. Plus is $5 a month and Pro is $20 a month. <a href="/pricing">See what&#39;s in each plan</a>.</p>
+<ul>
+<li><strong>Buy a plan</strong> in <strong>Settings → Pro &amp; usage</strong>, and it turns on by itself. If you bought it on the website, paste your license key there.</li>
+<li><strong>Move to another Mac.</strong> Press <strong>Remove from this Mac</strong> on the old one, then paste the key on the new one.</li>
+<li><strong>Switch or cancel</strong> with <strong>Manage billing</strong> in the same place. Your plan stays on until the end of the time you paid for. Removing the key from a Mac doesn&#39;t cancel it.</li>
+<li><strong>Lost your key?</strong> <a href="/pricing#lost-key">Get it back here</a>.</li>
+</ul>
+<p>Refunds are covered in the <a href="/terms">terms</a>.</p>
 <h2 id="uninstall">Uninstall</h2>
 <ol>
 <li>End your agents. They keep running after Cadence quits.</li>
@@ -319,6 +328,7 @@ rm -rf ~/Library/Application\ Support/com.cadence.app
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.0/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
 <script src="/docs/finish.js"></script>
+<script src="/docs/find.js"></script>
 
 <script>
 (() => {
@@ -561,37 +571,10 @@ rm -rf ~/Library/Application\ Support/com.cadence.app
     const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     const getIndex = () => asked || (asked = fetch('/docs/search.json')
         .then(r => r.ok ? r.json() : Promise.reject(new Error(r.status)))
-        .then(list => { index = list.map(e => ({ ...e, _page: e.page.toLowerCase(), _head: e.head.toLowerCase(), _text: e.lines.join('\n').toLowerCase() })); })
+        .then(list => { index = prepareDocs(list); })
         .catch(err => { asked = null; throw err; }));
 
-    // "permissions" also finds "permission".
-    const stem = (w) => w.length > 4 ? w.replace(/(?:es|s|ing|ed)$/, '') : w;
-    const wordsOf = (q) => q.toLowerCase().split(/\s+/).map(w => w.replace(/^["'“”‘’.,?!]+|["'“”‘’.,?!]+$/g, '')).filter(Boolean).map(stem);
-
-    function find(q) {
-        const words = wordsOf(q), phrase = q.trim().toLowerCase();
-        if (!words.length) return [];
-        const starts = (t, w) => new RegExp(`(^|[^a-z0-9])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`).test(t);
-        const found = [];
-        for (const e of index) {
-            let score = 0;
-            for (const w of words) {
-                const n = e._text.split(w).length - 1;
-                const s = (e._page.includes(w) ? (e.head ? 3 : 14) : 0) + (e._head.includes(w) ? 9 : 0) + Math.min(n, 3) + (n && starts(e._text, w) ? 2 : 0);
-                if (!s || (!n && !e._head.includes(w) && e.head)) { score = 0; break; }
-                score += s;
-            }
-            if (!score) continue;
-            if (stem(e._head) === words.join(' ') || stem(e._page) === words.join(' ')) score += 8;
-            if (words.length > 1 && (e._text.includes(phrase) || e._head.includes(phrase))) score += 8;
-            found.push({ e, score });
-        }
-        found.sort((a, b) => b.score - a.score);
-        // No more than two from one page at the top, so one page can't fill the list.
-        const seen = {}, top = [], rest = [];
-        for (const f of found) ((seen[f.e.id] = (seen[f.e.id] || 0) + 1) <= 2 ? top : rest).push(f.e);
-        return [...top, ...rest];
-    }
+    const find = (q) => findDocs(index, q); // docs/find.js
 
     // The words you typed, marked in a line that is cut to about two rows.
     function snippet(e, words) {

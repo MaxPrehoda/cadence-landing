@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import finish from '../docs/finish.js';
+import search from '../docs/find.js';
 
 const read = name => readFileSync(new URL('../docs/' + name, import.meta.url), 'utf8');
 const sections = JSON.parse(read('search.json'));
@@ -28,4 +29,71 @@ test('a word found only in instructions takes you to the microphone entry', () =
 test('headings stay unique even when a suffix is already taken', () => {
     const html = finish.finishDoc('<h2>Keys</h2><h3>Keys 2</h3><h3><b>Keys</b></h3>');
     assert.deepEqual([...html.matchAll(/id="([^"]+)"/g)].map(m => m[1]), ['keys', 'keys-2', 'keys-3']);
+});
+
+// What someone types who doesn't know Cadence's names for things. The right
+// place must be among the first three results.
+const TYPED = [
+    ["microphone doesn't work", 'troubleshooting#i-speak-and-no-text-appears'],
+    ["it doesn't hear me", 'troubleshooting#i-speak-and-no-text-appears'],
+    ['nothing happens when I press the key', 'troubleshooting#the-key-does-nothing'],
+    ['cancel my plan', 'installation#plans-and-your-license-key'],
+    ['cancel subscription', 'installation#plans-and-your-license-key'],
+    ['refund', 'installation#plans-and-your-license-key'],
+    ['how much does it cost', 'installation#plans-and-your-license-key'],
+    ['price', 'installation#plans-and-your-license-key'],
+    ['move license to a new mac', 'installation#plans-and-your-license-key'],
+    ['lost my license key', 'installation#plans-and-your-license-key'],
+    ['is it private', 'privacy#what-stays-on-your-mac'],
+    ['where do my recordings go', 'dictation#save-recordings'],
+    ['use without internet', 'dictation#good-to-know'],
+    ['offline', 'dictation#good-to-know'],
+    ['does it work on windows', 'installation#what-you-need'],
+    ['intel mac', 'installation#what-you-need'],
+    ['android', 'iphone#what-you-need'],
+    ['change the shortcut', 'hotkeys#change-the-key'],
+    ['change the hotkey', 'hotkeys#change-the-key'],
+    ['push to talk', 'hotkeys#what-the-key-does'],
+    ['how do I uninstall', 'installation#uninstall'],
+    ['delete my data', 'installation#uninstall'],
+    ['wrong words', 'dictation#fix-a-word-it-always-gets-wrong'],
+    ['teach it a name', 'dictation#teach-it-names'],
+    ['add a word', 'dictation#teach-it-names'],
+    ['change language', 'dictation#speech-models'],
+    ['speak spanish', 'dictation#speech-models'],
+    ['airpods', 'dictation#choose-a-microphone'],
+    ['use on two computers', 'drive#'],
+    ['pair my phone', 'iphone#pair-your-phone'],
+    ['iphone app', 'iphone#'],
+    ['laptop closed', 'cloud#'],
+    ['which agents work', 'agents-and-clis#agents-you-can-run'],
+    ['start codex', 'agents-and-clis#start-an-agent'],
+    ['stop an agent', 'agents-and-clis#what-stops-an-agent'],
+    ['log in to claude', 'agents-and-clis#sign-in-to-claude'],
+    ['turn off sounds', 'voice-commands#hear-when-an-agent-finishes'],
+    ['hide the toolbar', 'toolbar#the-menu'],
+    ['undo', 'inbox#take-an-answer-back'],
+    ['update cadence', 'installation#update'],
+    ['text goes in the wrong place', 'troubleshooting#my-words-land-in-the-wrong-place'],
+    ['punctuation', 'text-polish#pick-a-writing-style'],
+    ['permissions', 'installation#permissions'],
+    ['contact support', 'troubleshooting#still-stuck'],
+    ['reset everything', 'troubleshooting#start-over-with-default-settings'],
+];
+const index = search.prepareDocs(sections);
+const places = (q) => search.findDocs(index, q).map(e => e.id + '#' + e.at);
+
+test("a newcomer's words find the right place among the first three", () => {
+    assert.ok(TYPED.length >= 40);
+    const missed = TYPED.filter(([q, at]) => !places(q).slice(0, 3).includes(at)).map(([q, at]) => `${q} -> ${at}, got ${places(q).slice(0, 3).join(', ') || 'nothing'}`);
+    assert.deepEqual(missed, []);
+});
+
+test('everyday words belong to a section that is there', () => {
+    const at = new Set(sections.map(e => e.id + '#' + e.at));
+    assert.deepEqual(Object.keys(JSON.parse(read('search-words.json'))).filter(k => !at.has(k)), []);
+});
+
+test('words that are nowhere find nothing', () => {
+    for (const q of ['zzzz', 'the zzzz', 'kubernetes']) assert.deepEqual(places(q), [], q);
 });
