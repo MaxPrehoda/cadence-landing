@@ -101,6 +101,8 @@ The launch copy is written but unpublished, in `launch/windows/`. `node scripts/
 
 `api/checkout.js`, `api/stripe-webhook.js`, `api/license.js`, `api/portal.js` and `api/resend-key.js`, with the shared logic in `api/_billing.js` and email in `api/_email.js`. `npm run test:billing` runs the whole purchase flow against in-memory Stripe, Upstash and email (no network).
 
+An iPhone with no Mac near it reaches its credits through `api/phone-code.js` (a code sent to the address Pro was bought with), `api/phone-license.js` (what the relay asks about a license) and `api/credits-checkout.js` (top-ups, signed by the relay instead of sent with a license key).
+
 The four prices are `CADENCE_PRICE_PLUS_MONTHLY`, `CADENCE_PRICE_PLUS_YEARLY`, `CADENCE_PRICE_MONTHLY` and `CADENCE_PRICE_YEARLY`. A plan whose price isn't set sends its buy button back to `/pricing`.
 
 Optional settings, all off until set in the Vercel project's environment:

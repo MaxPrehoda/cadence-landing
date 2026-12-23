@@ -222,4 +222,13 @@ function macLinkEmail(email) {
     return { to: email, subject: 'Your link to Cadence for Mac', ...body };
 }
 
-module.exports = { provider, send, purchaseEmail, resendEmail, macLinkEmail, iphoneUrl };
+// The code someone types on an iPhone that no Mac is paired with.
+function phoneCodeEmail(email, code) {
+    const body = render('Type this code in Cadence on your iPhone to use your AI credits and group chat there.', [
+        ['Your code', [`${code.slice(0, 3)} ${code.slice(3)}`, 'It works for ten minutes, once.']],
+        ["Didn't ask for it?", ['You can ignore this email. Nobody can use your credits without the code, so don\'t pass it on.']],
+    ]);
+    return { to: email, subject: 'Your Cadence code', ...body };
+}
+
+module.exports = { provider, send, purchaseEmail, resendEmail, phoneCodeEmail, macLinkEmail, iphoneUrl };

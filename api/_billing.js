@@ -258,6 +258,14 @@ function signCreditEntitlement(statement) {
     return signPayload(signingDomain() + 'credit-entitlement:v1:' + statement);
 }
 
+// The word the relay needs to give a phone its pass: the person answered the
+// code sent to the address Pro was bought with. For one phone, five minutes.
+function signPhoneGrant(license_id, pass_sha256) {
+    const iat = Date.now();
+    const statement = b64url(JSON.stringify({ v: 1, license_id, pass_sha256, iat, exp: iat + 300000 }));
+    return `${statement}.${signPayload(signingDomain() + 'phone-pass:v1:' + statement)}`;
+}
+
 function signToken(claims) {
     const payload = b64url(JSON.stringify(claims));
     return `${payload}.${signPayload(payload)}`;
@@ -813,6 +821,7 @@ module.exports = {
     tokenFor,
     signCreditRevocation,
     signCreditEntitlement,
+    signPhoneGrant,
     TRIAL_DAYS,
     startTrial,
     revokeLicense,

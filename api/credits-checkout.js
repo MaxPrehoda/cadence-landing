@@ -1,4 +1,5 @@
-const { SITE, allow, callerId, creditRefusal, getLicense, kv, licenseId, normalizeKey, readJson, stripe } = require('./_billing');
+const { SITE, allow, callerId, creditRefusal, getLicense, kv, licenseId, normalizeKey, readJson, readRaw, stripe } = require('./_billing');
+const { authentic, licenseFor } = require('./_entitlement');
 const { product, isPage, PRICE_CENTS, GRANT, openKey, requestKey, enabled } = require('./_credits');
 
 // Where Stripe sends the person afterwards. A test site is not www, so it
@@ -16,6 +17,23 @@ async function previousSession(binding, meta, customer) {
         s.metadata.lid === meta.lid && s.metadata.request_id === meta.request_id);
     if (found) await kv([['SET', binding + ':session', found.id, 'NX']]);
     return found;
+}
+
+// Who buys. A Mac sends its license key. For a phone, which has none, the
+// relay asks and signs, with the license id of that phone's pass.
+async function buyer(req) {
+    if (!req.headers['x-credits-signature']) {
+        const body = await readJson(req).catch(() => null);
+        const key = normalizeKey(body?.key);
+        return { body, key, by: callerId(req) };
+    }
+    const raw = await readRaw(req, 4096).catch(() => null);
+    if (raw === null || !authentic(req.headers, raw, 'credits-checkout')) return { status: 401, error: 'unauthorized' };
+    let body = null;
+    try { body = JSON.parse(raw); } catch { /* refused below */ }
+    if (!/^[a-f0-9]{16}$/.test(body?.license_id || '')) return { body: null };
+    const known = await licenseFor(body.license_id);
+    return known ? { body, key: known.key, by: body.license_id } : { status: 403, error: 'paid_pro_required' };
 }
 
 const payable = s => s?.status === 'open' && s.url && s.mode === 'payment' && isPage(s.id);
@@ -55,9 +73,9 @@ module.exports = async function handler(req, res) {
     if (req.method === 'GET')
         return res.status(200).json({ kind: 'topup', price_cents: PRICE_CENTS, grant_micros: GRANT });
     if (req.method !== 'POST') return fail(405, 'method_not_allowed');
-    if (!(await allow('credits', callerId(req), 10, 60))) return fail(429, 'rate_limited');
-    const body = await readJson(req).catch(() => null);
-    const key = normalizeKey(body?.key);
+    const { body, key, by, status, error } = await buyer(req).catch(() => ({ status: 503, error: 'checkout_unavailable' }));
+    if (error) return fail(status, error);
+    if (!(await allow('credits', by, 10, 60))) return fail(429, 'rate_limited');
     const { kind, request_id, consent } = body || {};
     if (!key || consent !== true || kind !== 'topup' ||
         typeof request_id !== 'string' || !/^[\w-]{16,128}$/.test(request_id)) return fail(400, 'invalid_checkout');

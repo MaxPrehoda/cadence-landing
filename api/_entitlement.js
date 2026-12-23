@@ -17,7 +17,7 @@ const CREDIT_PLANS = new Set(['monthly', 'yearly']);
 const lidKey = (lid) => 'lic:lid:' + lid;
 // The same secret signs credit deliveries to the relay. A query's MAC
 // carries its own domain, so neither can ever stand in for the other.
-const queryDomain = () => signingDomain() + 'credit-entitlement-query:v1:';
+const queryDomain = (what) => signingDomain() + what + ':v1:';
 
 function enabled() {
     const { ledger } = creditMode();
@@ -34,13 +34,15 @@ async function rememberLicense(key) {
     if (enabled()) await kv([['SET', lidKey(licenseId(key)), key]]);
 }
 
-function authentic(headers, raw) {
+// `what` is the kind of request. It is part of what the relay signs, so one
+// kind never stands in for another.
+function authentic(headers, raw, what = 'credit-entitlement-query') {
     const time = headers['x-credits-time'];
     const given = headers['x-credits-signature'];
     if (!/^\d{13}$/.test(time || '') || Math.abs(Date.now() - Number(time)) > SKEW_MS ||
         !/^[a-f0-9]{64}$/.test(given || '')) return false;
     const expected = crypto.createHmac('sha256', process.env.CADENCE_CREDITS_SECRET)
-        .update(queryDomain() + time + '.' + raw).digest();
+        .update(queryDomain(what) + time + '.' + raw).digest();
     return crypto.timingSafeEqual(expected, Buffer.from(given, 'hex'));
 }
 
@@ -53,16 +55,25 @@ function query(raw) {
     return { license_id, nonce, action };
 }
 
+async function licenseFor(license_id) {
+    const [key] = await kv([['GET', lidKey(license_id)]]);
+    const lic = key && await getLicense(key);
+    return lic && licenseId(key) === license_id ? { key, lic } : null;
+}
+
+const maySpend = (lic, live) =>
+    lic.status !== 'revoked' && live.paid === true && CREDIT_PLANS.has(live.plan) && live.status === 'active';
+
 // Spending needs a paid Pro subscription in good standing right now. A
 // late payment, a trial, a comp or Plus is not entitled to credits, and
 // only a refund or a lost dispute marks the license revoked.
 async function statementFor({ license_id, nonce, action }) {
-    const [key] = await kv([['GET', lidKey(license_id)]]);
-    const lic = key && await getLicense(key);
-    if (!lic || licenseId(key) !== license_id) return null;
-    const live = await liveStatus(key, lic);
+    const known = await licenseFor(license_id);
+    if (!known) return null;
+    const { lic } = known;
+    const live = await liveStatus(known.key, lic);
     const revoked = lic.status === 'revoked';
-    const active = !revoked && live.paid === true && CREDIT_PLANS.has(live.plan) && live.status === 'active';
+    const active = maySpend(lic, live);
     const iat = Date.now();
     const statement = Buffer.from(JSON.stringify({
         v: 1, license_id, nonce, action, active, revoked, iat, exp: iat + LIFETIME_MS,
@@ -70,4 +81,4 @@ async function statementFor({ license_id, nonce, action }) {
     return { statement, signature: signCreditEntitlement(statement) };
 }
 
-module.exports = { enabled, rememberLicense, authentic, query, statementFor, LIFETIME_MS };
+module.exports = { enabled, rememberLicense, authentic, query, statementFor, licenseFor, maySpend, LIFETIME_MS };
