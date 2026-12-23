@@ -46,6 +46,8 @@ For a [Cadence chat](#/agents-and-clis) agent, these work too:
 - "status" or "status backend"
 - "stop backend", which ends that agent
 
+A spoken "approve" or "deny" counts at once. With spoken replies on, Cadence says back which request it was for. If several agents are waiting, it asks you which one you mean.
+
 ## Use one of your skills
 
 Ask for a Claude Code skill in plain words ("grill me on this plan") or by name ("use the grilling skill"). Cadence runs it on the agent that gets the task.
