@@ -22,6 +22,12 @@ You can also send an agent there while your Mac is awake, with **Send to the clo
 
 Turn on **Settings → iPhone & computers → Start new agents while this Mac is off**. Your Mac then keeps encrypted copies of the 5 folders you used last, and your phone can start Claude Code in any of them. Turning it off removes the copies.
 
+## Give it folders from Cadence Drive
+
+With [Cadence Drive](#/drive) on, choose folders in **Settings → iPhone & computers → Drive folders for cloud agents**. An agent in the cloud can then read and edit them. None are chosen to begin with.
+
+Only text files go along, the newest first, up to 20 MB. Files named like secrets stay on your Mac. The agent's edits are merged when it comes home. If you both changed the same line, you keep both versions.
+
 ## What can go to the cloud
 
 | | What can go |
@@ -38,7 +44,7 @@ If an agent can't go, the app tells you why.
 It can read, edit, run commands and commit. But:
 
 - It can't push, pull or open pull requests. Its commits reach your Mac when it comes home.
-- It can't reach your other folders, local databases, MCP servers, or passwords and keys stored on your Mac.
+- It can't reach your other folders (except the Drive folders you chose), local databases, MCP servers, or passwords and keys stored on your Mac.
 - It doesn't have files that Git ignores. That often includes `.env`.
 - After 15 minutes with nothing to do it pauses. Your next message wakes it up.
 

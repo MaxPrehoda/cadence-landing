@@ -199,6 +199,9 @@
 <p>You can also send an agent there while your Mac is awake, with <strong>Send to the cloud</strong>. Then it stays until you bring it back, or for 7 quiet days.</p>
 <h2 id="start-a-new-agent-while-your-mac-is-off">Start a new agent while your Mac is off</h2>
 <p>Turn on <strong>Settings → iPhone &amp; computers → Start new agents while this Mac is off</strong>. Your Mac then keeps encrypted copies of the 5 folders you used last, and your phone can start Claude Code in any of them. Turning it off removes the copies.</p>
+<h2 id="give-it-folders-from-cadence-drive">Give it folders from Cadence Drive</h2>
+<p>With <a href="/docs/drive">Cadence Drive</a> on, choose folders in <strong>Settings → iPhone &amp; computers → Drive folders for cloud agents</strong>. An agent in the cloud can then read and edit them. None are chosen to begin with.</p>
+<p>Only text files go along, the newest first, up to 20 MB. Files named like secrets stay on your Mac. The agent&#39;s edits are merged when it comes home. If you both changed the same line, you keep both versions.</p>
 <h2 id="what-can-go-to-the-cloud">What can go to the cloud</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -229,7 +232,7 @@
 <p>It can read, edit, run commands and commit. But:</p>
 <ul>
 <li>It can&#39;t push, pull or open pull requests. Its commits reach your Mac when it comes home.</li>
-<li>It can&#39;t reach your other folders, local databases, MCP servers, or passwords and keys stored on your Mac.</li>
+<li>It can&#39;t reach your other folders (except the Drive folders you chose), local databases, MCP servers, or passwords and keys stored on your Mac.</li>
 <li>It doesn&#39;t have files that Git ignores. That often includes <code>.env</code>.</li>
 <li>After 15 minutes with nothing to do it pauses. Your next message wakes it up.</li>
 </ul>
