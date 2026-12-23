@@ -148,7 +148,7 @@ Nothing is sent until you've seen the notice about it, at the end of setup. Turn
 | Connects to | When |
 |---|---|
 | **Hugging Face** | You download a speech or cleanup model |
-| **GitHub** | Cadence checks for updates, when it opens and every 6 hours. Turn off **Check for updates automatically** to stop it. Also when you open or install plugins. |
+| **GitHub** | Cadence checks for updates, when it opens and every hour. Turn off **Check for updates automatically** to stop it. Also when you open or install plugins. |
 | **Slack** | You connect Slack |
 | **Ollama** | You set up local models |
 | **Chrome on your own Mac** | You open Chrome for Cadence |
