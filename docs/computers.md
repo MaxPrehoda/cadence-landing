@@ -34,6 +34,8 @@ If Cadence can't sign in yet, click **Sign in** and enter the server's password 
 
 To start an agent there, click the arrow beside **New agent** and choose **On a server…**. It keeps working while your computer sleeps.
 
+Starting from an empty server? [Run Claude Code on a remote server](/guides/coding-agents-on-a-server) goes from the SSH key to the first agent.
+
 ## If a computer doesn't answer
 
 Settings shows **Not answering** beside a computer that's asleep, offline or doesn't have Cadence open. Its agents come back to your lists when it answers.
