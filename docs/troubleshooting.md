@@ -16,6 +16,18 @@ Find what you see below and follow the steps. Try **Settings → General** first
 3. If you wear AirPods or another Bluetooth headset, turn on **Prefer the built-in mic over headsets**.
 4. Open **Log** in the main window and look for an error.
 
+If the toolbar says something, this is what it means:
+
+| The toolbar says | What to do |
+| --- | --- |
+| **No mic audio** | Nothing came from the microphone. Allow Cadence in **System Settings → Privacy & Security → Microphone**, and check that the right mic is picked. |
+| **Mic is silent** | The mic is muted or its volume is at zero. Raise it in **System Settings → Sound → Input**. |
+| **Didn't hear you** | The mic works, but Cadence heard no words. Speak a little louder or closer to it. |
+| **Words on clipboard** | You went to another place before the words were typed. Press `⌘V` where you want them. |
+| **Accessibility is off** | See the next section. |
+
+If a download fails, Cadence says why. It needs an internet connection and about 2 GB of free space.
+
 ## Cadence says it can't type into other apps
 
 Your words are on the clipboard. Press `⌘V` to paste them. Then:
@@ -27,6 +39,10 @@ Your words are on the clipboard. Press `⌘V` to paste them. Then:
 
 1. Click in the text field before you speak. Cadence types wherever your cursor is.
 2. If it changes your punctuation in one app, open **Settings → Dictation → App-specific styles**, add that app and choose **Exactly as I said it**.
+
+## I spoke a password, and it isn't in my history
+
+Words you say into a password field are typed exactly as you said them. Cadence doesn't keep them in the history, the log or a saved recording, and no AI sees them. If an app doesn't mark its field as a password field, Cadence can't tell.
 
 ## One word is always wrong
 
