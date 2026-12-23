@@ -57,7 +57,7 @@ On our own test recordings:
 
 ## Good to know
 
-- Dictation works without the internet once its models are downloaded. Agents need the internet.
+- Dictation works without the internet once its models are downloaded. Rewriting to fit the app and agents need it.
 - Cadence keeps the half second before you press the key, and listens for up to 600 ms after you let go. Your first and last words aren't cut off.
 - It pastes your words with `⌘V`, then puts your old clipboard back.
 - It needs the **Accessibility** permission to type. Without it, your words stay on the clipboard and you paste them yourself.
