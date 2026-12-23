@@ -18,6 +18,7 @@
   "hotkeys#tap-instead-of-holding": "toggle without holding hands free push to talk",
   "troubleshooting#the-key-does-nothing": "nothing happens press key shortcut hotkey option not responding broken",
   "troubleshooting#i-speak-and-no-text-appears": "microphone mic doesnt hear me not recording dictation broken no sound nothing typed",
+  "troubleshooting#i-spoke-a-password-and-it-isnt-in-my-history": "password secret saved kept private history login",
   "troubleshooting#my-words-land-in-the-wrong-place": "text goes types wrong app window",
   "troubleshooting#one-word-is-always-wrong": "wrong words misheard spelling",
   "troubleshooting#agents-dont-start": "claude codex not found error crash fails open",
