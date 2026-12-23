@@ -32,7 +32,7 @@ Cadence copies one small program into your home folder on the server. It doesn't
 
 If Cadence can't sign in yet, click **Sign in** and enter the server's password once. If the server has no password, run the command Cadence shows on the server instead.
 
-To start an agent there, click the arrow beside **New agent** and choose the server. It keeps working while your computer sleeps.
+To start an agent there, click the arrow beside **New agent** and choose **On a server…**. It keeps working while your computer sleeps.
 
 ## If a computer doesn't answer
 
