@@ -33,6 +33,8 @@ const FACTS = [
     ['AI usage is included from, a year', '100', 'api/_credits.js', /or \$(\d+) for the year/g],
     ['versions of a file', '200', 'relay lib/drive.js KEEP', /last (\d+) versions/g],
     ['the Trash, in days', '30', 'drive/trash.rs KEEP', /Trash for (\d+) days/g],
+    ['storage', '50 GB', 'relay lib/budget.js PRO', /(?:Pro includes|fits in it\?) (\d+ GB)/g],
+    ['storage during the trial', '5 GB', 'relay lib/budget.js trial', /(\d+ GB) during the free trial/g],
     ['the largest file', '512 MB', 'drive/engine.rs MAX_FILE', /(?:A file can be up|Files up|files be\? Up) to (\d+ [MG]B)/g],
     ['files that wait to be opened', '100 MB', 'drive/engine.rs HOLD_OVER', /Files over (\d+ MB)/g],
     ['folders in the cloud', '5', 'relay/cloud/folders.rs KEEP', /copies of the (\d+) folders/g],

@@ -82,6 +82,7 @@ Read any file and settle cards about clashing edits. In any app's share sheet, *
 
 ## Limits
 
+- Pro includes 50 GB of storage, 5 GB during the free trial. Older versions, the Trash and agents in the cloud count too.
 - A file can be up to 512 MB.
 - Files over 100 MB are listed on your other computers and download when you open them.
 - An empty folder syncs once there's a file in it.
