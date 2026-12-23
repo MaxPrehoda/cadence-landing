@@ -12,9 +12,15 @@ You need [Cadence Pro](/pricing), a [paired iPhone](#/iphone) and a Claude Pro o
 ## Use it
 
 1. When your Mac goes to sleep or loses its connection, your phone says so.
-2. Open the agent on your phone and tap **Continue in the cloud**.
+2. Open the agent on your phone, tap the place it runs, above the message box, and choose **Continue in the cloud**. The page says first what goes along and what stays on your Mac.
 3. The agent picks up the same conversation, with your files as they were. It now says **Cloud**. Message it and answer it as usual.
 4. When your Mac wakes, the agent comes home with its changed files, its commits and the rest of the conversation. Anything you send on the way waits and runs on your Mac.
+
+You can also send an agent there while your Mac is awake, with **Send to the cloud**. Then it stays until you bring it back, or for 7 quiet days.
+
+## Start a new agent while your Mac is off
+
+Turn on **Settings → iPhone & computers → Start new agents while this Mac is off**. Your Mac then keeps encrypted copies of the 5 folders you used last, and your phone can start Claude Code in any of them. Turning it off removes the copies.
 
 ## What can go to the cloud
 
@@ -34,7 +40,7 @@ It can read, edit, run commands and commit. But:
 - It can't push, pull or open pull requests. Its commits reach your Mac when it comes home.
 - It can't reach your other folders, local databases, MCP servers, or passwords and keys stored on your Mac.
 - It doesn't have files that Git ignores. That often includes `.env`.
-- It stops after 15 minutes with nothing to do.
+- After 15 minutes with nothing to do it pauses. Your next message wakes it up.
 
 It asks before it acts as much as it did on your Mac. Your phone shows **Allow** and **Deny**.
 

@@ -16,13 +16,15 @@ The app is in a private beta on TestFlight. [Join the waitlist](/#iphone) and we
 1. On your Mac, open the toolbar's **⋯** menu and choose **Pair a phone…**. A QR code appears.
 2. Scan it with your iPhone's camera. The code works once, for 10 minutes.
 
-No camera? In the app, choose **Connect to your Mac** and type in the address and code shown under the QR code.
+No camera? In the app, choose **Connect your computer** and type in the address and code shown under the QR code.
+
+If the phone can't reach your Mac, keep Cadence open there and put both on the same Wi-Fi. If they are, allow **Local Network** for Cadence in the iPhone's Settings.
 
 To remove a phone, open **Settings → iPhone & computers → Paired phones** on your Mac and press **Remove**. It's signed out at once. You can also press **Unpair** in the phone's settings.
 
 ## How it connects
 
-- **On the same Wi-Fi**, the phone talks straight to your Mac. It needs a key that only that phone has. This traffic is not encrypted, so use a Wi-Fi network you trust.
+- **On the same Wi-Fi**, the phone talks straight to your Mac. Everything they say is encrypted with a key that only that phone and your Mac have.
 - **Anywhere else**, it goes through Cadence's relay, a server that passes messages between your phone and your Mac. Those messages are end-to-end encrypted, so the relay can't read them. Messages you send to AI models through Cadence Pro are the exception: your Mac sends them on through the relay, which reads them to pass them to the company behind the model.
 
 Notifications also pass through Apple. [Privacy](#/privacy) says what each one can see.
@@ -32,8 +34,8 @@ Notifications also pass through Apple. [Privacy](#/privacy) says what each one c
 | Do this | Where |
 |---|---|
 | **Answer a question.** You have two seconds to undo it. | **Home**. What needs you is at the top. |
-| **See what an agent is doing**, check the files it changed, and reply with text, voice or a picture. | **Agents** |
-| **Hand out work.** Say or type a job. Cadence gives it to the agent already on it, or starts a new one. | **Talk**, or say "Talk to Cadence" to Siri. There's also a button for Control Center, the Lock Screen and the Action Button. |
+| **See what an agent is doing**, check the files it changed, and reply with text, voice or a picture. Claude Code, Codex, OpenCode, Goose and Pi show their whole chat. | **Agents** |
+| **Hand out work.** Say or type a job. Cadence gives it to the agent already on it, or starts a new one. | The box at the top of **Agents**, or say "Talk to Cadence" to Siri. There's also a button for Control Center, the Lock Screen and the Action Button. |
 | **Answer without opening the app.** The answers are buttons. | The notification. On the Lock Screen it asks for Face ID. |
 | **See what's waiting.** | A widget on your Home Screen or Lock Screen |
 | **Type with your voice** in any app. | The Cadence keyboard |
