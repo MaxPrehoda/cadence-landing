@@ -13,6 +13,11 @@
 // RELEASES marker). Output depends only on the releases, so a re-run with
 // nothing new changes nothing.
 //
+// Only x.y.0 releases are offered to search engines. A fix release (x.y.1 and
+// up) keeps its post and its place on /changelog, which holds the same text,
+// but its post is marked noindex and left out of the sitemap, so dozens of
+// near-identical pages don't crowd out the guides.
+//
 // The release body is the source. Write it in this shape:
 //
 //   ## Cadence v0.5.5
@@ -99,6 +104,9 @@ function dekOf({ lede, sections }) {
     return '';
 }
 
+// 0.33.0 is a feature release, 0.33.1 a fix release.
+const inSearch = (rel) => /^\d+\.\d+\.0$/.test(rel.version);
+
 const plain = (html) => html.replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const clip = (t, n = 158) => (t.length > n ? t.slice(0, n - 3).replace(/\s+\S*$/, '') + '…' : t);
 
@@ -182,7 +190,7 @@ function postPage(rel, newer, older) {
 
     <meta name="description" content="${esc(desc)}">
     <meta name="author" content="Cadence Labs">
-    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="robots" content="${inSearch(rel) ? 'index, follow, max-image-preview:large' : 'noindex, follow'}">
     <link rel="canonical" href="${url}">
 
     <meta property="og:type" content="article">
@@ -342,7 +350,7 @@ ${indent(generated.slice(0, INDEX_LATEST).map(indexRow).join('').trim(), '    ')
     <li><a class="row-link" href="/changelog"><h3>Every release</h3></a></li>
 </ol>`
     : '');
-swap('sitemap.xml', generated.map(sitemapUrl).join(''));
+swap('sitemap.xml', generated.filter(inSearch).map(sitemapUrl).join(''));
 
 // The changelog page changes with every release.
 if (releases[0]) {

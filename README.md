@@ -79,7 +79,7 @@ The window in the hero is the real app on sample data, in an `<iframe>` that tak
 VOICE_FLOW=../voice-flow node demo/src/build.mjs
 ```
 
-`demo/src/cast.mjs` swaps the app's sample projects for the bakery's online store. If the app's sample data changes, the build stops and names the swap to fix; it also fails if an internal project name is left in the output. The stills in `art/app/` are screenshots of the same window, and `iphone.webp` is the iPhone app on its own sample data.
+`demo/src/cast.mjs` swaps the app's sample projects for the bakery's online store. If the app's sample data changes, the build stops and names the swap to fix; it also fails if an internal project name is left in the output. The stills in `art/app/` and the clip `media/window.*` in the guides are the same window (`talk.webp` and `dictation-styles.webp` are the app's own sample screens, from 0.33.0), and `iphone.webp` is the iPhone app on its own sample data.
 
 ## Waitlists
 
@@ -128,7 +128,7 @@ A $10 top-up buys $6.90 of model use (`api/_credits.js`). Off until `CADENCE_CRE
 
 `create-release.sh` in `voice-flow` publishes DMGs as GitHub releases on **this** repo, and the in-app updater and `download-v2.js` both read the latest one.
 
-Release notes on the site are automatic. Publishing (or editing) a release runs `.github/workflows/release-notes.yml`, which runs `scripts/release-notes.mjs` and pushes the result to `main`: a post at `/blog/releases/cadence-X-Y-Z` in `blog/releases/`, an entry at the top of `changelog.html`, the three latest releases on the Writing index, and sitemap entries. The workflow then waits until the post is live and fails (GitHub emails you) if it isn't. Never edit the generated files or the regions between `<!--RELEASES-->` markers; edit the release on GitHub and the workflow redoes them. Write each release body in this shape:
+Release notes on the site are automatic. Publishing (or editing) a release runs `.github/workflows/release-notes.yml`, which runs `scripts/release-notes.mjs` and pushes the result to `main`: a post at `/blog/releases/cadence-X-Y-Z` in `blog/releases/`, an entry at the top of `changelog.html`, the three latest releases on the Writing index, and sitemap entries. Only feature releases (x.y.0) are offered to search engines; a fix release keeps its post, marked noindex and left out of the sitemap. The workflow then waits until the post is live and fails (GitHub emails you) if it isn't. Never edit the generated files or the regions between `<!--RELEASES-->` markers; edit the release on GitHub and the workflow redoes them. Write each release body in this shape:
 
 ```markdown
 ## Cadence v0.5.5

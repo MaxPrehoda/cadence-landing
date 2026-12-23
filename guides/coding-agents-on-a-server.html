@@ -260,6 +260,10 @@ herdr machine list</code></pre>
         </ol>
         <p>If the server has no Claude Code yet, or isn't signed in, the same window has a button for each. Tick <strong>On its own branch</strong> to give the agent its own copy of the repository, so two agents don't edit the same files.</p>
         <p>The agent opens in a tab, like one on your Mac. You type in it, answer its questions with one key, drop files on it, and open the web page it's serving in your Mac's browser. With the <a href="/guides/claude-code-on-iphone#cadence">iPhone app</a>, in private beta, you can answer it from your phone while your Mac is awake and running Cadence.</p>
+        <figure class="shot wide">
+            <picture><source media="(max-width: 700px)" srcset="/art/app/remote-small.webp" width="1360" height="1360"><img src="/art/app/remote.webp" alt="Claude Code running on a Mac mini, open in the Cadence window on another Mac. It asks whether to push three commits to main." width="2560" height="1360" loading="lazy" decoding="async"></picture>
+            <figcaption>An agent on another computer opens in a tab with that computer’s name on it. This one is on a Mac mini. A server looks the same.</figcaption>
+        </figure>
         <h3>What Cadence puts on the server</h3>
         <p>One program of about 10 MB, copied over your own SSH into <code>~/.cadence/bin</code>. It needs no sudo. It keeps your agents running when your Mac sleeps or the connection drops. Where the server uses systemd, it also starts again when the server restarts, and Claude Code and Codex sessions pick up where they were. Nothing on the server connects to Cadence or your phone. It works on x86_64 and ARM64.</p>
         <p>To take it off, remove the server in Settings, then run this on the server. It ends the agents running there:</p>

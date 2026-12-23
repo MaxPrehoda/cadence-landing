@@ -26,6 +26,12 @@
 .guide-body table.wide th, .guide-body table.wide td { padding: 11px 12px; }
 .guide-body table.wide tbody th { white-space: nowrap; }
 .guide-body > .note, .guide-body > .panel { margin: 0 0 20px; }
+/* Pictures of the app. Whole-window ones are wider than the text column. */
+.shot { margin: 28px 0 34px; }
+.shot img, .shot video { display: block; width: 100%; height: auto; border-radius: 14px; background: var(--surface); box-shadow: 0 0 0 1px rgba(255,255,255,.14); }
+.shot figcaption { margin-top: 12px; font-size: 15px; line-height: 1.5; }
+.shot.wide { --w: min(1080px, calc(100vw - 48px)); width: var(--w); margin-left: calc((100% - var(--w)) / 2); }
+.shot.small { max-width: 440px; }
 .qa { margin: 0 0 8px; }
 .qa h3 { margin-top: 30px; }
 

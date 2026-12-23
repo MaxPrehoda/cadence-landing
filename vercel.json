@@ -6,8 +6,7 @@
   "git": { "deploymentEnabled": { "swarm2/*": false } },
 
   "rewrites": [
-    { "source": "/download/:os(mac|windows|windows-preview)", "destination": "/api/download?os=:os" },
-    { "source": "/docs/:page([a-z0-9-]+)", "destination": "/docs" }
+    { "source": "/download/:os(mac|windows|windows-preview)", "destination": "/api/download?os=:os" }
   ],
 
   "redirects": [
@@ -24,41 +23,46 @@
       "permanent": false
     },
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "cadencevoice.org" }],
-      "destination": "https://www.cadencevoice.ai/:path*",
+      "destination": "https://www.cadencevoice.ai/$1",
       "permanent": true
     },
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "www.cadencevoice.org" }],
-      "destination": "https://www.cadencevoice.ai/:path*",
+      "destination": "https://www.cadencevoice.ai/$1",
       "permanent": true
     },
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "cadencevoice.net" }],
-      "destination": "https://www.cadencevoice.ai/:path*",
+      "destination": "https://www.cadencevoice.ai/$1",
       "permanent": true
     },
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "www.cadencevoice.net" }],
-      "destination": "https://www.cadencevoice.ai/:path*",
+      "destination": "https://www.cadencevoice.ai/$1",
       "permanent": true
     },
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "cadence-voice.com" }],
-      "destination": "https://www.cadencevoice.ai/:path*",
+      "destination": "https://www.cadencevoice.ai/$1",
       "permanent": true
     },
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "www.cadence-voice.com" }],
-      "destination": "https://www.cadencevoice.ai/:path*",
+      "destination": "https://www.cadencevoice.ai/$1",
       "permanent": true
-    }
+    },
+    { "source": "/blog/why-we-only-ship-claude", "destination": "/docs/agents-and-clis", "permanent": true },
+    { "source": "/docs/agents", "destination": "/docs/agents-and-clis", "permanent": true },
+    { "source": "/docs/integrations", "destination": "/docs/agents-and-clis", "permanent": true },
+    { "source": "/docs/intent-engine", "destination": "/docs/talk", "permanent": true },
+    { "source": "/docs/wake-word", "destination": "/docs/voice-commands", "permanent": true }
   ],
 
   "headers": [
