@@ -49,6 +49,8 @@ export function install() {
             case 'HSET': { const h = coll(k, () => new Map()); for (let i = 0; i < a.length; i += 2) h.set(a[i], String(a[i + 1])); return a.length / 2; }
             case 'HSETNX': { const h = coll(k, () => new Map()); if (h.has(a[0])) return 0; h.set(a[0], String(a[1])); return 1; }
             case 'HGETALL': { const h = live(k); return h ? [...h.entries()].flat() : []; }
+            case 'HMGET': { const h = live(k); return a.map((f) => h?.get(f) ?? null); }
+            case 'SCAN': return ['0', [...kv.keys()].filter((n) => n.startsWith(a[1].replace('*', '')))];
             case 'HDEL': { const h = live(k); let n = 0; if (h) for (const f of a) if (h.delete(f)) n++; return n; }
             case 'HINCRBY': { const h = coll(k, () => new Map()); const n = Number(h.get(a[0]) || 0) + Number(a[1]); h.set(a[0], String(n)); return n; }
             case 'HLEN': return live(k)?.size || 0;
@@ -144,6 +146,11 @@ export function install() {
             const c = (S.customers[m[1]] ||= { id: m[1] });
             c.key_field = params.get('invoice_settings[custom_fields][0][value]');
             return { status: 200, body: c };
+        }
+        if (method === 'POST' && path === 'customers') {
+            // As Stripe does, the same idempotency key gives the same customer.
+            const id = 'cus_' + crypto.createHash('sha256').update(headers['Idempotency-Key'] || crypto.randomUUID()).digest('hex').slice(0, 14);
+            return { status: 200, body: (S.customers[id] ||= { id, email: params.get('email') }) };
         }
         if (method === 'GET' && path === 'customers') {
             return { status: 200, body: { object: 'list', data: Object.values(S.customers).filter((c) => c.email === params.get('email')) } };

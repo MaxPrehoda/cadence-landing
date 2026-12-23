@@ -1,4 +1,4 @@
-const { SITE, allow, callerId, creditRefusal, getLicense, kv, licenseId, normalizeKey, readJson, readRaw, stripe } = require('./_billing');
+const { SITE, allow, callerId, creditRefusal, getLicense, kv, licenseId, normalizeKey, readJson, readRaw, setLicense, stripe } = require('./_billing');
 const { authentic, licenseFor } = require('./_entitlement');
 const { product, isPage, PRICE_CENTS, GRANT, openKey, requestKey, enabled } = require('./_credits');
 
@@ -34,6 +34,17 @@ async function buyer(req) {
     if (!/^[a-f0-9]{16}$/.test(body?.license_id || '')) return { body: null };
     const known = await licenseFor(body.license_id);
     return known ? { body, key: known.key, by: body.license_id } : { status: 403, error: 'paid_pro_required' };
+}
+
+// A lifetime license made by hand has no Stripe customer, and a top-up needs
+// one. Two requests at once get the same one from Stripe.
+async function customerFor(key, lic) {
+    if (lic.customer) return lic.customer;
+    const lid = licenseId(key);
+    const { id } = await stripe('POST', 'customers', { ...(lic.email && { email: lic.email }), metadata: { product: 'cadence-pro', lid } },
+        { idempotencyKey: 'cadence-customer-' + lid });
+    await setLicense(key, { customer: id });
+    return id;
 }
 
 const payable = s => s?.status === 'open' && s.url && s.mode === 'payment' && isPage(s.id);
@@ -81,20 +92,22 @@ module.exports = async function handler(req, res) {
         typeof request_id !== 'string' || !/^[\w-]{16,128}$/.test(request_id)) return fail(400, 'invalid_checkout');
     try {
         const lic = await getLicense(key);
-        if (!lic?.customer || !['monthly', 'yearly'].includes(lic.plan) ||
-            lic.status !== 'active' || !(Number(lic.period_end) > Date.now() / 1000)) return fail(403, 'paid_pro_required');
+        const lifetime = lic?.plan === 'comp' && lic.status !== 'revoked';
+        if (!lifetime && (!lic?.customer || !['monthly', 'yearly'].includes(lic.plan) ||
+            lic.status !== 'active' || !(Number(lic.period_end) > Date.now() / 1000))) return fail(403, 'paid_pro_required');
+        const customer = await customerFor(key, lic);
         const lid = licenseId(key);
         const metadata = { product: product(), lid, kind, request_id };
         const binding = requestKey(lid, request_id);
         const now = Date.now();
         const [created, raw] = await kv([
-            ['SET', binding, JSON.stringify({ kind, customer: lic.customer, at: now }), 'NX'],
+            ['SET', binding, JSON.stringify({ kind, customer, at: now }), 'NX'],
             ['GET', binding],
         ]);
         const prior = JSON.parse(raw);
-        if (prior.kind !== kind || prior.customer !== lic.customer) return fail(409, 'request_conflict');
+        if (prior.kind !== kind || prior.customer !== customer) return fail(409, 'request_conflict');
         if (!created) {
-            const session = await previousSession(binding, metadata, lic.customer);
+            const session = await previousSession(binding, metadata, customer);
             if (session) {
                 if (session.mode !== 'payment' || session.metadata?.kind !== 'topup' || !isPage(session.id))
                     return fail(409, 'checkout_closed');
@@ -119,7 +132,7 @@ module.exports = async function handler(req, res) {
             return res.status(200).json({ url: page.session.url });
         }
         const session = await stripe('POST', 'checkout/sessions', {
-            mode: 'payment', customer: lic.customer,
+            mode: 'payment', customer,
             payment_method_types: ['card'], metadata,
             payment_intent_data: { metadata },
             line_items: [{ quantity: 1, price_data: {

@@ -313,6 +313,12 @@ test('a founding Checkout already open when the seats were withdrawn still gives
     const r = await activate(key);
     assert.equal(r.status, 200);
     assert.equal(verifyToken(r.body.token).plan, 'comp');
+    // Refunded: it ends with its payment. A part of it changes nothing.
+    world.stripe.payment_intents.pi_life = { id: 'pi_life', metadata: session.metadata };
+    await event('charge.refunded', { id: 'ch_life', payment_intent: 'pi_life', refunded: false, amount_refunded: 100 });
+    assert.equal((await activate(key)).status, 200);
+    assert.equal((await event('charge.refunded', { id: 'ch_life', payment_intent: 'pi_life', refunded: true })).status, 200);
+    assert.deepEqual((await activate(key)).body, { error: 'not_paid', plan: 'comp', reason: 'refunded' });
 });
 
 test('Plus is not for sale until its price is set', async () => {

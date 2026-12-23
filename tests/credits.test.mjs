@@ -57,8 +57,10 @@ async function completed(kind) {
 
 test('explicit consent, active Pro, test credentials and preview required', async () => {
     assert.equal((await buy({ consent: false })).status, 400);
-    await billing.setLicense(key, { plan: 'comp' });
-    assert.equal((await buy()).status, 403);
+    for (const fields of [{ plan: 'trial' }, { plan: 'comp', status: 'revoked' }]) {
+        await billing.setLicense(key, fields);
+        assert.equal((await buy()).status, 403);
+    }
     process.env.VERCEL_ENV = 'production';
     assert.equal((await buy()).status, 404);
     process.env.VERCEL_ENV = 'preview';
@@ -306,4 +308,24 @@ test('recurring grant matches the Checkout subscription on every invoice', async
     session.subscription = 'sub_fixture';
     assert.equal((await event('invoice.paid', { ...invoice, id: 'in_renewal' })).status, 200);
     assert.equal(deliveries.length, 1);
+});
+
+test('a lifetime license made by hand gets a Stripe customer with its first top-up, and keeps it', async () => {
+    await billing.setLicense(key, { plan: 'comp', customer: '', subscription: '', period_end: 0, email: 'friend@example.com' });
+    const pages = await Promise.all([buy(), buy({ request_id: 'another_request_01' })]);
+    const [open] = Object.values(world.stripe.sessions);
+    assert.ok(pages.some(p => p.body.url === open.url));
+    assert.equal(Object.keys(world.stripe.sessions).length, 1);
+    const [customer, ...more] = Object.values(world.stripe.customers);
+    assert.equal(more.length, 0);
+    assert.equal(customer.email, 'friend@example.com');
+    assert.equal(open.request.customer, customer.id);
+    assert.equal((await billing.getLicense(key)).customer, customer.id);
+    await buy();
+    assert.equal(Object.keys(world.stripe.customers).length, 1);
+    // Paid: the credits go to that license.
+    Object.assign(open, { customer: customer.id, livemode: false, status: 'complete', payment_intent: pi.id });
+    assert.equal((await event('payment_intent.succeeded', { ...pi, customer: customer.id, metadata: open.metadata })).status, 200);
+    assert.equal(deliveries.at(-1).license_id, lid);
+    assert.equal(deliveries.at(-1).grant_micros, 6900000);
 });

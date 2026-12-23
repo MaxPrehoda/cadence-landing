@@ -183,6 +183,13 @@ module.exports = async function handler(req, res) {
                 // Only a payment refunded in full; a partial refund changes nothing.
                 if (!obj.payment_intent || !obj.refunded) break;
                 const pi = await stripe('GET', `payment_intents/${obj.payment_intent}`);
+                // A lifetime license, paid once: it ends with its payment.
+                if (pi.metadata?.product === 'cadence-pro' && pi.metadata.plan === 'lifetime') {
+                    for (const key of await keysForPayment(obj)) {
+                        if (await revokeLicense(key, 'refunded')) console.log('[stripe-webhook] refunded lifetime license turned off');
+                    }
+                    break;
+                }
                 // A subscription payment: the plan goes off when the payment for
                 // the period now running is refunded in full, and the
                 // subscription is ended so it isn't charged again. Refunding

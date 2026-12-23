@@ -76,7 +76,7 @@ for (const [name, fields, revoked] of [
     ['a late payment inside its grace days', { status: 'past_due' }, false],
     ['Plus', { plan: 'plus_monthly' }, false],
     ['a trial', { plan: 'trial', subscription: '' }, false],
-    ['a comp', { plan: 'comp', subscription: '' }, false],
+    ['a refunded lifetime license', { plan: 'comp', subscription: '', status: 'revoked', revoked_reason: 'refunded' }, true],
     ['a cancelled subscription', { status: 'canceled' }, false],
 ]) {
     test(`${name} is answered, signed, as not entitled${revoked ? ' and revoked' : ''}`, async () => {
@@ -142,4 +142,12 @@ test('off unless preview credits and the shared secret are configured', async ()
         Object.assign(process.env, saved);
     }
     assert.equal((await call(endpoint, { method: 'GET' })).status, 405);
+});
+
+test('a lifetime license is entitled, without a subscription', async () => {
+    remember();
+    await billing.setLicense(key, { plan: 'comp', subscription: '', customer: '', period_end: 0 });
+    const claims = verified((await ask()).body);
+    assert.equal(claims.active, true);
+    assert.equal(claims.revoked, false);
 });

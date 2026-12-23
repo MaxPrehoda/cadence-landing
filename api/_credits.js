@@ -80,11 +80,14 @@ async function creditWasPaid(invoice, customer) {
 async function includedPro(key, lic, plan, until, status) {
     const configured = process.env.CADENCE_PRO_CREDIT_MICROS;
     if (!enabled() || !/^[1-9]\d{0,7}$/.test(configured) || status !== 'active' ||
-        (plan !== 'monthly' && !(plan === 'yearly' && process.env.CADENCE_PRO_CREDIT_YEARLY === ledger())) ||
+        (plan !== 'comp' && ((plan !== 'monthly' && !(plan === 'yearly' && process.env.CADENCE_PRO_CREDIT_YEARLY === ledger())) ||
         !(until > Date.now() / 1000) || !/^sub_[\w]+$/.test(lic.subscription) ||
-        !/^cus_[\w]+$/.test(lic.customer)) return;
+        !/^cus_[\w]+$/.test(lic.customer)))) return;
     try {
         if (await creditRefusal()) return;
+        // A lifetime license has no invoice to check. The relay counts its
+        // months from the day it was made and grants each one once.
+        if (plan === 'comp') return Number(configured);
         const [owner] = await kv([['GET', 'lic:sub:' + lic.subscription]]);
         if (owner !== key) return;
         const sub = await stripe('GET', 'subscriptions/' + lic.subscription);

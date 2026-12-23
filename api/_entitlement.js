@@ -13,7 +13,8 @@ const { getLicense, kv, testStore, licenseId, liveStatus, signCreditEntitlement 
 const LIFETIME_MS = 30_000;
 const SKEW_MS = 60_000;
 const ACTIONS = new Set(['pro_grant', 'hold', 'read']);
-const CREDIT_PLANS = new Set(['monthly', 'yearly']);
+// 'comp' is a lifetime license, bought or given (Max, 2026-12-22).
+const CREDIT_PLANS = new Set(['monthly', 'yearly', 'comp']);
 const lidKey = (lid) => 'lic:lid:' + lid;
 // The same secret signs credit deliveries to the relay. A query's MAC
 // carries its own domain, so neither can ever stand in for the other.
@@ -64,8 +65,8 @@ async function licenseFor(license_id) {
 const maySpend = (lic, live) =>
     lic.status !== 'revoked' && live.paid === true && CREDIT_PLANS.has(live.plan) && live.status === 'active';
 
-// Spending needs a paid Pro subscription in good standing right now. A
-// late payment, a trial, a comp or Plus is not entitled to credits, and
+// Spending needs a paid Pro subscription in good standing right now, or a
+// lifetime license. A late payment, a trial or Plus is not entitled, and
 // only a refund or a lost dispute marks the license revoked.
 async function statementFor({ license_id, nonce, action }) {
     const known = await licenseFor(license_id);

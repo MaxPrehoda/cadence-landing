@@ -56,7 +56,7 @@ test('no answer without the right signature, and none for a license that is not 
     assert.equal((await signed(license, 'phone-license', { license_id: lid }, { time: String(Date.now() - 120000) })).status, 401);
     assert.equal((await signed(license, 'credit-entitlement-query', { license_id: lid })).status, 401, 'signed for something else');
     assert.equal((await signed(license, 'phone-license', { license_id: 'f'.repeat(16) })).status, 404);
-    for (const fields of [{ status: 'revoked' }, { status: 'past_due' }, { status: 'active', plan: 'comp' }, { plan: 'plus_monthly' }]) {
+    for (const fields of [{ status: 'revoked' }, { status: 'past_due' }, { status: 'active', plan: 'trial' }, { plan: 'plus_monthly' }]) {
         await billing.setLicense(key, fields);
         assert.equal((await signed(license, 'phone-license', { license_id: lid })).status, 402, JSON.stringify(fields));
     }
@@ -121,4 +121,38 @@ test('three emails a day, and nothing while credits are off', async () => {
     process.env.CADENCE_CREDITS = '';
     assert.equal((await send()).status, 404);
     assert.equal((await signed(license, 'phone-license', { license_id: lid })).status, 404);
+});
+
+test('a lifetime license brings the monthly credits to its Mac and its phone, and none once refunded', async () => {
+    process.env.CADENCE_PRO_CREDIT_MICROS = '5000000';
+    try {
+        await billing.setLicense(key, { plan: 'comp', customer: '', subscription: '', period_end: 0, status: 'active' });
+        const mac = () => call(require('../api/license.js'), { method: 'POST', body: { key } });
+        for (const { status, body } of [await signed(license, 'phone-license', { license_id: lid }), await mac()]) {
+            assert.equal(status, 200);
+            const { plan, ai_micros, paid } = claims(body.token);
+            assert.deepEqual({ plan, ai_micros, paid }, { plan: 'comp', ai_micros: 5000000, paid: undefined });
+        }
+        assert.ok(world.stripe.calls.length === 0, 'nothing to ask Stripe');
+        await billing.setLicense(key, { status: 'revoked', revoked_reason: 'refunded' });
+        assert.equal((await signed(license, 'phone-license', { license_id: lid })).status, 402);
+        assert.equal((await mac()).status, 402);
+    } finally { delete process.env.CADENCE_PRO_CREDIT_MICROS; }
+});
+
+test('a lifetime license made by hand, never refreshed by a Mac, is found once its short id is recorded', async () => {
+    const { indexLicenses } = await import('../scripts/license-index.mjs');
+    await billing.setLicense(key, { plan: 'comp', customer: '', subscription: '', period_end: 0, session: 'comp' });
+    await billing.setLicense('CAD-EEEE-FFFF-GGGG-HHHH', { plan: 'comp', status: 'revoked', session: 'cs_test_1' });
+    world.kv.delete('lic:lid:' + lid);
+    const ask = () => signed(license, 'phone-license', { license_id: lid });
+    assert.equal((await ask()).status, 404);
+    const counted = { licenses: 2, lifetime: 1, lifetime_ended: 1, lifetime_from_checkout: 0, missing: 2, missing_lifetime: 1, added: 0 };
+    assert.deepEqual(await indexLicenses(), counted);
+    assert.equal(world.kv.has('lic:lid:' + lid), false, 'counting changes nothing');
+    assert.deepEqual(await indexLicenses(true), { ...counted, added: 2 });
+    assert.equal((await ask()).status, 200);
+    assert.equal((await signed(license, 'phone-license', { license_id: billing.licenseId('CAD-EEEE-FFFF-GGGG-HHHH') })).status, 402);
+    assert.deepEqual(await indexLicenses(true), { ...counted, missing: 0, missing_lifetime: 0 });
+    assert.equal((await signed(license, 'phone-license', { license_id: 'f'.repeat(16) })).status, 404, 'a license the store does not hold stays unknown');
 });
