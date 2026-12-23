@@ -54,8 +54,8 @@ const swap = (html, name, inner) => {
 };
 
 const tocHtml = (active) => manifest.sections.map((s) => `
-            <div class="toc-section"><div class="toc-heading">${esc(s.title)}</div><ul class="toc-list">${s.items
-    .map((i) => `<li><a class="toc-link${i.id === active ? ' active' : ''}" href="/docs/${i.id}" data-id="${i.id}">${esc(i.title)}</a></li>`)
+            <div class="toc-section"><div class="toc-heading">${esc(s.title)}</div><ul class="toc-list" aria-label="${esc(s.title)}">${s.items
+    .map((i) => `<li><a class="toc-link${i.id === active ? ' active' : ''}" href="/docs/${i.id}" data-id="${i.id}"${i.id === active ? ' aria-current="page"' : ''}>${esc(i.title)}</a></li>`)
     .join('')}</ul></div>`).join('');
 
 const footHtml = (idx) => {

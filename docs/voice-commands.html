@@ -88,6 +88,7 @@
         /* ---- the page ---- */
         main.content { min-width: 0; padding: 60px 0 0; }
         .content-inner { max-width: 760px; }
+        article.prose :is(h1, h2, h3)[tabindex="-1"]:focus { outline: none; }
         article.prose h1 { margin: 0 0 22px; color: #fff; font-size: clamp(38px, 5vw, 60px); line-height: 1.03; letter-spacing: -0.04em; }
         article.prose > h1 + p { margin-bottom: 26px; font-size: 21px; line-height: 1.45; }
         article.prose h2:first-of-type { margin-top: 48px; }
@@ -169,13 +170,14 @@
                    autocomplete="off" spellcheck="false">
             <span class="search-key" aria-hidden="true">/</span>
         </div>
-        <div class="hits" id="hits" aria-live="polite" hidden></div>
+        <div class="hits" id="hits" hidden></div>
+        <p class="sr" id="hits-said" role="status"></p>
         <div id="toc"><!--DOC:TOC-->
-            <div class="toc-section"><div class="toc-heading">Getting started</div><ul class="toc-list"><li><a class="toc-link" href="/docs/introduction" data-id="introduction">Introduction</a></li><li><a class="toc-link" href="/docs/installation" data-id="installation">Installation</a></li><li><a class="toc-link" href="/docs/quickstart" data-id="quickstart">Quickstart</a></li></ul></div>
-            <div class="toc-section"><div class="toc-heading">Agents</div><ul class="toc-list"><li><a class="toc-link" href="/docs/toolbar" data-id="toolbar">Toolbar</a></li><li><a class="toc-link" href="/docs/inbox" data-id="inbox">Inbox</a></li><li><a class="toc-link" href="/docs/talk" data-id="talk">Talk</a></li><li><a class="toc-link" href="/docs/triple-tap" data-id="triple-tap">Triple tap</a></li><li><a class="toc-link" href="/docs/overview" data-id="overview">See every agent</a></li><li><a class="toc-link" href="/docs/director" data-id="director">Director</a></li><li><a class="toc-link" href="/docs/agents-and-clis" data-id="agents-and-clis">Agents and CLIs</a></li><li><a class="toc-link" href="/docs/sets" data-id="sets">Sets</a></li><li><a class="toc-link" href="/docs/drive" data-id="drive">Cadence Drive</a></li><li><a class="toc-link" href="/docs/group-chat" data-id="group-chat">Group chat and AI usage</a></li></ul></div>
-            <div class="toc-section"><div class="toc-heading">Dictation</div><ul class="toc-list"><li><a class="toc-link" href="/docs/dictation" data-id="dictation">Dictation</a></li><li><a class="toc-link" href="/docs/hotkeys" data-id="hotkeys">Hotkeys</a></li><li><a class="toc-link" href="/docs/text-polish" data-id="text-polish">Text Polish</a></li></ul></div>
-            <div class="toc-section"><div class="toc-heading">More</div><ul class="toc-list"><li><a class="toc-link active" href="/docs/voice-commands" data-id="voice-commands">Voice commands</a></li><li><a class="toc-link" href="/docs/iphone" data-id="iphone">iPhone (beta)</a></li><li><a class="toc-link" href="/docs/cloud" data-id="cloud">Continue in the cloud</a></li></ul></div>
-            <div class="toc-section"><div class="toc-heading">Reference</div><ul class="toc-list"><li><a class="toc-link" href="/docs/settings" data-id="settings">Settings reference</a></li><li><a class="toc-link" href="/docs/troubleshooting" data-id="troubleshooting">Troubleshooting</a></li><li><a class="toc-link" href="/docs/privacy" data-id="privacy">Privacy</a></li></ul></div><!--/DOC:TOC--></div>
+            <div class="toc-section"><div class="toc-heading">Getting started</div><ul class="toc-list" aria-label="Getting started"><li><a class="toc-link" href="/docs/introduction" data-id="introduction">Introduction</a></li><li><a class="toc-link" href="/docs/installation" data-id="installation">Installation</a></li><li><a class="toc-link" href="/docs/quickstart" data-id="quickstart">Quickstart</a></li></ul></div>
+            <div class="toc-section"><div class="toc-heading">Agents</div><ul class="toc-list" aria-label="Agents"><li><a class="toc-link" href="/docs/toolbar" data-id="toolbar">Toolbar</a></li><li><a class="toc-link" href="/docs/inbox" data-id="inbox">Inbox</a></li><li><a class="toc-link" href="/docs/talk" data-id="talk">Talk</a></li><li><a class="toc-link" href="/docs/triple-tap" data-id="triple-tap">Triple tap</a></li><li><a class="toc-link" href="/docs/overview" data-id="overview">See every agent</a></li><li><a class="toc-link" href="/docs/director" data-id="director">Director</a></li><li><a class="toc-link" href="/docs/agents-and-clis" data-id="agents-and-clis">Agents and CLIs</a></li><li><a class="toc-link" href="/docs/sets" data-id="sets">Sets</a></li><li><a class="toc-link" href="/docs/drive" data-id="drive">Cadence Drive</a></li><li><a class="toc-link" href="/docs/group-chat" data-id="group-chat">Group chat and AI usage</a></li></ul></div>
+            <div class="toc-section"><div class="toc-heading">Dictation</div><ul class="toc-list" aria-label="Dictation"><li><a class="toc-link" href="/docs/dictation" data-id="dictation">Dictation</a></li><li><a class="toc-link" href="/docs/hotkeys" data-id="hotkeys">Hotkeys</a></li><li><a class="toc-link" href="/docs/text-polish" data-id="text-polish">Text Polish</a></li></ul></div>
+            <div class="toc-section"><div class="toc-heading">More</div><ul class="toc-list" aria-label="More"><li><a class="toc-link active" href="/docs/voice-commands" data-id="voice-commands" aria-current="page">Voice commands</a></li><li><a class="toc-link" href="/docs/iphone" data-id="iphone">iPhone (beta)</a></li><li><a class="toc-link" href="/docs/cloud" data-id="cloud">Continue in the cloud</a></li></ul></div>
+            <div class="toc-section"><div class="toc-heading">Reference</div><ul class="toc-list" aria-label="Reference"><li><a class="toc-link" href="/docs/settings" data-id="settings">Settings reference</a></li><li><a class="toc-link" href="/docs/troubleshooting" data-id="troubleshooting">Troubleshooting</a></li><li><a class="toc-link" href="/docs/privacy" data-id="privacy">Privacy</a></li></ul></div><!--/DOC:TOC--></div>
     </aside>
 
     <main class="content">
@@ -436,6 +438,7 @@
     const ARTICLE   = document.getElementById('article');
     const SEARCH    = document.getElementById('search');
     const HITS      = document.getElementById('hits');
+    const HITS_SAID = document.getElementById('hits-said');
     const FOOTER    = document.getElementById('doc-footer');
     const SIDEBAR   = document.getElementById('sidebar');
     const MOB_TOG   = document.getElementById('mobile-toggle');
@@ -514,6 +517,7 @@
             wrap.appendChild(h);
             const ul = document.createElement('ul');
             ul.className = 'toc-list';
+            ul.setAttribute('aria-label', section.title);
             section.items.forEach(item => {
                 flat.push(item);
                 const li = document.createElement('li');
@@ -533,6 +537,7 @@
     function updateActive(id) {
         document.querySelectorAll('.toc-link').forEach(a => {
             a.classList.toggle('active', a.dataset.id === id);
+            if (a.dataset.id === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
         });
     }
 
@@ -635,6 +640,13 @@
         loadDoc(id).then(() => { setMobileOpen(false); if (part) show(part); });
     }
 
+    // The page changed without loading: the keyboard and a screen reader go on
+    // from its heading, not from the link that is gone.
+    function goOnFrom(part) {
+        const head = (part && ARTICLE.querySelector('#' + CSS.escape(part))) || ARTICLE.querySelector('h1');
+        if (head) { head.tabIndex = -1; head.focus({ preventScroll: true }); }
+    }
+
     // Scrolls to a heading, and lights up the line a search found there.
     function show(part, words) {
         const head = part && ARTICLE.querySelector('#' + CSS.escape(part));
@@ -661,7 +673,7 @@
         e.preventDefault();
         const to = a.getAttribute('href');
         if (location.pathname + location.hash !== to) history.pushState(null, '', to);
-        loadDoc(m[1]).then(() => { setMobileOpen(false); m[2] ? show(m[2]) : window.scrollTo(0, 0); });
+        loadDoc(m[1]).then(() => { setMobileOpen(false); m[2] ? show(m[2]) : window.scrollTo(0, 0); goOnFrom(m[2]); });
     });
     window.addEventListener('popstate', onHashChange);
 
@@ -715,12 +727,13 @@
     }
     function closeSearch() {
         SEARCH.value = ''; hits = []; showAll = false;
-        HITS.hidden = true; HITS.innerHTML = '';
+        HITS.hidden = true; HITS.innerHTML = ''; HITS_SAID.textContent = '';
         SEARCH.setAttribute('aria-expanded', 'false'); SEARCH.removeAttribute('aria-activedescendant');
         document.body.classList.remove('searching');
     }
-    function draw(html, none) {
-        HITS.innerHTML = html; HITS.hidden = false;
+    // `said` is all a screen reader hears by itself; the picked result it reads from the list.
+    function draw(html, none, said) {
+        HITS.innerHTML = html; HITS.hidden = false; HITS_SAID.textContent = said;
         HITS.classList.toggle('none', !!none);
         SEARCH.setAttribute('aria-expanded', 'true');
         document.body.classList.add('searching');
@@ -731,9 +744,9 @@
         if (!q) return closeSearch();
         hits = [];
         if (!index) {
-            if (HITS.hidden) draw('<div class="no-hits" style="display:block"><p style="margin:0">Searching…</p></div>', true);
+            if (HITS.hidden) draw('<div class="no-hits" style="display:block"><p style="margin:0">Searching…</p></div>', true, 'Searching…');
             try { await getIndex(); } catch {
-                if (SEARCH.value.trim()) draw('<div class="no-hits" style="display:block"><h2>Search didn\'t load.</h2><p>Check your connection. <button type="button" data-again>Try again</button></p></div>', true);
+                if (SEARCH.value.trim()) draw('<div class="no-hits" style="display:block"><h2>Search didn\'t load.</h2><p>Check your connection. <button type="button" data-again>Try again</button></p></div>', true, "Search didn't load. Check your connection.");
                 return;
             }
             return applySearch(keep); // you may have typed more while it loaded
@@ -742,14 +755,14 @@
         const words = wordsOf(q);
         hits = find(q);
         if (!hits.length) {
-            draw(`<div class="no-hits">${PUZZLED}<div><h2>Nothing for “${esc(q)}”.</h2><p>Try one short word, like <button type="button" data-try="inbox">inbox</button> or <button type="button" data-try="permission">permission</button>. Every page is in the list ${matchMedia('(max-width: 920px)').matches ? 'below' : 'on the left'}.</p><p>Still stuck? <a href="mailto:support@cadencevoice.ai?subject=${encodeURIComponent('Looking for: ' + q)}">Email us</a>. A person answers.</p></div></div>`, true);
+            draw(`<div class="no-hits">${PUZZLED}<div><h2>Nothing for “${esc(q)}”.</h2><p>Try one short word, like <button type="button" data-try="inbox">inbox</button> or <button type="button" data-try="permission">permission</button>. Every page is in the list ${matchMedia('(max-width: 920px)').matches ? 'below' : 'on the left'}.</p><p>Still stuck? <a href="mailto:support@cadencevoice.ai?subject=${encodeURIComponent('Looking for: ' + q)}">Email us</a>. A person answers.</p></div></div>`, true, `Nothing for “${q}”. Try one short word.`);
             SEARCH.removeAttribute('aria-activedescendant');
             return;
         }
         const shown = showAll ? hits : hits.slice(0, FIRST);
         const left = hits.length - shown.length;
         draw(`<div role="listbox" aria-label="Results">${shown.map((e, i) => `<a class="hit" role="option" tabindex="-1" id="hit-${i}" href="${partHref(e.id, e.at)}"><b>${lit(e.page, words)}${e.head ? ` <i>› ${lit(e.head, words)}</i>` : ''}</b><span>${snippet(e, words)}</span></a>`).join('')}</div>
-            <div class="hits-foot"><span>${left ? `${shown.length} of ${hits.length} places. <button type="button" data-all>Show all ${hits.length}</button>` : hits.length === 1 ? '1 place' : `${hits.length} places`}</span><span class="keys"><kbd>↑</kbd><kbd>↓</kbd> move&ensp;<kbd>return</kbd> open&ensp;<kbd>esc</kbd> close</span></div>`);
+            <div class="hits-foot"><span>${left ? `${shown.length} of ${hits.length} places. <button type="button" data-all>Show all ${hits.length}</button>` : hits.length === 1 ? '1 place' : `${hits.length} places`}</span><span class="keys"><kbd>↑</kbd><kbd>↓</kbd> move&ensp;<kbd>return</kbd> open&ensp;<kbd>esc</kbd> close</span></div>`, false, hits.length === 1 ? '1 place' : `${hits.length} places`);
         pick(keep ? picked : 0);
     }
     function openHit(i) {
@@ -757,7 +770,7 @@
         closeSearch(); SEARCH.blur();
         if (PRETTY) { if (location.pathname + location.hash !== to) history.pushState(null, '', to); }
         else history.pushState(null, '', to);
-        loadDoc(e.id).then(() => { setMobileOpen(false); if (!e.at) window.scrollTo(0, 0); show(e.at, words); });
+        loadDoc(e.id).then(() => { setMobileOpen(false); if (!e.at) window.scrollTo(0, 0); show(e.at, words); goOnFrom(e.at); });
     }
 
     SEARCH.addEventListener('focus', () => { getIndex().catch(() => {}); });
@@ -807,7 +820,7 @@
         if (SIDEBAR.classList.contains('open') && !SIDEBAR.contains(e.target)) setMobileOpen(false);
     });
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && SIDEBAR.classList.contains('open') && document.activeElement !== SEARCH) setMobileOpen(false);
+        if (e.key === 'Escape' && SIDEBAR.classList.contains('open') && document.activeElement !== SEARCH) { setMobileOpen(false); MOB_TOG.focus(); }
     });
 
     window.addEventListener('hashchange', onHashChange);

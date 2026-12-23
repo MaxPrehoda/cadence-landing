@@ -241,7 +241,7 @@ function postPage(rel, newer, older) {
     </div>
 </header>
 
-<article class="article">
+<main><article class="article">
     <p class="meta"><time datetime="${rel.date.ymd}">${rel.date.short}</time></p>
     <h1 class="article-title">What's new in Cadence ${esc(rel.version)}</h1>
 ${rel.dek ? `    <p class="article-dek">${rel.dek}</p>\n` : ''}    <div class="article-body prose">
@@ -261,7 +261,7 @@ ${indent(body, '        ')}
         <div class="label">Read next</div>
         ${next}
     </div>
-</article>
+</article></main>
 
 <footer>
     <span>© 2026 Cadence Labs</span>
