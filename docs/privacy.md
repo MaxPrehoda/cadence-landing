@@ -121,7 +121,7 @@ More in [Continue in the cloud](#/cloud).
 These need Pro. Everything here is encrypted on your computer with AES-256-GCM before it goes through the relay, and the relay can't read it.
 
 - **Linked computers** send each other their agents' names, output and messages.
-- **Cadence Drive** stores your files on the relay for your other devices, with their names encrypted too.
+- **Cadence Drive** stores your files on the relay for your other devices, with their names encrypted too. Thirty days after you delete a file, the relay erases its contents. **Make room…** in Drive's Trash does it right away.
 - **Shared settings**, on computers that an earlier version of Cadence put on one shared account, are kept on the relay and copied between them: your writing styles, words, voice commands, terminal look and AI keys.
 
 Your computers usually work out the key for Cadence Drive from your license key, which Cadence's license server has too. Computers on a shared account use a secret that the license server made for them. The relay never gets either. Computers you link by typing a code make their own key instead.

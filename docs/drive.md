@@ -30,6 +30,14 @@ If two agents changed the same lines, you get a card in the [Inbox](#/inbox) and
 - Cadence keeps the last 200 versions of every file. Open a file, drag along the history bar and press **Restore this version**.
 - Deleted files stay in the **Trash** for 30 days, whichever computer deleted them. Press **Put back** to restore one.
 
+## What happens to deleted files
+
+Thirty days after you delete a file, its contents and all its older versions are erased from Cadence's servers for good. Older versions of a file you still have stay.
+
+To free the space sooner, open the **Trash** in the **Drive** tab and press **Make room…**. Cadence says how much deleted files take up and asks before it erases them. What's in this computer's Trash can still be put back. Older versions, and files kept only on the servers, can't.
+
+A computer that was off the whole time loses nothing. When it's back, files you deleted go to its own Trash, and a file you changed there in the meantime stays.
+
 ## Find and manage files
 
 The **Drive** tab shows your folders as a list or a grid. Drag files in to add them. If a name is taken, both files stay: the new one becomes `notes 2.md`.
