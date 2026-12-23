@@ -50,7 +50,7 @@ Rest the pointer on the dots for about half a second. A list opens with each age
 
 - **Open Cadence**: opens the main window.
 - **New agent…**: starts one. See [Agents and CLIs](#/agents-and-clis).
-- **Take Cadence with you…**: pairs your [iPhone](#/iphone).
+- **Pair a phone…**: pairs your [iPhone](#/iphone).
 - **Keep this Mac awake**: **Off**, **On**, **1 hour** or **Agents**. **Agents** turns itself off once no agent has worked or waited on you for 10 minutes. A MacBook with its lid closed still sleeps, unless it's plugged in with an external display.
 - **Edge of the screen**: **Top**, **Right**, **Bottom** or **Left**.
 - **Display**: which screen the toolbar is on, if you have more than one.

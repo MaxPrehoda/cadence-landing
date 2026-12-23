@@ -13,7 +13,7 @@ The app is in a private beta on TestFlight. [Join the waitlist](/#iphone) and we
 
 ## Pair your phone
 
-1. On your Mac, open the toolbar's **⋯** menu and choose **Take Cadence with you…**. A QR code appears.
+1. On your Mac, open the toolbar's **⋯** menu and choose **Pair a phone…**. A QR code appears.
 2. Scan it with your iPhone's camera. The code works once, for 10 minutes.
 
 No camera? In the app, choose **Connect to your Mac** and type in the address and code shown under the QR code.
