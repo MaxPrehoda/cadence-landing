@@ -23,6 +23,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://www.cadencevoice.ai';
 const template = readFileSync(join(ROOT, 'docs.html'), 'utf8');
 const manifest = JSON.parse(readFileSync(join(ROOT, 'docs/index.json'), 'utf8'));
+// Everyday words for a section, for the search only: "<page>#<heading>": "cancel refund".
+const also = JSON.parse(readFileSync(join(ROOT, 'docs/search-words.json'), 'utf8'));
 const flat = manifest.sections.flatMap((s) => s.items.map((i) => ({ ...i, section: s.title })));
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -121,7 +123,10 @@ function entries(item, body) {
         const text = part.replace(/^<h[23][\s\S]*?<\/h[23]>/, '').replace(/<thead>[\s\S]*?<\/thead>/g, '').replace(/<figcaption>[\s\S]*?<\/figcaption>/g, '')
             .replace(/<t[dh]>\s*<\/t[dh]>/g, '').replace(/<tr>([\s\S]*?)<\/tr>/g, (_, row) => row.trim().replace(/<\/t[dh]>\s*<t[dh]>/, ': ').replace(/<\/t[dh]>\s*<t[dh]>/g, ' · ').replace(/\. · /g, ' · ') + '\n').replace(/<\/(p|li|tr|pre|blockquote|h1)>|<(ul|ol)>/g, '\n');
         return { id: item.id, page: item.title, at: h ? h[1] : '', head: h ? plainText(h[2]) : '', lines: plainText(text).split('\n').map((l) => l.replace(/\s+/g, ' ').replace(/^[:\s]+/, '').replace(/([.?!]): /g, '$1 ').trim()).filter(Boolean) };
-    }).filter((e) => e.head || e.lines.length);
+    }).filter((e) => e.head || e.lines.length).map((e) => {
+        const words = also[`${e.id}#${e.at}`];
+        return words ? { ...e, also: words } : e;
+    });
 }
 
 const report = [], search = [];
