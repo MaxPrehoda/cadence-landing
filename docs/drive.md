@@ -34,13 +34,15 @@ If two agents changed the same lines, you get a card in the [Inbox](#/inbox) and
 
 The **Drive** tab shows your folders as a list or a grid. Drag files in to add them.
 
-Right-click a file for **Show in Finder**, **Copy path**, **Rename**, **Move to…**, **Duplicate**, **Version history**, **Hand to an agent…** and **Move to Trash**.
+Right-click a file for **Show in Finder**, **Copy path**, **Rename**, **Move to…**, **Duplicate**, **Version history**, **Send to an agent…** and **Move to Trash**.
+
+**Move to…** lists your folders, the ones you used last at the top. Type to find one, or type a new name to make a folder. Return moves the file.
 
 Search looks inside every text file. Type words, or a regular expression between slashes, like `/TODO|FIXME/`.
 
 ## Give a file to an agent
 
-Right-click it and choose **Hand to an agent…**. Or tap Option twice and say it:
+Right-click it and choose **Send to an agent…**. Or tap Option twice and say it:
 
 - "Give the checkout agent the API notes"
 - "Put my clipboard in the drive as launch copy"
