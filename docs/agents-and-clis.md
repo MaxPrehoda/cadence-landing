@@ -73,7 +73,7 @@ When you pick **Claude Code**, choose **Terminal** or **Cadence chat**:
 | Opens in | A tab in the Cadence window | A tab in the Cadence window, or the panel beside the toolbar |
 | Permission requests | Claude Code's own options | **Allow** or **Deny**, and your reason goes back with a Deny |
 | Talk and the Director can give it work | Yes | No, it only hears from you |
-| Can work in its own copy of a repo | No | Yes, if you tick **Work in a separate git worktree** |
+| Can work in its own copy of a repo | No | Yes, if you tick **Give it its own copy of the project** |
 
 A git worktree is a second copy of your repo on its own branch. Two agents can work at once without changing each other's files.
 
