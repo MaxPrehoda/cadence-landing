@@ -31,7 +31,7 @@
     "description": "Seven ways to run several Claude Code agents at once: worktrees, tmux, agent view, subagents, agent teams, Projects and Cadence, and how to see who's stuck.",
     "image": "https://www.cadencevoice.ai/art/og.png",
     "datePublished": "2026-10-14",
-    "dateModified": "2026-12-16",
+    "dateModified": "2026-12-23",
     "inLanguage": "en-US",
     "proficiencyLevel": "Beginner",
     "keywords": "run multiple Claude Code agents, parallel Claude Code sessions, Claude Code agent view, claude agents, Claude Code agent teams, Claude Code subagents, Claude Code git worktree, Claude Code --worktree, Claude Code tmux, manage multiple coding agents Mac",
@@ -158,7 +158,7 @@
 
     <p class="guide-dek">Starting several Claude Code agents is easy. Knowing which one is stuck is harder. Here are seven ways to run them, and how to see which one needs you.</p>
 
-    <p class="stamp">Last updated: <time datetime="2026-12-16">December 16, 2026</time> · Cadence Labs</p>
+    <p class="stamp">Last updated: <time datetime="2026-12-23">December 23, 2026</time> · Cadence Labs</p>
 
     <div class="answer panel">
         <p class="label">Short answer</p>
@@ -208,6 +208,10 @@
             <li>If one task needs the result of another, do them in order.</li>
             <li>Run as many agents as you like to look into things. Keep the ones that change code to a few. <a href="/blog/scouts-before-editors">Scouts before editors</a> says more.</li>
         </ul>
+        <p>Claude can plan the split for you. Our free <a href="https://github.com/MaxPrehoda/split-work" rel="noopener">Split Work plugin</a> reads your code, gives each agent its own files, and writes a prompt for each one:</p>
+<pre tabindex="0"><code>/plugin marketplace add MaxPrehoda/split-work
+/plugin install split-work@split-work</code></pre>
+        <p>We tried it on a small Express app. Bookmarks, comment reports and email changes became one short setup task, then three agents at once. For a one-line change, it said "one agent is faster here".</p>
 
         <h2 id="worktrees">A terminal and a worktree per agent</h2>
         <p>A git worktree is a second copy of your project in another folder, on its own branch. Claude Code makes one for you:</p>
