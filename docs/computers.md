@@ -1,0 +1,43 @@
+# Other computers
+
+See and answer the agents on your other Macs, PCs and Linux servers from one window.
+
+## Which plan you need
+
+| What you add | Plan |
+|---|---|
+| A Linux server you can reach with SSH | Free |
+| Another computer that runs Cadence | [Pro](/pricing), on both computers |
+| One folder on all of them, [Cadence Drive](#/drive) | [Pro](/pricing) |
+
+## Pair another computer
+
+1. [Install Cadence](#/installation) on the other computer and open it.
+2. On this one, open **Settings → iPhone & computers → Other computers** and click **Show a code on this computer**.
+3. On the other one, open the same page, type the code and click **Pair**.
+
+The code works once, for 10 minutes. Both computers then show each other's agents in the Inbox, on the toolbar and in the list of agents. You read them and answer them as if they ran here.
+
+Your agents can also send messages to agents on the other computer and start new ones there. If you don't want that, set the computer to **My agents only read**. To stop its agents from acting on this computer, choose **Its agents only read**.
+
+To remove a computer, click **Remove** next to it twice.
+
+## Add a Linux server
+
+1. Open **Settings → iPhone & computers → Linux servers**.
+2. Type its SSH address, like `you@203.0.113.7`. A name is optional.
+3. Click **Add**.
+
+Cadence copies one small program into your home folder on the server. It doesn't use `sudo`. Your computer connects with your own SSH keys, and nothing on the server talks to Cadence.
+
+If Cadence can't sign in yet, click **Sign in** and enter the server's password once. If the server has no password, run the command Cadence shows on the server instead.
+
+To start an agent there, click the arrow beside **New agent** and choose **On a server…**. It keeps working while your computer sleeps.
+
+## If a computer doesn't answer
+
+Settings shows **Not answering** beside a computer that's asleep, offline or doesn't have Cadence open. Its agents come back to your lists when it answers.
+
+For a server, check that `ssh you@your-server` works in Terminal.
+
+Next: [Cadence Drive](#/drive), one folder on all your computers.
