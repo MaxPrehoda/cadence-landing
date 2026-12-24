@@ -149,7 +149,7 @@ Pick which connection each job tries first. **Automatic** uses Cadence's own ord
 |---|---|---|
 | **Commands and request routing** | Automatic | Understands spoken commands. |
 | **Rewriting dictation** | Automatic | Used by the **Rewritten to fit the app** style. |
-| **Daily work review** | Automatic | Finds the ideas under **For you**. |
+| **Daily work review** | Automatic | Finds the ideas under **For you**, once a day. This counts toward the AI plan or key it uses. **Off**: Cadence only looks when you press **Check again**. |
 | **Spoken summaries** | Automatic | Shortens long updates before reading them aloud. |
 
 **Agents**
