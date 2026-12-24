@@ -120,6 +120,12 @@ macOS asked whether Cadence may control your terminal app, and the answer was no
 - If you chose **Hide for a while**, it comes back by itself.
 - If you unplugged a display, it's on another one.
 
+## A plugin doesn't load, or Cadence looks wrong
+
+1. Where the plugin's page would be, Cadence says that it didn't load. Click **Try again** or **Close it**.
+2. Press `⌃⌥⌘P` (Control, Option, Command, P) to turn every plugin off. If that fixes it, a plugin was the cause. Press it again to bring them back as they were.
+3. Press `⇧⌘P`, choose **Plugins…** and turn off the one you suspect. **Remove…** takes away a plugin you installed.
+
 ## See the logs
 
 **Log** in the main window shows recent activity. For the full log, quit Cadence and start it from a terminal:
