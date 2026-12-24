@@ -57,6 +57,7 @@
 - [Run multiple Claude Code agents at once](https://www.cadencevoice.ai/guides/run-multiple-claude-code-agents)
 - [Claude Code notifications on Mac](https://www.cadencevoice.ai/guides/claude-code-notifications-mac)
 - [Claude Code notification hook generator](https://www.cadencevoice.ai/guides/claude-code-hook-generator): makes the settings for a sound, banner or spoken alert
+- [Make Claude Code stop asking for permission](https://www.cadencevoice.ai/guides/claude-code-stop-asking-for-permission): auto mode, allow rules, and why prompts keep coming
 - [Claude Code with git worktrees](https://www.cadencevoice.ai/guides/claude-code-git-worktrees): commands, .env files and fixes
 - [Codex notifications on Mac](https://www.cadencevoice.ai/guides/codex-notifications-mac)
 - [Claude Code on iPhone](https://www.cadencevoice.ai/guides/claude-code-on-iphone)

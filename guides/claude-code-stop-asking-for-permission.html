@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Make Claude Code Stop Asking for Permission</title>
+    <meta name="description" content="Turn on auto mode, allow the commands you trust, and find out why Claude Code still asks after you said not to. Checked against the docs in December 2026.">
+    <meta name="author" content="Cadence Labs">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.cadencevoice.ai/guides/claude-code-stop-asking-for-permission">
+    <meta name="theme-color" content="#0b0b0c">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Cadence">
+    <meta property="og:title" content="How to Make Claude Code Stop Asking for Permission">
+    <meta property="og:description" content="Turn on auto mode, allow the commands you trust, and find out why Claude Code still asks after you said not to. Checked against the docs in December 2026.">
+    <meta property="og:url" content="https://www.cadencevoice.ai/guides/claude-code-stop-asking-for-permission">
+    <meta property="og:image" content="https://www.cadencevoice.ai/art/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How to Make Claude Code Stop Asking for Permission">
+    <meta name="twitter:description" content="Turn on auto mode, allow the commands you trust, and find out why Claude Code still asks after you said not to. Checked against the docs in December 2026.">
+    <meta name="twitter:image" content="https://www.cadencevoice.ai/art/og.png">
+    <link rel="icon" type="image/png" href="/icon.png">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Make Claude Code stop asking for permission",
+    "description": "Turn on auto mode, allow the commands you trust, and find out why Claude Code still asks after you said not to. Checked against the docs in December 2026.",
+    "image": "https://www.cadencevoice.ai/art/og.png",
+    "datePublished": "2026-12-23",
+    "dateModified": "2026-12-23",
+    "inLanguage": "en-US",
+    "proficiencyLevel": "Beginner",
+    "keywords": "make Claude Code stop asking for permission, Claude Code stop asking for approval, Claude Code auto mode, Claude Code allow all commands, Claude Code permissions settings.json, claude dangerously-skip-permissions, Claude Code keeps asking for permission",
+    "author": {
+        "@type": "Organization",
+        "name": "Cadence Labs",
+        "url": "https://www.cadencevoice.ai/"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "Cadence",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.cadencevoice.ai/icon.png"
+        }
+    },
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.cadencevoice.ai/guides/claude-code-stop-asking-for-permission"
+    },
+    "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://www.cadencevoice.ai/guides",
+        "name": "Cadence guides"
+    }
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Cadence",
+            "item": "https://www.cadencevoice.ai/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guides",
+            "item": "https://www.cadencevoice.ai/guides"
+        },
+        {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Make Claude Code stop asking for permission",
+            "item": "https://www.cadencevoice.ai/guides/claude-code-stop-asking-for-permission"
+        }
+    ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "How do I stop Claude Code from asking for permission every time?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Use auto mode: press Shift+Tab until you see \"auto mode on\", or start with claude --permission-mode auto. To allow single commands instead, add rules with /permissions."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How do I do it in VS Code?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Click the mode under the prompt box and pick Auto. New conversations start in auto mode from version 2.1.283."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Is auto mode safe?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It's safer than turning checks off, but Anthropic says it doesn't guarantee safety. Read the changes before you merge them."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Why does Claude Code ask again after I chose \"don't ask again\"?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "For file edits, that choice ends with the session. For commands, the rule covers what the prompt showed, so a different command still asks."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Where are the permission rules saved?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "\"Yes, and don't ask again\" writes to .claude/settings.local.json in your project. Rules for every project go in ~/.claude/settings.json."
+            }
+        }
+    ]
+}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/site.css">
+    <script src="/site.js" defer></script>
+    <link rel="stylesheet" href="/guides/guides.css">
+    <script>
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+        document.addEventListener('click', (e) => { if (e.target.closest('a[href="/download"]')) window.va('event', { name: 'download', data: { arch: 'arm64' } }); });
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script defer src="/platform.js"></script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+    <div class="nav-in">
+        <a href="/" class="wordmark">Cadence</a>
+        <nav aria-label="Primary">
+            <a class="opt" href="/docs.html">Docs</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/download" class="btn">Download</a>
+        </nav>
+    </div>
+</header>
+
+<main class="guide">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Cadence</a><span class="sep">/</span><a href="/guides">Guides</a><span class="sep">/</span><span>Fewer permission prompts</span></nav>
+
+    <h1 class="guide-title">Make Claude Code stop asking for permission</h1>
+
+    <p class="guide-dek">Turn on auto mode, or allow the commands you trust. Then check the usual reasons it keeps asking anyway.</p>
+
+    <p class="stamp">Last updated: <time datetime="2026-12-23">December 23, 2026</time> · Cadence Labs</p>
+
+    <div class="answer panel">
+        <p class="label">Short answer</p>
+        <p>Press Shift+Tab until you see "auto mode on". Claude Code then runs routine actions without asking, and a second model blocks the risky ones.</p>
+        <p>To allow only some commands, type <code>/permissions</code> and add a rule like <code>Bash(npm run *)</code>.</p>
+    </div>
+
+    <nav class="toc" aria-label="On this page">
+        <p class="label">On this page</p>
+        <ol>
+            <li><a href="#auto">Switch to auto mode</a></li>
+            <li><a href="#allow">Allow the commands you trust</a></li>
+            <li><a href="#edits">Only stop the file edit prompts</a></li>
+            <li><a href="#still">Why it still asks</a></li>
+            <li><a href="#skip">Should you skip every check?</a></li>
+            <li><a href="#answer">Answer the rest faster</a></li>
+            <li><a href="#questions">Common questions</a></li>
+        </ol>
+    </nav>
+
+    <article class="guide-body prose">
+        <!-- Sources, checked 2026-12-23: https://code.claude.com/docs/en/permission-modes ; https://code.claude.com/docs/en/permissions. Options confirmed with claude --help, 2.1.357. -->
+        <h2 id="auto">Switch to auto mode</h2>
+        <p>In auto mode, a second model checks each action and blocks the ones it thinks are risky. You stop getting asked about routine ones.</p>
+        <ul>
+            <li><strong>In a session:</strong> press Shift+Tab until the bottom line says "auto mode on".</li>
+            <li><strong>When you start:</strong> run the command below.</li>
+            <li><strong>In VS Code:</strong> click the mode under the prompt box and pick Auto.</li>
+        </ul>
+        <pre><code>claude --permission-mode auto</code></pre>
+        <p>Since version 2.1.283, new sessions in the terminal and VS Code start in auto mode. If yours doesn't, update with <code>claude update</code>, then look for an old <code>defaultMode</code> in <code>~/.claude/settings.json</code>. To set it yourself:</p>
+        <pre><code>{
+  "permissions": { "defaultMode": "auto" }
+}</code></pre>
+        <p>Put that in the settings file in your home folder. Claude Code ignores <code>"auto"</code> in a project's own settings.</p>
+        <p>Auto mode still stops things like force pushes, production deploys and <code>git reset --hard</code>. After three blocks in a row, it goes back to asking you.</p>
+
+        <h2 id="allow">Allow the commands you trust</h2>
+        <p>If you'd rather approve things yourself, allow the safe commands once. Pick "Yes, and don't ask again" when Claude asks, or write the rules in <code>.claude/settings.json</code>:</p>
+        <pre><code>{
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "Bash(git commit *)"
+    ],
+    "deny": [
+      "Bash(git push *)"
+    ]
+  }
+}</code></pre>
+        <p>Type <code>/permissions</code> to see every rule and which file it's in. Deny beats ask, and ask beats allow.</p>
+        <p>Put the star after the second word. <code>Bash(git log *)</code> allows one git command. <code>Bash(git *)</code> allows all of them, including pushes.</p>
+
+        <h2 id="edits">Only stop the file edit prompts</h2>
+        <p>"Accept edits" lets Claude change files in your project without asking, and still asks before most commands. Press Shift+Tab until you see "accept edits on", or run:</p>
+        <pre><code>claude --permission-mode acceptEdits</code></pre>
+
+        <h2 id="still">Why it still asks</h2>
+        <ul>
+            <li><strong>Two commands in one line.</strong> A rule for <code>npm test</code> doesn't cover <code>npm test &amp;&amp; ./deploy.sh</code>. Every part needs its own rule.</li>
+            <li><strong>A rule with no star.</strong> <code>Bash(npm run build)</code> doesn't match <code>npm run build --watch</code>. Write <code>Bash(npm run build *)</code>.</li>
+            <li><strong>The command starts with npx or docker exec.</strong> Those run other commands, so write out the whole thing: <code>Bash(npx vitest run)</code>.</li>
+            <li><strong>The file is outside your project.</strong> Add the folder with <code>/add-dir</code>.</li>
+            <li><strong>You approved an edit, not a command.</strong> "Don't ask again" for file edits only lasts until the session ends.</li>
+            <li><strong>It's a protected folder.</strong> Outside auto mode, changes to places like <code>.git</code> and <code>.vscode</code> ask even if a rule allows them.</li>
+            <li><strong>You have an ask rule.</strong> It asks in every mode. Look in <code>/permissions</code>.</li>
+        </ul>
+
+        <h2 id="skip">Should you skip every check?</h2>
+        <p>You'll see <code>--dangerously-skip-permissions</code> suggested a lot. It turns off almost all the checks, including auto mode's. Anthropic says to use it only in a container or virtual machine without internet access, where Claude can't damage your computer.</p>
+        <p>On your own computer, use auto mode.</p>
+
+        <h2 id="answer">Answer the rest faster</h2>
+        <p>Some questions should reach you. The trouble is noticing them, mostly when you run more than one session. <a href="/guides/claude-code-notifications-mac">Notifications</a> tell you when one is waiting.</p>
+        <p>We make <a href="/">Cadence</a>, a free Mac app that puts the waiting session at the top. You press a number to answer, without looking for its window.</p>
+        <figure class="shot">
+            <img src="/art/app/needs-you.webp" alt="The Cadence sidebar with two agents under Needs you. Claude Code asks whether to run a database migration, with three numbered answers." width="1652" height="1230" loading="lazy" decoding="async">
+            <figcaption>Press a number to answer. (The countdown is from <a href="/pricing">Plus</a>, which answers repeat questions for you.)</figcaption>
+        </figure>
+
+        <h2 id="questions">Common questions</h2>
+        <div class="qa">
+            <h3>How do I stop Claude Code from asking for permission every time?</h3>
+            <p>Use auto mode: press Shift+Tab until you see "auto mode on", or start with <code>claude --permission-mode auto</code>. To allow single commands instead, add rules with <code>/permissions</code>.</p>
+        </div>
+        <div class="qa">
+            <h3>How do I do it in VS Code?</h3>
+            <p>Click the mode under the prompt box and pick Auto. New conversations start in auto mode from version 2.1.283.</p>
+        </div>
+        <div class="qa">
+            <h3>Is auto mode safe?</h3>
+            <p>It's safer than turning checks off, but Anthropic says it doesn't guarantee safety. Read the changes before you merge them.</p>
+        </div>
+        <div class="qa">
+            <h3>Why does Claude Code ask again after I chose "don't ask again"?</h3>
+            <p>For file edits, that choice ends with the session. For commands, the rule covers what the prompt showed, so a different command still asks.</p>
+        </div>
+        <div class="qa">
+            <h3>Where are the permission rules saved?</h3>
+            <p>"Yes, and don't ask again" writes to <code>.claude/settings.local.json</code> in your project. Rules for every project go in <code>~/.claude/settings.json</code>.</p>
+        </div>
+    </article>
+
+    <aside class="try panel" aria-labelledby="try-cadence">
+        <h2 id="try-cadence">Try Cadence</h2>
+        <p>All your agents in one window. See which one needs you and answer it with one key. Free, no account. macOS 13 or later on Apple Silicon.</p>
+        <div class="row">
+            <a class="btn" href="/download">Download for Mac</a>
+            <code>brew install --cask maxprehoda/tap/cadence</code>
+        </div>
+    </aside>
+
+    <div class="related">
+        <p class="label">Related guides</p>
+        <div class="related-grid">
+            <a href="/guides/claude-code-notifications-mac">Claude Code notifications on Mac<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/guides/claude-code-hook-generator">Claude Code hook generator<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/guides/run-multiple-claude-code-agents">Run multiple Claude Code agents<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/guides/claude-code-git-worktrees">Claude Code with git worktrees<span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <a href="/docs/inbox">Docs: Inbox<span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+</main>
+
+<footer>
+    <span>© 2026 Cadence Labs</span>
+    <ul><li><a href="/docs.html">Docs</a></li><li><a href="/drive">Drive</a></li><li><a href="/guides">Guides</a></li><li><a href="/compare">Compare</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/blog/">Writing</a></li><li><a href="/changelog.html">Changelog</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="mailto:support@cadencevoice.ai">Support</a></li></ul>
+</footer>
+
+</body>
+</html>
