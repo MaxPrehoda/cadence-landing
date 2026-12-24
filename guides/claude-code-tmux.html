@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude Code in tmux: Setup, Scrolling, Shift+Enter</title>
+    <meta name="description" content="The five lines to add to your tmux settings for Claude Code, and how to fix scrolling, Shift+Enter, flicker and missing notifications.">
+    <meta name="author" content="Cadence Labs">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.cadencevoice.ai/guides/claude-code-tmux">
+    <meta name="theme-color" content="#0b0b0c">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Cadence">
+    <meta property="og:title" content="Claude Code in tmux: Setup, Scrolling, Shift+Enter">
+    <meta property="og:description" content="The five lines to add to your tmux settings for Claude Code, and how to fix scrolling, Shift+Enter, flicker and missing notifications.">
+    <meta property="og:url" content="https://www.cadencevoice.ai/guides/claude-code-tmux">
+    <meta property="og:image" content="https://www.cadencevoice.ai/art/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Claude Code in tmux: Setup, Scrolling, Shift+Enter">
+    <meta name="twitter:description" content="The five lines to add to your tmux settings for Claude Code, and how to fix scrolling, Shift+Enter, flicker and missing notifications.">
+    <meta name="twitter:image" content="https://www.cadencevoice.ai/art/og.png">
+    <link rel="icon" type="image/png" href="/icon.png">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Claude Code in tmux",
+    "description": "The five lines to add to your tmux settings for Claude Code, and how to fix scrolling, Shift+Enter, flicker and missing notifications.",
+    "image": "https://www.cadencevoice.ai/art/og.png",
+    "datePublished": "2026-12-23",
+    "dateModified": "2026-12-23",
+    "inLanguage": "en-US",
+    "proficiencyLevel": "Beginner",
+    "keywords": "Claude Code tmux, Claude Code tmux setup, Claude Code tmux scroll, Claude Code tmux Shift Enter, Claude Code tmux notifications, Claude Code tmux focus events, tmux allow-passthrough Claude Code, Claude Code tmux flicker",
+    "author": {
+        "@type": "Organization",
+        "name": "Cadence Labs",
+        "url": "https://www.cadencevoice.ai/"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "Cadence",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.cadencevoice.ai/icon.png"
+        }
+    },
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.cadencevoice.ai/guides/claude-code-tmux"
+    },
+    "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://www.cadencevoice.ai/guides",
+        "name": "Cadence guides"
+    }
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Cadence",
+            "item": "https://www.cadencevoice.ai/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guides",
+            "item": "https://www.cadencevoice.ai/guides"
+        },
+        {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Claude Code in tmux",
+            "item": "https://www.cadencevoice.ai/guides/claude-code-tmux"
+        }
+    ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "Do I need tmux for Claude Code?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Claude Code runs in any terminal. tmux helps if you want it to keep going after you close the window or lose a connection."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Why does Shift+Enter send my message in tmux?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "tmux doesn't pass that key along by default. Add the two extkeys and extended-keys lines, detach, attach again and restart Claude Code."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Does tmux -CC work with Claude Code?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "In part. Claude Code's fullscreen view breaks in that mode, so use the classic view. Regular tmux inside iTerm2 is fine."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Does tmux keep Claude running when my Mac sleeps?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Nothing runs while the Mac is asleep. Keep it awake, or run Claude on a server."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Does Claude in tmux survive a restart?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No, but the conversation is saved. Open the project folder and run claude --continue."
+            }
+        }
+    ]
+}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/site.css">
+    <script src="/site.js" defer></script>
+    <link rel="stylesheet" href="/guides/guides.css">
+    <script>
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+        document.addEventListener('click', (e) => { if (e.target.closest('a[href="/download"]')) window.va('event', { name: 'download', data: { arch: 'arm64' } }); });
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script defer src="/platform.js"></script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+    <div class="nav-in">
+        <a href="/" class="wordmark">Cadence</a>
+        <nav aria-label="Primary">
+            <a class="opt" href="/docs.html">Docs</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/download" class="btn">Download</a>
+        </nav>
+    </div>
+</header>
+
+<main class="guide">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Cadence</a><span class="sep">/</span><a href="/guides">Guides</a><span class="sep">/</span><span>tmux</span></nav>
+
+    <h1 class="guide-title">Claude Code in tmux</h1>
+
+    <p class="guide-dek">tmux keeps Claude running after you close the window. It needs a few settings before it works well.</p>
+
+    <p class="stamp">Last updated: <time datetime="2026-12-23">December 23, 2026</time> · Cadence Labs</p>
+
+    <div class="answer panel">
+        <p class="label">Short answer</p>
+        <p>Add <a href="#setup">five lines</a> to <code>~/.tmux.conf</code>, reload it, detach, attach again, and restart Claude Code.</p>
+        <p>That fixes scrolling, Shift+Enter and notifications.</p>
+    </div>
+
+    <nav class="toc" aria-label="On this page">
+        <p class="label">On this page</p>
+        <ol>
+            <li><a href="#setup">The settings to add</a></li>
+            <li><a href="#keep">Keep Claude running after you close the window</a></li>
+            <li><a href="#scroll">Scrolling doesn't work</a></li>
+            <li><a href="#flicker">The screen flickers</a></li>
+            <li><a href="#notify">Notifications don't arrive</a></li>
+            <li><a href="#many">Run several agents</a></li>
+            <li><a href="#cadence">When you lose track of the panes</a></li>
+            <li><a href="#questions">Common questions</a></li>
+        </ol>
+    </nav>
+
+    <article class="guide-body prose">
+        <!-- Sources, checked 2026-12-23: https://code.claude.com/docs/en/terminal-config#configure-tmux ; https://code.claude.com/docs/en/fullscreen#use-with-tmux ; https://code.claude.com/docs/en/hooks (tmux notifications) ; https://code.claude.com/docs/en/agent-teams ; claude --help (2.1.357). Cadence: /docs/agents-and-clis. -->
+        <h2 id="setup">The settings to add</h2>
+        <p>Without these, Shift+Enter sends your message instead of starting a new line, and notifications don't get out of tmux. Put them in <code>~/.tmux.conf</code>:</p>
+        <pre><code>set -g mouse on
+set -g allow-passthrough on
+set -g focus-events on
+set -s extended-keys on
+set -as terminal-features 'xterm*:extkeys'</code></pre>
+        <ol>
+            <li>Load the file:
+            <pre><code>tmux source-file ~/.tmux.conf</code></pre></li>
+            <li>Detach with Ctrl+B, then D.</li>
+            <li>Attach again and restart Claude Code.</li>
+        </ol>
+        <p>The first line is for scrolling. The next two are for notifications and focus. The last two are for Shift+Enter.</p>
+
+        <h2 id="keep">Keep Claude running after you close the window</h2>
+        <p>Start a named session, and run Claude in it:</p>
+        <pre><code>tmux new -s api
+claude</code></pre>
+        <p>Close the terminal whenever you like. To come back:</p>
+        <pre><code>tmux attach -t api</code></pre>
+        <p>Forgot the name? <code>tmux ls</code> lists them all. This also works on a server, so a dropped connection doesn't stop the work. A restart still ends everything in tmux. Then run <code>claude --continue</code> in the project folder.</p>
+
+        <h2 id="scroll">Scrolling doesn't work</h2>
+        <p>Add <code>set -g mouse on</code> and reload, as above. If it still won't scroll, check whether you started tmux with <code>tmux -CC</code> in iTerm2. Claude Code's fullscreen view doesn't work in that mode. Use plain <code>tmux</code>, or switch Claude Code back to the classic view:</p>
+        <pre><code>/tui default</code></pre>
+        <p>To search an old part of the conversation, press Ctrl+O, then <code>/</code>.</p>
+
+        <h2 id="flicker">The screen flickers</h2>
+        <p>tmux versions up to 3.6 can flicker while Claude is writing. Check yours with <code>tmux -V</code> and update it. If it still flickers, run Claude in a normal terminal tab.</p>
+
+        <h2 id="notify">Notifications don't arrive</h2>
+        <p>The <code>allow-passthrough on</code> line only covers panes you can see. If Claude finishes in another tmux window, you won't hear about it. With tmux 3.4 or later, use this instead:</p>
+        <pre><code>set -g allow-passthrough all</code></pre>
+        <p>It covers every pane in a session you're attached to. It also lets any program in those panes send codes to your terminal.</p>
+
+        <h2 id="many">Run several agents</h2>
+        <p>Give each one its own copy of the project, so they don't edit the same files. This makes a git worktree and a tmux session together:</p>
+        <pre><code>claude --worktree login-fix --tmux=classic</code></pre>
+        <p>Claude can also open its own helpers in panes. That's called agent teams. Turn it on first, then set <code>"teammateMode": "auto"</code> in <code>~/.claude/settings.json</code> and start Claude inside tmux.</p>
+
+        <h2 id="cadence">When you lose track of the panes</h2>
+        <p>tmux doesn't know what an agent is, so it can't tell you which one is waiting. <a href="/">Cadence</a> is our Mac app for that. It keeps agents running when you close the window, and moves the ones that need an answer to the top. You reply with a number key. It's free, and it needs a Mac with Apple Silicon.</p>
+        <p>On Linux or Windows, look at Herdr. We compare it in <a href="/compare/herdr-vs-orca-vs-t3-code">Herdr vs Orca vs T3 Code</a>.</p>
+
+        <h2 id="questions">Common questions</h2>
+        <div class="qa">
+            <h3>Do I need tmux for Claude Code?</h3>
+            <p>No. Claude Code runs in any terminal. tmux helps if you want it to keep going after you close the window or lose a connection.</p>
+        </div>
+        <div class="qa">
+            <h3>Why does Shift+Enter send my message in tmux?</h3>
+            <p>tmux doesn't pass that key along by default. Add the two <code>extkeys</code> and <code>extended-keys</code> lines, detach, attach again and restart Claude Code.</p>
+        </div>
+        <div class="qa">
+            <h3>Does tmux -CC work with Claude Code?</h3>
+            <p>In part. Claude Code's fullscreen view breaks in that mode, so use the classic view. Regular tmux inside iTerm2 is fine.</p>
+        </div>
+        <div class="qa">
+            <h3>Does tmux keep Claude running when my Mac sleeps?</h3>
+            <p>No. Nothing runs while the Mac is asleep. Keep it awake, or run Claude on a server.</p>
+        </div>
+        <div class="qa">
+            <h3>Does Claude in tmux survive a restart?</h3>
+            <p>No, but the conversation is saved. Open the project folder and run <code>claude --continue</code>.</p>
+        </div>
+    </article>
+
+    <aside class="try panel" aria-labelledby="try-cadence">
+        <h2 id="try-cadence">Try Cadence</h2>
+        <p>All your agents in one window. See which one needs you and answer it with one key. Free, no account. macOS 13 or later on Apple Silicon.</p>
+        <div class="row">
+            <a class="btn" href="/download">Download for Mac</a>
+            <code>brew install --cask maxprehoda/tap/cadence</code>
+        </div>
+    </aside>
+
+    <div class="related">
+        <p class="label">Related guides</p>
+        <div class="related-grid">
+            <a href="/guides/claude-code-statusline-generator">Claude Code status line generator<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/guides/claude-code-shift-enter-not-working">Shift+Enter not working in Claude Code<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/guides/claude-code-notifications-mac">Claude Code notifications on a Mac<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/guides/coding-agents-on-a-server">Run coding agents on a server<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/guides/best-terminal-for-claude-code-mac">Best terminal for Claude Code on a Mac<span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <a href="/docs/inbox">Docs: Inbox<span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+</main>
+
+<footer>
+    <span>© 2026 Cadence Labs</span>
+    <ul><li><a href="/docs.html">Docs</a></li><li><a href="/drive">Drive</a></li><li><a href="/guides">Guides</a></li><li><a href="/compare">Compare</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/blog/">Writing</a></li><li><a href="/changelog.html">Changelog</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="mailto:support@cadencevoice.ai">Support</a></li></ul>
+</footer>
+
+</body>
+</html>
