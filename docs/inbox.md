@@ -76,7 +76,7 @@ Every agent is listed below the cards. Click one to open it.
 - **Scales**: see and edit what Cadence has learned about how you decide. **One question at a time** is here too.
 - **Ask / Edits / Full access**: sets how much your Cadence chat agents do without asking. Click to change it.
   - **Ask**: they ask before they change anything or run a command.
-  - **Edits**: they edit files freely and ask for the rest.
+  - **Edits**: they edit, move and delete files in the project, and ask before other commands.
   - **Full access**: they never ask. Use with care.
 - **Speaker**: turns spoken updates on or off.
 - **Phone**: pairs your [iPhone](#/iphone).
