@@ -64,7 +64,7 @@
   "settings#iphone-computers": "agent sees my screen stop agent controlling my mac computer use mouse keyboard access",
   "troubleshooting#cadence-says-git-doesnt-run": "git is not installed missing xcode command line tools developer tools",
   "agents-and-clis#names": "rename an agent tab change its name",
-  "sets#put-agents-away": "close all agents too many windows hide",
+  "sets#put-agents-away": "close all too many windows hide",
   "sets#end-an-agent": "close an agent for good",
   "troubleshooting#an-agent-is-stuck-waiting": "keeps asking for permission stop it asking every step always allow waiting for me",
   "inbox#the-buttons-at-the-top": "always allow stop it asking permission mode",
