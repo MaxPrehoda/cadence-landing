@@ -10,6 +10,7 @@ export function install() {
         kv: new Map(),
         expires: new Map(),
         kvDown: false,
+        cut: null, // { at, how }: the store goes at that command. 'off': it runs nothing more; 'lost': it ran the batch, and the answer never came
         stores: [], // the database host of every call, in order
         stripe: { sessions: {}, subscriptions: {}, payment_intents: {}, customers: {}, invoices: {}, calls: [], refuse: null },
         emails: [],
@@ -166,11 +167,16 @@ export function install() {
         if (['kv.test', 'test-kv.test', 'unmarked-kv.test'].includes(u.host)) {
             world.stores.push(u.host);
             if (world.kvDown) return json(500, {});
-            return json(200, JSON.parse(init.body).map((c) => {
+            const cut = world.cut;
+            let gone = false;
+            const answers = JSON.parse(init.body).map((c) => {
+                if (cut && --cut.at === 0) cut.hit = gone = true;
+                if (cut?.hit && cut.how === 'off') return (gone = true, {});
                 // Only the test database says that it is one.
                 if (c[1] === 'cu:credits:test-database') return { result: u.host === 'test-kv.test' ? 'yes' : world.liveMark ?? null };
                 try { return { result: run(c) }; } catch (e) { return { error: e.message }; }
-            }));
+            });
+            return gone ? json(500, {}) : json(200, answers);
         }
         if (u.host === 'api.stripe.com') {
             const path = u.pathname.replace(/^\/v1\//, '');

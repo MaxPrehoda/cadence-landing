@@ -392,21 +392,22 @@ const TRIAL_DAYS = 14;
 async function startTrial(device) {
     const fresh = newKey();
     const now = Math.floor(Date.now() / 1000);
-    const [made] = await kv([['SET', `trial:dev:${device}`, fresh, 'NX']]);
-    if (made) {
-        await setLicense(fresh, {
-            plan: 'trial',
-            status: 'trialing',
-            email: '',
-            created: new Date(now * 1000).toISOString(),
-            issued: now,
-            period_end: now + TRIAL_DAYS * DAY,
-            device,
-        });
-        return { key: fresh, started: true };
-    }
-    const [key] = await kv([['GET', `trial:dev:${device}`]]);
-    return { key: normalizeKey(key), started: false };
+    const [, kept] = await kv([['SET', `trial:dev:${device}`, fresh, 'NX'], ['GET', `trial:dev:${device}`]]);
+    const key = normalizeKey(kept);
+    const [exists] = key ? await kv([['EXISTS', `lic:${key}`]]) : [1];
+    if (exists) return { key, started: false };
+    // Its own, or one whose license never got written (the store went away in
+    // between): that Mac hasn't had its trial, so it begins now.
+    await setLicense(key, {
+        plan: 'trial',
+        status: 'trialing',
+        email: '',
+        created: new Date(now * 1000).toISOString(),
+        issued: now,
+        period_end: now + TRIAL_DAYS * DAY,
+        device,
+    });
+    return { key, started: true };
 }
 
 // Somebody who buys after their trial gets a new license, and the relay keeps
@@ -745,7 +746,7 @@ async function licenseFromSession(session) {
             fields.period_end = Math.floor(Date.now() / 1000) + 31 * DAY;
         }
     }
-    const cmds = [['HSET', `lic:${key}`, ...Object.entries(fields).flatMap(([k, v]) => [k, String(v)])]];
+    const cmds = [];
     if (session.subscription) cmds.push(['SET', `lic:sub:${session.subscription}`, key]);
     if (session.customer) cmds.push(['SADD', `lic:cust:${session.customer}`, key]);
     if (email) cmds.push(['SADD', `lic:email:${emailId(email)}`, key]);
@@ -755,6 +756,8 @@ async function licenseFromSession(session) {
         // Who opened this Checkout: only they are handed the key (license.js).
         if (session.metadata.claim_by) cmds.push(['SET', `lic:claimby:${claim}`, session.metadata.claim_by, 'EX', DAY]);
     }
+    // Last: a license that is there counts as written, with all of the above.
+    cmds.push(['HSET', `lic:${key}`, ...Object.entries(fields).flatMap(([k, v]) => [k, String(v)])]);
     await kv(cmds);
 
     // The key on later invoices too, so a buyer who loses it finds it in
@@ -771,6 +774,9 @@ async function licenseFromSession(session) {
 // license exists whether or not its email could be sent. -> was it sent
 // (now or earlier)?
 async function sendPurchaseEmail(key) {
+    const lock = `lic:mailing:${key}`;
+    let mine = false;
+    let sent = false;
     try {
         const lic = await getLicense(key);
         if (!lic) return false;
@@ -780,16 +786,19 @@ async function sendPurchaseEmail(key) {
             return false;
         }
         // One sender at a time; the lock lapses so a failed send can be retried.
-        const [lock] = await kv([['SET', `lic:mailing:${key}`, '1', 'NX', 'EX', 60]]);
-        if (lock !== 'OK') return false;
-        const result = await mailer.send(mailer.purchaseEmail(key, lic));
-        if (result.sent) await setLicense(key, { emailed: new Date().toISOString() });
-        else await kv([['DEL', `lic:mailing:${key}`], ['HINCRBY', `lic:${key}`, 'email_tries', 1]]);
-        return result.sent;
+        mine = true; // also when only the answer gets lost
+        const [got] = await kv([['SET', lock, '1', 'NX', 'EX', 60]]);
+        if (got !== 'OK') return (mine = false);
+        ({ sent } = await mailer.send(mailer.purchaseEmail(key, lic)));
+        if (sent) await setLicense(key, { emailed: new Date().toISOString() });
+        else await kv([['DEL', lock], ['HINCRBY', `lic:${key}`, 'email_tries', 1]]);
     } catch (e) {
         console.error('[billing] purchase email', e.message);
-        return false;
+        // Left standing, it looks as if someone were sending it right now,
+        // and nobody asks for the retry.
+        if (mine && !sent) await kv([['DEL', lock]]).catch(() => {});
     }
+    return sent;
 }
 
 // Is a purchase email still owed and worth another try? The webhook asks
