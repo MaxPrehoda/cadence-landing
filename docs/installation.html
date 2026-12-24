@@ -302,20 +302,33 @@
 <li><strong>Lost your key?</strong> <a href="/pricing#lost-key">Get it back here</a>.</li>
 </ul>
 <p>Refunds are covered in the <a href="/terms">terms</a>.</p>
+<h2 id="move-to-a-new-mac">Move to a new Mac</h2>
+<p>Install Cadence on the new Mac and go through setup. Permissions, shortcuts and your phone are set up again there. What you can take along:</p>
+<ul>
+<li><strong>Your plan.</strong> Press <strong>Remove from this Mac</strong> on the old Mac, then paste the key on the new one.</li>
+<li><strong>The terminal.</strong> <strong>Settings → Terminal → Terminal setup file</strong> holds its look, shortcuts and commands. Load the file on the new Mac.</li>
+<li><strong>Files and skills in <a href="/docs/drive">Cadence Drive</a>.</strong> With your Pro key on the new Mac, press <strong>Turn on</strong> there. It joins the same folder.</li>
+<li><strong>Agents&#39; work.</strong> Push the branches you want to keep. The copies in <code>~/.cadence/worktrees/</code> don&#39;t come along.</li>
+</ul>
+<p>Dictation history, saved recordings and running agents stay on the old Mac.</p>
 <h2 id="uninstall">Uninstall</h2>
 <ol>
 <li>End your agents. They keep running after Cadence quits.</li>
-<li>In <strong>Settings → Terminal</strong>, turn off <strong>Follow agents I start in my own terminal</strong> and <strong>Start the terminal when I log in</strong> if they&#39;re on.</li>
+<li>In <strong>Settings → Terminal</strong>, turn off <strong>Follow agents I start in my own terminal</strong> and <strong>Start the terminal when I log in</strong> if they&#39;re on. The first takes Cadence&#39;s line out of your <code>.zshrc</code>.</li>
+<li>If you have a plan, press <strong>Remove from this Mac</strong> in <strong>Settings → Pro &amp; usage</strong> to free the key. This doesn&#39;t cancel the plan. Use <strong>Manage billing</strong> for that.</li>
+<li>If you ran <code>cadence term skill setup</code>, run <code>cadence term skill remove</code>.</li>
 <li>Quit Cadence, then run:</li>
 </ol>
 <pre><code class="language-sh">rm -rf /Applications/Cadence.app
 rm -rf ~/Library/Application\ Support/com.cadence.app
 </code></pre>
 <p>The second line deletes your settings, downloaded models, saved recordings and agent details.</p>
-<p>Two folders are left. Look inside before you delete them:</p>
+<p>Then restart your Mac. Cadence&#39;s terminal runs in the background until you do.</p>
+<p>Three folders are left. Look inside before you delete them:</p>
 <ul>
-<li><code>~/.cadence/worktrees/</code> holds the separate copies of your repos that some agents worked in. Check for work you still want.</li>
+<li><code>~/.cadence/</code> holds your plugins and, in <code>worktrees/</code>, the separate copies of your repos that some agents worked in. Check for work you still want.</li>
 <li><code>~/Library/Application Support/Cadence/</code> holds saved terminal sessions and backups from cloud runs.</li>
+<li><code>~/Cadence Drive/</code>, if you used Cadence Drive, holds your files. It also holds your agents&#39; skills: <code>~/.claude/skills</code> and <code>~/.codex/skills</code> only link to them. Copy the skills in <code>skills/</code> back there before you delete the folder.</li>
 </ul>
 <p>Next: <a href="/docs/quickstart">Quickstart</a>.</p>
             <!--/DOC:ARTICLE--></article>

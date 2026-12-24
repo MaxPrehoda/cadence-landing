@@ -96,11 +96,24 @@ Cadence is free, with no account. Plus is $5 a month and Pro is $20 a month. [Se
 
 Refunds are covered in the [terms](/terms).
 
+## Move to a new Mac
+
+Install Cadence on the new Mac and go through setup. Permissions, shortcuts and your phone are set up again there. What you can take along:
+
+- **Your plan.** Press **Remove from this Mac** on the old Mac, then paste the key on the new one.
+- **The terminal.** **Settings → Terminal → Terminal setup file** holds its look, shortcuts and commands. Load the file on the new Mac.
+- **Files and skills in [Cadence Drive](#/drive).** With your Pro key on the new Mac, press **Turn on** there. It joins the same folder.
+- **Agents' work.** Push the branches you want to keep. The copies in `~/.cadence/worktrees/` don't come along.
+
+Dictation history, saved recordings and running agents stay on the old Mac.
+
 ## Uninstall
 
 1. End your agents. They keep running after Cadence quits.
-2. In **Settings → Terminal**, turn off **Follow agents I start in my own terminal** and **Start the terminal when I log in** if they're on.
-3. Quit Cadence, then run:
+2. In **Settings → Terminal**, turn off **Follow agents I start in my own terminal** and **Start the terminal when I log in** if they're on. The first takes Cadence's line out of your `.zshrc`.
+3. If you have a plan, press **Remove from this Mac** in **Settings → Pro & usage** to free the key. This doesn't cancel the plan. Use **Manage billing** for that.
+4. If you ran `cadence term skill setup`, run `cadence term skill remove`.
+5. Quit Cadence, then run:
 
 ```sh
 rm -rf /Applications/Cadence.app
@@ -109,9 +122,12 @@ rm -rf ~/Library/Application\ Support/com.cadence.app
 
 The second line deletes your settings, downloaded models, saved recordings and agent details.
 
-Two folders are left. Look inside before you delete them:
+Then restart your Mac. Cadence's terminal runs in the background until you do.
 
-- `~/.cadence/worktrees/` holds the separate copies of your repos that some agents worked in. Check for work you still want.
+Three folders are left. Look inside before you delete them:
+
+- `~/.cadence/` holds your plugins and, in `worktrees/`, the separate copies of your repos that some agents worked in. Check for work you still want.
 - `~/Library/Application Support/Cadence/` holds saved terminal sessions and backups from cloud runs.
+- `~/Cadence Drive/`, if you used Cadence Drive, holds your files. It also holds your agents' skills: `~/.claude/skills` and `~/.codex/skills` only link to them. Copy the skills in `skills/` back there before you delete the folder.
 
 Next: [Quickstart](#/quickstart).
