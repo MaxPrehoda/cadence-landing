@@ -71,3 +71,5 @@ If you committed to the same branch while the agent was away, Cadence doesn't ov
 ## Turn it off
 
 Turn off **Settings → iPhone & computers → Continue in the cloud**. Cadence deletes the copies on the relay. If an agent is in the cloud at the time, it comes home first. Your phone still reaches your Mac while it's awake.
+
+If your Pro plan or trial ends, nothing new goes to the cloud. An agent that is there still comes home to your Mac with its work.
