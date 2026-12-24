@@ -22,6 +22,7 @@
 //
 //   ## Cadence v0.5.5
 //   Optional one-line lede: becomes the post's subtitle.
+//   ### What you'll notice most        (only in a long one)
 //   ### New        (also: What's New, Added)
 //   ### Changed    (also: Improved, Improvements)
 //   ### Fixed      (also: Fixes, Bug Fixes)
@@ -66,12 +67,13 @@ async function fetchReleases() {
 }
 
 const SECTIONS = [
+    ["What you'll notice most", /^what you['’]ll notice most$/i],
     ['New', /^(what'?s new|new|new features?|added|features?)$/i],
     ['Changed', /^(changed|changes|improved|improvements)$/i],
     ['Fixed', /^(fixed|fixes|bug ?fixes)$/i],
 ];
 
-// Split a release body into its lede and the New / Changed / Fixed sections.
+// Split a release body into its lede and its sections.
 function parseBody(body) {
     const md = (body || '').replace(/\r\n/g, '\n');
     const parts = md.split(/^#{2,3}[ \t]+(.+)$/m);
