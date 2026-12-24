@@ -17,7 +17,7 @@
 - Start and answer agents on Linux servers, over your own SSH. Cadence sets the server up
 - iPhone app (private TestFlight beta): answer your agents from your phone. Plus works on the same Wi-Fi as the Mac, Pro works anywhere
 - Continue in the cloud (Pro): from the iPhone, move a Claude Code agent to the cloud so it keeps going while the Mac sleeps
-- Cadence Drive (Pro): one folder, ~/Cadence Drive, that is the same on all your computers and your iPhone. Agents save work in it, you can see which agent wrote what, edits to different lines combine on their own, and the last 200 versions of each file are kept. Files up to 512 MB. Files and their names are encrypted (AES-256-GCM) on the computer before they're uploaded, and the server that stores them never gets the key. Details: https://www.cadencevoice.ai/drive
+- Cadence Drive (Pro): one folder, ~/Cadence Drive, that is the same on all your computers and your iPhone. Agents save work in it, you can see which agent wrote what, edits to different lines combine on their own, and up to 200 versions of each file are kept. Files up to 512 MB. Files and their names are encrypted (AES-256-GCM) on the computer before they're uploaded, and the server that stores them never gets the key. Details: https://www.cadencevoice.ai/drive
 
 ## Plans
 
