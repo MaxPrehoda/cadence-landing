@@ -20,6 +20,10 @@ The code works once, for 10 minutes. Both computers then show each other's agent
 
 Your agents can also send messages to agents on the other computer and start new ones there. If you don't want that, set the computer to **My agents only read**. To stop its agents from acting on this computer, choose **Its agents only read**.
 
+If you picked a terminal app under **Settings → Terminal → Open agents in**, a click on an agent of the other computer opens its live terminal there. You can type in it as if you sat at that computer, and closing the tab doesn't end the agent. It needs Cadence 0.41.3 on both, and doesn't work on Windows yet. A computer set to **Its agents only read** can't open your terminals.
+
+If the connection drops, the tab connects again by itself. What you type in the meantime isn't sent.
+
 Settings aren't copied between them. You set up your words, voice commands and AI connections on each computer.
 
 To remove a computer, click **Remove** next to it twice. The other computer forgets this one too, if both are on.

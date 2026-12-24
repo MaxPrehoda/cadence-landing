@@ -221,7 +221,7 @@ herdr agent attach reviewer              # open its terminal here</code></pre>
 
         <h2 id="apps">Mac apps that work with herdr</h2>
         <!-- Sources, checked 2026-10-19: https://github.com/missuo/herdrm (README: macOS 14+, notifications, Ghostty terminal; LICENSE.md PolyForm Noncommercial 1.0.0) ; https://github.com/penso/herdr-gpui (Apache-2.0; macOS, Linux, Windows) ; https://github.com/kosumic/whip (AGPL-3.0; says it is not developed or endorsed by the Herdr project) ; herdr's own list of clients is not official -->
-        <p>herdr knows when an agent is stuck, but you still have to look. A Mac app can tell you. Herdr has <a href="https://herdr.dev" rel="noopener">its own app</a>, which is open source and runs on macOS, Windows and Linux. The three below are made by other people and work with the terminal version. Your agents keep running whichever one you open.</p>
+        <p>herdr knows when an agent is stuck, but you still have to look. A Mac app can tell you. Herdr has <a href="https://herdr.dev" rel="noopener">its own app</a>, which is open source and runs on macOS, Windows and Linux. The three below are made by other people and work with the terminal version. Cadence also shows the agents in Herdr's own app. Your agents keep running whichever one you open.</p>
         <div class="table-wrap"><table>
             <thead>
                 <tr><th scope="col">App</th><th scope="col">What it is</th><th scope="col">Platforms</th><th scope="col">License</th></tr>
@@ -251,6 +251,9 @@ herdr agent attach reviewer              # open its terminal here</code></pre>
             <li><strong>Hand out work by voice.</strong> In any app, tap Option twice and say "tell the Codex agent to add pagination". Cadence gives it to the agent already on that work, or starts a new one in herdr.</li>
             <li><strong>Answer from your iPhone.</strong> The app is in a private beta. It works on your own Wi-Fi with Plus ($5 a month), and from anywhere with Pro ($20 a month).</li>
         </ul>
+        <h3>If you use Herdr's own app</h3>
+        <p>Agents you start in Herdr Desktop show up in Cadence too, with nothing to turn on. Each one has a dot on the toolbar, and a row under <strong>Herdr Desktop</strong> in the Cadence window with its title and whether it needs you. Click it, and Herdr comes to the front with that agent's pane selected. You answer the agent in Herdr. This needs Cadence 0.41.2 or later.</p>
+        <p>To answer <code>claude</code>, <code>codex</code> and <code>pi</code> from Cadence as well, turn on <strong>Settings → Terminal → Follow agents I start in my own terminal</strong>. Agents you type in Herdr after that run through Cadence, and their questions land in the Inbox.</p>
         <h3>Switch to Cadence's own terminal</h3>
         <p>Cadence also has its own terminal, with tabs and panes in one window. To use it instead of herdr, turn on <strong>Settings → Terminal → Use Cadence's own terminal for agents</strong>, then reopen Cadence. Agents already running in herdr stay there, and Cadence shows one kind at a time.</p>
         <figure class="shot wide">

@@ -353,7 +353,7 @@
 </tbody></table></div>
 <p>To wait longer than 60 seconds, change <strong>Undo close time</strong> in <strong>Settings → Terminal</strong>. The limit is 600.</p>
 <h2 id="carry-on-with-an-agent-that-has-ended">Carry on with an agent that has ended</h2>
-<p>When Claude Code or Codex has ended in a terminal, its conversation isn&#39;t lost. In its chat, press <strong>Carry on</strong>. If you had it open as a terminal, hover it in the sidebar, click <strong>⋯</strong>, then <strong>Carry on with its agent</strong>. The same conversation opens in a new terminal, and the old terminal stays open.</p>
+<p>When Claude Code, Codex, OpenCode, Goose or Pi has ended in a terminal, its conversation isn&#39;t lost. In its chat, press <strong>Carry on</strong>. If you had it open as a terminal, hover it in the sidebar, click <strong>⋯</strong>, then <strong>Carry on with its agent</strong>. The same conversation opens in a new terminal, and the old terminal stays open.</p>
 <h2 id="see-an-agent-as-a-chat">See an agent as a chat</h2>
 <p>An agent in a terminal can show as a chat instead. Hover it in the sidebar, click <strong>⋯</strong>, then <strong>Show as a chat</strong>. <strong>Show as a terminal</strong> switches back.</p>
 <p>It&#39;s the same agent in the same place. What you write in the chat is typed into its terminal, and its questions show as buttons. Cadence remembers your choice for each agent.</p>
@@ -407,6 +407,10 @@
 <p>It needs zsh, the Mac&#39;s standard shell, and adds one line to <code>~/.zshrc</code>. Turning it off takes the line out.</p>
 <h2 id="if-you-use-herdr">If you use herdr</h2>
 <p>If <a target="_blank" rel="noopener" href="https://herdr.dev">herdr</a> is already on your Mac, your agents run there, in tabs of your terminal app. To run them in the Cadence window, turn on <strong>Settings → Terminal → Use Cadence&#39;s own terminal for agents</strong> and reopen Cadence. Agents already in herdr stay there, and Cadence lists one kind at a time.</p>
+<h2 id="agents-in-herdr-desktop">Agents in Herdr Desktop</h2>
+<p>On a Mac, agents you start in the Herdr Desktop app show up in Cadence too, with nothing to turn on. Each one has a dot on the toolbar and a row under <strong>Herdr Desktop</strong> in the Cadence window&#39;s sidebar, with its title, its state and the space it&#39;s in.</p>
+<p>Click one and Herdr comes to the front with that agent&#39;s pane selected. If Cadence can&#39;t tell for certain which pane it is, it says so. You answer the agent in Herdr: Cadence only shows it.</p>
+<p>If you turned on <strong>Follow agents I start in my own terminal</strong>, <code>claude</code>, <code>codex</code> and <code>pi</code> typed in Herdr Desktop run through Cadence, as in any other terminal, and you can answer them from the Inbox.</p>
 <h2 id="sign-in-to-claude">Sign in to Claude</h2>
 <p>If you can run <code>claude</code> in a terminal, you&#39;re set. Cadence uses the same sign-in.</p>
 <p>To use something else, open <strong>Settings → AI → Advanced → Claude Code sign-in</strong>, pick one, and click <strong>Save and test</strong>:</p>
