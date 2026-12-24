@@ -57,6 +57,20 @@
 - [Run multiple Claude Code agents at once](https://www.cadencevoice.ai/guides/run-multiple-claude-code-agents)
 - [Claude Code notifications on Mac](https://www.cadencevoice.ai/guides/claude-code-notifications-mac)
 - [Claude Code notification hook generator](https://www.cadencevoice.ai/guides/claude-code-hook-generator): makes the settings for a sound, banner or spoken alert
+- [Make Claude Code stop asking for permission](https://www.cadencevoice.ai/guides/claude-code-stop-asking-for-permission): auto mode, allow rules, and why prompts keep coming
+- [Does Claude Code keep running when you close your laptop?](https://www.cadencevoice.ai/guides/keep-claude-code-running-laptop-closed): what pauses it, and how to keep it going
+- [Use two Claude Code accounts on one Mac](https://www.cadencevoice.ai/guides/claude-code-multiple-accounts): separate logins with CLAUDE_CONFIG_DIR, and the same for Codex
+- [Claude Code voice mode not working](https://www.cadencevoice.ai/guides/claude-code-voice-mode-not-working): fixes by error message
+- [The best terminal for Claude Code on Mac](https://www.cadencevoice.ai/guides/best-terminal-for-claude-code-mac): six terminals compared
+- [Claude Code Shift+Enter not working](https://www.cadencevoice.ai/guides/claude-code-shift-enter-not-working): new lines in every terminal, VS Code and tmux
+- [Resume a Claude Code session on another computer](https://www.cadencevoice.ai/guides/claude-code-resume-on-another-computer): four ways to move a conversation
+- [Claude Code in tmux](https://www.cadencevoice.ai/guides/claude-code-tmux): settings and fixes
+- [Claude Code status line generator](https://www.cadencevoice.ai/guides/claude-code-statusline-generator): pick what to show and copy the script
+- [Resume a Codex session](https://www.cadencevoice.ai/guides/codex-resume-session): reopen, pick, fork or find a session
+- [Claude Code stuck or not responding](https://www.cadencevoice.ai/guides/claude-code-stuck): stop, check, retry and resume a stuck session
+- [Claude Code context window full](https://www.cadencevoice.ai/guides/claude-code-context-window-full): compact, clear and see what fills the window
+- [Claude Code permissions generator](https://www.cadencevoice.ai/guides/claude-code-permissions-generator): choose what is allowed, asked and blocked
+- [Claude Code cheat sheet](https://www.cadencevoice.ai/guides/claude-code-cheat-sheet): commands and keyboard shortcuts on one printable page
 - [Claude Code with git worktrees](https://www.cadencevoice.ai/guides/claude-code-git-worktrees): commands, .env files and fixes
 - [Codex notifications on Mac](https://www.cadencevoice.ai/guides/codex-notifications-mac)
 - [Claude Code on iPhone](https://www.cadencevoice.ai/guides/claude-code-on-iphone)
@@ -74,9 +88,13 @@
 - [Cadence vs Claude Squad](https://www.cadencevoice.ai/compare/claude-squad)
 - [Cadence vs One](https://www.cadencevoice.ai/compare/one)
 - [Wispr Flow alternatives for Mac](https://www.cadencevoice.ai/compare/wispr-flow-alternatives)
+- [Vibe Kanban alternatives](https://www.cadencevoice.ai/compare/vibe-kanban-alternatives): what changed after the shutdown, and five apps to move to
 - [Claude Code GUI for Mac](https://www.cadencevoice.ai/compare/claude-code-gui-mac): six apps compared
 - [Superwhisper alternatives for Mac](https://www.cadencevoice.ai/compare/superwhisper-alternatives)
 - [Conductor alternatives](https://www.cadencevoice.ai/compare/conductor-alternatives)
+- [Typeless vs Wispr Flow vs Willow](https://www.cadencevoice.ai/compare/typeless-vs-wispr-flow): free plans, prices and privacy
+- [T3 Code alternatives](https://www.cadencevoice.ai/compare/t3-code-alternatives): six other ways to run coding agents
+- [Herdr vs Orca vs T3 Code](https://www.cadencevoice.ai/compare/herdr-vs-orca-vs-t3-code): terminals, chat, pull requests and phones
 - [Wispr Flow vs Superwhisper](https://www.cadencevoice.ai/compare/wispr-flow-vs-superwhisper)
 - [Conductor vs cmux](https://www.cadencevoice.ai/compare/conductor-vs-cmux)
 - [Conductor vs Paradev (formerly Superset)](https://www.cadencevoice.ai/compare/conductor-vs-paradev)

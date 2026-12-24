@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Resume a Codex Session in the Terminal</title>
+    <meta name="description" content="Run codex resume --last to reopen your last Codex session. How to pick an older one, open it by name, and find a session that is missing from the list.">
+    <meta name="author" content="Cadence Labs">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.cadencevoice.ai/guides/codex-resume-session">
+    <meta name="theme-color" content="#0b0b0c">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Cadence">
+    <meta property="og:title" content="How to Resume a Codex Session in the Terminal">
+    <meta property="og:description" content="Run codex resume --last to reopen your last Codex session. How to pick an older one, open it by name, and find a session that is missing from the list.">
+    <meta property="og:url" content="https://www.cadencevoice.ai/guides/codex-resume-session">
+    <meta property="og:image" content="https://www.cadencevoice.ai/art/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How to Resume a Codex Session in the Terminal">
+    <meta name="twitter:description" content="Run codex resume --last to reopen your last Codex session. How to pick an older one, open it by name, and find a session that is missing from the list.">
+    <meta name="twitter:image" content="https://www.cadencevoice.ai/art/og.png">
+    <link rel="icon" type="image/png" href="/icon.png">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Resume a Codex session",
+    "description": "Run codex resume --last to reopen your last Codex session. How to pick an older one, open it by name, and find a session that is missing from the list.",
+    "image": "https://www.cadencevoice.ai/art/og.png",
+    "datePublished": "2026-12-23",
+    "dateModified": "2026-12-23",
+    "inLanguage": "en-US",
+    "proficiencyLevel": "Beginner",
+    "keywords": "Codex resume session, codex resume, Codex CLI resume session, codex resume last session, codex resume session id, Codex restore session, codex fork, Codex session not showing",
+    "author": {
+        "@type": "Organization",
+        "name": "Cadence Labs",
+        "url": "https://www.cadencevoice.ai/"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "Cadence",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.cadencevoice.ai/icon.png"
+        }
+    },
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.cadencevoice.ai/guides/codex-resume-session"
+    },
+    "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://www.cadencevoice.ai/guides",
+        "name": "Cadence guides"
+    }
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Cadence",
+            "item": "https://www.cadencevoice.ai/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guides",
+            "item": "https://www.cadencevoice.ai/guides"
+        },
+        {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Resume a Codex session",
+            "item": "https://www.cadencevoice.ai/guides/codex-resume-session"
+        }
+    ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "Does Codex save my sessions?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, on your own computer, in ~/.codex/sessions."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "What is the difference between resume and fork?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Resume carries on in the same session. Fork makes a copy and leaves the first one alone."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How do I resume a Codex session from another folder?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Run codex resume --all and pick it. Codex asks whether to use the current folder or the session's own."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How do I delete a Codex session?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Run codex delete with its name or ID. That's permanent. To hide it instead, run codex archive."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How do I do this in Claude Code?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Run claude --continue for the last conversation, or claude --resume to pick one."
+            }
+        }
+    ]
+}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/site.css">
+    <script src="/site.js" defer></script>
+    <link rel="stylesheet" href="/guides/guides.css">
+    <script>
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+        document.addEventListener('click', (e) => { if (e.target.closest('a[href="/download"]')) window.va('event', { name: 'download', data: { arch: 'arm64' } }); });
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script defer src="/platform.js"></script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+    <div class="nav-in">
+        <a href="/" class="wordmark">Cadence</a>
+        <nav aria-label="Primary">
+            <a class="opt" href="/docs.html">Docs</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/download" class="btn">Download</a>
+        </nav>
+    </div>
+</header>
+
+<main class="guide">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Cadence</a><span class="sep">/</span><a href="/guides">Guides</a><span class="sep">/</span><span>Resume a Codex session</span></nav>
+
+    <h1 class="guide-title">Resume a Codex session</h1>
+
+    <p class="guide-dek">Codex saves every session. Here's how to get back into one, and what to do when it's missing.</p>
+
+    <p class="stamp">Last updated: <time datetime="2026-12-23">December 23, 2026</time> · Cadence Labs</p>
+
+    <div class="answer panel">
+        <p class="label">Short answer</p>
+        <p>Run <code>codex resume --last</code> in your project folder.</p>
+        <p>To choose an older one, run <code>codex resume</code>. Add <code>--all</code> if it isn't listed.</p>
+    </div>
+
+    <nav class="toc" aria-label="On this page">
+        <p class="label">On this page</p>
+        <ol>
+            <li><a href="#last">Open the last one</a></li>
+            <li><a href="#pick">Pick from a list</a></li>
+            <li><a href="#name">Open one by name or ID</a></li>
+            <li><a href="#message">Resume and send a message</a></li>
+            <li><a href="#missing">If your session isn't in the list</a></li>
+            <li><a href="#fork">Try something without changing the original</a></li>
+            <li><a href="#cadence">If you keep reopening sessions</a></li>
+            <li><a href="#questions">Common questions</a></li>
+        </ol>
+    </nav>
+
+    <article class="guide-body prose">
+        <!-- Sources, checked 2026-12-23: codex 0.179.0 --help, resume --help ; https://learn.chatgpt.com/docs/developer-commands (codex resume, fork, archive, /resume, /rename, /status) ; https://learn.chatgpt.com/docs/config-file/config-reference (tui.resume_cwd) -->
+        <h2 id="last">Open the last one</h2>
+        <p>Go to the project folder and run:</p>
+        <pre><code>codex resume --last</code></pre>
+        <p>This opens the newest session from that folder. To open the newest one from any folder:</p>
+        <pre><code>codex resume --last --all</code></pre>
+
+        <h2 id="pick">Pick from a list</h2>
+        <pre><code>codex resume</code></pre>
+        <p>The list shows sessions from the folder you're in. Add <code>--all</code> to see every folder. Press Ctrl+T to read a session before you open it.</p>
+        <p>Already in Codex? Type <code>/resume</code>. You can switch the list between this folder, this repository and everything.</p>
+
+        <h2 id="name">Open one by name or ID</h2>
+        <p>Give a session a name while you're in it, so it's easy to find later:</p>
+        <pre><code>/rename login fix</code></pre>
+        <p>Then open it from the terminal:</p>
+        <pre><code>codex resume "login fix"</code></pre>
+        <p>A session ID works too. It's the last part of the file's name in <code>~/.codex/sessions</code>.</p>
+
+        <h2 id="message">Resume and send a message</h2>
+        <p>Add your message at the end, and Codex starts on it right away:</p>
+        <pre><code>codex resume "login fix" "Run the tests again and fix what fails"</code></pre>
+
+        <h2 id="missing">If your session isn't in the list</h2>
+        <ul>
+            <li><strong>You're in a different folder.</strong> Run <code>codex resume --all</code>.</li>
+            <li><strong>It came from <code>codex exec</code>.</strong> Those are hidden. Run <code>codex resume --include-non-interactive</code>.</li>
+            <li><strong>It was archived.</strong> Run <code>codex unarchive</code> with its name or ID.</li>
+            <li><strong>It's on another computer.</strong> Sessions are saved on the computer where they ran, in <code>~/.codex/sessions</code>.</li>
+            <li><strong>You use a second account.</strong> If you set <code>CODEX_HOME</code> to another folder, the sessions are in there.</li>
+        </ul>
+        <p>Codex may ask which folder to use when you open a session from somewhere else. To always use the session's own folder, add this to <code>~/.codex/config.toml</code>:</p>
+        <pre><code>[tui]
+resume_cwd = "session"</code></pre>
+
+        <h2 id="fork">Try something without changing the original</h2>
+        <p>Fork it. You get a copy with the same history, and the first one stays as it was:</p>
+        <pre><code>codex fork --last</code></pre>
+        <p>Inside a session, type <code>/fork</code>.</p>
+
+        <h2 id="cadence">If you keep reopening sessions</h2>
+        <p><a href="/">Cadence</a>, our free Mac app, keeps your agents open in one window, and they keep running when you close it. Codex, Claude Code and others sit in one list, and the ones waiting for an answer move to the top.</p>
+
+        <h2 id="questions">Common questions</h2>
+        <div class="qa">
+            <h3>Does Codex save my sessions?</h3>
+            <p>Yes, on your own computer, in <code>~/.codex/sessions</code>.</p>
+        </div>
+        <div class="qa">
+            <h3>What is the difference between resume and fork?</h3>
+            <p>Resume carries on in the same session. Fork makes a copy and leaves the first one alone.</p>
+        </div>
+        <div class="qa">
+            <h3>How do I resume a Codex session from another folder?</h3>
+            <p>Run <code>codex resume --all</code> and pick it. Codex asks whether to use the current folder or the session's own.</p>
+        </div>
+        <div class="qa">
+            <h3>How do I delete a Codex session?</h3>
+            <p>Run <code>codex delete</code> with its name or ID. That's permanent. To hide it instead, run <code>codex archive</code>.</p>
+        </div>
+        <div class="qa">
+            <h3>How do I do this in Claude Code?</h3>
+            <p>Run <code>claude --continue</code> for the last conversation, or <code>claude --resume</code> to pick one.</p>
+        </div>
+    </article>
+
+    <aside class="try panel" aria-labelledby="try-cadence">
+        <h2 id="try-cadence">Try Cadence</h2>
+        <p>All your agents in one window. See which one needs you and answer it with one key. Free, no account. macOS 13 or later on Apple Silicon.</p>
+        <div class="row">
+            <a class="btn" href="/download">Download for Mac</a>
+            <code>brew install --cask maxprehoda/tap/cadence</code>
+        </div>
+    </aside>
+
+    <div class="related">
+        <p class="label">Related guides</p>
+        <div class="related-grid">
+            <a href="/guides/claude-code-stuck">Claude Code stuck or not responding<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/guides/claude-code-resume-on-another-computer">Resume Claude Code on another computer<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/guides/claude-code-and-codex-together">Use Claude Code and Codex together<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/guides/codex-notifications-mac">Codex notifications on Mac<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/guides/claude-code-multiple-accounts">Two Claude Code or Codex accounts<span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <a href="/docs/inbox">Docs: Inbox<span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+</main>
+
+<footer>
+    <span>© 2026 Cadence Labs</span>
+    <ul><li><a href="/docs.html">Docs</a></li><li><a href="/drive">Drive</a></li><li><a href="/guides">Guides</a></li><li><a href="/compare">Compare</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/blog/">Writing</a></li><li><a href="/changelog.html">Changelog</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="mailto:support@cadencevoice.ai">Support</a></li></ul>
+</footer>
+
+</body>
+</html>

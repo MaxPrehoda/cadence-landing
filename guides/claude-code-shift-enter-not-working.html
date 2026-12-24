@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude Code Shift+Enter Not Working? Fix New Lines</title>
+    <meta name="description" content="Shift+Enter sends your prompt instead of adding a line? Press Ctrl+J for now, then fix it for good in VS Code, Cursor, tmux, iTerm2 or Apple's Terminal.">
+    <meta name="author" content="Cadence Labs">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.cadencevoice.ai/guides/claude-code-shift-enter-not-working">
+    <meta name="theme-color" content="#0b0b0c">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Cadence">
+    <meta property="og:title" content="Claude Code Shift+Enter Not Working? Fix New Lines">
+    <meta property="og:description" content="Shift+Enter sends your prompt instead of adding a line? Press Ctrl+J for now, then fix it for good in VS Code, Cursor, tmux, iTerm2 or Apple's Terminal.">
+    <meta property="og:url" content="https://www.cadencevoice.ai/guides/claude-code-shift-enter-not-working">
+    <meta property="og:image" content="https://www.cadencevoice.ai/art/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Claude Code Shift+Enter Not Working? Fix New Lines">
+    <meta name="twitter:description" content="Shift+Enter sends your prompt instead of adding a line? Press Ctrl+J for now, then fix it for good in VS Code, Cursor, tmux, iTerm2 or Apple's Terminal.">
+    <meta name="twitter:image" content="https://www.cadencevoice.ai/art/og.png">
+    <link rel="icon" type="image/png" href="/icon.png">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Claude Code Shift+Enter not working",
+    "description": "Shift+Enter sends your prompt instead of adding a line? Press Ctrl+J for now, then fix it for good in VS Code, Cursor, tmux, iTerm2 or Apple's Terminal.",
+    "image": "https://www.cadencevoice.ai/art/og.png",
+    "datePublished": "2026-12-23",
+    "dateModified": "2026-12-23",
+    "inLanguage": "en-US",
+    "proficiencyLevel": "Beginner",
+    "keywords": "Claude Code Shift+Enter not working, Claude Code new line, Claude Code multiline, Claude Code shift enter tmux, Claude Code shift enter VS Code, terminal-setup, Claude Code Ctrl+J",
+    "author": {
+        "@type": "Organization",
+        "name": "Cadence Labs",
+        "url": "https://www.cadencevoice.ai/"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "Cadence",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.cadencevoice.ai/icon.png"
+        }
+    },
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.cadencevoice.ai/guides/claude-code-shift-enter-not-working"
+    },
+    "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://www.cadencevoice.ai/guides",
+        "name": "Cadence guides"
+    }
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Cadence",
+            "item": "https://www.cadencevoice.ai/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guides",
+            "item": "https://www.cadencevoice.ai/guides"
+        },
+        {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Claude Code Shift+Enter not working",
+            "item": "https://www.cadencevoice.ai/guides/claude-code-shift-enter-not-working"
+        }
+    ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "How do I add a new line in Claude Code?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Press Ctrl+J, or type a backslash and press Enter. Shift+Enter works in Ghostty, iTerm2, Kitty, WezTerm and Warp without setup."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Why does Shift+Enter send my message?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Your terminal sends the same signal for Enter and Shift+Enter, so Claude Code can't tell them apart."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "What does /terminal-setup do?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "In VS Code, Cursor, Zed and older Alacritty, it adds a Shift+Enter key binding to the terminal's settings. In VS Code and Cursor it also changes two display settings."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How do I fix Shift+Enter in tmux?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Turn on extended-keys and add extkeys to terminal-features in ~/.tmux.conf. Then detach, attach again and restart Claude Code."
+            }
+        }
+    ]
+}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/site.css">
+    <script src="/site.js" defer></script>
+    <link rel="stylesheet" href="/guides/guides.css">
+    <script>
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+        document.addEventListener('click', (e) => { if (e.target.closest('a[href="/download"]')) window.va('event', { name: 'download', data: { arch: 'arm64' } }); });
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script defer src="/platform.js"></script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+    <div class="nav-in">
+        <a href="/" class="wordmark">Cadence</a>
+        <nav aria-label="Primary">
+            <a class="opt" href="/docs.html">Docs</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/download" class="btn">Download</a>
+        </nav>
+    </div>
+</header>
+
+<main class="guide">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Cadence</a><span class="sep">/</span><a href="/guides">Guides</a><span class="sep">/</span><span>Shift+Enter</span></nav>
+
+    <h1 class="guide-title">Claude Code Shift+Enter not working</h1>
+
+    <p class="guide-dek">Your terminal decides whether Claude Code can see Shift+Enter. Here's the fix for each one.</p>
+
+    <p class="stamp">Last updated: <time datetime="2026-12-23">December 23, 2026</time> · Cadence Labs</p>
+
+    <div class="answer panel">
+        <p class="label">Short answer</p>
+        <p>Press Ctrl+J to add a line. It works in every terminal.</p>
+        <p>In VS Code, Cursor or Zed, run <code>/terminal-setup</code> once to make Shift+Enter work. In tmux, add two lines to its settings file.</p>
+    </div>
+
+    <nav class="toc" aria-label="On this page">
+        <p class="label">On this page</p>
+        <ol>
+            <li><a href="#now">Add a new line right now</a></li>
+            <li><a href="#terminal">Fix it in your terminal</a></li>
+            <li><a href="#vscode">VS Code and Cursor</a></li>
+            <li><a href="#tmux">Inside tmux</a></li>
+            <li><a href="#option">Option+Enter on a Mac</a></li>
+            <li><a href="#swap">Make Enter add a line instead</a></li>
+            <li><a href="#long">Writing long prompts</a></li>
+            <li><a href="#questions">Common questions</a></li>
+        </ol>
+    </nav>
+
+    <article class="guide-body prose">
+        <!-- Sources, checked 2026-12-23: https://code.claude.com/docs/en/terminal-config ; https://code.claude.com/docs/en/interactive-mode ; https://code.claude.com/docs/en/keybindings -->
+        <h2 id="now">Add a new line right now</h2>
+        <p>These work in every terminal:</p>
+        <ul>
+            <li>Press <strong>Ctrl+J</strong>.</li>
+            <li>Or type <code>\</code> and press Enter.</li>
+        </ul>
+
+        <h2 id="terminal">Fix it in your terminal</h2>
+        <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Where you use Claude Code</th><th scope="col">What to do</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Ghostty, iTerm2, Kitty, WezTerm, Warp</th><td>Nothing. It should work. If it doesn't, update the terminal and check whether you're in tmux</td></tr>
+                <tr><th scope="row">VS Code, Cursor, Zed</th><td>Run <code>/terminal-setup</code> once</td></tr>
+                <tr><th scope="row">Alacritty</th><td>Update to 0.16 or later. On an older one, run <code>/terminal-setup</code></td></tr>
+                <tr><th scope="row">Windows Terminal</th><td>Update to 1.25 or later</td></tr>
+                <tr><th scope="row">PyCharm and other JetBrains apps</th><td>Not possible. Use Ctrl+J</td></tr>
+                <tr><th scope="row">Apple's Terminal</th><td>Not on Anthropic's list. Use Ctrl+J, or <a href="#option">set up Option+Enter</a></td></tr>
+            </tbody>
+        </table></div>
+
+        <h2 id="vscode">VS Code and Cursor</h2>
+        <ol>
+            <li>Open the built-in terminal and start Claude Code. Don't do this inside tmux.</li>
+            <li>Type this and press Enter:
+            <pre><code>/terminal-setup</code></pre></li>
+            <li>You should see "Installed VSCode terminal Shift+Enter key binding".</li>
+        </ol>
+        <p>If it says the key binding is already set up, nothing was changed. Look for another <code>shift+enter</code> rule in your keyboard shortcuts.</p>
+        <p>The command also turns off GPU drawing in the VS Code terminal, to stop garbled text. To undo that, set <code>terminal.integrated.gpuAcceleration</code> to <code>"auto"</code>.</p>
+
+        <h2 id="tmux">Inside tmux</h2>
+        <p>tmux hides the Shift key from Claude Code. Add these lines to <code>~/.tmux.conf</code>:</p>
+        <pre><code>set -s extended-keys on
+set -as terminal-features 'xterm*:extkeys'</code></pre>
+        <p>Load the file, then detach from tmux, attach again and restart Claude Code:</p>
+        <pre><code>tmux source-file ~/.tmux.conf</code></pre>
+        <p>Your terminal has to support Shift+Enter outside tmux too.</p>
+
+        <h2 id="option">Option+Enter on a Mac</h2>
+        <p>Option+Enter also adds a line, once your terminal passes the Option key on.</p>
+        <ul>
+            <li><strong>Apple's Terminal:</strong> Settings → Profiles → Keyboard → "Use Option as Meta Key".</li>
+            <li><strong>iTerm2:</strong> Settings → Profiles → Keys → General. Set both Option keys to "Esc+".</li>
+            <li><strong>VS Code:</strong> add <code>"terminal.integrated.macOptionIsMeta": true</code> to your settings.</li>
+        </ul>
+
+        <h2 id="swap">Make Enter add a line instead</h2>
+        <p>If you keep sending prompts too early, swap the keys. Put this in <code>~/.claude/keybindings.json</code>:</p>
+        <pre><code>{
+  "bindings": [
+    {
+      "context": "Chat",
+      "bindings": {
+        "enter": "chat:newline",
+        "shift+enter": "chat:submit"
+      }
+    }
+  ]
+}</code></pre>
+        <p>Shift+Enter has to work in your terminal first, or you won't be able to send.</p>
+
+        <h2 id="long">Writing long prompts</h2>
+        <p>You can paste text with several lines, and it stays together. Or say it out loud: <a href="/guides/voice-control-claude-code">four ways to talk to Claude Code</a> covers the built-in voice mode, Apple's dictation and <a href="/">Cadence</a>, our free Mac app.</p>
+
+        <h2 id="questions">Common questions</h2>
+        <div class="qa">
+            <h3>How do I add a new line in Claude Code?</h3>
+            <p>Press Ctrl+J, or type a backslash and press Enter. Shift+Enter works in Ghostty, iTerm2, Kitty, WezTerm and Warp without setup.</p>
+        </div>
+        <div class="qa">
+            <h3>Why does Shift+Enter send my message?</h3>
+            <p>Your terminal sends the same signal for Enter and Shift+Enter, so Claude Code can't tell them apart.</p>
+        </div>
+        <div class="qa">
+            <h3>What does /terminal-setup do?</h3>
+            <p>In VS Code, Cursor, Zed and older Alacritty, it adds a Shift+Enter key binding to the terminal's settings. In VS Code and Cursor it also changes two display settings.</p>
+        </div>
+        <div class="qa">
+            <h3>How do I fix Shift+Enter in tmux?</h3>
+            <p>Turn on <code>extended-keys</code> and add <code>extkeys</code> to <code>terminal-features</code> in <code>~/.tmux.conf</code>. Then detach, attach again and restart Claude Code.</p>
+        </div>
+    </article>
+
+    <aside class="try panel" aria-labelledby="try-cadence">
+        <h2 id="try-cadence">Try Cadence</h2>
+        <p>All your agents in one window. See which one needs you and answer it with one key. Free, no account. macOS 13 or later on Apple Silicon.</p>
+        <div class="row">
+            <a class="btn" href="/download">Download for Mac</a>
+            <code>brew install --cask maxprehoda/tap/cadence</code>
+        </div>
+    </aside>
+
+    <div class="related">
+        <p class="label">Related guides</p>
+        <div class="related-grid">
+            <a href="/guides/claude-code-tmux">Claude Code in tmux<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/guides/best-terminal-for-claude-code-mac">The best terminal for Claude Code on Mac<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/guides/claude-code-stop-asking-for-permission">Make Claude Code stop asking for permission<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/guides/claude-code-notifications-mac">Claude Code notifications on Mac<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/guides/voice-control-claude-code">Voice control for Claude Code<span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <a href="/docs/inbox">Docs: Inbox<span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+</main>
+
+<footer>
+    <span>© 2026 Cadence Labs</span>
+    <ul><li><a href="/docs.html">Docs</a></li><li><a href="/drive">Drive</a></li><li><a href="/guides">Guides</a></li><li><a href="/compare">Compare</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/blog/">Writing</a></li><li><a href="/changelog.html">Changelog</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="mailto:support@cadencevoice.ai">Support</a></li></ul>
+</footer>
+
+</body>
+</html>
