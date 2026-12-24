@@ -56,7 +56,7 @@ The sidebar lists your agents by project and branch. Anyone waiting for you is a
 | `⇧⌘Return` | Make one terminal fill the tab, or put it back |
 | `⌘F` / `⇧⌘F` | Search this terminal / every terminal |
 | `⌘W` / `⌥⌘W` | Close a terminal / a tab |
-| `⇧⌘T` | Undo a close |
+| `⇧⌘T` | Bring back what you closed last |
 | `⌘/` | Show or hide the sidebar |
 | `⇧⌘P` | Show every command |
 
@@ -75,6 +75,10 @@ Drop files from Finder on a terminal, a chat, your answer in the Inbox or a new 
 | Restart your Mac | Claude Code, Codex and Pi reopen their conversation when you open Cadence |
 
 To wait longer than 60 seconds, change **Undo close time** in **Settings → Terminal**. The limit is 600.
+
+After that time, `⇧⌘T` opens the agent's conversation again in a new terminal. This works for Claude Code, Codex, OpenCode, Goose and Pi.
+
+If an agent with its own copy of the project leaves unfinished work, Cadence keeps the copy and tells you where it is.
 
 ## Carry on with an agent that has ended
 

@@ -12,6 +12,7 @@ Click **Inbox** at the top of the [toolbar](#/toolbar) to open it. In the Cadenc
 | **Plan** | The first lines of a plan. Press `P` to read all of it. | **Approve the plan** or **Keep planning**. |
 | **Permission** | What the agent wants to run, such as a shell command. | **Allow** or **Deny**. |
 | **Finished** | The agent's last message, with a one-line recap if it's long. | Reply, or clear it. |
+| **Stopped** | Why the agent couldn't go on, such as a usage limit or an ended sign-in. | Fix the cause and reply, or clear it. |
 | **Drive conflict** | Two versions of a [Drive](#/drive) file that changed the same lines. | Keep the combined version, either one, or both. |
 
 Agents in a terminal word their own options, so a permission card can say something like **Yes, proceed** instead of **Allow**.
