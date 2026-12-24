@@ -115,4 +115,5 @@ Read any file and settle cards about clashing edits. In any app's share sheet, *
 - An empty folder syncs once there's a file in it.
 - A link to a file or folder somewhere else doesn't sync, and neither does what's behind it. Put the file or folder itself in the drive.
 - A database that a program has open, such as one of SQLite's, is several files that change together. Use it on one computer at a time, and close the program there before you open it on another.
+- Permissions you give Claude Code in a project with "don't ask again" stay on the computer where you gave them. A `.claude/settings.local.json` that Drive already has goes on syncing.
 - What a tool can make again stays on its own computer: `node_modules`, and build folders such as a Rust project's `target`. So does a project's `.git` folder. Commits travel through Git, as always. If an earlier version of Cadence already synced such a build folder, update all your computers, then delete the folder once. The next build makes it again, and it stays there.
