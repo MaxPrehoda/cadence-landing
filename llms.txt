@@ -61,6 +61,8 @@
 - [Does Claude Code keep running when you close your laptop?](https://www.cadencevoice.ai/guides/keep-claude-code-running-laptop-closed): what pauses it, and how to keep it going
 - [Use two Claude Code accounts on one Mac](https://www.cadencevoice.ai/guides/claude-code-multiple-accounts): separate logins with CLAUDE_CONFIG_DIR, and the same for Codex
 - [Claude Code voice mode not working](https://www.cadencevoice.ai/guides/claude-code-voice-mode-not-working): fixes by error message
+- [The best terminal for Claude Code on Mac](https://www.cadencevoice.ai/guides/best-terminal-for-claude-code-mac): six terminals compared
+- [Claude Code Shift+Enter not working](https://www.cadencevoice.ai/guides/claude-code-shift-enter-not-working): new lines in every terminal, VS Code and tmux
 - [Claude Code with git worktrees](https://www.cadencevoice.ai/guides/claude-code-git-worktrees): commands, .env files and fixes
 - [Codex notifications on Mac](https://www.cadencevoice.ai/guides/codex-notifications-mac)
 - [Claude Code on iPhone](https://www.cadencevoice.ai/guides/claude-code-on-iphone)
