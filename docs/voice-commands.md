@@ -43,7 +43,7 @@ The list is also in **Settings → Voice commands → Built-in commands**. Your 
 | "minimize everything except Chrome" | Clears the rest |
 | "save this layout as coding" | Saves it. "open my coding layout" brings it back. |
 | "undo that" | Steps back, up to 20 changes |
-| "split view" | VS Code on the left, your browser on the right |
+| "split view" | VS Code on the left, your browser on the right. On Windows, say "VS Code on the left and Chrome on the right". |
 
 If Cadence doesn't understand a request about windows, it asks Claude Haiku through your Claude Code login. Claude sees the titles of your open windows.
 

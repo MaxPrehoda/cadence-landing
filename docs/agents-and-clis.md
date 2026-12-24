@@ -66,6 +66,8 @@ To copy text from a terminal, drag over it and press `⌘C`. If the program uses
 
 Drop files from Finder on a terminal, a chat, your answer in the Inbox or a new agent's first message. Cadence adds their paths to the text. The agent reads them from there.
 
+Aider gets a picture differently: Cadence adds it to Aider's chat, and Aider sends it along with every message until you take it out. The chat shows the command for that. If Aider's model can't see pictures, its chat says so.
+
 ## What stops an agent
 
 | You do this | What happens |
