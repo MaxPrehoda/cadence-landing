@@ -6,7 +6,7 @@ Find what you see below and follow the steps. Try **Settings → General** first
 
 | Cadence says | What to do |
 | --- | --- |
-| **Couldn't … Try again.** | Press the button once more. If it fails again, open **Log** in the main window: the newest lines say why. |
+| **Couldn't … Try again.** | Press the button once more. If it fails again, press **Open the Log** in **Settings → About**: the newest lines say why. |
 | **Check your internet connection and try again.** | Cadence couldn't reach the internet. Check your Wi-Fi, a VPN or a firewall. |
 | **This Mac's disk is full.** | Free some space, then do it again. Drive continues by itself. |
 | **No AI is connected.** | Open **Settings → AI** and connect one. The Claude or Codex already on your Mac works. |
@@ -29,7 +29,7 @@ Find what you see below and follow the steps. Try **Settings → General** first
 1. Look for **Voice typing needs its speech model** in Cadence. If it's there, download the model.
 2. Open **Settings → Dictation → Microphone**. Under it, Cadence says which mic it's listening with. Pick the right one.
 3. If you wear AirPods or another Bluetooth headset, turn on **Prefer the built-in mic over headsets**.
-4. Open **Log** in the main window and look for an error.
+4. Press **Open the Log** in **Settings → About** and look for an error.
 
 If the toolbar says something, this is what it means:
 
@@ -162,7 +162,7 @@ If Cadence's window doesn't come up twice in a row, Cadence starts with every pl
 
 ## See the logs
 
-**Log** in the main window shows recent activity. For the full log, quit Cadence and start it from a terminal:
+**Open the Log** in **Settings → About** shows recent activity. For the full log, quit Cadence and start it from a terminal:
 
 ```sh
 /Applications/Cadence.app/Contents/MacOS/Cadence
