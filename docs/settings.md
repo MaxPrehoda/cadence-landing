@@ -123,7 +123,7 @@ See [Voice commands](#/voice-commands) for how to use these.
 |---|---|---|
 | **Restart the terminal** | | Some updates need this once. It asks before it interrupts an agent. |
 | **Start the terminal when I log in** | Off | Agents are running before you open Cadence. |
-| **Bring agents back after a restart** | On | Claude, Codex and Pi reopen the conversation they were in. |
+| **Bring agents back after a restart** | On | Claude and Codex reopen the conversation they were in. |
 | **Let agents come back with checks off** | Off | Off: an agent that skipped permission checks comes back with them on. |
 | **Keep terminal history across restarts** | On | What each terminal showed comes back. Stored encrypted on this Mac. |
 

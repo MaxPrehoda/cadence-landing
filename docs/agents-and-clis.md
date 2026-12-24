@@ -79,7 +79,7 @@ Aider gets a picture differently: Cadence adds it to Aider's chat, and Aider sen
 | Close its tab or terminal | The agent ends after 60 seconds. Press `⇧⌘T` before then to get it back |
 | Close one that goes on by itself later | It won't go on any more. Cadence says so when you close it |
 | End it from the toolbar or the Inbox | The agent ends right away |
-| Restart your Mac | Claude Code, Codex and Pi reopen their conversation when you open Cadence |
+| Restart your Mac | Claude Code and Codex reopen their conversation when you open Cadence. Pi doesn't. Type `pi --resume` in its terminal and choose it |
 
 Claude Code can go on by itself later, with `/loop` or on a schedule. Until then its tab says when, for example **Waits until 3:20 PM**.
 
