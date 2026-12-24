@@ -66,6 +66,7 @@
 - [Resume a Claude Code session on another computer](https://www.cadencevoice.ai/guides/claude-code-resume-on-another-computer): four ways to move a conversation
 - [Claude Code in tmux](https://www.cadencevoice.ai/guides/claude-code-tmux): settings and fixes
 - [Claude Code status line generator](https://www.cadencevoice.ai/guides/claude-code-statusline-generator): pick what to show and copy the script
+- [Resume a Codex session](https://www.cadencevoice.ai/guides/codex-resume-session): reopen, pick, fork or find a session
 - [Claude Code with git worktrees](https://www.cadencevoice.ai/guides/claude-code-git-worktrees): commands, .env files and fixes
 - [Codex notifications on Mac](https://www.cadencevoice.ai/guides/codex-notifications-mac)
 - [Claude Code on iPhone](https://www.cadencevoice.ai/guides/claude-code-on-iphone)
