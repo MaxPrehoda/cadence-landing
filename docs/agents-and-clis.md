@@ -86,6 +86,16 @@ It's the same agent in the same place. What you write in the chat is typed into 
 
 This works for agents on this computer: Claude Code, and on a Mac or Linux computer also Codex, OpenCode, Goose and Pi. Other agents show as terminals.
 
+### Messages you send while it works
+
+The chat shows your message as waiting until the agent reads it. If you press **Stop** before that:
+
+| Agent | What happens to your message |
+|---|---|
+| Goose | The agent starts on it |
+| OpenCode | The agent reads it together with your next message |
+| Pi | It comes back as not sent. Choose **Send again** or **Discard** |
+
 If your agents open in another app, like Ghostty, the chat opens in the Cadence window and clicking the agent still opens your app.
 
 ## Two ways to run Claude Code
