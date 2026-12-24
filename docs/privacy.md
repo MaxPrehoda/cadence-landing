@@ -35,9 +35,12 @@ These use the Claude Code login on your Mac, or the sign-in you set under **Clau
 | **You message the Director** | Your message, and what it reads about your agents. |
 | **Cadence names an agent or sums up its work** | That agent's request and latest output. |
 | **Cadence guesses your answer** | The agent's question and what it wants to do, your rules, and your past answers to similar questions. |
-| **Cadence learns your rules** | Your corrections in Claude Code's memory notes, and your `~/.claude/CLAUDE.md`. |
+| **Cadence learns your rules** | Your corrections in Claude Code's memory notes, your `~/.claude/CLAUDE.md`, and what you type along with an answer, with the question. If you import a teammate's rules, that file. |
+| **Cadence checks work it started for you** | The task, your rules, and the commits and changes the agent made. |
+| **You ask about a task Cadence suggests** | Your question, and what the suggestion is based on. |
 | **You move windows by voice in words Cadence doesn't know** | Your request and the titles of your open windows. |
 | **Cadence Drive saves a note about an agent's work** | That agent's conversation. |
+| **You let Claude combine two versions of a file in Cadence Drive** | That file, in both versions. |
 
 ### When you use Talk
 
@@ -49,6 +52,8 @@ Claude picks which agent gets your request. To do that, it gets:
 - the names of your project folders, including the ones in `~/Developer`
 - the names and descriptions of your Claude Code skills
 - the names of files in Cadence Drive, if your words point to one
+
+When you take a picture with the camera button, Claude gets that picture and the same list, to find the agent it's about.
 
 ### For you
 
