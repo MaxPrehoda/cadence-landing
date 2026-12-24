@@ -6,10 +6,10 @@ You need Cadence and Claude Code [installed](#/installation). If you haven't sig
 
 ## 1. Start an agent
 
-1. Open Cadence and click **New agent**. If the window already has tabs in it, click **⋯** on the strip at the edge of your screen, then **New agent…**.
-2. Pick **Claude Code** and leave it on **Terminal**, the text window Claude Code runs in. You write to it in plain words, not in commands.
-3. Type a **Folder**, like `~/Developer/my-app`, or drag one from Finder onto the field. The agent works on the files in it. To try things out, make an empty folder first. Add a **First message** if you want.
-4. Click **Start Claude Code**.
+1. Open Cadence and click **New agent**. If the window already has tabs in it, click the arrow beside **New agent**, then **More options…** and **Pick a folder or first message…**.
+2. Write what it should do, or leave that empty and tell it later. You write in plain words, not in commands.
+3. Choose the folder it works in: type one, like `~/Developer/my-app`, pick it in the list, or drag it from Finder onto the field. To try things out, make an empty folder first.
+4. Pick **Claude Code** and **Terminal**, the text window Claude Code runs in. Then click **Start in my-app**. The button has your folder's name.
 
 The agent opens in a tab. Once it has something to do, the tab is named for the work, like "Settings page dark mode".
 
