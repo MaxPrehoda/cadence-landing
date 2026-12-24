@@ -112,6 +112,8 @@ In each of these chats you read the whole conversation with the agent's changes,
 | Pi | It keeps none | In its terminal | Yes |
 | Aider | It keeps none | In the chat | No |
 
+The chats on the iPhone do the same, but an agent that has ended is carried on with on your computer.
+
 Aider sees a picture only if its model can. When two Aiders run in the same folder, Cadence can't tell their conversations apart. Use their terminals, or start each in a folder of its own.
 
 After `/new` or `/resume` inside Grok, Cadence can't tell which conversation is open and shows no chat. Go on in Grok's terminal, or quit Grok and start it again to get the chat back.
