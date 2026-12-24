@@ -92,7 +92,7 @@ Cadence shows you a card and waits for your yes before it runs a shell command, 
 
 They use the AI you connected in **Settings → AI**, like Claude Code, Codex or an API key. To turn them off, go to **Settings → Voice commands → Smart commands**.
 
-Each time, the AI gets the words you said, the app and window in front, the text you've selected and up to 500 characters of your clipboard. It never gets audio.
+Each time, the AI gets the words you said, the app and window in front, the text you've selected and up to 500 characters of your clipboard. It never gets audio, or a password that a password manager copied.
 
 | What it can use | How to set it up |
 |---|---|
