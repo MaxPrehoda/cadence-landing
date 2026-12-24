@@ -62,6 +62,12 @@ macOS may ask for two more, the first time they're needed:
 - **Screen Recording**, when Cadence takes a screenshot to go with a request.
 - **Automation**, when Cadence opens or closes windows in Terminal for you.
 
+### If you aren't an administrator of the Mac
+
+On a company's or a school's Mac, macOS may ask for an administrator's name and password: to put Cadence into **Applications**, and for Accessibility, Input Monitoring and Screen Recording. Ask whoever looks after the Mac.
+
+You can also keep Cadence in a folder named `Applications` inside your home folder. It updates itself there without a password.
+
 ## If a permission is on but doesn't work
 
 macOS can hold on to an entry from an older Cadence. It happens most when you update from 0.4 or earlier.
