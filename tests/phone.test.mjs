@@ -115,6 +115,14 @@ test('the answer to an email never says who is a customer, and only a paid Pro g
     assert.equal(world.emails.length, 1);
 });
 
+test('a code that could not be sent is none of the three a day', async () => {
+    world.emailFails = true;
+    await Promise.all([send(), send(), send()]);
+    world.emailFails = false;
+    await Promise.all([send(), send(), send(), send()]);
+    assert.equal(world.emails.length, 3);
+});
+
 test('three emails a day, and nothing while credits are off', async () => {
     await Promise.all([send(), send(), send(), send()]);
     assert.equal(world.emails.length, 3);

@@ -91,6 +91,7 @@ export function install() {
 
     // ---- Stripe ---------------------------------------------------------
     const S = world.stripe;
+    const made = new Map();
     const notFound = () => ({ status: 404, body: { error: { message: 'No such object', code: 'resource_missing' } } });
     function stripeCall(method, path, params, headers) {
         S.calls.push({ method, path, params, version: headers['Stripe-Version'] });
@@ -100,6 +101,9 @@ export function install() {
         }
         let m;
         if (method === 'POST' && path === 'checkout/sessions') {
+            // As Stripe does, the same idempotency key gives the same session.
+            const again = headers['Idempotency-Key'];
+            if (again && S.sessions[made.get(again)]) return { status: 200, body: S.sessions[made.get(again)] };
             const id = `cs_${process.env.STRIPE_SECRET_KEY?.startsWith('sk_live_') ? 'live' : 'test'}_${crypto.randomBytes(12).toString('hex')}`;
             const metadata = {};
             for (const [k, v] of params) { const mm = /^metadata\[(.+)\]$/.exec(k); if (mm) metadata[mm[1]] = v; }
@@ -107,9 +111,10 @@ export function install() {
             S.sessions[id] = {
                 id, object: 'checkout.session', mode, metadata, status: 'open', payment_status: 'unpaid',
                 created: Math.floor(Date.now() / 1000),
-                expires_at: Number(params.get('expires_at')) || Math.floor(Date.now() / 1000) + 86400, customer: null, subscription: null, payment_intent: null,
+                expires_at: Number(params.get('expires_at')) || Math.floor(Date.now() / 1000) + 86400, customer: params.get('customer'), subscription: null, payment_intent: null,
                 url: `https://checkout.stripe.test/${id}`, request: Object.fromEntries(params),
             };
+            if (again) made.set(again, id);
             return { status: 200, body: S.sessions[id] };
         }
         if (method === 'GET' && path === 'checkout/sessions') {
@@ -185,6 +190,7 @@ export function install() {
             return json(r.status, r.body);
         }
         if (u.host === 'api.resend.com' || u.host.endsWith('mailgun.net')) {
+            if (world.emailHold) await world.emailHold;
             if (world.emailFails) return json(500, { message: 'down' });
             const provider = u.host === 'api.resend.com' ? 'resend' : 'mailgun';
             const body = provider === 'resend' ? JSON.parse(init.body) : Object.fromEntries(new URLSearchParams(init.body));

@@ -19,6 +19,9 @@ function provider() {
 
 const from = () => process.env.CADENCE_EMAIL_FROM || `Cadence <${SUPPORT}>`;
 
+// How long the email service has. Where a person waits for the page, less.
+const patience = (msg) => AbortSignal.timeout(msg.within || 8000);
+
 async function viaResend(msg) {
     const headers = { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' };
     // Resend drops a repeat of the same key for 24 hours.
@@ -34,7 +37,7 @@ async function viaResend(msg) {
             html: msg.html,
             reply_to: SUPPORT,
         }),
-        signal: AbortSignal.timeout(8000),
+        signal: patience(msg),
     });
     if (!r.ok) throw new Error(`resend ${r.status}`);
 }
@@ -56,12 +59,12 @@ async function viaMailgun(msg) {
             'Content-Type': 'application/x-www-form-urlencoded',
         },
         body: body.toString(),
-        signal: AbortSignal.timeout(8000),
+        signal: patience(msg),
     });
     if (!r.ok) throw new Error(`mailgun ${r.status}`);
 }
 
-// { to, subject, text, html, idempotencyKey? }  ->  { sent, provider?, reason? }
+// { to, subject, text, html, idempotencyKey?, within? }  ->  { sent, provider?, reason? }
 async function send(msg) {
     const p = provider();
     if (!p) {

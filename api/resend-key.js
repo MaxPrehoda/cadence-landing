@@ -9,7 +9,7 @@
 // per visitor (429), 3 emails a day per address (silently not sent).
 
 const crypto = require('crypto');
-const { getLicense, keysForEmail, callerId, allow, readJson } = require('./_billing');
+const { getLicense, keysForEmail, callerId, allow, giveBack, readJson } = require('./_billing');
 const mailer = require('./_email');
 
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,255}\.[^\s@]{2,}$/;
@@ -27,7 +27,9 @@ async function sendKeys(address) {
     if (!found.length) return;
     const who = crypto.createHash('sha256').update(address).digest('hex').slice(0, 20);
     if (!(await allow('resend-to', who, 3, 24 * 3600))) return;
-    await mailer.send(mailer.resendEmail(address, found));
+    // One that didn't go out isn't one of the three a day.
+    const { sent } = await mailer.send({ ...mailer.resendEmail(address, found), within: 6000 });
+    if (!sent) await giveBack('resend-to', who, 24 * 3600);
 }
 
 module.exports = async function handler(req, res) {

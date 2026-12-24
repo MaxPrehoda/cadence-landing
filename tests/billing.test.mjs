@@ -156,6 +156,27 @@ test('a purchase email that fails is retried: Stripe is asked to deliver again u
     assert.equal(world.emails.length, 1, 'and only once');
 });
 
+test('Stripe is asked again too when it was the welcome page whose email failed', async () => {
+    process.env.RESEND_API_KEY = 're_test';
+    const { session } = await openCheckout('monthly');
+    pay(session);
+    for (const fails of [true, false]) {
+        // The page is sending when the webhook comes.
+        let answer;
+        world.emailHold = new Promise((r) => (answer = r));
+        const page = welcome(session);
+        while (![...world.kv.keys()].some((k) => k.startsWith('lic:mailing:'))) await new Promise((r) => setTimeout(r, 5));
+        const hook = event('checkout.session.completed', session);
+        await new Promise((r) => setTimeout(r, 50));
+        world.emailFails = fails;
+        answer();
+        assert.equal((await page).body.emailed, !fails);
+        assert.equal((await hook).status, fails ? 500 : 200);
+        world.emailHold = null;
+    }
+    assert.equal(world.emails.length, 1);
+});
+
 test('an email that never goes stops asking Stripe after 8 tries', async () => {
     process.env.RESEND_API_KEY = 're_test';
     world.emailFails = true;
@@ -921,6 +942,19 @@ test('"send my key again" answers the same for buyers and strangers, and mails o
     assert.equal((await call(resendKey, { method: 'POST', body: { email: 'nope' } })).status, 422);
     assert.deepEqual((await call(resendKey, { method: 'POST', body: { email: 'pat@example.com', company: 'Acme' } })).body, { ok: true });
     assert.equal(world.emails.length, 1, 'the honeypot sends nothing');
+});
+
+test('"send my key again" while the email service is down uses up none of the three a day', async () => {
+    process.env.RESEND_API_KEY = 're_test';
+    await buy('yearly', { email: 'pat@example.com' });
+    world.emails.length = 0;
+    const again = () => call(resendKey, { method: 'POST', body: { email: 'pat@example.com' }, headers: { 'x-forwarded-for': `192.0.2.${++at}` } });
+    let at = 100;
+    world.emailFails = true;
+    for (const said of await Promise.all([again(), again(), again()])) assert.deepEqual(said.body, { ok: true });
+    world.emailFails = false;
+    await Promise.all([again(), again(), again(), again()]);
+    assert.equal(world.emails.length, 3);
 });
 
 test('"send my key again" finds a license bought before the email index existed', async () => {
