@@ -204,7 +204,7 @@ With Cadence Drive on, you also get **Show Drive in the toolbar**, **Save agent 
 
 | Setting | What it does |
 |---|---|
-| **Plus and Pro** | Buy a plan, paste a license key, or open **Manage billing** to switch or cancel. **Remove from this Mac** frees the key for another Mac. It doesn't cancel your plan. |
+| **Plus and Pro** | Buy a plan, paste a license key, or open **Manage billing** to switch, cancel, change your card or get an invoice. **Remove from this Mac** frees the key for another Mac. It doesn't cancel your plan. |
 | **Usage** | How much of each agent's limit you've used and when it resets. **See all usage** has charts by day, project and session. |
 
 ## About
