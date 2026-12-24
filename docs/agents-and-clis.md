@@ -35,7 +35,7 @@ Cadence can start all of these. It lists them while they run in its window and s
 | Aider | In its terminal | Yes |
 | Amp | In its terminal | In its terminal |
 
-If Cursor, Copilot or Grok is still working after you press **Stop**, Cadence tells you. Press `Ctrl+C` in its terminal then.
+If Cursor or Copilot is still working after you press **Stop**, Cadence tells you. Press `Ctrl+C` in its terminal then.
 
 
 Each one has to be installed and signed in on your Mac. **Settings → AI** can install Claude Code for you, and Codex if you have npm or Homebrew. Cadence doesn't manage their accounts or settings.
