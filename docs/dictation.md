@@ -17,7 +17,7 @@ Choose one in **Settings → Dictation → Writing style**: exactly as you said 
 
 ## Teach it names
 
-Add people, products and tools in **Settings → Dictation → Words Cadence should know**. Cadence then spells them your way. It already knows your agents' names.
+Add people, products and tools in **Settings → Dictation → Words Cadence should know**. Cadence then spells them your way. Each can have up to three words and 40 letters. It already knows your agents' names.
 
 ## Fix a word it always gets wrong
 

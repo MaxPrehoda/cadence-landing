@@ -42,7 +42,7 @@ The sidebar lists your agents by project and branch. Anyone waiting for you is a
 
 To change a key, open **Settings → Terminal → Keyboard shortcuts**.
 
-Drop files from Finder on a terminal or a chat to add their paths to your message. The agent reads them from there.
+Drop files from Finder on a terminal, a chat or your answer in the Inbox to add their paths to your message. The agent reads them from there.
 
 ## What stops an agent
 

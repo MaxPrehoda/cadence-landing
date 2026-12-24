@@ -93,6 +93,7 @@ Cadence is free, with no account. Plus is $5 a month and Pro is $20 a month. [Se
 - **Buy a plan** in **Settings → Pro & usage**, and it turns on by itself. If you bought it on the website, paste your license key there.
 - **Move to another Mac.** Press **Remove from this Mac** on the old one, then paste the key on the new one.
 - **Switch or cancel** with **Manage billing** in the same place. Your plan stays on until the end of the time you paid for. Removing the key from a Mac doesn't cancel it.
+- **If your plan stops**, for example because a card was refused, a notification tells you why. The reason also stays in **Settings → Pro & usage**.
 - **Lost your key?** [Get it back here](/pricing#lost-key).
 
 Refunds are covered in the [terms](/terms).
