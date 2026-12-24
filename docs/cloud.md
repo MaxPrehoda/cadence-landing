@@ -26,6 +26,19 @@ If the agent made other branches, they come home too. What it put aside with `gi
 
 You can also send an agent there while your Mac is awake, with **Send to the cloud**. Then it stays until you bring it back, or for 7 quiet days. Messages it hasn't read yet go with it.
 
+## Let an agent go by itself
+
+You can choose agents that go to the cloud without a tap when your Mac falls asleep:
+
+1. Right-click the agent in the sidebar of the Cadence window.
+2. Turn on **Finish in the cloud if this Mac sleeps**.
+
+If the agent is working when your Mac falls asleep, or when you close the lid, it stops for a moment and finishes in the cloud. When your Mac wakes, it comes home with its work. An agent that isn't working stays where it is.
+
+If it asks you something there, you get no notification while your Mac sleeps. Open Cadence on your iPhone to answer. After an hour without an answer, the agent stops.
+
+Your Mac stays awake for up to 26 seconds to send them. One that doesn't make it in time is paused, and goes on when your Mac wakes. That can happen with an agent that has just started, because its first copy takes longer.
+
 ## Start a new agent while your Mac is off
 
 Turn on **Settings → iPhone & computers → Start new agents while this Mac is off**. Your Mac then keeps encrypted copies of the 5 folders you used last, and your phone can start Claude Code in any of them. Turning it off removes the copies.
