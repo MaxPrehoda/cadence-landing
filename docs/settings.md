@@ -152,7 +152,7 @@ Pick which connection each job tries first. **Automatic** uses Cadence's own ord
 | **Daily work review** | Automatic | Finds the ideas under **For you**. |
 | **Spoken summaries** | Automatic | Shortens long updates before reading them aloud. |
 
-**Coding sessions**
+**Agents**
 
 | Setting | Default | What it does |
 |---|---|---|
@@ -160,13 +160,18 @@ Pick which connection each job tries first. **Automatic** uses Cadence's own ord
 | **Allow reading and searching without asking** | On | Lets agents read files and search, including the web. |
 | **Give agents their own copy of the project** | On | An agent you tell Cadence to start works on its own Git branch, in `~/.cadence/worktrees/`. One you start with **+** or in a terminal works in the folder you chose. |
 
-**Spoken replies and requests**
+**Spoken replies**
 
 | Setting | Default | What it does |
 |---|---|---|
 | **Read agents' updates aloud** | On | You hear when an agent finishes or needs you. |
 | **Voice and speed** | Samantha, 190 words a minute | Any voice on your Mac. 120 to 300 words a minute. |
 | **Play replies on** | Same as your computer | Send them to headphones instead. While those aren't connected, replies play on your computer's own output. |
+
+**Sending requests**
+
+| Setting | Default | What it does |
+|---|---|---|
 | **Send to the last agent if you say no name** | On | Off: say the agent's name to send it a request. Dictation is never sent to an agent. |
 
 **Advanced**
