@@ -60,7 +60,7 @@ A question you've begun to answer is yours. Once you type or pick something, her
 
 On a Mac, point at Cadence's notification to answer without opening Cadence:
 
-- **Approve** and **Deny** answer a command or an edit. You see them only when the notification shows all of it.
+- **Approve** and **Deny** answer a request, such as a short command. You see them only when the notification shows everything you would allow. For an edit, look at the change in Cadence first.
 - **Reply** answers a question in your own words. On an agent that has finished, it sends the next message.
 - **Show** goes to the agent.
 
