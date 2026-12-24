@@ -55,7 +55,7 @@
     </header>
     <main class="legal" id="main">
         <h1>Privacy policy</h1>
-        <p class="stamp">Last updated: December 22, 2026</p>
+        <p class="stamp">Last updated: December 23, 2026</p>
         <article class="prose">
             <p>
                 At Cadence, we believe privacy is a fundamental right. This policy explains how we handle your data.
@@ -139,7 +139,7 @@
                     ended, the most it could cost, what it cost, whether you were charged, and reference numbers. One of those is a
                     fingerprint, a code worked out from the request, so that the relay can tell a repeated request from a new one. It doesn't
                     contain the text.</li>
-                <li><strong>What it keeps for your license:</strong> how much AI usage and extra usage you have left, your limits, your purchases and your refunds</li>
+                <li><strong>What it keeps for your license:</strong> how much AI usage and extra usage you have left, your limits, your purchases, your refunds, and the name of each iPhone that can use it</li>
             </ul>
             <p>
                 The relay doesn't delete these records on its own. They are the history of what you paid for. It also checks which
@@ -157,6 +157,11 @@
             <p>
                 When the app checks your license, it sends the license key, an ID for your computer and the computer's name. We keep
                 the ID and the name only while licenses are limited to a number of computers.
+            </p>
+            <p>
+                Each plan has limits, so our relay counts for each license how many requests it sends, how much it stores and how long
+                its cloud agents run. Some requests need no license, for example a style on the iPhone keyboard. Those are counted for
+                each IP address: the relay keeps a code made from the address, not the address, for a day at most.
             </p>
             <p>
                 The trial needs no email. We keep an ID for the Mac that used it, because each Mac gets one trial. If you join a
@@ -192,8 +197,9 @@
                 a private Vercel Sandbox in the United States, which decrypts that agent and runs it with Claude Code. Those
                 cloud turns run on your own Claude plan. You sign in to Claude for this on your Mac, which puts that sign-in into the
                 agent's encrypted copy, so only that agent's sandbox opens it. The conversation reaches Anthropic under your plan. When your Mac takes the agent back, Cadence deletes the sandbox and what the cloud saved; a
-                sandbox your Mac never takes back is deleted after 14 days. A Mac's encrypted copy of an agent is deleted when
-                the agent ends or has been quiet for three days.
+                sandbox your Mac never takes back is deleted after 14 days. Your Mac deletes an agent's encrypted copy when
+                the agent ends or has been quiet for three days. If that Mac never comes back, the copy stays, still encrypted, until
+                you ask us to delete it.
             </p>
 
             <h3>Update Checks</h3>

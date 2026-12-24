@@ -84,7 +84,7 @@ Cadence Pro includes replies from AI models inside Cadence, without your own acc
 | **What is sent** | Your message, and the chat history, code and tool results that go with it |
 | **Who gets it** | The company behind the model you choose: OpenAI, Anthropic, Google or xAI. It goes there under Cadence's account, not yours. Cadence doesn't add your name, email or license key. |
 | **What the relay keeps for each reply** | The model and the company that ran it, when it started and ended, the most it could cost, what it cost, whether you were charged, and reference numbers. One of those is a fingerprint, a code worked out from the request, so that the relay can tell a repeated request from a new one. It doesn't contain the text. |
-| **What the relay keeps for your license** | How much AI usage and extra usage you have left, your limits, purchases and refunds |
+| **What the relay keeps for your license** | How much AI usage and extra usage you have left, your limits, purchases and refunds, and the name of each iPhone that can use it |
 | **What the relay doesn't keep** | The text of your messages and of the replies. The chat is saved on your Mac. |
 
 The relay doesn't delete its records on its own. It also checks which country a request comes from, because some models aren't offered everywhere, and doesn't save that.
@@ -123,6 +123,8 @@ Your computers usually work out the key for Cadence Drive from your license key,
 ## Your plan
 
 If you have Plus, Pro or the trial, the app checks in with `cadencevoice.ai` regularly. It sends your license key, an ID for this Mac and its name. We keep the email you bought with, your plan, its dates, and Stripe's numbers for you and your subscription. We keep the Mac's ID and name only while licenses are limited to a number of computers. For the trial we keep the Mac's ID, because each Mac gets one trial. Stripe handles the payment.
+
+Each plan has limits, so the relay counts for each license how many requests it sends, how much it stores and how long its cloud agents run. Some requests need no license, for example a style on the iPhone keyboard. Those are counted for each IP address: the relay keeps a code made from the address, not the address, for a day at most.
 
 ## Usage counts
 

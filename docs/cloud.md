@@ -66,7 +66,7 @@ If you committed to the same branch while the agent was away, Cadence doesn't ov
 - **When you tap Continue in the cloud**, your phone gives the relay that one agent's key. The relay passes it to a private machine made for that agent. The machine opens the copy and works on it unencrypted, like Claude Code on your Mac. It never gets the keys to your other agents.
 - **The machine** is a Vercel Sandbox in San Francisco. The conversation goes to Anthropic through Claude Code, on your plan.
 - **When the agent comes home**, Cadence deletes the machine and everything the cloud saved. If your Mac never takes it back, the machine's disk is deleted after 14 days.
-- **The encrypted copy** is deleted when the agent ends or has been quiet for three days.
+- **The encrypted copy** is deleted by your Mac when the agent ends or has been quiet for three days. If that Mac never comes back, the copy stays, still encrypted. Write to <privacy@cadencevoice.ai> and we delete it.
 
 ## Turn it off
 
