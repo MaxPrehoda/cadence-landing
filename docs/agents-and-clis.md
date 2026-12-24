@@ -11,7 +11,7 @@ Cadence runs the coding agents you already use, like Claude Code and Codex, each
 
 There are faster ways:
 
-- Click **New agent** above the sidebar in the Cadence window for the agent you used last, in the folder you're in. The arrow beside it offers **New agent as a chat**, **New agent in a terminal**, **Group chat** and **New terminal**.
+- Press `⌘N`, or click **New agent** above the sidebar in the Cadence window, for the agent you used last, in the folder you're in. The arrow beside it offers **New agent as a chat**, **New agent in a terminal**, **Group chat** and **New terminal**.
 - To write the first message or choose another folder in the Cadence window, click the arrow beside **New agent**, then **More options…** and **Pick a folder or first message…**. Projects you have open are at the top of the list, and you can drag a folder onto the field.
 - Tap Option twice and say what you need. See [Talk](#/talk).
 - Rest the pointer on the toolbar's dots and click **New** for another agent of the same kind, in the folder you used last.
@@ -21,7 +21,7 @@ There are faster ways:
 
 On a Mac you can start one without going to Cadence first:
 
-- **Dock**: drop a folder on Cadence, and the agent you used last starts there. Drop up to five at once, and each gets an agent. The number on the icon is how many agents need you. Right-click it to go to one, start a new one or talk to the Director.
+- **Dock**: drop a folder on Cadence, and the agent you used last starts there. For your home folder or a whole disk, Cadence asks first. Drop up to five at once, and each gets an agent. The number on the icon is how many agents need you. Right-click it to go to one, start a new one or talk to the Director.
 - **Finder**: right-click a folder, then **Services** and **New Cadence Agent Here**.
 - **Shortcuts, Spotlight and Siri**: these actions are there for you to use or to build into a shortcut of your own:
 
