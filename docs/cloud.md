@@ -44,7 +44,7 @@ Only text files go along, the newest first, up to 20 MB. Files named like secret
 | **Age** | Agents active in the last three days |
 | **At once** | Up to five agents |
 
-If an agent can't go, the app tells you why.
+If an agent can't go, the app tells you why. Agents in the cloud share their storage with [Cadence Drive](#/drive). When it's full, make room in Drive's **Trash** and send the agent again.
 
 ## What it can't do there
 
@@ -59,7 +59,7 @@ It can read, edit, run commands and commit. But:
 - Skills, commands and subagents from your own `~/.claude` folder stay on your Mac. Those in the project go along.
 - After 15 minutes with nothing to do it pauses. Your next message wakes it up.
 
-It asks before it acts as much as it did on your Mac. Your phone shows **Allow** and **Deny**. An agent in plan mode plans there too, and shows you the plan before it starts. What `.claude/settings.local.json` in your project forbids is forbidden there as well. A question waits an hour for you. After that the agent says what it wanted to do and stops, and you can answer in your next message.
+It keeps the model you picked with `/model`, and it asks before it acts as much as it did on your Mac. Your phone shows **Allow** and **Deny**. An agent in plan mode plans there too, and shows you the plan before it starts. What `.claude/settings.local.json` in your project forbids is forbidden there as well. A question waits an hour for you. After that the agent says what it wanted to do and stops, and you can answer in your next message.
 
 ## If your Mac changed in the meantime
 
