@@ -206,14 +206,34 @@ module.exports = async function handler(req, res) {
                     break;
                 }
                 const [key] = subId ? await kv([['GET', `lic:sub:${subId}`]]) : [null];
-                if (!key) break;
-                const sub = await stripe('GET', `subscriptions/${subId}`);
+                if (!subId) break;
+                let sub;
+                try {
+                    sub = await stripe('GET', `subscriptions/${subId}`);
+                } catch (e) {
+                    // As above: without a license it may well be Spore's.
+                    if (key || ![401, 403, 404].includes(e.status)) throw e;
+                    console.error('[stripe-webhook] cannot read the subscription a refund belongs to:', e.message);
+                    break;
+                }
+                // No license yet: its purchase hasn't arrived. Ended now, the
+                // subscription makes one that is off. Not one of Spore's.
+                if (!key && sub.metadata?.product !== 'cadence-pro') break;
                 const latest = typeof sub.latest_invoice === 'string' ? sub.latest_invoice : sub.latest_invoice?.id;
                 // A prior delivery may have revoked locally and then lost the
                 // relay response. Finish that revocation even after renewal.
-                const revoked = (await getLicense(key))?.status === 'revoked';
+                const revoked = key && (await getLicense(key))?.status === 'revoked';
                 if (!revoked && latest && latest !== (await invoiceForPayment(obj, pi))) {
                     console.log('[stripe-webhook] refund of an earlier subscription payment; license left on');
+                    break;
+                }
+                if (!key) {
+                    // Nothing else turns this one off: if it fails, Stripe has
+                    // to deliver the refund again. 404: it has ended meanwhile.
+                    if (sub.status !== 'canceled') {
+                        await stripe('DELETE', `subscriptions/${subId}`).catch((e) => { if (e.status !== 404) throw e; });
+                        console.log('[stripe-webhook] canceled subscription', subId, 'payment refunded before its purchase arrived');
+                    }
                     break;
                 }
                 if (await endLicense(key, 'refunded', sub.status !== 'canceled' && subId, 'payment refunded')) {
