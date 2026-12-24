@@ -104,6 +104,14 @@ The chat shows your message as waiting until the agent reads it. If you press **
 | OpenCode | The agent reads it together with your next message |
 | Pi | It comes back as not sent. Choose **Send again** or **Discard** |
 
+### Sent too early
+
+`Return` sends, `⇧Return` starts a new line. If a message went out half written:
+
+1. If it still waits above the box and has an **Edit** button, click that. The agent never sees the first version.
+2. If the agent has begun on it, press `Esc` in the empty box to stop it.
+3. Press `↑` to get your words back, finish them and send again.
+
 If your agents open in another app, like Ghostty, the chat opens in the Cadence window and clicking the agent still opens your app.
 
 ## Two ways to run Claude Code
