@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude Code Cheat Sheet (2026, Printable PDF)</title>
+    <meta name="description" content="Claude Code commands and keyboard shortcuts on one page: starting, resuming, context, permissions and settings. Print it or download the PDF.">
+    <meta name="author" content="Cadence Labs">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.cadencevoice.ai/guides/claude-code-cheat-sheet">
+    <meta name="theme-color" content="#0b0b0c">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Cadence">
+    <meta property="og:title" content="Claude Code Cheat Sheet (2026, Printable PDF)">
+    <meta property="og:description" content="Claude Code commands and keyboard shortcuts on one page: starting, resuming, context, permissions and settings. Print it or download the PDF.">
+    <meta property="og:url" content="https://www.cadencevoice.ai/guides/claude-code-cheat-sheet">
+    <meta property="og:image" content="https://www.cadencevoice.ai/art/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Claude Code Cheat Sheet (2026, Printable PDF)">
+    <meta name="twitter:description" content="Claude Code commands and keyboard shortcuts on one page: starting, resuming, context, permissions and settings. Print it or download the PDF.">
+    <meta name="twitter:image" content="https://www.cadencevoice.ai/art/og.png">
+    <link rel="icon" type="image/png" href="/icon.png">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Claude Code cheat sheet",
+    "description": "Claude Code commands and keyboard shortcuts on one page: starting, resuming, context, permissions and settings. Print it or download the PDF.",
+    "image": "https://www.cadencevoice.ai/art/og.png",
+    "datePublished": "2026-12-23",
+    "dateModified": "2026-12-23",
+    "inLanguage": "en-US",
+    "proficiencyLevel": "Beginner",
+    "keywords": "Claude Code cheat sheet, Claude Code cheat sheet PDF, Claude Code commands cheat sheet, Claude Code slash commands list, Claude Code keyboard shortcuts, Claude Code CLI cheat sheet, Claude Code cheat sheet printable, Claude Code cheat sheet 2026",
+    "author": {
+        "@type": "Organization",
+        "name": "Cadence Labs",
+        "url": "https://www.cadencevoice.ai/"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "Cadence",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.cadencevoice.ai/icon.png"
+        }
+    },
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.cadencevoice.ai/guides/claude-code-cheat-sheet"
+    },
+    "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://www.cadencevoice.ai/guides",
+        "name": "Cadence guides"
+    }
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Cadence",
+            "item": "https://www.cadencevoice.ai/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guides",
+            "item": "https://www.cadencevoice.ai/guides"
+        },
+        {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Claude Code cheat sheet",
+            "item": "https://www.cadencevoice.ai/guides/claude-code-cheat-sheet"
+        }
+    ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "Is there a PDF of this cheat sheet?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, download it here. It fits on one page."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How do I see all Claude Code commands?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Type / in the message box and keep typing to narrow the list. /help shows them too."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How do I change model in Claude Code?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Type /model, or press Option+P. On Windows and Linux, press Alt+P."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Can I change the keyboard shortcuts?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Type /keybindings to open the file they're in."
+            }
+        }
+    ]
+}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/site.css">
+    <script src="/site.js" defer></script>
+    <link rel="stylesheet" href="/guides/guides.css">
+    <script>
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+        document.addEventListener('click', (e) => { if (e.target.closest('a[href="/download"]')) window.va('event', { name: 'download', data: { arch: 'arm64' } }); });
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script defer src="/platform.js"></script>
+    <style>
+        .guide-body .sheet-title { display: none; }
+        .guide-body .sheet-get { display: flex; flex-wrap: wrap; gap: 12px; }
+        .guide-body .sheet-get a.btn { color: #0b0b0c; text-decoration: none; }
+        .sheet { columns: 2; column-gap: 44px; margin: 28px 0; }
+        .sheet section { break-inside: avoid; margin-bottom: 30px; }
+        .guide-body .sheet h3 { margin: 0 0 8px; }
+        .sheet dl { margin: 0; }
+        .sheet dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.4; }
+        .sheet dt code { overflow-wrap: anywhere; } .sheet dd { margin: 0; color: var(--text-2); }
+        @media (min-width: 1000px) { .sheet { width: 940px; margin-left: 50%; transform: translateX(-50%); } }
+        @media (max-width: 700px) { .sheet { columns: 1; } }
+        @media print {
+            @page { size: letter; margin: 11mm; }
+            html, body { background: #fff !important; }
+            body *:not(:has(.sheet)):not(.sheet):not(.sheet *) { display: none !important; }
+            body *:has(.sheet) { display: block !important; margin: 0 !important; padding: 0 !important; max-width: none !important; min-height: 0 !important; }
+            .sheet, .sheet * { color: #000 !important; background: none !important; }
+            .sheet { width: 100%; margin: 0; transform: none; columns: 2; column-gap: 9mm; }
+            .guide-body .sheet-title { display: flex; justify-content: space-between; align-items: baseline; column-span: all; margin: 0 0 5mm; font-size: 17pt; font-weight: 700; } .sheet-title span { font-size: 10pt; font-weight: 400; }
+            .sheet section { margin-bottom: 4mm; } .guide-body .sheet h3 { font-size: 11pt; margin-bottom: 1mm; }
+            .sheet dl > div { font-size: 8.5pt; padding: .8mm 0; border-color: #ccc; } .sheet dt code { font-size: 8pt; padding: 0; border: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+    <div class="nav-in">
+        <a href="/" class="wordmark">Cadence</a>
+        <nav aria-label="Primary">
+            <a class="opt" href="/docs.html">Docs</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/download" class="btn">Download</a>
+        </nav>
+    </div>
+</header>
+
+<main class="guide">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Cadence</a><span class="sep">/</span><a href="/guides">Guides</a><span class="sep">/</span><span>Cheat sheet</span></nav>
+
+    <h1 class="guide-title">Claude Code cheat sheet</h1>
+
+    <p class="guide-dek">The commands and keys you'll use most, on one page you can print.</p>
+
+    <p class="stamp">Last updated: <time datetime="2026-12-23">December 23, 2026</time> · Cadence Labs</p>
+
+    <div class="answer panel">
+        <p class="label">Short answer</p>
+        <p>Type <code>/</code> in Claude Code to see every command.</p>
+        <p>To keep a copy of the list below, <a href="/guides/claude-code-cheat-sheet.pdf">download the PDF</a>.</p>
+    </div>
+
+    <nav class="toc" aria-label="On this page">
+        <p class="label">On this page</p>
+        <ol>
+            <li><a href="#sheet">The cheat sheet</a></li>
+            <li><a href="#most">The five to learn first</a></li>
+            <li><a href="#many">When you run more than one</a></li>
+            <li><a href="#questions">Common questions</a></li>
+        </ol>
+    </nav>
+
+    <article class="guide-body prose">
+        <!-- Sources, checked 2026-12-23: https://code.claude.com/docs/en/commands ; https://code.claude.com/docs/en/interactive-mode ; claude 2.1.357 --help -->
+        <h2 id="sheet">The cheat sheet</h2>
+        <p class="sheet-get"><a class="btn" href="/guides/claude-code-cheat-sheet.pdf">Download the PDF</a> <button type="button" class="btn quiet" id="print">Print it</button></p>
+        <div class="sheet">
+            <p class="sheet-title">Claude Code cheat sheet <span>cadencevoice.ai</span></p>
+            <section>
+                <h3 id="start">Start it in the terminal</h3>
+                <dl>
+                    <div><dt><code>claude</code></dt><dd>Start in this folder</dd></div>
+                    <div><dt><code>claude "fix the tests"</code></dt><dd>Start with a task</dd></div>
+                    <div><dt><code>claude -c</code></dt><dd>Carry on the last conversation</dd></div>
+                    <div><dt><code>claude -r</code></dt><dd>Pick an older conversation</dd></div>
+                    <div><dt><code>claude -n login-fix</code></dt><dd>Start with a name</dd></div>
+                    <div><dt><code>claude -w</code></dt><dd>Start in a new Git worktree</dd></div>
+                    <div><dt><code>claude -p "question"</code></dt><dd>Print one answer and exit</dd></div>
+                    <div><dt><code>claude --safe-mode</code></dt><dd>Start without plugins, hooks and MCP servers</dd></div>
+                    <div><dt><code>claude update</code></dt><dd>Update Claude Code</dd></div>
+                </dl>
+            </section>
+            <section>
+                <h3 id="keys">Keys</h3>
+                <dl>
+                    <div><dt><code>Esc</code></dt><dd>Stop Claude</dd></div>
+                    <div><dt><code>Esc Esc</code></dt><dd>Go back to an earlier point (empty message box)</dd></div>
+                    <div><dt><code>Shift+Tab</code></dt><dd>Change permission mode</dd></div>
+                    <div><dt><code>Ctrl+O</code></dt><dd>Show every step Claude took</dd></div>
+                    <div><dt><code>Ctrl+B</code></dt><dd>Move a running command to the background</dd></div>
+                    <div><dt><code>Ctrl+T</code></dt><dd>Show or hide the to-do list</dd></div>
+                    <div><dt><code>Ctrl+R</code></dt><dd>Search your old messages</dd></div>
+                    <div><dt><code>Ctrl+V</code></dt><dd>Paste an image</dd></div>
+                    <div><dt><code>Ctrl+S</code></dt><dd>Put your draft aside, or bring it back</dd></div>
+                    <div><dt><code>Ctrl+G</code></dt><dd>Write your message in your editor</dd></div>
+                    <div><dt><code>Option+P</code></dt><dd>Change model</dd></div>
+                    <div><dt><code>Ctrl+C Ctrl+C</code></dt><dd>Quit</dd></div>
+                </dl>
+            </section>
+            <section>
+                <h3 id="type">In the message box</h3>
+                <dl>
+                    <div><dt><code>/</code></dt><dd>Find a command</dd></div>
+                    <div><dt><code>@</code></dt><dd>Point to a file</dd></div>
+                    <div><dt><code>!</code></dt><dd>Run a command yourself</dd></div>
+                    <div><dt><code>Shift+Enter</code></dt><dd>New line, in most terminals</dd></div>
+                    <div><dt><code>\ then Enter</code></dt><dd>New line, in any terminal</dd></div>
+                </dl>
+            </section>
+            <section>
+                <h3 id="talk">Conversations</h3>
+                <dl>
+                    <div><dt><code>/clear</code></dt><dd>Start a new one</dd></div>
+                    <div><dt><code>/resume</code></dt><dd>Open an old one</dd></div>
+                    <div><dt><code>/rename</code></dt><dd>Name this one</dd></div>
+                    <div><dt><code>/rewind</code></dt><dd>Undo to an earlier point</dd></div>
+                    <div><dt><code>/branch</code></dt><dd>Try something else, keep the original</dd></div>
+                    <div><dt><code>/btw</code></dt><dd>Ask a side question</dd></div>
+                    <div><dt><code>/copy</code></dt><dd>Copy the last answer</dd></div>
+                    <div><dt><code>/export</code></dt><dd>Save it as text</dd></div>
+                </dl>
+            </section>
+            <section>
+                <h3 id="space">Context and limits</h3>
+                <dl>
+                    <div><dt><code>/context</code></dt><dd>See what fills the context window</dd></div>
+                    <div><dt><code>/compact</code></dt><dd>Shorten the conversation</dd></div>
+                    <div><dt><code>/usage</code></dt><dd>See your plan limits and cost</dd></div>
+                </dl>
+            </section>
+            <section>
+                <h3 id="work">Work</h3>
+                <dl>
+                    <div><dt><code>/plan</code></dt><dd>Plan before changing anything</dd></div>
+                    <div><dt><code>/diff</code></dt><dd>See the changes</dd></div>
+                    <div><dt><code>/code-review</code></dt><dd>Look for bugs in the changes</dd></div>
+                    <div><dt><code>/security-review</code></dt><dd>Look for security problems</dd></div>
+                    <div><dt><code>/goal</code></dt><dd>Keep working until something is true</dd></div>
+                    <div><dt><code>/tasks</code></dt><dd>See background work</dd></div>
+                    <div><dt><code>/background</code></dt><dd>Keep this running, free the terminal</dd></div>
+                    <div><dt><code>/init</code></dt><dd>Write a CLAUDE.md for the project</dd></div>
+                </dl>
+            </section>
+            <section>
+                <h3 id="setup">Settings</h3>
+                <dl>
+                    <div><dt><code>/model</code></dt><dd>Change model</dd></div>
+                    <div><dt><code>/effort</code></dt><dd>Think more or less</dd></div>
+                    <div><dt><code>/permissions</code></dt><dd>Choose what Claude can do without asking</dd></div>
+                    <div><dt><code>/config</code></dt><dd>Open settings</dd></div>
+                    <div><dt><code>/memory</code></dt><dd>Edit CLAUDE.md and memory</dd></div>
+                    <div><dt><code>/mcp</code></dt><dd>Manage MCP servers</dd></div>
+                    <div><dt><code>/hooks</code></dt><dd>See your hooks</dd></div>
+                    <div><dt><code>/plugin</code></dt><dd>Manage plugins</dd></div>
+                    <div><dt><code>/statusline</code></dt><dd>Set up the status line</dd></div>
+                    <div><dt><code>/voice</code></dt><dd>Turn on dictation</dd></div>
+                    <div><dt><code>/doctor</code></dt><dd>Check for problems</dd></div>
+                </dl>
+            </section>
+        </div>
+        <p>On Windows and Linux, press Alt where this says Option.</p>
+
+        <h2 id="most">The five to learn first</h2>
+        <ol>
+            <li><strong>Esc</strong> stops Claude when it goes the wrong way.</li>
+            <li><strong>Esc twice</strong> takes you back to before it did.</li>
+            <li><strong>/clear</strong> gives each new task a fresh start.</li>
+            <li><strong>@</strong> points Claude at the right file, so it doesn't have to search.</li>
+            <li><strong>claude -c</strong> brings back your last conversation after you close the terminal.</li>
+        </ol>
+
+        <h2 id="many">When you run more than one</h2>
+        <p>These work in one session at a time. <a href="/">Cadence</a>, our free Mac app, puts all your sessions in one list and moves the ones waiting for an answer to the top. Press a number to answer.</p>
+
+        <h2 id="questions">Common questions</h2>
+        <div class="qa">
+            <h3>Is there a PDF of this cheat sheet?</h3>
+            <p>Yes, <a href="/guides/claude-code-cheat-sheet.pdf">download it here</a>. It fits on one page.</p>
+        </div>
+        <div class="qa">
+            <h3>How do I see all Claude Code commands?</h3>
+            <p>Type <code>/</code> in the message box and keep typing to narrow the list. <code>/help</code> shows them too.</p>
+        </div>
+        <div class="qa">
+            <h3>How do I change model in Claude Code?</h3>
+            <p>Type <code>/model</code>, or press Option+P. On Windows and Linux, press Alt+P.</p>
+        </div>
+        <div class="qa">
+            <h3>Can I change the keyboard shortcuts?</h3>
+            <p>Yes. Type <code>/keybindings</code> to open the file they're in.</p>
+        </div>
+    </article>
+
+    <aside class="try panel" aria-labelledby="try-cadence">
+        <h2 id="try-cadence">Try Cadence</h2>
+        <p>All your agents in one window. See which one needs you and answer it with one key. Free, no account. macOS 13 or later on Apple Silicon.</p>
+        <div class="row">
+            <a class="btn" href="/download">Download for Mac</a>
+            <code>brew install --cask maxprehoda/tap/cadence</code>
+        </div>
+    </aside>
+
+    <div class="related">
+        <p class="label">Related guides</p>
+        <div class="related-grid">
+            <a href="/guides/claude-code-stuck">Claude Code stuck or not responding<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/guides/claude-code-context-window-full">Claude Code context window full<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/guides/claude-code-permissions-generator">Claude Code permissions generator<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/guides/claude-code-statusline-generator">Claude Code status line generator<span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <a href="/docs/inbox">Docs: Inbox<span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+</main>
+
+<footer>
+    <span>© 2026 Cadence Labs</span>
+    <ul><li><a href="/docs.html">Docs</a></li><li><a href="/drive">Drive</a></li><li><a href="/guides">Guides</a></li><li><a href="/compare">Compare</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/blog/">Writing</a></li><li><a href="/changelog.html">Changelog</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="mailto:support@cadencevoice.ai">Support</a></li></ul>
+</footer>
+
+<script>document.getElementById('print').addEventListener('click', function () { window.print(); });</script>
+</body>
+</html>
