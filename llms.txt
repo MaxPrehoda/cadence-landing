@@ -87,6 +87,7 @@
 - [Conductor alternatives](https://www.cadencevoice.ai/compare/conductor-alternatives)
 - [Typeless vs Wispr Flow vs Willow](https://www.cadencevoice.ai/compare/typeless-vs-wispr-flow): free plans, prices and privacy
 - [T3 Code alternatives](https://www.cadencevoice.ai/compare/t3-code-alternatives): six other ways to run coding agents
+- [Herdr vs Orca vs T3 Code](https://www.cadencevoice.ai/compare/herdr-vs-orca-vs-t3-code): terminals, chat, pull requests and phones
 - [Wispr Flow vs Superwhisper](https://www.cadencevoice.ai/compare/wispr-flow-vs-superwhisper)
 - [Conductor vs cmux](https://www.cadencevoice.ai/compare/conductor-vs-cmux)
 - [Conductor vs Paradev (formerly Superset)](https://www.cadencevoice.ai/compare/conductor-vs-paradev)
