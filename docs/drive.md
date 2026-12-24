@@ -72,10 +72,11 @@ Each time an agent finishes, Cadence updates a note about its work: the goal, wh
 
 ## Share skills between agents
 
-A skill is a folder of instructions an agent can follow. Put one in `skills/` and Claude Code and Codex can use it on every computer.
+A skill is a folder of instructions an agent can follow. Put one in `skills/` and Claude Code, Codex, Gemini, Grok, OpenCode and Pi can use it on every computer. Goose doesn't get these skills.
 
 - To share a skill, an agent writes it as `skills/<name>/SKILL.md`.
-- If an agent makes a skill in its own folder (`~/.claude/skills` or `~/.codex/skills`), Cadence moves it into the drive after 30 seconds without changes. A link stays in its place.
+- If Claude Code or Codex makes a skill in its own folder (`~/.claude/skills` or `~/.codex/skills`), Cadence moves it into the drive after 30 seconds without changes. A link stays in its place. A skill in Gemini's or Pi's own folder stays there.
+- A skill that is new or changed on another computer waits here until you say yes in **Settings → iPhone & computers**.
 - Skills you already have move in when you turn Drive on. If a computer already has a skill with the same name, that computer keeps its own.
 
 ## Turn parts of it off
