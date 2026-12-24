@@ -36,7 +36,7 @@ Notifications also pass through Apple. [Privacy](#/privacy) says what each one c
 | **Answer a question.** You have two seconds to undo it. | **Home**. What needs you is at the top. |
 | **See what an agent is doing**, check the files it changed, and reply with text, voice or a picture. Claude Code, Codex, OpenCode, Goose, Pi, Gemini, Grok and Aider show their whole chat. | **Agents** |
 | **Hand out work.** Say or type a job. Cadence gives it to the agent already on it, or starts a new one. | The box at the top of **Agents**, or say "Talk to Cadence" to Siri. There's also a button for Control Center, the Lock Screen and the Action Button. |
-| **Answer without opening the app.** The answers are buttons. | The notification. On the Lock Screen it asks for Face ID. |
+| **Answer without opening the app.** The answers are buttons. When there are more than four, tap the notification to see them all. | The notification. On the Lock Screen it asks for Face ID. |
 | **See what's waiting.** | A widget on your Home Screen or Lock Screen |
 | **Type with your voice** in any app. | The Cadence keyboard |
 | **Read your shared files** and settle clashing edits (Pro). | **Drive**. See [Cadence Drive](#/drive). |
