@@ -77,7 +77,9 @@ tccutil reset All com.cadence.app
 
 ## Update
 
-Cadence looks for a new version when it opens and every hour. When one is ready, the toolbar and the Inbox say so. Click **Install and relaunch**.
+Cadence looks for a new version when it opens and every hour. When one is ready, the toolbar and the Inbox say so. Click **Install and relaunch**, or **Restart to update** if it has already downloaded.
+
+Agents in terminals keep running while Cadence restarts. If a Cadence chat or a group chat is in the middle of an answer, Cadence asks first: **Update when they finish** waits, and **Update now** cuts the answer off. It never restarts while you dictate.
 
 - To check now, open **Settings → General** and click **Check now**.
 - To stop checking, turn off **Check for updates automatically** in the same place.
