@@ -6,7 +6,7 @@
 })(typeof self === 'undefined' ? this : self, function () {
     const low = (t) => t.toLowerCase().replace(/['’]/g, '');
     // "permissions" also finds "permission".
-    const stem = (w) => w.length > 4 ? w.replace(/(?:es|s|ing|ed)$/, '') : w;
+    const stem = (w) => w.length > 4 ? w.replace(/(ss|x|z|ch|sh)es$|(?:s|ing|ed)$/, '$1') : w;
     // Words around the one that counts: "how do I cancel my plan".
     const FILLER = new Set(('a an the my me i im you your it its is isnt are am be not much do does doesnt dont did didnt can cant cannot could wont ' +
         'to of for in on at with from and or so too very how what which where who why when have has had this that there press ' +
