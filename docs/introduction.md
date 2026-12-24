@@ -18,7 +18,7 @@ Cadence is free, with no account. Two [paid plans](/pricing) add more:
 - **Ask what's going on.** Say "is anything stuck?" and the [Director](#/director) answers. It's a Claude session that can see all your agents.
 - **Type with your voice.** Hold Option in any app and speak. The words appear at your cursor. See [Dictation](#/dictation).
 
-Cadence runs Claude Code, Codex, OpenCode, Pi, Omp, Amp, Grok, Cursor, Copilot and Gemini. You use the accounts you already have.
+Cadence runs Claude Code, Codex, OpenCode, Pi, Omp, Amp, Grok, Cursor, Copilot, Gemini, Goose and Aider. You use the accounts you already have.
 
 ## What goes to Claude
 

@@ -18,7 +18,25 @@ There are faster ways:
 
 ## Agents you can run
 
-Claude Code, Codex, OpenCode, Pi, Omp, Amp, Grok, Cursor, Copilot, Gemini and Goose.
+Cadence can start all of these. It lists them while they run in its window and shows whether each one is working, done or waiting for you. The rest depends on the agent:
+
+| Agent | As a chat on your Mac and iPhone | Answer its questions from the Inbox or by voice |
+|---|---|---|
+| Claude Code | Yes | Yes |
+| Codex | Yes | Yes |
+| OpenCode | Yes | Yes |
+| Goose | Yes | Yes |
+| Pi | Yes | In its terminal |
+| Gemini | In its terminal | Yes |
+| Grok | In its terminal | Yes |
+| Copilot | In its terminal | Yes |
+| Cursor | In its terminal | Yes |
+| Omp | In its terminal | Yes |
+| Aider | In its terminal | Yes |
+| Amp | In its terminal | In its terminal |
+
+If Cursor, Copilot or Grok is still working after you press **Stop**, Cadence tells you. Press `Ctrl+C` in its terminal then.
+
 
 Each one has to be installed and signed in on your Mac. **Settings → AI** can install Claude Code for you, and Codex if you have npm or Homebrew. Cadence doesn't manage their accounts or settings.
 

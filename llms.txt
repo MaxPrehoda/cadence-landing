@@ -28,7 +28,7 @@
 
 ## Which agents it runs
 
-- Claude Code, Codex, OpenCode, Pi, Omp, Amp, Grok, Cursor, Copilot and Gemini, in Cadence's own terminal. On a Mac that already has herdr, agents run there until the user switches in Settings
+- Claude Code, Codex, OpenCode, Pi, Omp, Amp, Grok, Cursor, Copilot, Gemini, Goose and Aider, in Cadence's own terminal. On a Mac that already has herdr, agents run there until the user switches in Settings
 - Agents use the accounts the user is already signed in to. No API key is needed. An Anthropic, OpenAI, Gemini or xAI key, or a local model through Ollama, can be added
 
 ## Requirements
