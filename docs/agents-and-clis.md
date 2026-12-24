@@ -46,9 +46,9 @@ Each one has to be installed and signed in on your Mac. **Settings → AI** can 
 
 ## Find your way around the window
 
-The sidebar lists every agent by project and branch, with the [Director](#/director) first. Agents that run in another app are in the same list, with the app's name beside them. Click one to read its conversation, or to go to it where it runs. Anyone waiting for you is at the top, under **Needs you**.
+The sidebar lists every agent by project and branch, with the [Director](#/director) first. Agents that run in another app are in the same list, with the app's name beside them. Click one to go to it where it runs. Anyone waiting for you is at the top, under **Needs you**.
 
-While the sidebar is open, it takes the place of the tabs. Hide it, and the tabs are back.
+While the sidebar is open, it takes the place of the tabs. Hide it, and the tabs are back. `⇧⌘←` and `⇧⌘→` move a tab in their order, with either.
 
 | Key | What it does |
 |---|---|
