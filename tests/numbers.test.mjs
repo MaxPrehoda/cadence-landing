@@ -31,7 +31,7 @@ const FACTS = [
     ['the trial', '14', 'api/_billing.js TRIAL_DAYS', /Pro free for (\d+) days/g],
     ['AI usage is included from, a month', '10', 'api/_credits.js', /at least \$(\d+) for the month/g],
     ['AI usage is included from, a year', '100', 'api/_credits.js', /or \$(\d+) for the year/g],
-    ['versions of a file', '200', 'relay lib/drive.js KEEP', /last (\d+) versions/g],
+    ['versions of a file', '200', 'relay lib/drive.js KEEP', /(?:last|up to) (\d+) versions/gi],
     ['the Trash, in days', '30', 'drive/trash.rs KEEP', /Trash for (\d+) days/g],
     ['storage', '50 GB', 'relay lib/budget.js PRO', /(?:Pro includes|fits in it\?) (\d+ GB)/g],
     ['storage during the trial', '5 GB', 'relay lib/budget.js trial', /(\d+ GB) during the free trial/g],

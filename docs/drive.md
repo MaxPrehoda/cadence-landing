@@ -27,7 +27,7 @@ If two agents changed the same lines, you get a card in the [Inbox](#/inbox) and
 
 ## Get an old version back
 
-- Cadence keeps the last 200 versions of every file. Open a file, drag along the history bar and press **Restore this version**. A file you rename or move keeps its versions.
+- Cadence keeps up to 200 versions of every file. When an agent changes one all day, these are the newest hundred, and older ones spread over the last 30 days. Open a file, drag along the history bar and press **Restore this version**. A file you rename or move keeps its versions.
 - Deleted files stay in the **Trash** for 30 days, whichever computer deleted them. This includes files an agent deletes in a terminal. Press **Put back** to restore one, or **Put back all** to restore everything that was deleted in one go.
 
 ## What happens to deleted files

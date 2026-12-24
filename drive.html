@@ -54,7 +54,7 @@
                 "Each change credited to the agent that made it, live",
                 "Edits to different lines merge on their own; CSV and TSV merge row by row",
                 "Collisions arrive in the Inbox with a combined version by Claude, either side, or both as separate files",
-                "The last 200 versions of every file; deleted files wait 30 days in the Trash",
+                "Up to 200 versions of every file; deleted files wait 30 days in the Trash",
                 "Sealed end to end with AES-256-GCM; the relay can't read file contents or names"
             ],
             "offers": { "@type": "Offer", "name": "Cadence Pro, monthly", "price": "20.00", "priceCurrency": "USD", "url": "https://www.cadencevoice.ai/pricing" }
@@ -113,7 +113,7 @@
    "name": "Can I get an old version back?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes. Every file keeps its last 200 versions. Deleted files stay in the Trash for 30 days."
+    "text": "Yes. Every file keeps up to 200 versions. Deleted files stay in the Trash for 30 days."
    }
   },
   {
@@ -338,7 +338,7 @@
     </article>
     <article class="tile t6" id="history">
         <h3>See who wrote every line.</h3>
-        <p>Don't like a change? Go back to any of the last 200 versions.</p>
+        <p>Don't like a change? Go back to one of up to 200 earlier versions.</p>
         <div class="show lines" aria-hidden="true">
             <div class="l0"># Payments API notes</div>
             <div class="l1">Call it once per cart, not once per item.</div>
@@ -369,7 +369,7 @@
         <details><summary>How do I turn it on?</summary><p>In Cadence, open Settings → iPhone &amp; computers and turn on <strong>Cadence Drive</strong>. Do the same on your other computers. If they're on your Pro plan, they join the same folder.</p></details>
         <details><summary>Can Cadence read my files?</summary><p>The server that stores your files can't, because it never gets the key. The key is made from a secret that our license server keeps, so your other computers can join without any setup. <a href="/docs/privacy">What Cadence keeps and sends</a>.</p></details>
         <details><summary>What if two agents change the same line?</summary><p>Cadence asks you. You see both versions and one that combines them. Pick one, or keep both as separate files. The agents get your answer.</p></details>
-        <details><summary>Can I get an old version back?</summary><p>Yes. Every file keeps its last 200 versions. Deleted files stay in the Trash for 30 days.</p></details>
+        <details><summary>Can I get an old version back?</summary><p>Yes. Every file keeps up to 200 versions. Deleted files stay in the Trash for 30 days.</p></details>
         <details><summary>Do my skills work on every computer?</summary><p>Yes. Put a skill in the drive's <code>skills</code> folder and Claude Code and Codex can use it on all of them.</p></details>
         <details><summary>How much fits in it?</summary><p>50 GB, or 5 GB during the free trial. Older versions, the Trash and agents in the cloud count too.</p></details>
         <details><summary>How big can files be?</summary><p>Up to 512 MB each. Files over 100 MB show up right away and download when you open them.</p></details>
