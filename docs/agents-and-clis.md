@@ -21,7 +21,7 @@ There are faster ways:
 
 On a Mac you can start one without going to Cadence first:
 
-- **Dock**: drop a folder on Cadence, and the agent you used last starts there. For your home folder or a whole disk, Cadence asks first. Drop up to five at once, and each gets an agent. The number on the icon is how many agents need you. Right-click it to go to one, start a new one or talk to the Director.
+- **Dock**: drop a folder on Cadence, and the agent you used last starts there. For your home folder or a whole disk, Cadence asks first. Drop up to five at once, and each gets an agent. The number on the icon is the same as in the [Inbox](#/inbox): how many questions wait for you. Right-click it to go to one, start a new one or talk to the Director.
 - **Finder**: right-click a folder, then **Services** and **New Cadence Agent Here**.
 - **Shortcuts, Spotlight and Siri**: these actions are there for you to use or to build into a shortcut of your own:
 
