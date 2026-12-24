@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude Code Status Line Generator (Free)</title>
+    <meta name="description" content="Pick what Claude Code shows under the message box: context used, model, git branch, limits and cost. See it live, then copy the script or a message for Claude.">
+    <meta name="author" content="Cadence Labs">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.cadencevoice.ai/guides/claude-code-statusline-generator">
+    <meta name="theme-color" content="#0b0b0c">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Cadence">
+    <meta property="og:title" content="Claude Code Status Line Generator (Free)">
+    <meta property="og:description" content="Pick what Claude Code shows under the message box: context used, model, git branch, limits and cost. See it live, then copy the script or a message for Claude.">
+    <meta property="og:url" content="https://www.cadencevoice.ai/guides/claude-code-statusline-generator">
+    <meta property="og:image" content="https://www.cadencevoice.ai/art/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Claude Code Status Line Generator (Free)">
+    <meta name="twitter:description" content="Pick what Claude Code shows under the message box: context used, model, git branch, limits and cost. See it live, then copy the script or a message for Claude.">
+    <meta name="twitter:image" content="https://www.cadencevoice.ai/art/og.png">
+    <link rel="icon" type="image/png" href="/icon.png">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Claude Code status line generator",
+    "description": "Pick what Claude Code shows under the message box: context used, model, git branch, limits and cost. See it live, then copy the script or a message for Claude.",
+    "image": "https://www.cadencevoice.ai/art/og.png",
+    "datePublished": "2026-12-23",
+    "dateModified": "2026-12-23",
+    "inLanguage": "en-US",
+    "proficiencyLevel": "Beginner",
+    "keywords": "Claude Code statusline generator, Claude Code status line, Claude Code statusline examples, Claude Code status line show context usage, Claude Code status line show usage, Claude Code statusline git branch, Claude Code statusline cost, statusline.sh",
+    "author": {
+        "@type": "Organization",
+        "name": "Cadence Labs",
+        "url": "https://www.cadencevoice.ai/"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "Cadence",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.cadencevoice.ai/icon.png"
+        }
+    },
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.cadencevoice.ai/guides/claude-code-statusline-generator"
+    },
+    "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://www.cadencevoice.ai/guides",
+        "name": "Cadence guides"
+    }
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Cadence",
+            "item": "https://www.cadencevoice.ai/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guides",
+            "item": "https://www.cadencevoice.ai/guides"
+        },
+        {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Claude Code status line generator",
+            "item": "https://www.cadencevoice.ai/guides/claude-code-statusline-generator"
+        }
+    ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "What is the Claude Code status line?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "A line under the message box that shows anything you want, such as how full the context is or which git branch you're on. A small script on your computer fills it in."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How do I show context usage in Claude Code?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Leave Context used on above and add the script. It shows a bar and a percent that update after each reply. You can also type /context at any time."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Can it show my 5-hour and weekly limits?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, on a Claude Pro, Max or Ultra plan. They appear after Claude's first reply."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Does the status line use tokens?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. The script runs on your computer."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Does this page send anything?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. The script is made in your browser, and nothing you pick is uploaded."
+            }
+        }
+    ]
+}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/site.css">
+    <script src="/site.js" defer></script>
+    <link rel="stylesheet" href="/guides/guides.css">
+    <script>
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+        document.addEventListener('click', (e) => { if (e.target.closest('a[href="/download"]')) window.va('event', { name: 'download', data: { arch: 'arm64' } }); });
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script defer src="/platform.js"></script>
+    <style>
+        .gen { padding: 10px 26px 26px; }
+        .gen-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+        .gen-row strong { display: block; font-weight: 600; color: #fff; }
+        .gen-row small { display: block; font-size: 15px; color: var(--text-2); }
+        .gen select { width: 210px; flex: none; height: 46px; padding: 0 12px; border: 1px solid rgba(255,255,255,.2); border-radius: 12px; background: var(--bg); color: #fff; font: inherit; }
+        .gen input[type="checkbox"] { width: 24px; height: 24px; flex: none; accent-color: #fff; }
+        .gen-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+        .gen-buttons .btn { height: 50px; padding: 0 20px; font-size: 17px; }
+        .guide-body .gen-status { min-height: 26px; margin: 12px 0 0; color: var(--green); }
+        .guide-body .sl-label { margin: 16px 0 10px; font-size: 15px; color: var(--text-2); }
+        .sl-view { min-height: 54px; padding: 14px 16px; border-radius: 12px; background: #000; border: 1px solid var(--line); font: 15px/1.6 ui-monospace, Menlo, monospace; color: #9a9a9a; white-space: pre-wrap; overflow-wrap: anywhere; }
+        .sl-view .c1 { color: #fff; font-weight: 700; } .sl-view .c2 { color: #9a9a9a; } .sl-view .c32 { color: #5fd787; } .sl-view .c33 { color: #ffd75f; } .sl-view .c34 { color: #87afff; } .sl-view .c35 { color: #e0a0ff; } .sl-view .c36 { color: #6fdfe8; }
+        @media (max-width: 700px) { .gen { padding: 6px 20px 20px; } .gen-row:has(select) { flex-direction: column; align-items: stretch; gap: 10px; } .gen select, .gen-buttons .btn { width: 100%; } }
+    </style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+    <div class="nav-in">
+        <a href="/" class="wordmark">Cadence</a>
+        <nav aria-label="Primary">
+            <a class="opt" href="/docs.html">Docs</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/download" class="btn">Download</a>
+        </nav>
+    </div>
+</header>
+
+<main class="guide">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Cadence</a><span class="sep">/</span><a href="/guides">Guides</a><span class="sep">/</span><span>Status line generator</span></nav>
+
+    <h1 class="guide-title">Claude Code status line generator</h1>
+
+    <p class="guide-dek">Choose what you want to see at the bottom of Claude Code. You get a script that works right away.</p>
+
+    <p class="stamp">Last updated: <time datetime="2026-12-23">December 23, 2026</time> · Cadence Labs</p>
+
+    <div class="answer panel">
+        <p class="label">Short answer</p>
+        <p>Pick your items below and click <strong>Copy as a message to Claude</strong>. Paste it into Claude Code, and it sets up the status line for you.</p>
+    </div>
+
+    <nav class="toc" aria-label="On this page">
+        <p class="label">On this page</p>
+        <ol>
+            <li><a href="#make">Make your status line</a></li>
+            <li><a href="#add">Add it to Claude Code</a></li>
+            <li><a href="#fix">If it doesn't show</a></li>
+            <li><a href="#remove">Change it or take it off</a></li>
+            <li><a href="#many">When you run several sessions</a></li>
+            <li><a href="#questions">Common questions</a></li>
+        </ol>
+    </nav>
+
+    <article class="guide-body prose">
+        <!-- Sources, checked 2026-12-23: https://code.claude.com/docs/en/statusline . The script was run with /bin/bash on macOS 26 for every option, with full, missing and empty data. -->
+        <h2 id="make">Make your status line</h2>
+        <form class="gen panel" id="sl-form">
+            <p class="sl-label">How it will look</p>
+            <div class="sl-view" id="sl-view" aria-live="polite"></div>
+                <label class="gen-row"><span><strong>Context used</strong><small>Turns yellow at 60% and red at 80%</small></span>
+                    <select name="context"><option value="bar" selected>Bar and percent</option><option value="percent">Percent only</option><option value="none">Off</option></select></label>
+                <label class="gen-row"><span><strong>Model</strong><small>Such as Opus 5.6</small></span><input type="checkbox" name="model" checked></label>
+                <label class="gen-row"><span><strong>Folder</strong><small>The project Claude is in</small></span><input type="checkbox" name="folder" checked></label>
+                <label class="gen-row"><span><strong>Git branch</strong><small>Blank outside a Git project</small></span><input type="checkbox" name="branch" checked></label>
+                <label class="gen-row"><span><strong>5-hour limit</strong><small>How much you have used. Pro, Max and Ultra plans</small></span><input type="checkbox" name="five" checked></label>
+                <label class="gen-row"><span><strong>Weekly limit</strong><small>How much you have used this week</small></span><input type="checkbox" name="week"></label>
+                <label class="gen-row"><span><strong>Cost</strong><small>An estimate at list prices, not your bill</small></span><input type="checkbox" name="cost"></label>
+                <label class="gen-row"><span><strong>Session name</strong><small>The name you gave it, or the one Claude made up</small></span><input type="checkbox" name="name"></label>
+                <label class="gen-row"><span><strong>Effort</strong><small>How hard the model is set to think</small></span><input type="checkbox" name="effort"></label>
+                <label class="gen-row"><span><strong>Pull request</strong><small>The open one for this branch</small></span><input type="checkbox" name="pr"></label>
+                <label class="gen-row"><span><strong>Lines changed</strong><small>Added and removed in this session</small></span><input type="checkbox" name="lines"></label>
+                <label class="gen-row"><span><strong>Between items</strong></span>
+                    <select name="sep"><option value=" | " selected>A line</option><option value=" · ">A dot</option><option value="  ">Spaces</option></select></label>
+                <div class="gen-buttons"><button type="button" class="btn" id="copy-ask">Copy as a message to Claude</button><button type="button" class="btn quiet" id="copy-script">Copy the script</button></div>
+                <p class="gen-status" id="sl-status" role="status"></p>
+        </form>
+        <p>This is the script:</p>
+<pre tabindex="0"><code id="sl-out">#!/bin/bash
+# Claude Code status line, made at cadencevoice.ai
+input=$(cat)
+get() { printf '%s' "$input" | jq -r "$1 // empty"; }
+sep=" | "
+out=""
+add() { if [ -n "$2" ]; then out="${out:+$out$sep}"$'\033['"$1m$2"$'\033[0m'; fi; }
+limit() {
+  u=$(get ".rate_limits.$2.used_percentage"); u=${u%.*}
+  add 35 "${u:+$1 $u%}"
+}
+dir=$(get .workspace.current_dir)
+
+add 36 "$(get .model.display_name)"
+add 34 "${dir##*/}"
+add 32 "$(git -C "$dir" branch --show-current 2&gt;/dev/null)"
+p=$(get .context_window.used_percentage); p=${p%.*}
+if [ -n "$p" ]; then
+  color=32; [ "$p" -ge 60 ] &amp;&amp; color=33; [ "$p" -ge 80 ] &amp;&amp; color=31
+  bar=""; for i in 1 2 3 4 5 6 7 8 9 10; do
+    if [ "$i" -le $((p / 10)) ]; then bar="$bar█"; else bar="$bar░"; fi
+  done
+  add $color "$bar $p%"
+fi
+limit 5h five_hour
+
+printf '%s\n' "$out"</code></pre>
+
+        <h2 id="add">Add it to Claude Code</h2>
+        <p><strong>The easy way:</strong> click <strong>Copy as a message to Claude</strong> and paste it into Claude Code. It saves the script and changes the setting for you.</p>
+        <p><strong>By hand:</strong></p>
+        <ol>
+            <li>Save the script as <code>~/.claude/statusline.sh</code>.</li>
+            <li>Let it run:
+            <pre><code>chmod +x ~/.claude/statusline.sh</code></pre></li>
+            <li>Add this to <code>~/.claude/settings.json</code>:
+            <pre><code>"statusLine": {
+  "type": "command",
+  "command": "~/.claude/statusline.sh"
+}</code></pre></li>
+        </ol>
+        <p>It shows up under the message box as soon as you save. It runs on your computer and uses no tokens.</p>
+        <p>The script needs <code>jq</code>, a small program that reads Claude's data. Type <code>jq --version</code> to see if you have it. If not, run <code>brew install jq</code> on a Mac.</p>
+
+        <h2 id="fix">If it doesn't show</h2>
+        <ul>
+            <li><strong>Nothing at all?</strong> Run the <code>chmod</code> line above again, then check that <code>jq --version</code> works.</li>
+            <li><strong>Limits or context missing?</strong> They appear after Claude's first reply. The limits only show on a paid Claude plan, not with an API key.</li>
+            <li><strong>A new project?</strong> Claude Code runs it only in folders you've said you trust. Restart Claude Code and accept.</li>
+            <li><strong>Hooks turned off?</strong> <code>"disableAllHooks": true</code> in your settings turns off the status line too.</li>
+            <li><strong>Lower than /context?</strong> That's normal. The status line uses Claude's last reply, and <code>/context</code> adds what came after it.</li>
+        </ul>
+
+        <h2 id="remove">Change it or take it off</h2>
+        <p>To change it, make a new one here and replace the file. To take it off, type this in Claude Code:</p>
+        <pre><code>/statusline remove it</code></pre>
+
+        <h2 id="many">When you run several sessions</h2>
+        <p>Each session has its own status line, in its own window. You still have to look at every one. <a href="/">Cadence</a>, our free Mac app, puts all your agents in one list and moves the ones waiting for an answer to the top. Press a number to answer.</p>
+
+        <h2 id="questions">Common questions</h2>
+        <div class="qa">
+            <h3>What is the Claude Code status line?</h3>
+            <p>A line under the message box that shows anything you want, such as how full the context is or which git branch you're on. A small script on your computer fills it in.</p>
+        </div>
+        <div class="qa">
+            <h3>How do I show context usage in Claude Code?</h3>
+            <p>Leave <strong>Context used</strong> on above and add the script. It shows a bar and a percent that update after each reply. You can also type <code>/context</code> at any time.</p>
+        </div>
+        <div class="qa">
+            <h3>Can it show my 5-hour and weekly limits?</h3>
+            <p>Yes, on a Claude Pro, Max or Ultra plan. They appear after Claude's first reply.</p>
+        </div>
+        <div class="qa">
+            <h3>Does the status line use tokens?</h3>
+            <p>No. The script runs on your computer.</p>
+        </div>
+        <div class="qa">
+            <h3>Does this page send anything?</h3>
+            <p>No. The script is made in your browser, and nothing you pick is uploaded.</p>
+        </div>
+    </article>
+
+    <aside class="try panel" aria-labelledby="try-cadence">
+        <h2 id="try-cadence">Try Cadence</h2>
+        <p>All your agents in one window. See which one needs you and answer it with one key. Free, no account. macOS 13 or later on Apple Silicon.</p>
+        <div class="row">
+            <a class="btn" href="/download">Download for Mac</a>
+            <code>brew install --cask maxprehoda/tap/cadence</code>
+        </div>
+    </aside>
+
+    <div class="related">
+        <p class="label">Related guides</p>
+        <div class="related-grid">
+            <a href="/guides/claude-code-hook-generator">Notification hook generator<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/guides/claude-code-tmux">Claude Code in tmux<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/guides/claude-code-multiple-accounts">Use two Claude Code accounts<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/guides/best-terminal-for-claude-code-mac">Best terminal for Claude Code on a Mac<span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <a href="/docs/inbox">Docs: Inbox<span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+</main>
+
+<footer>
+    <span>© 2026 Cadence Labs</span>
+    <ul><li><a href="/docs.html">Docs</a></li><li><a href="/drive">Drive</a></li><li><a href="/guides">Guides</a></li><li><a href="/compare">Compare</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/blog/">Writing</a></li><li><a href="/changelog.html">Changelog</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="mailto:support@cadencevoice.ai">Support</a></li></ul>
+</footer>
+
+<script>
+(function () {
+    var form = document.getElementById('sl-form'), out = document.getElementById('sl-out'), view = document.getElementById('sl-view'), status = document.getElementById('sl-status');
+    var ITEMS = [
+        ['name', 'add 1 "$(get .session_name)"', '1', 'fix login bug'],
+        ['model', 'add 36 "$(get .model.display_name)"', '36', 'Opus 5.6'],
+        ['effort', 'e=$(get .effort.level)\nadd 2 "${e:+$e effort}"', '2', 'high effort'],
+        ['folder', 'add 34 "${dir##*/}"', '34', 'bakery'],
+        ['branch', 'add 32 "$(git -C "$dir" branch --show-current 2>/dev/null)"', '32', 'login-fix'],
+        ['pr', 'n=$(get .pr.number)\nadd 35 "${n:+PR #$n}"', '35', 'PR #42'],
+        ['context', '', '32', ''],
+        ['five', 'limit 5h five_hour', '35', '5h 24%'],
+        ['week', 'limit week seven_day', '35', 'week 41%'],
+        ['cost', 'c=$(get .cost.total_cost_usd)\n[ -n "$c" ] && add 33 "\\$$(LC_ALL=C printf \'%.2f\' "$c")"', '33', '$1.27'],
+        ['lines', 'a=$(get .cost.total_lines_added); r=$(get .cost.total_lines_removed)\n[ "${a:-0}${r:-0}" != 00 ] && add 2 "+${a:-0} -${r:-0}"', '2', '+156 -23']
+    ];
+    function val(n) { var e = form.elements[n]; return e.type === 'checkbox' ? e.checked : e.value !== 'none'; }
+    function context(bar) {
+        return 'p=$(get .context_window.used_percentage); p=${p%.*}\nif [ -n "$p" ]; then\n  color=32; [ "$p" -ge 60 ] && color=33; [ "$p" -ge 80 ] && color=31\n' +
+            (bar ? '  bar=""; for i in 1 2 3 4 5 6 7 8 9 10; do\n    if [ "$i" -le $((p / 10)) ]; then bar="$bar█"; else bar="$bar░"; fi\n  done\n  add $color "$bar $p%"\n' : '  add $color "context $p%"\n') + 'fi';
+    }
+    function script() {
+        var on = ITEMS.filter(function (i) { return val(i[0]); });
+        if (!on.length) return '';
+        var has = function (n) { return on.some(function (i) { return i[0] === n; }); };
+        var s = '#!/bin/bash\n# Claude Code status line, made at cadencevoice.ai\ninput=$(cat)\nget() { printf \'%s\' "$input" | jq -r "$1 // empty"; }\nsep="' + form.elements.sep.value + '"\nout=""\n' +
+            'add() { if [ -n "$2" ]; then out="${out:+$out$sep}"$\'\\033[\'"$1m$2"$\'\\033[0m\'; fi; }\n';
+        if (has('five') || has('week')) s += 'limit() {\n  u=$(get ".rate_limits.$2.used_percentage"); u=${u%.*}\n  add 35 "${u:+$1 $u%}"\n}\n';
+        if (has('folder') || has('branch')) s += 'dir=$(get .workspace.current_dir)\n';
+        s += '\n' + on.map(function (i) { return i[0] === 'context' ? context(form.elements.context.value === 'bar') : i[1]; }).join('\n');
+        return s + '\n\nprintf \'%s\\n\' "$out"\n';
+    }
+    function draw() {
+        var s = script();
+        out.textContent = s || 'Pick at least one thing above.';
+        view.textContent = '';
+        ITEMS.filter(function (i) { return val(i[0]); }).forEach(function (i, n) {
+            if (n) view.appendChild(document.createTextNode(form.elements.sep.value));
+            var b = document.createElement('span');
+            b.className = 'c' + i[2];
+            b.textContent = i[0] === 'context' ? (form.elements.context.value === 'bar' ? '███░░░░░░░ 38%' : 'context 38%') : i[3];
+            view.appendChild(b);
+        });
+        form.querySelectorAll('button').forEach(function (b) { b.disabled = !s; });
+        status.textContent = '';
+    }
+    function copy(text, done) {
+        navigator.clipboard.writeText(text).then(function () { status.textContent = done; }, function () { status.textContent = 'Your browser blocked copying. Select the text below instead.'; });
+    }
+    form.addEventListener('change', draw);
+    form.addEventListener('submit', function (e) { e.preventDefault(); });
+    document.getElementById('copy-script').addEventListener('click', function () { copy(script(), 'Copied. Save it as ~/.claude/statusline.sh.'); });
+    document.getElementById('copy-ask').addEventListener('click', function () {
+        copy('Set up this status line for me. Save the script as ~/.claude/statusline.sh, make it executable, and add this to ~/.claude/settings.json, keeping everything already in there:\n\n"statusLine": { "type": "command", "command": "~/.claude/statusline.sh" }\n\nIf I already have a status line, ask me before you replace it. If jq is missing, tell me how to install it.\n\n' + script(), 'Copied. Paste it to Claude Code, and it sets it up for you.');
+    });
+    draw();
+})();
+</script>
+</body>
+</html>
