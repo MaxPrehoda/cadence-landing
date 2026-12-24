@@ -25,7 +25,7 @@ Add people, products and tools in **Settings → Dictation → Words Cadence sho
 2. Type what Cadence hears, then what it should write.
 3. Press **Add**.
 
-If you keep fixing the same word by hand, Cadence offers to add the fix. Press **Add** or **Dismiss**.
+If you fix the same word by hand three times, Cadence offers to add the fix. Press **Add** or **Dismiss**. If you miss the question, it comes back after three more.
 
 ## Choose a microphone
 
@@ -63,6 +63,7 @@ On our own test recordings:
 - It pastes your words with `⌘V`, then puts your old clipboard back.
 - It needs the **Accessibility** permission to type. Without it, your words stay on the clipboard and you paste them yourself.
 - In a password field, nothing appears until you stop.
+- If a field takes only part of your words, or the terminal you dictated into closes, Cadence tells you. All your words are on the clipboard then, and in **History**.
 
 ## Find something you dictated
 
