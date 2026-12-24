@@ -273,7 +273,7 @@ printf '%s\n' "$out"</code></pre>
         <h2 id="fix">If it doesn't show</h2>
         <ul>
             <li><strong>Nothing at all?</strong> Run the <code>chmod</code> line above again, then check that <code>jq --version</code> works.</li>
-            <li><strong>Limits or context missing?</strong> They appear after Claude's first reply. The limits only show on a paid Claude plan, not with an API key.</li>
+            <li><strong>Limits or context missing?</strong> They appear after Claude's first reply. The limits show on a Claude Pro, Max or Ultra plan, not with an API key.</li>
             <li><strong>A new project?</strong> Claude Code runs it only in folders you've said you trust. Restart Claude Code and accept.</li>
             <li><strong>Hooks turned off?</strong> <code>"disableAllHooks": true</code> in your settings turns off the status line too.</li>
             <li><strong>Lower than /context?</strong> That's normal. The status line uses Claude's last reply, and <code>/context</code> adds what came after it.</li>
