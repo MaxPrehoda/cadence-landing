@@ -2,6 +2,8 @@
 
 Cadence is a Mac app that runs your coding agents, like Claude Code and Codex, in one window. You see who's working, who's stuck and who's done.
 
+An agent is a program that reads and changes the files in a folder for you. You tell it what you want in your own words. Claude Code asks you before it does something you haven't allowed. Most agents run in a terminal, a window made of text. You don't have to know any commands to use one here.
+
 Cadence is free, with no account. Two [paid plans](/pricing) add more:
 
 - **Plus** answers repeat questions for you, works through a list of tasks while you're out, and shows your agents on your iPhone at home (private beta).
