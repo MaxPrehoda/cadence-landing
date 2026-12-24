@@ -114,6 +114,7 @@ Turn on **Settings → Voice commands → Listen for "Hey Cadence"**. Cadence th
 It's off by default, and we suggest leaving it off:
 
 - The mic stays on, and your Mac turns everything you say into text to look for "Hey Cadence".
+- If the mic is missing or gives no sound, for example because your MacBook is closed, a notification says so. Cadence listens again by itself once there is one that works.
 - Your words appear when you finish, not as you speak, also when you use your key.
 - It uses more battery, and it's less reliable in a noisy room.
 

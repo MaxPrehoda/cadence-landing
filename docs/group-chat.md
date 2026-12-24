@@ -46,7 +46,7 @@ Press **Edit limits** to set two monthly limits:
 - **Warn me at** shows a warning. Replies keep working.
 - **Stop at** stops every reply that could go past it, until the 1st of the next month or until you change it.
 
-Both count included and extra usage together, in percent of what Pro includes in a month. You can set more than 100% if you add extra usage. Replies still being written count at the most they can use. There is also a fixed limit for one day, which resets at midnight Pacific time.
+Both count included and extra usage together, in percent of what Pro includes in a month. You can set more than 100% if you add extra usage. Replies still being written count at the most they can use. There is also a fixed limit for one day, which resets at midnight Pacific time. When you reach it, Cadence shows when that is on your clock.
 
 ## When your usage is empty
 
