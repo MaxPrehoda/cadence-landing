@@ -106,6 +106,14 @@ It needs zsh, the Mac's standard shell, and adds one line to `~/.zshrc`. Turning
 
 If [herdr](https://herdr.dev) is already on your Mac, your agents run there, in tabs of your terminal app. To run them in the Cadence window, turn on **Settings → Terminal → Use Cadence's own terminal for agents** and reopen Cadence. Agents already in herdr stay there, and Cadence lists one kind at a time.
 
+## Agents in Herdr Desktop
+
+On a Mac, agents you start in the Herdr Desktop app show up in Cadence too, with nothing to turn on. Each one has a dot on the toolbar and a row under **Herdr Desktop** in the Cadence window's sidebar, with its title, its state and the space it's in.
+
+Click one and Herdr comes to the front with that agent's pane selected. If Cadence can't tell for certain which pane it is, it says so. You answer the agent in Herdr: Cadence only shows it.
+
+If you turned on **Follow agents I start in my own terminal**, `claude`, `codex` and `pi` typed in Herdr Desktop run through Cadence, as in any other terminal, and you can answer them from the Inbox.
+
 ## Sign in to Claude
 
 If you can run `claude` in a terminal, you're set. Cadence uses the same sign-in.
