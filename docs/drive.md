@@ -72,7 +72,7 @@ Each time an agent finishes, Cadence updates a note about its work: the goal, wh
 
 ## Share skills between agents
 
-A skill is a folder of instructions an agent can follow. Put one in `skills/` and Claude Code, Codex, Gemini, Grok, OpenCode and Pi can use it on every computer. Goose doesn't get these skills.
+A skill is a folder of instructions an agent can follow. Put one in `skills/` and Claude Code, Codex, Gemini, Grok, OpenCode and Pi can use it on every computer. Goose and Aider don't get these skills.
 
 - To share a skill, an agent writes it as `skills/<name>/SKILL.md`.
 - If Claude Code or Codex makes a skill in its own folder (`~/.claude/skills` or `~/.codex/skills`), Cadence moves it into the drive after 30 seconds without changes. A link stays in its place. A skill in Gemini's or Pi's own folder stays there.
@@ -81,7 +81,7 @@ A skill is a folder of instructions an agent can follow. Put one in `skills/` an
 
 ## Turn parts of it off
 
-**Settings → iPhone & computers → Cadence Drive** has switches for the toolbar ring, the notes and the shared skills. They're all on to start with. **Turn off on this Mac** stops syncing here and leaves your files.
+**Settings → iPhone & computers → Cadence Drive** has three switches: **Show Drive in the toolbar**, **Save agent briefs** (the notes) and **Share skills with every agent**. They're all on to start with. **Turn off on this Mac** stops syncing here and leaves your files.
 
 If your Pro plan ends, syncing pauses. Your files are still in the folder.
 

@@ -40,6 +40,8 @@ Notifications also pass through Apple. [Privacy](#/privacy) says what each one c
 | **See what's waiting.** | A widget on your Home Screen or Lock Screen |
 | **Type with your voice** in any app. | The Cadence keyboard |
 | **Read your shared files** and settle clashing edits (Pro). | **Drive**. See [Cadence Drive](#/drive). |
+| **Read your Mac's terminals** and type in them. | The terminal button at the top of **Agents**. With several computers, it's beside each one's name. |
+| **See how much of your plans you've used**, for each AI subscription and for Cadence Pro. | **Usage**, the button at the top of **Home** |
 | **Keep an agent going when your Mac sleeps** (Pro). | The agent's page. See [Continue in the cloud](#/cloud). |
 
 The status on your Lock Screen says when its news is old, for example because your Mac went to sleep.
@@ -50,11 +52,11 @@ You can also keep your Mac awake from your phone while agents work.
 
 Your words stay in the chat. **Not delivered** under a message means your Mac didn't get it: tap **Retry** to send it again, or **Remove** to drop it. A message that waits for a busy agent is still there after you close the app.
 
-If an answer from the Lock Screen can't be sent, a notification says **Couldn't answer**. If you typed a reply, your words are in it.
+If an answer from the Lock Screen can't be sent, a notification says **Couldn't answer**. If it says **Your answer may have arrived**, your Mac didn't reply: look at the chat before you send it again. If you typed a reply, your words are in the notification.
 
 ## Use your Mac's screen from your phone
 
-On the Mac, turn on **Settings → iPhone & computers → Control this computer from my phone**. Then you can see the screen on your phone, click and type. It's off by default. Your Mac shows a notice while your phone is connected, with a button to stop it.
+On the Mac, turn on **Settings → iPhone & computers → Control this computer from my phone**. Then tap the screen button at the top of **Agents** on your phone to see the screen, click and type. With several computers, it's beside each one's name. While your Mac sleeps, the button isn't there. It's off by default. Your Mac shows a notice while your phone is connected, with a button to stop it.
 
 ## What you need
 

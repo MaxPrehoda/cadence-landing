@@ -233,7 +233,7 @@
 <p>Start Claude Code on another computer, in the same repository and branch, and type &quot;keep going&quot;. It already has the notes.</p>
 <p>Each time an agent finishes, Cadence updates a note about its work: the goal, what&#39;s done, what&#39;s waiting on you and what&#39;s next. The next agent gets it with your first message. The notes are in <code>projects/&lt;project&gt;/briefs/</code>.</p>
 <h2 id="share-skills-between-agents">Share skills between agents</h2>
-<p>A skill is a folder of instructions an agent can follow. Put one in <code>skills/</code> and Claude Code, Codex, Gemini, Grok, OpenCode and Pi can use it on every computer. Goose doesn&#39;t get these skills.</p>
+<p>A skill is a folder of instructions an agent can follow. Put one in <code>skills/</code> and Claude Code, Codex, Gemini, Grok, OpenCode and Pi can use it on every computer. Goose and Aider don&#39;t get these skills.</p>
 <ul>
 <li>To share a skill, an agent writes it as <code>skills/&lt;name&gt;/SKILL.md</code>.</li>
 <li>If Claude Code or Codex makes a skill in its own folder (<code>~/.claude/skills</code> or <code>~/.codex/skills</code>), Cadence moves it into the drive after 30 seconds without changes. A link stays in its place. A skill in Gemini&#39;s or Pi&#39;s own folder stays there.</li>
@@ -241,7 +241,7 @@
 <li>Skills you already have move in when you turn Drive on. If a computer already has a skill with the same name, that computer keeps its own.</li>
 </ul>
 <h2 id="turn-parts-of-it-off">Turn parts of it off</h2>
-<p><strong>Settings → iPhone &amp; computers → Cadence Drive</strong> has switches for the toolbar ring, the notes and the shared skills. They&#39;re all on to start with. <strong>Turn off on this Mac</strong> stops syncing here and leaves your files.</p>
+<p><strong>Settings → iPhone &amp; computers → Cadence Drive</strong> has three switches: <strong>Show Drive in the toolbar</strong>, <strong>Save agent briefs</strong> (the notes) and <strong>Share skills with every agent</strong>. They&#39;re all on to start with. <strong>Turn off on this Mac</strong> stops syncing here and leaves your files.</p>
 <p>If your Pro plan ends, syncing pauses. Your files are still in the folder.</p>
 <h2 id="use-a-different-license-key">Use a different license key</h2>
 <p>Drive goes with the license key. When you paste a different one on this computer, everything in your Drive folder joins that key&#39;s drive, and every computer on that key gets it. The computers on the old key keep what they have.</p>
