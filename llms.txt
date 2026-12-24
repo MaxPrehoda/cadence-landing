@@ -70,6 +70,7 @@
 - [Claude Code stuck or not responding](https://www.cadencevoice.ai/guides/claude-code-stuck): stop, check, retry and resume a stuck session
 - [Claude Code context window full](https://www.cadencevoice.ai/guides/claude-code-context-window-full): compact, clear and see what fills the window
 - [Claude Code permissions generator](https://www.cadencevoice.ai/guides/claude-code-permissions-generator): choose what is allowed, asked and blocked
+- [Claude Code cheat sheet](https://www.cadencevoice.ai/guides/claude-code-cheat-sheet): commands and keyboard shortcuts on one printable page
 - [Claude Code with git worktrees](https://www.cadencevoice.ai/guides/claude-code-git-worktrees): commands, .env files and fixes
 - [Codex notifications on Mac](https://www.cadencevoice.ai/guides/codex-notifications-mac)
 - [Claude Code on iPhone](https://www.cadencevoice.ai/guides/claude-code-on-iphone)
