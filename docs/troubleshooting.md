@@ -2,6 +2,21 @@
 
 Find what you see below and follow the steps. Try **Settings → General** first: if something is missing, Cadence lists it there with a button to fix it.
 
+## Cadence shows a message
+
+| Cadence says | What to do |
+| --- | --- |
+| **Couldn't … Try again.** | Press the button once more. If it fails again, open **Log** in the main window: the newest lines say why. |
+| **Check your internet connection and try again.** | Cadence couldn't reach the internet. Check your Wi-Fi, a VPN or a firewall. |
+| **This Mac's disk is full.** | Free some space, then do it again. Drive continues by itself. |
+| **No AI is connected.** | Open **Settings → AI** and connect one. The Claude or Codex already on your Mac works. |
+| **Claude isn't signed in** | Run `claude` in a terminal and sign in. For Codex, run `codex`. |
+| **Claude is at its usage limit** | Wait until the limit resets, or use another agent. **Usage** shows when that is. |
+| **That agent isn't running any more** | Its message wasn't sent. Start the agent again, then send it. |
+| **It may not have arrived.** | Look at the agent before you send the message again, so it doesn't get it twice. |
+| **The terminal didn't answer.** | Try again. If it keeps happening, press **Restart the terminal** in **Settings → Terminal**. Cadence asks before it interrupts an agent. |
+| **Some settings couldn't be read** | Those settings are back to normal. Set them again in Settings. |
+
 ## The key does nothing
 
 1. Hold the key for longer than a quick tap. Cadence ignores anything under 200 ms.
@@ -20,6 +35,7 @@ If the toolbar says something, this is what it means:
 
 | The toolbar says | What to do |
 | --- | --- |
+| **No microphone** | No microphone is connected. A Mac mini has none, and a MacBook's is off while it's closed. Connect one. |
 | **No mic audio** | Nothing came from the microphone. Allow Cadence in **System Settings → Privacy & Security → Microphone**, and check that the right mic is picked. |
 | **Mic is silent** | The mic is muted or its volume is at zero. Raise it in **System Settings → Sound → Input**. |
 | **Didn't hear you** | The mic works, but Cadence heard no words. Speak a little louder or closer to it. |
@@ -138,7 +154,7 @@ If Cadence's window doesn't come up twice in a row, Cadence starts with every pl
 
 Crashes are saved in `~/Library/Logs/Cadence/panics.log`.
 
-> Logs can contain words you dictated. Read them before you send them to anyone.
+> Since 0.41.0, the log says how many words you dictated, not which ones. It can still name files and folders. Read it before you send it to anyone.
 
 ## Start over with default settings
 

@@ -186,6 +186,55 @@
             <article id="article" class="prose" data-doc="troubleshooting"><!--DOC:ARTICLE-->
 <h1>Troubleshooting</h1>
 <p>Find what you see below and follow the steps. Try <strong>Settings → General</strong> first: if something is missing, Cadence lists it there with a button to fix it.</p>
+<h2 id="cadence-shows-a-message">Cadence shows a message</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th scope="col">Cadence says</th>
+<th scope="col">What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Couldn&#39;t … Try again.</strong></td>
+<td>Press the button once more. If it fails again, open <strong>Log</strong> in the main window: the newest lines say why.</td>
+</tr>
+<tr>
+<td><strong>Check your internet connection and try again.</strong></td>
+<td>Cadence couldn&#39;t reach the internet. Check your Wi-Fi, a VPN or a firewall.</td>
+</tr>
+<tr>
+<td><strong>This Mac&#39;s disk is full.</strong></td>
+<td>Free some space, then do it again. Drive continues by itself.</td>
+</tr>
+<tr>
+<td><strong>No AI is connected.</strong></td>
+<td>Open <strong>Settings → AI</strong> and connect one. The Claude or Codex already on your Mac works.</td>
+</tr>
+<tr>
+<td><strong>Claude isn&#39;t signed in</strong></td>
+<td>Run <code>claude</code> in a terminal and sign in. For Codex, run <code>codex</code>.</td>
+</tr>
+<tr>
+<td><strong>Claude is at its usage limit</strong></td>
+<td>Wait until the limit resets, or use another agent. <strong>Usage</strong> shows when that is.</td>
+</tr>
+<tr>
+<td><strong>That agent isn&#39;t running any more</strong></td>
+<td>Its message wasn&#39;t sent. Start the agent again, then send it.</td>
+</tr>
+<tr>
+<td><strong>It may not have arrived.</strong></td>
+<td>Look at the agent before you send the message again, so it doesn&#39;t get it twice.</td>
+</tr>
+<tr>
+<td><strong>The terminal didn&#39;t answer.</strong></td>
+<td>Try again. If it keeps happening, press <strong>Restart the terminal</strong> in <strong>Settings → Terminal</strong>. Cadence asks before it interrupts an agent.</td>
+</tr>
+<tr>
+<td><strong>Some settings couldn&#39;t be read</strong></td>
+<td>Those settings are back to normal. Set them again in Settings.</td>
+</tr>
+</tbody></table></div>
 <h2 id="the-key-does-nothing">The key does nothing</h2>
 <ol>
 <li>Hold the key for longer than a quick tap. Cadence ignores anything under 200 ms.</li>
@@ -209,6 +258,10 @@
 </tr>
 </thead>
 <tbody><tr>
+<td><strong>No microphone</strong></td>
+<td>No microphone is connected. A Mac mini has none, and a MacBook&#39;s is off while it&#39;s closed. Connect one.</td>
+</tr>
+<tr>
 <td><strong>No mic audio</strong></td>
 <td>Nothing came from the microphone. Allow Cadence in <strong>System Settings → Privacy &amp; Security → Microphone</strong>, and check that the right mic is picked.</td>
 </tr>
@@ -321,7 +374,7 @@
 </code></pre>
 <p>Crashes are saved in <code>~/Library/Logs/Cadence/panics.log</code>.</p>
 <blockquote>
-<p>Logs can contain words you dictated. Read them before you send them to anyone.</p>
+<p>Since 0.41.0, the log says how many words you dictated, not which ones. It can still name files and folders. Read it before you send it to anyone.</p>
 </blockquote>
 <h2 id="start-over-with-default-settings">Start over with default settings</h2>
 <ol>
