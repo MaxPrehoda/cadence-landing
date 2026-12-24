@@ -247,6 +247,14 @@
 <td>Something else took the place of <code>~/Cadence Drive</code>. Put yours back, and Drive continues by itself.</td>
 </tr>
 <tr>
+<td><strong>… shows a different key than before.</strong></td>
+<td>If the server was set up again, run <code>ssh</code> with its name in a terminal: it says which old key to remove. If it wasn&#39;t, ask whoever looks after it before you connect.</td>
+</tr>
+<tr>
+<td><strong>This project belongs to another account</strong></td>
+<td>Git doesn&#39;t read it until you say you trust it. If you do, run the command Cadence shows, then try again.</td>
+</tr>
+<tr>
 <td><strong>The Cadence on that computer is older</strong></td>
 <td>Update Cadence on that computer, then try again.</td>
 </tr>
@@ -358,9 +366,10 @@
 <li>Try again in Cadence. You don&#39;t have to restart it.</li>
 </ol>
 <h2 id="talk-says-it-couldnt-choose-an-agent">Talk says it couldn&#39;t choose an agent</h2>
-<p>Your request wasn&#39;t sent. Talk uses Claude Code to pick the agent, or Codex if Claude isn&#39;t available.</p>
+<p>Your request wasn&#39;t sent. Talk uses Claude Code to pick the agent, or Codex if Claude isn&#39;t available. With an AI key connected, it works without either.</p>
 <ol>
 <li>Run <code>claude</code> in a terminal and check that you&#39;re signed in and not out of usage.</li>
+<li>If you use an AI key, open <strong>Settings → AI</strong> and press <strong>Test</strong> next to it.</li>
 <li>Try again. Or name the agent, like &quot;claude-2, run the tests&quot;, and it goes straight there.</li>
 </ol>
 <h2 id="talk-gives-work-to-the-wrong-agent">Talk gives work to the wrong agent</h2>

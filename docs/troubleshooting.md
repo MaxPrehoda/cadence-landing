@@ -19,6 +19,8 @@ Find what you see below and follow the steps. Try **Settings → General** first
 | **This terminal's folder is in the Trash now** | The agent wasn't started again, because its work would go with the Trash. Put the folder back where it was, then start the agent there. |
 | **This is a copy of a project that isn't at … any more.** | The project has a new name or place, and an agent has its own copy of it. Put the project back there, and the agent's changes show again. Nothing is lost. |
 | **This isn't the Drive folder Cadence knows.** | Something else took the place of `~/Cadence Drive`. Put yours back, and Drive continues by itself. |
+| **… shows a different key than before.** | If the server was set up again, run `ssh` with its name in a terminal: it says which old key to remove. If it wasn't, ask whoever looks after it before you connect. |
+| **This project belongs to another account** | Git doesn't read it until you say you trust it. If you do, run the command Cadence shows, then try again. |
 | **The Cadence on that computer is older** | Update Cadence on that computer, then try again. |
 | **Your plan is paused** | Cadence couldn't check your license for a while. Connect to the internet, and your plan turns back on by itself. |
 | **Some settings couldn't be read** | Those settings are back to normal. Set them again in Settings. |
@@ -116,10 +118,11 @@ An agent can't get its own copy of the project, and you can't see its changes. g
 
 ## Talk says it couldn't choose an agent
 
-Your request wasn't sent. Talk uses Claude Code to pick the agent, or Codex if Claude isn't available.
+Your request wasn't sent. Talk uses Claude Code to pick the agent, or Codex if Claude isn't available. With an AI key connected, it works without either.
 
 1. Run `claude` in a terminal and check that you're signed in and not out of usage.
-2. Try again. Or name the agent, like "claude-2, run the tests", and it goes straight there.
+2. If you use an AI key, open **Settings → AI** and press **Test** next to it.
+3. Try again. Or name the agent, like "claude-2, run the tests", and it goes straight there.
 
 ## Talk gives work to the wrong agent
 

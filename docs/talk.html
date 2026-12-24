@@ -220,7 +220,7 @@
 <p>The second tap must come within 350 milliseconds of the first. On new installs it&#39;s the right Option key. If you picked a different key in setup, tap that one.</p>
 <p>To always type, open <strong>Settings → General</strong> and set <strong>Talk opens ready to</strong> to <strong>Type</strong>. Then press <code>Return</code> to send. A single tap of Option won&#39;t.</p>
 <h2 id="where-your-task-goes">Where your task goes</h2>
-<p>Haiku, a small Claude model, reads your request and picks one:</p>
+<p>An AI reads your request and picks one. It&#39;s Haiku, a small Claude model, unless you chose another:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -266,7 +266,7 @@
 <h2 id="use-one-of-your-skills">Use one of your skills</h2>
 <p>Ask for a Claude Code skill in plain words (&quot;grill me on this plan&quot;) or by name (&quot;use the grilling skill&quot;). Cadence runs it on the agent that gets the task.</p>
 <h2 id="what-claude-sees">What Claude sees</h2>
-<p>To choose an agent, Haiku gets:</p>
+<p>To choose an agent, Claude gets:</p>
 <ul>
 <li>each agent&#39;s name, recap, status, folder, last request and latest output, including Claude Code you opened in other terminals and agents on computers you&#39;ve linked</li>
 <li>your last few requests and where they went</li>
@@ -276,7 +276,8 @@
 </ul>
 <p>The agent only gets the screenshot when it needs to see your screen, like for a visual bug. Anything you select with the camera button always goes along.</p>
 <p>An agent on your <a href="/docs/computers">server</a> gets its own copy of the picture. An agent on another Mac or PC can&#39;t get pictures yet, so describe what you see.</p>
-<p>This runs on your own Claude Code login, with no API key. If Claude is out of usage and you&#39;re signed in to Codex, Codex does it instead. See <a href="/docs/privacy">Privacy</a>.</p>
+<p>This runs on your own Claude Code login, with no API key. If Claude is out of usage and you&#39;re signed in to Codex, Codex does it instead.</p>
+<p>To have another AI choose, open <strong>Settings → AI</strong> and set <strong>Commands and request routing</strong> to it. If you have neither Claude Code nor Codex, the AI key you connected is used by itself. These AIs get your words and the list, but no picture of your whole screen. See <a href="/docs/privacy">Privacy</a>.</p>
 <h2 id="claude-code-open-in-another-app">Claude Code open in another app</h2>
 <p>Cadence can see Claude Code you started in Terminal, iTerm or another app, but it can&#39;t type into it. If that&#39;s the right agent, the pill offers <strong>Move to Cadence and send</strong>.</p>
 <p>Press <code>Return</code> and the same conversation reopens in Cadence, with the same model and permission settings, and gets your request. The old one closes. Press <code>Esc</code> to leave it alone.</p>
@@ -284,7 +285,7 @@
 <ul>
 <li><strong>That agent is waiting on your answer</strong>: your words could be taken as the answer, like saying yes to a permission request. Answer it in the <a href="/docs/inbox">Inbox</a> first, then send again.</li>
 <li><strong>Didn&#39;t catch that</strong>: Cadence heard no words. Tap twice and try again.</li>
-<li><strong>Couldn&#39;t choose an agent</strong>: Cadence couldn&#39;t get an answer from Claude or Codex. The pill says why. Say the agent&#39;s name with your request and it goes straight there.</li>
+<li><strong>Couldn&#39;t choose an agent</strong>: Cadence couldn&#39;t get an answer from an AI. The pill says why. Say the agent&#39;s name with your request and it goes straight there.</li>
 </ul>
 <h2 id="talk-or-dictation">Talk or dictation</h2>
 <p>Tap Option twice and your words go to your agents. Hold it and they&#39;re typed where your cursor is, which is <a href="/docs/dictation">dictation</a>.</p>

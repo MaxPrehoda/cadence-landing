@@ -80,6 +80,8 @@ After that time, `⇧⌘T` opens the agent's conversation again in a new termina
 
 An agent's own copy of the project begins at your last commit. What you haven't committed yet isn't in it, nor are files Git leaves out, such as `.env` or `node_modules`, or the contents of submodules. Commit first, or tell the agent where to find what it needs.
 
+**Changes** also shows what an agent did inside a submodule, file by file.
+
 If an agent with its own copy of the project leaves unfinished work, Cadence keeps the copy and tells you where it is.
 
 ## Carry on with an agent that has ended

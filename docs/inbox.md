@@ -54,7 +54,7 @@ A question you've begun to answer is yours. Once you type or pick something, her
 - **On a question**, your words are the answer.
 - **When an agent asks several things at once**, its questions come one after another. Where it allows more than one answer, tick all that fit.
 - **On a plan**, start with "yes", "approve" or "go" to approve it. Anything else keeps the agent planning, with your words as feedback.
-- **On a permission request**, start with "yes", "allow", "approve" or "ok" to allow it. Anything else says no and gives the agent your words, like "no, use yarn instead".
+- **On a permission request**, start with "yes", "allow", "approve" or "ok" to allow it. Anything else says no and gives the agent your words, like "no, use yarn instead". A plain "ja", "oui" or "sí" is a yes too, and so is the one word for it in Portuguese, Russian, Japanese, Chinese and Korean.
 
 ## Finished work
 
