@@ -233,10 +233,11 @@
 <p>Start Claude Code on another computer, in the same repository and branch, and type &quot;keep going&quot;. It already has the notes.</p>
 <p>Each time an agent finishes, Cadence updates a note about its work: the goal, what&#39;s done, what&#39;s waiting on you and what&#39;s next. The next agent gets it with your first message. The notes are in <code>projects/&lt;project&gt;/briefs/</code>.</p>
 <h2 id="share-skills-between-agents">Share skills between agents</h2>
-<p>A skill is a folder of instructions an agent can follow. Put one in <code>skills/</code> and Claude Code and Codex can use it on every computer.</p>
+<p>A skill is a folder of instructions an agent can follow. Put one in <code>skills/</code> and Claude Code, Codex, Gemini, Grok, OpenCode and Pi can use it on every computer. Goose doesn&#39;t get these skills.</p>
 <ul>
 <li>To share a skill, an agent writes it as <code>skills/&lt;name&gt;/SKILL.md</code>.</li>
-<li>If an agent makes a skill in its own folder (<code>~/.claude/skills</code> or <code>~/.codex/skills</code>), Cadence moves it into the drive after 30 seconds without changes. A link stays in its place.</li>
+<li>If Claude Code or Codex makes a skill in its own folder (<code>~/.claude/skills</code> or <code>~/.codex/skills</code>), Cadence moves it into the drive after 30 seconds without changes. A link stays in its place. A skill in Gemini&#39;s or Pi&#39;s own folder stays there.</li>
+<li>A skill that is new or changed on another computer waits here until you say yes in <strong>Settings → iPhone &amp; computers</strong>.</li>
 <li>Skills you already have move in when you turn Drive on. If a computer already has a skill with the same name, that computer keeps its own.</li>
 </ul>
 <h2 id="turn-parts-of-it-off">Turn parts of it off</h2>
