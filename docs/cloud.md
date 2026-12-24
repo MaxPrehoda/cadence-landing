@@ -36,6 +36,7 @@ Only text files go along, the newest first, up to 20 MB. Files named like secret
 | **Projects** | Git repositories. An agent takes its own plus others it worked in, up to four in all. |
 | **Size** | Up to 300 MB for a repository, 100 MB of uncommitted changes in each, and 400 MB in total |
 | **Age** | Agents active in the last three days |
+| **At once** | Up to five agents |
 
 If an agent can't go, the app tells you why.
 
@@ -46,15 +47,18 @@ It can read, edit, run commands and commit. But:
 - It can't push, pull or open pull requests. Its commits reach your Mac when it comes home.
 - It can't reach your other folders (except the Drive folders you chose), local databases, MCP servers, or passwords and keys stored on your Mac.
 - It doesn't have files that Git ignores. That often includes `.env`.
+- It doesn't have files named like secrets, such as `.env`, `id_rsa` or `credentials.json`, even if they are committed. They stay on your Mac. Your phone lists them before you send the agent.
 - After 15 minutes with nothing to do it pauses. Your next message wakes it up.
 
 It asks before it acts as much as it did on your Mac. Your phone shows **Allow** and **Deny**.
 
 ## If your Mac changed in the meantime
 
-Before it writes the cloud's work, Cadence saves anything you changed on the Mac as a patch in `~/Library/Application Support/Cadence/cloud-backups/`.
+Cadence combines the cloud's work with yours. Your changes and commits stay, and the agent's are added to them.
 
-If you committed to the same branch while the agent was away, Cadence doesn't overwrite it. You get a notification, and the cloud's work waits.
+Sometimes they don't fit together, for example when you both changed the same lines or you switched to another branch. Then Cadence leaves that repository as it is and puts the agent's work on a branch of its own. The notification names the branch, such as `cadence/from-cloud-1a2b3c4d`. To bring it in, ask an agent on your Mac to merge it.
+
+If the conversation went on at your Mac too, Cadence first saves your Mac's copy of it in `~/Library/Application Support/Cadence/cloud-backups/`.
 
 ## What happens to your code
 
