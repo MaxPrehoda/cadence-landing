@@ -164,3 +164,16 @@ test('a lifetime license made by hand, never refreshed by a Mac, is found once i
     assert.deepEqual(await indexLicenses(true), { ...counted, missing: 0, missing_lifetime: 0 });
     assert.equal((await signed(license, 'phone-license', { license_id: 'f'.repeat(16) })).status, 404, 'a license the store does not hold stays unknown');
 });
+
+test('ten codes an hour from one visitor, and what is no address, no code or no pass gets none', async () => {
+    const ask = (body, ip) => call(code, { method: 'POST', body, headers: { 'x-forwarded-for': ip } });
+    for (const wrong of [undefined, 'person', 'a@b', `${'x'.repeat(60)}@${'y'.repeat(200)}.com`]) assert.equal((await ask({ email: wrong }, '198.51.100.1')).status, 422);
+    const asked = await Promise.all(Array.from({ length: 11 }, (_, i) => ask({ email: `nobody${i}@example.com` }, '198.51.100.1')));
+    assert.deepEqual(asked.map((r) => r.status).sort(), [...Array(10).fill(200), 429]);
+    // Neither of these is a guess: the person still has all five.
+    for (let i = 0; i < 6; i++) assert.equal((await ask({ email, code: '12345', pass_sha256: pass }, '198.51.100.2')).status, 409);
+    assert.equal((await ask({ email, code: '123456', pass_sha256: 'short' }, '198.51.100.2')).status, 400);
+    assert.equal([...world.kv.keys()].filter((k) => k.startsWith('phone:tries:')).length, 0);
+    delete process.env.RESEND_API_KEY;
+    assert.equal((await ask({ email }, '198.51.100.3')).status, 503);
+});
