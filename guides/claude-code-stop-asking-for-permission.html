@@ -232,11 +232,11 @@
             <li><strong>The file is outside your project.</strong> Add the folder with <code>/add-dir</code>.</li>
             <li><strong>You approved an edit, not a command.</strong> "Don't ask again" for file edits only lasts until the session ends.</li>
             <li><strong>It's a protected folder.</strong> Outside auto mode, changes to places like <code>.git</code> and <code>.vscode</code> ask even if a rule allows them.</li>
-            <li><strong>You have an ask rule.</strong> It asks in every mode. Look in <code>/permissions</code>.</li>
+            <li><strong>You have an ask rule.</strong> It asks in auto mode too. Look in <code>/permissions</code>.</li>
         </ul>
 
         <h2 id="skip">Should you skip every check?</h2>
-        <p>You'll see <code>--dangerously-skip-permissions</code> suggested a lot. It turns off almost all the checks, including auto mode's. Anthropic says to use it only in a container or virtual machine without internet access, where Claude can't damage your computer.</p>
+        <p>You'll see <code>--dangerously-skip-permissions</code> suggested a lot. It turns off almost all the checks, including auto mode's. Anthropic says to use it only in a container or virtual machine, best without internet access, where Claude can't damage your computer.</p>
         <p>On your own computer, use auto mode.</p>
 
         <h2 id="answer">Answer the rest faster</h2>
@@ -272,7 +272,7 @@
 
     <aside class="try panel" aria-labelledby="try-cadence">
         <h2 id="try-cadence">Try Cadence</h2>
-        <p>All your agents in one window. See which one needs you and answer it with one key. Free, no account. macOS 13 or later on Apple Silicon.</p>
+        <p>All your agents in one window. See which one needs you and answer it with one key. Free, no account. macOS 13 or later on Apple Silicon, or Windows 11 x64.</p>
         <div class="row">
             <a class="btn" href="/download">Download for Mac</a>
             <code>brew install --cask maxprehoda/tap/cadence</code>

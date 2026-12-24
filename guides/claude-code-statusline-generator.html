@@ -272,7 +272,7 @@ printf '%s\n' "$out"</code></pre>
         <h2 id="fix">If it doesn't show</h2>
         <ul>
             <li><strong>Nothing at all?</strong> Run the <code>chmod</code> line above again, then check that <code>jq --version</code> works.</li>
-            <li><strong>Limits or context missing?</strong> They appear after Claude's first reply. The limits only show on a paid Claude plan, not with an API key.</li>
+            <li><strong>Limits or context missing?</strong> They appear after Claude's first reply. The limits show on a Claude Pro, Max or Ultra plan, not with an API key.</li>
             <li><strong>A new project?</strong> Claude Code runs it only in folders you've said you trust. Restart Claude Code and accept.</li>
             <li><strong>Hooks turned off?</strong> <code>"disableAllHooks": true</code> in your settings turns off the status line too.</li>
             <li><strong>Lower than /context?</strong> That's normal. The status line uses Claude's last reply, and <code>/context</code> adds what came after it.</li>
@@ -310,7 +310,7 @@ printf '%s\n' "$out"</code></pre>
 
     <aside class="try panel" aria-labelledby="try-cadence">
         <h2 id="try-cadence">Try Cadence</h2>
-        <p>All your agents in one window. See which one needs you and answer it with one key. Free, no account. macOS 13 or later on Apple Silicon.</p>
+        <p>All your agents in one window. See which one needs you and answer it with one key. Free, no account. macOS 13 or later on Apple Silicon, or Windows 11 x64.</p>
         <div class="row">
             <a class="btn" href="/download">Download for Mac</a>
             <code>brew install --cask maxprehoda/tap/cadence</code>
