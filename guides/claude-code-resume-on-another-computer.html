@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume a Claude Code Session on Another Computer</title>
+    <meta name="description" content="Claude Code conversations stay on the computer where you started them. How to copy one over, hand off with a note, or use a cloud session you can open anywhere.">
+    <meta name="author" content="Cadence Labs">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.cadencevoice.ai/guides/claude-code-resume-on-another-computer">
+    <meta name="theme-color" content="#0b0b0c">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Cadence">
+    <meta property="og:title" content="Resume a Claude Code Session on Another Computer">
+    <meta property="og:description" content="Claude Code conversations stay on the computer where you started them. How to copy one over, hand off with a note, or use a cloud session you can open anywhere.">
+    <meta property="og:url" content="https://www.cadencevoice.ai/guides/claude-code-resume-on-another-computer">
+    <meta property="og:image" content="https://www.cadencevoice.ai/art/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Resume a Claude Code Session on Another Computer">
+    <meta name="twitter:description" content="Claude Code conversations stay on the computer where you started them. How to copy one over, hand off with a note, or use a cloud session you can open anywhere.">
+    <meta name="twitter:image" content="https://www.cadencevoice.ai/art/og.png">
+    <link rel="icon" type="image/png" href="/icon.png">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Resume a Claude Code session on another computer",
+    "description": "Claude Code conversations stay on the computer where you started them. How to copy one over, hand off with a note, or use a cloud session you can open anywhere.",
+    "image": "https://www.cadencevoice.ai/art/og.png",
+    "datePublished": "2026-12-23",
+    "dateModified": "2026-12-23",
+    "inLanguage": "en-US",
+    "proficiencyLevel": "Beginner",
+    "keywords": "Claude Code resume session on another computer, Claude Code resume session on another machine, transfer Claude Code session, move Claude Code conversation, Claude Code sync sessions, claude teleport, Claude Code session location",
+    "author": {
+        "@type": "Organization",
+        "name": "Cadence Labs",
+        "url": "https://www.cadencevoice.ai/"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "Cadence",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.cadencevoice.ai/icon.png"
+        }
+    },
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.cadencevoice.ai/guides/claude-code-resume-on-another-computer"
+    },
+    "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://www.cadencevoice.ai/guides",
+        "name": "Cadence guides"
+    }
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Cadence",
+            "item": "https://www.cadencevoice.ai/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guides",
+            "item": "https://www.cadencevoice.ai/guides"
+        },
+        {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Resume a Claude Code session on another computer",
+            "item": "https://www.cadencevoice.ai/guides/claude-code-resume-on-another-computer"
+        }
+    ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "Do Claude Code sessions sync between computers?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Each one is saved on the computer where it ran. Cloud sessions are the exception, because they belong to your account."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Where does Claude Code save sessions?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "In ~/.claude/projects, in a folder for each project. Each conversation is one .jsonl file named after its session ID."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How do I resume a session after a restart?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "On the same computer, open the project folder and run claude --continue for the last conversation, or claude --resume to pick one."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Can I resume a session from a different folder?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Run claude --resume with the session ID from any folder on the same computer. In the list of sessions, press Ctrl+A to see every project."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Does the conversation include my code?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. It has what was said and the output Claude saw. Move your files with Git."
+            }
+        }
+    ]
+}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/site.css">
+    <script src="/site.js" defer></script>
+    <link rel="stylesheet" href="/guides/guides.css">
+    <script>
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+        document.addEventListener('click', (e) => { if (e.target.closest('a[href="/download"]')) window.va('event', { name: 'download', data: { arch: 'arm64' } }); });
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script defer src="/platform.js"></script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+    <div class="nav-in">
+        <a href="/" class="wordmark">Cadence</a>
+        <nav aria-label="Primary">
+            <a class="opt" href="/docs.html">Docs</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/download" class="btn">Download</a>
+        </nav>
+    </div>
+</header>
+
+<main class="guide">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Cadence</a><span class="sep">/</span><a href="/guides">Guides</a><span class="sep">/</span><span>Another computer</span></nav>
+
+    <h1 class="guide-title">Resume a Claude Code session on another computer</h1>
+
+    <p class="guide-dek">Your conversations don't follow your account. Here are the ways to carry one over.</p>
+
+    <p class="stamp">Last updated: <time datetime="2026-12-23">December 23, 2026</time> · Cadence Labs</p>
+
+    <div class="answer panel">
+        <p class="label">Short answer</p>
+        <p>Copy the conversation's file from <code>~/.claude/projects</code> to the other computer, then run <code>claude --resume</code> with the full path to it. Push and pull your code separately.</p>
+        <p>If you switch often, start with <code>claude --cloud</code>. You can open that session from any computer.</p>
+    </div>
+
+    <nav class="toc" aria-label="On this page">
+        <p class="label">On this page</p>
+        <ol>
+            <li><a href="#why">Why it isn't there</a></li>
+            <li><a href="#copy">Copy the conversation over</a></li>
+            <li><a href="#notes">Hand over with a note</a></li>
+            <li><a href="#cloud">Start it in the cloud</a></li>
+            <li><a href="#remote">Leave it running and control it from elsewhere</a></li>
+            <li><a href="#cadence">Let Cadence carry it</a></li>
+            <li><a href="#questions">Common questions</a></li>
+        </ol>
+    </nav>
+
+    <article class="guide-body prose">
+        <!-- Sources, checked 2026-12-23: https://code.claude.com/docs/en/sessions ; https://code.claude.com/docs/en/agent-sdk/sessions#resume-across-hosts ; https://code.claude.com/docs/en/claude-code-on-the-web ; https://code.claude.com/docs/en/remote-control. Cadence: /docs/cloud, /pricing. -->
+        <h2 id="why">Why it isn't there</h2>
+        <p>Claude Code saves each conversation as a file on the computer where you had it. Signing in with the same account somewhere else doesn't bring it along. Your code doesn't move either, unless you push it.</p>
+
+        <h2 id="copy">Copy the conversation over</h2>
+        <p>Do this when you want the whole conversation, and both computers can reach each other.</p>
+        <ol>
+            <li><strong>Push your code</strong> from the first computer, and pull it on the second. The conversation doesn't include your files.</li>
+            <li><strong>Find the conversation</strong> on the first computer. In the session, type <code>/status</code> to see its ID. The file is in a folder named after your project:
+            <pre><code>ls -t ~/.claude/projects/*/*.jsonl | head -5</code></pre>
+            The newest is at the top.</li>
+            <li><strong>Copy it.</strong> Run this on the second computer, with your own names in it:
+            <pre><code>scp you@first-mac:~/.claude/projects/PROJECT/SESSION-ID.jsonl ~/Desktop/</code></pre></li>
+            <li><strong>Open it</strong> from your project folder on the second computer. Use the full path:
+            <pre><code>claude --resume /Users/you/Desktop/SESSION-ID.jsonl</code></pre></li>
+        </ol>
+        <p>That gives you a copy. What you do next on one computer won't show up on the other. The file can hold code and command output, so don't send it to anyone.</p>
+
+        <h2 id="notes">Hand over with a note</h2>
+        <p>This is often better than moving a long conversation. The next session starts fresh, with only what matters. Ask Claude before you stop:</p>
+        <pre><code>Write HANDOFF.md: what we're doing, what's done, what's left,
+and anything that surprised you. Then commit and push.</code></pre>
+        <p>On the other computer, pull and say:</p>
+        <pre><code>Read HANDOFF.md and carry on.</code></pre>
+
+        <h2 id="cloud">Start it in the cloud</h2>
+        <p>If you know you'll switch, begin there. A cloud session is tied to your account, not to a computer:</p>
+        <pre><code>claude --cloud "Add rate limiting to the API"</code></pre>
+        <p>Open it from any browser at claude.ai/code. To bring it into a terminal, run this in a copy of the same repository:</p>
+        <pre><code>claude --teleport</code></pre>
+        <p>It only works that way round. You can't send a terminal session you already started up to the cloud.</p>
+
+        <h2 id="remote">Leave it running and control it from elsewhere</h2>
+        <p>If the first computer stays on, you don't have to move anything. Type <code>/remote-control</code> in the session, then open it in the Claude app on your phone or in any browser. The work still happens on the first computer, so it can't be asleep.</p>
+        <p>Or connect with SSH and run <code>claude --resume</code> there.</p>
+
+        <h2 id="cadence">Let Cadence carry it</h2>
+        <p><a href="/">Cadence</a> is our Mac app. With Cadence Pro, your agents write their notes to a <a href="/docs/drive">folder your computers share</a>. On your other Mac, type "keep going" and the agent there already has the notes. It needs Pro on both, and it moves the notes, not the full conversation.</p>
+
+        <h2 id="questions">Common questions</h2>
+        <div class="qa">
+            <h3>Do Claude Code sessions sync between computers?</h3>
+            <p>No. Each one is saved on the computer where it ran. Cloud sessions are the exception, because they belong to your account.</p>
+        </div>
+        <div class="qa">
+            <h3>Where does Claude Code save sessions?</h3>
+            <p>In <code>~/.claude/projects</code>, in a folder for each project. Each conversation is one <code>.jsonl</code> file named after its session ID.</p>
+        </div>
+        <div class="qa">
+            <h3>How do I resume a session after a restart?</h3>
+            <p>On the same computer, open the project folder and run <code>claude --continue</code> for the last conversation, or <code>claude --resume</code> to pick one.</p>
+        </div>
+        <div class="qa">
+            <h3>Can I resume a session from a different folder?</h3>
+            <p>Yes. Run <code>claude --resume</code> with the session ID from any folder on the same computer. In the list of sessions, press Ctrl+A to see every project.</p>
+        </div>
+        <div class="qa">
+            <h3>Does the conversation include my code?</h3>
+            <p>No. It has what was said and the output Claude saw. Move your files with Git.</p>
+        </div>
+    </article>
+
+    <aside class="try panel" aria-labelledby="try-cadence">
+        <h2 id="try-cadence">Try Cadence</h2>
+        <p>All your agents in one window. See which one needs you and answer it with one key. Free, no account. macOS 13 or later on Apple Silicon.</p>
+        <div class="row">
+            <a class="btn" href="/download">Download for Mac</a>
+            <code>brew install --cask maxprehoda/tap/cadence</code>
+        </div>
+    </aside>
+
+    <div class="related">
+        <p class="label">Related guides</p>
+        <div class="related-grid">
+            <a href="/guides/claude-code-on-iphone">Claude Code on iPhone<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/guides/coding-agents-on-a-server">Run coding agents on a server<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/guides/keep-claude-code-running-laptop-closed">Does Claude Code keep running when you close your laptop?<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/guides/claude-code-git-worktrees">Claude Code with git worktrees<span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <a href="/docs/inbox">Docs: Inbox<span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+</main>
+
+<footer>
+    <span>© 2026 Cadence Labs</span>
+    <ul><li><a href="/docs.html">Docs</a></li><li><a href="/drive">Drive</a></li><li><a href="/guides">Guides</a></li><li><a href="/compare">Compare</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/blog/">Writing</a></li><li><a href="/changelog.html">Changelog</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="mailto:support@cadencevoice.ai">Support</a></li></ul>
+</footer>
+
+</body>
+</html>
