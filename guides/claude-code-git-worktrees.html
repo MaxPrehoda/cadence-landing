@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude Code Git Worktrees: Setup, .env Files and Common Fixes</title>
+    <meta name="description" content="Give each Claude Code session its own copy of your project. The commands, how to copy .env files, and what to do when a worktree won't start, run or delete.">
+    <meta name="author" content="Cadence Labs">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.cadencevoice.ai/guides/claude-code-git-worktrees">
+    <meta name="theme-color" content="#0b0b0c">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Cadence">
+    <meta property="og:title" content="Claude Code Git Worktrees: Setup, .env Files and Common Fixes">
+    <meta property="og:description" content="Give each Claude Code session its own copy of your project. The commands, how to copy .env files, and what to do when a worktree won't start, run or delete.">
+    <meta property="og:url" content="https://www.cadencevoice.ai/guides/claude-code-git-worktrees">
+    <meta property="og:image" content="https://www.cadencevoice.ai/art/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Claude Code Git Worktrees: Setup, .env Files and Common Fixes">
+    <meta name="twitter:description" content="Give each Claude Code session its own copy of your project. The commands, how to copy .env files, and what to do when a worktree won't start, run or delete.">
+    <meta name="twitter:image" content="https://www.cadencevoice.ai/art/og.png">
+    <link rel="icon" type="image/png" href="/icon.png">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Claude Code with git worktrees",
+    "description": "Give each Claude Code session its own copy of your project. The commands, how to copy .env files, and what to do when a worktree won't start, run or delete.",
+    "image": "https://www.cadencevoice.ai/art/og.png",
+    "datePublished": "2026-12-23",
+    "dateModified": "2026-12-23",
+    "inLanguage": "en-US",
+    "proficiencyLevel": "Beginner",
+    "keywords": "Claude Code git worktree, claude --worktree, Claude Code worktrees, .worktreeinclude, Claude Code worktree env file, git worktree node_modules, git worktree already used, remove git worktree, parallel Claude Code sessions",
+    "author": {
+        "@type": "Organization",
+        "name": "Cadence Labs",
+        "url": "https://www.cadencevoice.ai/"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "Cadence",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.cadencevoice.ai/icon.png"
+        }
+    },
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.cadencevoice.ai/guides/claude-code-git-worktrees"
+    },
+    "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://www.cadencevoice.ai/guides",
+        "name": "Cadence guides"
+    }
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Cadence",
+            "item": "https://www.cadencevoice.ai/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guides",
+            "item": "https://www.cadencevoice.ai/guides"
+        },
+        {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Claude Code with git worktrees",
+            "item": "https://www.cadencevoice.ai/guides/claude-code-git-worktrees"
+        }
+    ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "Where does Claude Code put worktrees?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "In .claude/worktrees/ inside your project, one folder per name. The branch is called worktree- plus the name."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Does a git worktree copy my .env file?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Git only copies files it tracks. With claude --worktree, list the file in .worktreeinclude and Claude Code copies it for you."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Can two worktrees use the same branch?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Git refuses, and says the branch is already used by another worktree. Give each one its own branch."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "What happens to a worktree when I exit Claude Code?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "If it has changes or new commits, Claude Code asks whether to keep it. If it has none and you didn't name the session, it's removed with its branch."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Do worktrees work with Codex and other agents?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Make one with git worktree add, open that folder and start any agent there."
+            }
+        }
+    ]
+}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/site.css">
+    <script src="/site.js" defer></script>
+    <link rel="stylesheet" href="/guides/guides.css">
+    <script>
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+        document.addEventListener('click', (e) => { if (e.target.closest('a[href="/download"]')) window.va('event', { name: 'download', data: { arch: 'arm64' } }); });
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script defer src="/platform.js"></script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+    <div class="nav-in">
+        <a href="/" class="wordmark">Cadence</a>
+        <nav aria-label="Primary">
+            <a class="opt" href="/docs.html">Docs</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/download" class="btn">Download</a>
+        </nav>
+    </div>
+</header>
+
+<main class="guide">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Cadence</a><span class="sep">/</span><a href="/guides">Guides</a><span class="sep">/</span><span>Git worktrees</span></nav>
+
+    <h1 class="guide-title">Claude Code with git worktrees</h1>
+
+    <p class="guide-dek">Two agents in one folder overwrite each other. A worktree gives each one its own copy. Here are the commands, and the fixes for what usually goes wrong.</p>
+
+    <p class="stamp">Last updated: <time datetime="2026-12-23">December 23, 2026</time> · Cadence Labs</p>
+
+    <div class="answer panel">
+        <p class="label">Short answer</p>
+        <p>Open a terminal per task and run <code>claude --worktree search</code>, with a different name each time. Claude Code makes a copy of the project in <code>.claude/worktrees/search/</code>, on its own branch.</p>
+        <p>The copy leaves out <code>.env</code> files and <code>node_modules</code>. List the first in a <a href="#env">.worktreeinclude file</a>, and install the second again.</p>
+    </div>
+
+    <nav class="toc" aria-label="On this page">
+        <p class="label">On this page</p>
+        <ol>
+            <li><a href="#start">Start one</a></li>
+            <li><a href="#env">Copy your .env files</a></li>
+            <li><a href="#install">Install and pick a port</a></li>
+            <li><a href="#merge">Bring the work back</a></li>
+            <li><a href="#fixes">When something goes wrong</a></li>
+            <li><a href="#split">Decide who edits what</a></li>
+            <li><a href="#waiting">See which one is waiting</a></li>
+            <li><a href="#questions">Common questions</a></li>
+        </ol>
+    </nav>
+
+    <article class="guide-body prose">
+        <h2 id="start">Start one</h2>
+        <p>Run this once per task, each in its own terminal:</p>
+        <pre><code>claude --worktree search</code></pre>
+        <pre><code>claude --worktree settings</code></pre>
+        <p>The short form is <code>-w</code>. Leave out the name and Claude Code makes one up. New worktrees start from your default branch, so commits you haven't pushed aren't in them. To start from what you have now, add this to <code>.claude/settings.json</code>:</p>
+        <pre><code>{
+  "worktree": { "baseRef": "head" }
+}</code></pre>
+        <p>Add this line to <code>.gitignore</code>, or the copies show up as new files in your project:</p>
+        <pre><code>.claude/worktrees/</code></pre>
+        <p>To check a pull request in its own copy, use its number:</p>
+        <pre><code>claude --worktree "#1234"</code></pre>
+        <p>For Codex or another agent, make the copy with git and start the agent there:</p>
+        <pre><code>git worktree add ../my-app-search -b search
+cd ../my-app-search
+codex</code></pre>
+
+        <h2 id="env">Copy your .env files</h2>
+        <p>Git leaves out ignored files, so your app may not start in the new folder. Make a file called <code>.worktreeinclude</code> in the root of your project and list what to copy:</p>
+        <pre><code>.env
+.env.local
+config/secrets.json</code></pre>
+        <p>Claude Code only copies files that are on this list and also ignored by git. It does this for worktrees it makes itself. After <code>git worktree add</code>, copy them yourself:</p>
+        <pre><code>cp .env ../my-app-search/</code></pre>
+
+        <h2 id="install">Install and pick a port</h2>
+        <p>A new worktree has no <code>node_modules</code>, virtual environment or build output. Install in each one, or tell Claude to do it first.</p>
+        <p>Two dev servers can't share a port. Give each worktree its own, for example:</p>
+        <pre><code>PORT=3001 npm run dev</code></pre>
+        <p>Databases are easy to forget. If both copies read the same <code>.env</code>, both change the same database.</p>
+
+        <h2 id="merge">Bring the work back</h2>
+        <p>Commit inside the worktree. Then, from your main folder:</p>
+        <pre><code>git merge worktree-search
+git worktree remove .claude/worktrees/search
+git branch -d worktree-search</code></pre>
+        <p>Merge one branch, run your tests, then merge the next. If two branches clash, you'll know which one did it.</p>
+
+        <h2 id="fixes">When something goes wrong</h2>
+        <!-- git messages reproduced locally 2026-12-23. Claude Code behaviour: https://code.claude.com/docs/en/worktrees -->
+        <h3>"is already used by worktree at"</h3>
+        <p>That branch is open in another folder. Use a new branch name, or find the folder with <code>git worktree list</code>.</p>
+        <h3>"contains modified or untracked files, use --force to delete it"</h3>
+        <p>There's work in there that isn't committed. Look before you force it, because <code>--force</code> deletes it for good.</p>
+        <h3>You deleted the folder by hand</h3>
+        <p>Git still remembers it. Clear the old entry with:</p>
+        <pre><code>git worktree prune</code></pre>
+        <p>Your branch and its commits are still there. Changes you hadn't committed are gone.</p>
+        <h3>Claude Code exits with an error about trust</h3>
+        <p>Run plain <code>claude</code> in the project once and answer its trust question. Then try <code>--worktree</code> again.</p>
+        <h3>You want an old conversation back</h3>
+        <p>From your main folder, use the worktree's name and the session ID Claude Code printed when you left:</p>
+        <pre><code>claude --worktree search --resume &lt;session-id&gt;</code></pre>
+        <h3>You used an old name again</h3>
+        <p>If you removed a worktree with <code>git worktree remove</code>, starting a new one with the same name replaces its old branch. Merge or push first, or pick a new name.</p>
+
+        <h2 id="split">Decide who edits what</h2>
+        <p>Worktrees stop agents from overwriting each other while they work. They don't stop a messy merge afterwards. If two agents change the same file in two copies, you sort it out at the end.</p>
+        <p>So give every file one owner before you start. Our free <a href="https://github.com/MaxPrehoda/split-work" rel="noopener">Split Work</a> plugin plans that for you, with a prompt for each agent:</p>
+        <pre><code>/plugin marketplace add MaxPrehoda/split-work
+/plugin install split-work@split-work</code></pre>
+
+        <h2 id="waiting">See which one is waiting</h2>
+        <p>With three or four copies running, one of them has usually stopped to ask you something. <a href="/guides/claude-code-notifications-mac">Notifications</a> help. So does <code>claude agents</code>, which lists the sessions you started in the background.</p>
+        <p>We make <a href="/">Cadence</a>, a free Mac app for this. It groups your agents by project and branch, and moves the one with a question to the top.</p>
+        <figure class="shot">
+            <img src="/art/app/needs-you.webp" alt="The Cadence sidebar. Agents are listed under the worktree they run in, and two that need an answer are at the top." width="1652" height="1230" loading="lazy" decoding="async">
+            <figcaption>Each agent sits under its worktree. The ones waiting for you are at the top.</figcaption>
+        </figure>
+
+        <h2 id="questions">Common questions</h2>
+        <div class="qa">
+            <h3>Where does Claude Code put worktrees?</h3>
+            <p>In <code>.claude/worktrees/</code> inside your project, one folder per name. The branch is called <code>worktree-</code> plus the name.</p>
+        </div>
+        <div class="qa">
+            <h3>Does a git worktree copy my .env file?</h3>
+            <p>No. Git only copies files it tracks. With <code>claude --worktree</code>, list the file in <code>.worktreeinclude</code> and Claude Code copies it for you.</p>
+        </div>
+        <div class="qa">
+            <h3>Can two worktrees use the same branch?</h3>
+            <p>No. Git refuses, and says the branch is already used by another worktree. Give each one its own branch.</p>
+        </div>
+        <div class="qa">
+            <h3>What happens to a worktree when I exit Claude Code?</h3>
+            <p>If it has changes or new commits, Claude Code asks whether to keep it. If it has none and you didn't name the session, it's removed with its branch.</p>
+        </div>
+        <div class="qa">
+            <h3>Do worktrees work with Codex and other agents?</h3>
+            <p>Yes. Make one with <code>git worktree add</code>, open that folder and start any agent there.</p>
+        </div>
+    </article>
+
+    <aside class="try panel" aria-labelledby="try-cadence">
+        <h2 id="try-cadence">Try Cadence</h2>
+        <p>All your agents in one window. See which one needs you and answer it with one key. Free, no account. macOS 13 or later on Apple Silicon.</p>
+        <div class="row">
+            <a class="btn" href="/download">Download for Mac</a>
+            <code>brew install --cask maxprehoda/tap/cadence</code>
+        </div>
+    </aside>
+
+    <div class="related">
+        <p class="label">Related guides</p>
+        <div class="related-grid">
+            <a href="/guides/claude-code-notifications-mac">Claude Code notifications on Mac<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/guides/run-multiple-claude-code-agents">Run multiple Claude Code agents at once<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/compare/claude-code-gui-mac">Claude Code GUI for Mac<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/guides/claude-code-on-iphone">Claude Code on iPhone<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/guides/voice-control-claude-code">Voice control for Claude Code<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/guides/coding-agents-on-a-server">Run Claude Code on a remote server<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/guides/claude-code-and-codex-together">Use Claude Code and Codex together<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/guides/offline-dictation-mac">Offline dictation on a Mac<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/guides/best-tools-parallel-coding-agents">Best tools to run parallel coding agents<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/guides/codex-notifications-mac">Codex notifications on Mac<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/guides/herdr-mac-app">A Mac app for herdr<span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <a href="/docs/inbox">Docs: Inbox<span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+</main>
+
+<footer>
+    <span>© 2026 Cadence Labs</span>
+    <ul><li><a href="/docs.html">Docs</a></li><li><a href="/drive">Drive</a></li><li><a href="/guides">Guides</a></li><li><a href="/compare">Compare</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/blog/">Writing</a></li><li><a href="/changelog.html">Changelog</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="mailto:support@cadencevoice.ai">Support</a></li></ul>
+</footer>
+
+</body>
+</html>
