@@ -152,6 +152,13 @@ macOS asked whether Cadence may control your terminal app, and the answer was no
 - If you chose **Hide for a while**, it comes back by itself.
 - If you unplugged a display, it's on another one.
 
+## Cadence stops answering, and its icon isn't in the menu bar
+
+Version 0.42.1 had this fault. We withdrew it, and 0.42.2 repairs it.
+
+1. Press `⌥⌘Esc`, choose **Cadence** and click **Force Quit**. Agents in terminals keep running.
+2. Open Cadence again and install the update it offers. You can also [download the newest version](/download) and put it in your Applications folder in place of the old one.
+
 ## A plugin doesn't load, or Cadence looks wrong
 
 1. Where the plugin's page would be, Cadence says that it didn't load. Click **Try again** or **Close it**.
