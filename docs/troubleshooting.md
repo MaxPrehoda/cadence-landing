@@ -124,7 +124,7 @@ A restart ends everything that runs in Cadence's terminal, not only the tab in f
 
 1. Open the [Inbox](#/inbox) and answer its question.
 2. If it asks about every step, change **Ask** at the top of the panel to **Edits**. It can then change files without asking, and still asks before it runs commands.
-3. To stop it, open its thread and press **Stop**.
+3. To stop it, open its chat and press **Stop**.
 
 ## My iPhone can't reach my Mac
 

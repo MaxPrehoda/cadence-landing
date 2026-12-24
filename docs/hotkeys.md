@@ -52,7 +52,7 @@ These work while the Inbox panel is in front.
 | `P` | Read the whole plan |
 | `N` | Start the next step Cadence suggests, on a finished card |
 | `B` | Move a finished agent from another terminal into Cadence |
-| `↑` | Open the agent's full thread |
+| `↑` | Open the agent's whole chat |
 | `Esc` | Undo an answer within two seconds, or close |
 | `⌘N` | New agent |
 

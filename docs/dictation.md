@@ -9,7 +9,7 @@ Hold Option in any app and speak. Your words appear at the cursor. Your Mac turn
 
 Words appear while you talk. When you stop, Cadence swaps in the tidied version. To see only the final text, turn off **Type as you speak** in **Settings → Dictation**.
 
-To speak a reply to an agent, press `V` in the [Inbox](#/inbox) or click the mic in the agent's thread.
+To speak a reply to an agent, press `V` in the [Inbox](#/inbox) or click the mic in the agent's chat.
 
 ## Pick how your words come out
 
