@@ -33,20 +33,21 @@ Notifications also pass through Apple. [Privacy](#/privacy) says what each one c
 
 | Do this | Where |
 |---|---|
-| **Answer a question.** You have two seconds to undo it. | **Home**. What needs you is at the top. |
+| **Answer a question.** You have two seconds to undo it. | **Agents**. What needs you is at the top. |
 | **See what an agent is doing**, check the files it changed, and reply with text, voice or a picture. Claude Code, Codex, OpenCode, Goose, Pi, Grok and Aider show their whole chat. | **Agents** |
-| **Hand out work.** Say or type a job. Cadence gives it to the agent already on it, or starts a new one. | The box at the top of **Agents**, or say "Talk to Cadence" to Siri. There's also a button for Control Center, the Lock Screen and the Action Button. |
+| **Hand out work.** Say or type a job. Cadence gives it to the agent already on it, or starts a new one. | The bar at the bottom of every tab but **Settings**, or say "Talk to Cadence" to Siri. There's also a button for Control Center, the Lock Screen and the Action Button. |
 | **Answer without opening the app.** The answers are buttons. When there are more than four, tap the notification to see them all. | The notification. On the Lock Screen it asks for Face ID. |
 | **See what's waiting.** | A widget on your Home Screen or Lock Screen |
 | **Type with your voice** in any app. | The Cadence keyboard |
 | **Read your shared files** and settle clashing edits (Pro). | **Drive**. See [Cadence Drive](#/drive). |
-| **Read your Mac's terminals** and type in them. | The terminal button at the top of **Agents**. With several computers, it's beside each one's name. |
-| **See how much of your plans you've used**, for each AI subscription and for Cadence Pro. | **Usage**, the button at the top of **Home** |
+| **Read your Mac's terminals** and type in them. | Tap your computer's name in **Agents**, then **Terminals**. |
+| **Find what you dictated on this iPhone**, and write or say notes. Both stay on the iPhone and need no computer. | **Feed** |
+| **See how much of your plans you've used**, for each AI subscription and for Cadence Pro. | **Settings → Usage** |
 | **Keep an agent going when your Mac sleeps** (Pro). | The agent's page. See [Continue in the cloud](#/cloud). |
 
 The status on your Lock Screen says when its news is old, for example because your Mac went to sleep.
 
-You can also keep your Mac awake from your phone while agents work.
+You can also keep your Mac awake from your phone while agents work. Tap your Mac's name in **Agents** to find the switch.
 
 ## If a message doesn't get through
 
@@ -56,7 +57,7 @@ If an answer from the Lock Screen can't be sent, a notification says **Couldn't 
 
 ## Use your Mac's screen from your phone
 
-On the Mac, turn on **Settings → iPhone & computers → Control this computer from my phone**. Then tap the screen button at the top of **Agents** on your phone to see the screen, click and type. With several computers, it's beside each one's name. While your Mac sleeps, the button isn't there. It's off by default. Your Mac shows a notice while your phone is connected, with a button to stop it.
+On the Mac, turn on **Settings → iPhone & computers → Control this computer from my phone**. Then tap your Mac's name in **Agents** on your phone and choose **Screen** to see the screen, click and type. While your Mac sleeps, **Screen** isn't there. It's off by default. Your Mac shows a notice while your phone is connected, with a button to stop it.
 
 ## What you need
 
