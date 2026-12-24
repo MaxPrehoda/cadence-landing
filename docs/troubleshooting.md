@@ -100,6 +100,18 @@ You have version 0.4.0 or older. Download the [latest version](https://github.co
 
 If your agents run in herdr, herdr has to be running. Click **+** in the Inbox panel and press **Start herdr**.
 
+## Claude Code works in a terminal, but not in a Cadence chat
+
+An agent in a terminal starts in your own shell and has everything your startup file (`~/.zshrc`) sets. A Cadence chat, the Director and Talk start without it. If your network needs a proxy that is only set there, they can't reach Claude.
+
+Put it into Claude Code's own settings, `~/.claude/settings.json`. It then counts everywhere:
+
+```json
+{ "env": { "HTTPS_PROXY": "http://proxy.example.com:8080" } }
+```
+
+If the file already has something in it, add `env` to what is there. Then send your message again.
+
 ## An agent says "Operation not permitted"
 
 macOS asks once before a program may read your Desktop, Documents, Downloads, an external disk or a network drive. If the answer was no, every agent gets this error there.

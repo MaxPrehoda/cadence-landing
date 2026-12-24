@@ -351,6 +351,12 @@
 <li>If it says an old Anthropic key in your shell is overriding the sign-in, remove <code>ANTHROPIC_API_KEY</code> from your shell&#39;s startup file.</li>
 </ol>
 <p>If your agents run in herdr, herdr has to be running. Click <strong>+</strong> in the Inbox panel and press <strong>Start herdr</strong>.</p>
+<h2 id="claude-code-works-in-a-terminal-but-not-in-a-cadence-chat">Claude Code works in a terminal, but not in a Cadence chat</h2>
+<p>An agent in a terminal starts in your own shell and has everything your startup file (<code>~/.zshrc</code>) sets. A Cadence chat, the Director and Talk start without it. If your network needs a proxy that is only set there, they can&#39;t reach Claude.</p>
+<p>Put it into Claude Code&#39;s own settings, <code>~/.claude/settings.json</code>. It then counts everywhere:</p>
+<pre><code class="language-json">{ &quot;env&quot;: { &quot;HTTPS_PROXY&quot;: &quot;http://proxy.example.com:8080&quot; } }
+</code></pre>
+<p>If the file already has something in it, add <code>env</code> to what is there. Then send your message again.</p>
 <h2 id="an-agent-says-operation-not-permitted">An agent says &quot;Operation not permitted&quot;</h2>
 <p>macOS asks once before a program may read your Desktop, Documents, Downloads, an external disk or a network drive. If the answer was no, every agent gets this error there.</p>
 <ol>
