@@ -105,7 +105,7 @@ Install Cadence on the new Mac and go through setup. Permissions, shortcuts and 
 - **Files and skills in [Cadence Drive](#/drive).** With your Pro key on the new Mac, press **Turn on** there. It joins the same folder.
 - **Agents' work.** Push the branches you want to keep. The copies in `~/.cadence/worktrees/` don't come along.
 
-Dictation history, saved recordings and running agents stay on the old Mac.
+Set up your words, fixes, voice commands, writing styles and AI connections again on the new Mac. Dictation history, saved recordings and running agents stay on the old one.
 
 ## Uninstall
 
