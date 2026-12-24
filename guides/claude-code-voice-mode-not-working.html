@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude Code Voice Mode Not Working? Fixes for Mac</title>
+    <meta name="description" content="Fix Claude Code voice mode by the message you see: not available, microphone denied, nothing when you hold Space, no speech detected, or connection failed.">
+    <meta name="author" content="Cadence Labs">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.cadencevoice.ai/guides/claude-code-voice-mode-not-working">
+    <meta name="theme-color" content="#0b0b0c">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Cadence">
+    <meta property="og:title" content="Claude Code Voice Mode Not Working? Fixes for Mac">
+    <meta property="og:description" content="Fix Claude Code voice mode by the message you see: not available, microphone denied, nothing when you hold Space, no speech detected, or connection failed.">
+    <meta property="og:url" content="https://www.cadencevoice.ai/guides/claude-code-voice-mode-not-working">
+    <meta property="og:image" content="https://www.cadencevoice.ai/art/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Claude Code Voice Mode Not Working? Fixes for Mac">
+    <meta name="twitter:description" content="Fix Claude Code voice mode by the message you see: not available, microphone denied, nothing when you hold Space, no speech detected, or connection failed.">
+    <meta name="twitter:image" content="https://www.cadencevoice.ai/art/og.png">
+    <link rel="icon" type="image/png" href="/icon.png">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Claude Code voice mode not working",
+    "description": "Fix Claude Code voice mode by the message you see: not available, microphone denied, nothing when you hold Space, no speech detected, or connection failed.",
+    "image": "https://www.cadencevoice.ai/art/og.png",
+    "datePublished": "2026-12-23",
+    "dateModified": "2026-12-23",
+    "inLanguage": "en-US",
+    "proficiencyLevel": "Beginner",
+    "keywords": "Claude Code voice mode not working, Claude Code voice mode is not available, Claude Code dictation not working, Claude Code voice microphone access denied, /voice needs a Claude subscription, Claude Code hold space not working",
+    "author": {
+        "@type": "Organization",
+        "name": "Cadence Labs",
+        "url": "https://www.cadencevoice.ai/"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "Cadence",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.cadencevoice.ai/icon.png"
+        }
+    },
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.cadencevoice.ai/guides/claude-code-voice-mode-not-working"
+    },
+    "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://www.cadencevoice.ai/guides",
+        "name": "Cadence guides"
+    }
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Cadence",
+            "item": "https://www.cadencevoice.ai/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guides",
+            "item": "https://www.cadencevoice.ai/guides"
+        },
+        {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Claude Code voice mode not working",
+            "item": "https://www.cadencevoice.ai/guides/claude-code-voice-mode-not-working"
+        }
+    ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "Why is Claude Code voice mode not available?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "You need to be signed in with a claude.ai account. It isn't available with an API key, Amazon Bedrock, Google Cloud or Microsoft Foundry. Your organization can also turn it off."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How do I turn on voice mode in Claude Code?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Type /voice, then hold Space and talk. To tap instead of hold, type /voice tap."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Does voice mode use up my Claude limits?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Anthropic says turning speech into text doesn't count toward your usage limits."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Does Claude Code voice mode work offline?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Your audio goes to Anthropic's servers. For dictation that stays on your Mac, see Offline dictation on Mac."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Can I change the key?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Set voice:pushToTalk in ~/.claude/keybindings.json. A combination like meta+k starts recording at once."
+            }
+        }
+    ]
+}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/site.css">
+    <script src="/site.js" defer></script>
+    <link rel="stylesheet" href="/guides/guides.css">
+    <script>
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+        document.addEventListener('click', (e) => { if (e.target.closest('a[href="/download"]')) window.va('event', { name: 'download', data: { arch: 'arm64' } }); });
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script defer src="/platform.js"></script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+    <div class="nav-in">
+        <a href="/" class="wordmark">Cadence</a>
+        <nav aria-label="Primary">
+            <a class="opt" href="/docs.html">Docs</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/download" class="btn">Download</a>
+        </nav>
+    </div>
+</header>
+
+<main class="guide">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Cadence</a><span class="sep">/</span><a href="/guides">Guides</a><span class="sep">/</span><span>Voice mode fixes</span></nav>
+
+    <h1 class="guide-title">Claude Code voice mode not working</h1>
+
+    <p class="guide-dek">Find the message you see, then do what it says underneath.</p>
+
+    <p class="stamp">Last updated: <time datetime="2026-12-23">December 23, 2026</time> · Cadence Labs</p>
+
+    <div class="answer panel">
+        <p class="label">Short answer</p>
+        <p>Most of the time it's one of three things. You're signed in with an API key instead of a claude.ai account. Your terminal doesn't have permission to use the microphone. Or your terminal doesn't pass on a held key, and <code>/voice tap</code> fixes that.</p>
+    </div>
+
+    <nav class="toc" aria-label="On this page">
+        <p class="label">On this page</p>
+        <ol>
+            <li><a href="#unavailable">"Needs a Claude subscription" or "isn't available"</a></li>
+            <li><a href="#microphone">"Microphone access is denied"</a></li>
+            <li><a href="#space">Nothing happens when you hold Space</a></li>
+            <li><a href="#silent">"No audio" or "No speech detected"</a></li>
+            <li><a href="#connection">"Voice connection failed"</a></li>
+            <li><a href="#stops">It stops before you finish</a></li>
+            <li><a href="#remote">It can't work here</a></li>
+            <li><a href="#questions">Common questions</a></li>
+        </ol>
+    </nav>
+
+    <article class="guide-body prose">
+        <!-- Source, checked 2026-12-23: https://code.claude.com/docs/en/voice-dictation -->
+        <h2 id="unavailable">"Needs a Claude subscription" or "isn't available"</h2>
+        <p>Voice mode only works when you're signed in with a claude.ai account. It doesn't work with an API key, Amazon Bedrock, Google Cloud or Microsoft Foundry.</p>
+        <ol>
+            <li>Type <code>/login</code> and sign in with your Claude account.</li>
+            <li>If it still says no, look for an API key. Claude Code uses the key before your login:
+            <pre><code>echo $ANTHROPIC_API_KEY $ANTHROPIC_AUTH_TOKEN</code></pre></li>
+            <li>If something prints, remove it from your shell settings, open a new terminal and start Claude Code again.</li>
+        </ol>
+        <p>If it says your organization's policy turned voice off, only your administrator can change that.</p>
+
+        <h2 id="microphone">"Microphone access is denied"</h2>
+        <p>Your terminal needs permission, not Claude Code. Open System Settings → Privacy &amp; Security → Microphone, turn on your terminal app, and run <code>/voice</code> again.</p>
+        <p><strong>Your terminal isn't in that list?</strong> Make macOS ask again. For Apple's Terminal:</p>
+        <pre><code>tccutil reset Microphone com.apple.Terminal</code></pre>
+        <p>For iTerm2, use <code>com.googlecode.iterm2</code>. For another app, find its name with <code>osascript -e 'id of app "Ghostty"'</code>. Then quit the terminal with ⌘Q, open it, and run <code>/voice</code>.</p>
+        <p>Don't leave the name off the end. That takes the microphone away from every app on your Mac.</p>
+
+        <h2 id="space">Nothing happens when you hold Space</h2>
+        <p>Watch the prompt while you hold the key:</p>
+        <ul>
+            <li><strong>Spaces keep appearing.</strong> Voice mode is off. Run <code>/voice hold</code>.</li>
+            <li><strong>One or two spaces, then nothing.</strong> It's on, but your terminal isn't telling it the key is held. Use <code>/voice tap</code>, then tap Space to start and tap again to send.</li>
+            <li><strong>Tapping types a space.</strong> In tap mode the prompt has to be empty before you start.</li>
+        </ul>
+
+        <h2 id="silent">"No audio" or "No speech detected"</h2>
+        <p><strong>No audio detected:</strong> your Mac recorded silence. Open System Settings → Sound → Input, pick the right microphone and check that the level moves when you talk. Headphones often take over as the input.</p>
+        <p><strong>No speech detected:</strong> it heard sound but no words. Move closer, and check the language in <code>/config</code>. It uses English unless you change it.</p>
+
+        <h2 id="connection">"Voice connection failed"</h2>
+        <p>Claude Code sends your audio to Anthropic to turn it into text, so it needs a connection.</p>
+        <ul>
+            <li>Turn off your VPN or proxy and try again.</li>
+            <li>If you see "WebSocket upgrade rejected" with a number in the 400s, run <code>/login</code>. Your sign-in may have expired.</li>
+        </ul>
+
+        <h2 id="stops">It stops before you finish</h2>
+        <p>In tap mode, recording stops after 60 seconds without any words, or after 10 minutes in total. Your words stay in the prompt. Press Return to send them, or tap Space to carry on.</p>
+        <p>Older versions stopped after 15 seconds of quiet. Run <code>claude update</code> if yours does.</p>
+
+        <h2 id="remote">It can't work here</h2>
+        <p>Voice mode uses the microphone on the computer that runs Claude Code. It doesn't work over SSH, in cloud sessions, or in VS Code when you're connected to another machine.</p>
+        <p>There, use dictation that types from your Mac instead. Apple's is built in: System Settings → Keyboard → Dictation. <a href="/">Cadence</a>, our free app, does it too. Hold Option in any window, talk, and let go. It turns speech into text on your Mac, so it needs no claude.ai login. It runs on Apple Silicon only.</p>
+        <p><a href="/guides/voice-control-claude-code">Talk to Claude Code</a> compares these side by side.</p>
+
+        <h2 id="questions">Common questions</h2>
+        <div class="qa">
+            <h3>Why is Claude Code voice mode not available?</h3>
+            <p>You need to be signed in with a claude.ai account. It isn't available with an API key, Amazon Bedrock, Google Cloud or Microsoft Foundry. Your organization can also turn it off.</p>
+        </div>
+        <div class="qa">
+            <h3>How do I turn on voice mode in Claude Code?</h3>
+            <p>Type <code>/voice</code>, then hold Space and talk. To tap instead of hold, type <code>/voice tap</code>.</p>
+        </div>
+        <div class="qa">
+            <h3>Does voice mode use up my Claude limits?</h3>
+            <p>No. Anthropic says turning speech into text doesn't count toward your usage limits.</p>
+        </div>
+        <div class="qa">
+            <h3>Does Claude Code voice mode work offline?</h3>
+            <p>No. Your audio goes to Anthropic's servers. For dictation that stays on your Mac, see <a href="/guides/offline-dictation-mac">Offline dictation on Mac</a>.</p>
+        </div>
+        <div class="qa">
+            <h3>Can I change the key?</h3>
+            <p>Yes. Set <code>voice:pushToTalk</code> in <code>~/.claude/keybindings.json</code>. A combination like <code>meta+k</code> starts recording at once.</p>
+        </div>
+    </article>
+
+    <aside class="try panel" aria-labelledby="try-cadence">
+        <h2 id="try-cadence">Try Cadence</h2>
+        <p>All your agents in one window. See which one needs you and answer it with one key. Free, no account. macOS 13 or later on Apple Silicon.</p>
+        <div class="row">
+            <a class="btn" href="/download">Download for Mac</a>
+            <code>brew install --cask maxprehoda/tap/cadence</code>
+        </div>
+    </aside>
+
+    <div class="related">
+        <p class="label">Related guides</p>
+        <div class="related-grid">
+            <a href="/guides/voice-control-claude-code">Talk to Claude Code<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/guides/offline-dictation-mac">Offline dictation on Mac<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/guides/claude-code-notifications-mac">Claude Code notifications on Mac<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/compare/wispr-flow-alternatives">Wispr Flow alternatives<span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <a href="/docs/inbox">Docs: Inbox<span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+</main>
+
+<footer>
+    <span>© 2026 Cadence Labs</span>
+    <ul><li><a href="/docs.html">Docs</a></li><li><a href="/drive">Drive</a></li><li><a href="/guides">Guides</a></li><li><a href="/compare">Compare</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/blog/">Writing</a></li><li><a href="/changelog.html">Changelog</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="mailto:support@cadencevoice.ai">Support</a></li></ul>
+</footer>
+
+</body>
+</html>

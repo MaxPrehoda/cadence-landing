@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude Code with Multiple Accounts on One Mac</title>
+    <meta name="description" content="Use a work and a personal Claude Code account at the same time. One line in your shell keeps the logins apart. How to check, switch, and do the same in Codex.">
+    <meta name="author" content="Cadence Labs">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.cadencevoice.ai/guides/claude-code-multiple-accounts">
+    <meta name="theme-color" content="#0b0b0c">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Cadence">
+    <meta property="og:title" content="Claude Code with Multiple Accounts on One Mac">
+    <meta property="og:description" content="Use a work and a personal Claude Code account at the same time. One line in your shell keeps the logins apart. How to check, switch, and do the same in Codex.">
+    <meta property="og:url" content="https://www.cadencevoice.ai/guides/claude-code-multiple-accounts">
+    <meta property="og:image" content="https://www.cadencevoice.ai/art/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Claude Code with Multiple Accounts on One Mac">
+    <meta name="twitter:description" content="Use a work and a personal Claude Code account at the same time. One line in your shell keeps the logins apart. How to check, switch, and do the same in Codex.">
+    <meta name="twitter:image" content="https://www.cadencevoice.ai/art/og.png">
+    <link rel="icon" type="image/png" href="/icon.png">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Use two Claude Code accounts on one Mac",
+    "description": "Use a work and a personal Claude Code account at the same time. One line in your shell keeps the logins apart. How to check, switch, and do the same in Codex.",
+    "image": "https://www.cadencevoice.ai/art/og.png",
+    "datePublished": "2026-12-23",
+    "dateModified": "2026-12-23",
+    "inLanguage": "en-US",
+    "proficiencyLevel": "Beginner",
+    "keywords": "Claude Code multiple accounts, Claude Code two accounts, Claude Code switch accounts, CLAUDE_CONFIG_DIR, Claude Code work and personal account, Codex multiple accounts, CODEX_HOME",
+    "author": {
+        "@type": "Organization",
+        "name": "Cadence Labs",
+        "url": "https://www.cadencevoice.ai/"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "Cadence",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.cadencevoice.ai/icon.png"
+        }
+    },
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.cadencevoice.ai/guides/claude-code-multiple-accounts"
+    },
+    "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://www.cadencevoice.ai/guides",
+        "name": "Cadence guides"
+    }
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Cadence",
+            "item": "https://www.cadencevoice.ai/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guides",
+            "item": "https://www.cadencevoice.ai/guides"
+        },
+        {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Use two Claude Code accounts on one Mac",
+            "item": "https://www.cadencevoice.ai/guides/claude-code-multiple-accounts"
+        }
+    ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "Can I use two Claude Code accounts at the same time?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Give each one its own folder with CLAUDE_CONFIG_DIR. Both stay signed in, and you can run them side by side."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How do I switch accounts in Claude Code?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Type /login and sign in with the other account. That replaces the current login. To avoid signing in each time, use two folders."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How do I see which account Claude Code is using?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Run claude auth status, or type /status in a session."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Do both accounts share usage limits?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Each session counts toward the account it's signed in to."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How do I log out of just one account?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Run claude-work auth logout. It signs out the account in that folder."
+            }
+        }
+    ]
+}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/site.css">
+    <script src="/site.js" defer></script>
+    <link rel="stylesheet" href="/guides/guides.css">
+    <script>
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+        document.addEventListener('click', (e) => { if (e.target.closest('a[href="/download"]')) window.va('event', { name: 'download', data: { arch: 'arm64' } }); });
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script defer src="/platform.js"></script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+    <div class="nav-in">
+        <a href="/" class="wordmark">Cadence</a>
+        <nav aria-label="Primary">
+            <a class="opt" href="/docs.html">Docs</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/download" class="btn">Download</a>
+        </nav>
+    </div>
+</header>
+
+<main class="guide">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Cadence</a><span class="sep">/</span><a href="/guides">Guides</a><span class="sep">/</span><span>Two accounts</span></nav>
+
+    <h1 class="guide-title">Use two Claude Code accounts on one Mac</h1>
+
+    <p class="guide-dek">Keep work and personal signed in at the same time. It takes one line.</p>
+
+    <p class="stamp">Last updated: <time datetime="2026-12-23">December 23, 2026</time> · Cadence Labs</p>
+
+    <div class="answer panel">
+        <p class="label">Short answer</p>
+        <p>Give the second account its own settings folder. Add <code>alias claude-work='CLAUDE_CONFIG_DIR=~/.claude-work claude'</code> to <code>~/.zshrc</code>, open a new terminal, run <code>claude-work</code> and sign in.</p>
+    </div>
+
+    <nav class="toc" aria-label="On this page">
+        <p class="label">On this page</p>
+        <ol>
+            <li><a href="#setup">Set up a second account</a></li>
+            <li><a href="#check">Check which account you're on</a></li>
+            <li><a href="#separate">What the second account doesn't share</a></li>
+            <li><a href="#switch">Switch accounts without a second folder</a></li>
+            <li><a href="#wrong">When it uses the wrong account</a></li>
+            <li><a href="#codex">Do the same with Codex</a></li>
+            <li><a href="#questions">Common questions</a></li>
+        </ol>
+    </nav>
+
+    <article class="guide-body prose">
+        <!-- Sources, checked 2026-12-23: https://code.claude.com/docs/en/authentication (Log in with multiple accounts) ; https://code.claude.com/docs/en/env-vars ; https://code.claude.com/docs/en/errors ; https://developers.openai.com/codex/config-advanced ; https://developers.openai.com/codex/auth. An empty config folder starting signed out was checked with Claude Code 2.1.357 and Codex 0.179.0. -->
+        <h2 id="setup">Set up a second account</h2>
+        <p>Claude Code keeps your login in its settings folder, <code>~/.claude</code>. Give the second account a folder of its own.</p>
+        <ol>
+            <li>Add this line to <code>~/.zshrc</code>. If you use Bash, add it to <code>~/.bashrc</code>.
+            <pre><code>alias claude-work='CLAUDE_CONFIG_DIR=~/.claude-work claude'</code></pre></li>
+            <li>Open a new terminal window and run it. Claude Code asks you to sign in.
+            <pre><code>claude-work</code></pre></li>
+            <li>Sign in with the second account.</li>
+        </ol>
+        <p>Now <code>claude</code> opens your first account and <code>claude-work</code> opens the second. You can use both at once, in different windows. This is the way <a href="https://code.claude.com/docs/en/authentication" rel="noopener">Anthropic's docs</a> describe.</p>
+
+        <h2 id="check">Check which account you're on</h2>
+        <p>Ask before you start:</p>
+        <pre><code>claude auth status
+claude-work auth status</code></pre>
+        <p>Inside a session, type <code>/status</code>.</p>
+
+        <h2 id="separate">What the second account doesn't share</h2>
+        <p>The new folder starts empty. It has its own:</p>
+        <ul>
+            <li>settings and permission rules</li>
+            <li>plugins</li>
+            <li>conversations, so <code>claude --resume</code> only shows sessions from that account</li>
+            <li><code>CLAUDE.md</code> for all projects</li>
+        </ul>
+        <p>To use the same personal instructions in both, put this line in <code>~/.claude-work/CLAUDE.md</code>:</p>
+        <pre><code>@~/.claude/CLAUDE.md</code></pre>
+        <p>Files inside a project, like its <code>CLAUDE.md</code> and <code>.claude</code> folder, work with either account.</p>
+
+        <h2 id="switch">Switch accounts without a second folder</h2>
+        <p>If you rarely switch, type <code>/login</code> in a session and sign in with the other account. It replaces the first login, so you'll sign in again when you go back.</p>
+
+        <h2 id="wrong">When it uses the wrong account</h2>
+        <ul>
+            <li><strong>You have an API key set.</strong> <code>ANTHROPIC_API_KEY</code> can be used instead of your login. Run <code>echo $ANTHROPIC_API_KEY</code> to see if there is one.</li>
+            <li><strong>Both accounts are Claude Console accounts.</strong> Console sign-ins without an API key are stored outside the settings folder, so two folders don't keep them apart.</li>
+            <li><strong>You put the folder in a settings file.</strong> There, <code>~</code> isn't understood. Write the full path, like <code>/Users/you/.claude-work</code>.</li>
+        </ul>
+
+        <h2 id="codex">Do the same with Codex</h2>
+        <p>Codex uses <code>CODEX_HOME</code>. The folder has to exist first:</p>
+        <pre><code>mkdir -p ~/.codex-work
+alias codex-work='CODEX_HOME=~/.codex-work codex'
+codex-work login</code></pre>
+        <p>Put the alias line in <code>~/.zshrc</code> to keep it. <code>codex-work login status</code> shows whether you're signed in.</p>
+
+        <h2 id="questions">Common questions</h2>
+        <div class="qa">
+            <h3>Can I use two Claude Code accounts at the same time?</h3>
+            <p>Yes. Give each one its own folder with <code>CLAUDE_CONFIG_DIR</code>. Both stay signed in, and you can run them side by side.</p>
+        </div>
+        <div class="qa">
+            <h3>How do I switch accounts in Claude Code?</h3>
+            <p>Type <code>/login</code> and sign in with the other account. That replaces the current login. To avoid signing in each time, use two folders.</p>
+        </div>
+        <div class="qa">
+            <h3>How do I see which account Claude Code is using?</h3>
+            <p>Run <code>claude auth status</code>, or type <code>/status</code> in a session.</p>
+        </div>
+        <div class="qa">
+            <h3>Do both accounts share usage limits?</h3>
+            <p>No. Each session counts toward the account it's signed in to.</p>
+        </div>
+        <div class="qa">
+            <h3>How do I log out of just one account?</h3>
+            <p>Run <code>claude-work auth logout</code>. It signs out the account in that folder.</p>
+        </div>
+    </article>
+
+    <aside class="try panel" aria-labelledby="try-cadence">
+        <h2 id="try-cadence">Try Cadence</h2>
+        <p>All your agents in one window. See which one needs you and answer it with one key. Free, no account. macOS 13 or later on Apple Silicon.</p>
+        <div class="row">
+            <a class="btn" href="/download">Download for Mac</a>
+            <code>brew install --cask maxprehoda/tap/cadence</code>
+        </div>
+    </aside>
+
+    <div class="related">
+        <p class="label">Related guides</p>
+        <div class="related-grid">
+            <a href="/guides/run-multiple-claude-code-agents">Run multiple Claude Code agents<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/guides/claude-code-and-codex-together">Use Claude Code and Codex together<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/guides/claude-code-stop-asking-for-permission">Make Claude Code stop asking for permission<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/guides/claude-code-git-worktrees">Claude Code with git worktrees<span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <a href="/docs/inbox">Docs: Inbox<span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+</main>
+
+<footer>
+    <span>© 2026 Cadence Labs</span>
+    <ul><li><a href="/docs.html">Docs</a></li><li><a href="/drive">Drive</a></li><li><a href="/guides">Guides</a></li><li><a href="/compare">Compare</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/blog/">Writing</a></li><li><a href="/changelog.html">Changelog</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="mailto:support@cadencevoice.ai">Support</a></li></ul>
+</footer>
+
+</body>
+</html>

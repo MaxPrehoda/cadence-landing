@@ -59,6 +59,8 @@
 - [Claude Code notification hook generator](https://www.cadencevoice.ai/guides/claude-code-hook-generator): makes the settings for a sound, banner or spoken alert
 - [Make Claude Code stop asking for permission](https://www.cadencevoice.ai/guides/claude-code-stop-asking-for-permission): auto mode, allow rules, and why prompts keep coming
 - [Does Claude Code keep running when you close your laptop?](https://www.cadencevoice.ai/guides/keep-claude-code-running-laptop-closed): what pauses it, and how to keep it going
+- [Use two Claude Code accounts on one Mac](https://www.cadencevoice.ai/guides/claude-code-multiple-accounts): separate logins with CLAUDE_CONFIG_DIR, and the same for Codex
+- [Claude Code voice mode not working](https://www.cadencevoice.ai/guides/claude-code-voice-mode-not-working): fixes by error message
 - [Claude Code with git worktrees](https://www.cadencevoice.ai/guides/claude-code-git-worktrees): commands, .env files and fixes
 - [Codex notifications on Mac](https://www.cadencevoice.ai/guides/codex-notifications-mac)
 - [Claude Code on iPhone](https://www.cadencevoice.ai/guides/claude-code-on-iphone)
