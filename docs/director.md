@@ -31,7 +31,7 @@ Try these:
 
 It can also read files and run commands that only look, like `ls`, `git status` and `git log`. Any other command asks you in the Inbox.
 
-If you set the button at the top of the [Inbox](#/inbox) to **Full access**, it never asks, even before stopping an agent.
+The Director asks whatever you set the button at the top of the [Inbox](#/inbox) to. **Edits** and **Full access** are for your other agents.
 
 ## Which agents it can reach
 
