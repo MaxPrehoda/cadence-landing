@@ -75,7 +75,7 @@ Every agent is listed below the cards. Click one to open it.
 - **Moon**: step away, and Cadence works through a list of tasks while you're out. Needs Plus or Pro.
 - **Scales**: see and edit what Cadence has learned about how you decide. **One question at a time** is here too.
 - **Ask / Edits / Full access**: sets how much your Cadence chat agents do without asking. Click to change it.
-  - **Ask**: they ask before every action.
+  - **Ask**: they ask before they change anything or run a command.
   - **Edits**: they edit files freely and ask for the rest.
   - **Full access**: they never ask. Use with care.
 - **Speaker**: turns spoken updates on or off.

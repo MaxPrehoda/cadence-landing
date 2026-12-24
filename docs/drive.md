@@ -38,7 +38,7 @@ Right-click a file for **Show in Finder**, **Copy path**, **Rename**, **Move toâ
 
 **Move toâ€¦** lists your folders, the ones you used last at the top. Type to find one, or type a new name to make a folder. Return moves the file.
 
-Search looks inside every text file. Type words, or a regular expression between slashes, like `/TODO|FIXME/`.
+Search looks inside every text file on this computer. A file that's still waiting to be downloaded is found by its name. Type words, or a regular expression between slashes, like `/TODO|FIXME/`.
 
 ## Give a file to an agent
 

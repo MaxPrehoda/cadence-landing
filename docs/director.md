@@ -30,7 +30,7 @@ Try these:
 
 It can also read files and run commands that only look, like `git status` and `ls`. Any other command asks you in the Inbox.
 
-If you set the Inbox panel to **Auto**, it never asks, even before stopping an agent.
+If you set the button at the top of the [Inbox](#/inbox) to **Full access**, it never asks, even before stopping an agent.
 
 ## Which agents it can reach
 
