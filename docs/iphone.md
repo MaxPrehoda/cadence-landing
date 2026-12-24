@@ -47,7 +47,7 @@ Notifications also pass through Apple. [Privacy](#/privacy) says what each one c
 
 The status on your Lock Screen says when its news is old, for example because your Mac went to sleep.
 
-You can also keep your Mac awake from your phone while agents work. Tap your Mac's name in **Agents** to find the switch.
+You can also keep your Mac awake from your phone while agents work. Tap your Mac's name in **Agents** to set it.
 
 ## If a message doesn't get through
 
