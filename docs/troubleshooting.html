@@ -319,6 +319,13 @@
 <li>If it says an old Anthropic key in your shell is overriding the sign-in, remove <code>ANTHROPIC_API_KEY</code> from your shell&#39;s startup file.</li>
 </ol>
 <p>If your agents run in herdr, herdr has to be running. Click <strong>+</strong> in the Inbox panel and press <strong>Start herdr</strong>.</p>
+<h2 id="cadence-says-git-doesnt-run">Cadence says git doesn&#39;t run</h2>
+<p>An agent can&#39;t get its own copy of the project, and you can&#39;t see its changes. git comes with Apple&#39;s command line tools. A new Mac doesn&#39;t have them, and an update of macOS can break them.</p>
+<ol>
+<li>Run <code>xcode-select --install</code> in a terminal and follow the steps on the screen.</li>
+<li>If Cadence says that you have to accept Xcode&#39;s license, open Xcode once and accept it.</li>
+<li>Try again in Cadence. You don&#39;t have to restart it.</li>
+</ol>
 <h2 id="talk-says-it-couldnt-choose-an-agent">Talk says it couldn&#39;t choose an agent</h2>
 <p>Your request wasn&#39;t sent. Talk uses Claude Code to pick the agent, or Codex if Claude isn&#39;t available.</p>
 <ol>

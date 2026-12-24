@@ -92,6 +92,14 @@ You have version 0.4.0 or older. Download the [latest version](https://github.co
 
 If your agents run in herdr, herdr has to be running. Click **+** in the Inbox panel and press **Start herdr**.
 
+## Cadence says git doesn't run
+
+An agent can't get its own copy of the project, and you can't see its changes. git comes with Apple's command line tools. A new Mac doesn't have them, and an update of macOS can break them.
+
+1. Run `xcode-select --install` in a terminal and follow the steps on the screen.
+2. If Cadence says that you have to accept Xcode's license, open Xcode once and accept it.
+3. Try again in Cadence. You don't have to restart it.
+
 ## Talk says it couldn't choose an agent
 
 Your request wasn't sent. Talk uses Claude Code to pick the agent, or Codex if Claude isn't available.
