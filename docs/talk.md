@@ -79,6 +79,8 @@ Press `Return` and the same conversation reopens in Cadence, with the same model
 ## If nothing is sent
 
 - **That agent is waiting on your answer**: your words could be taken as the answer, like saying yes to a permission request. Answer it in the [Inbox](#/inbox) first, then send again.
+- **The agent has a menu, its detailed transcript or a sub-agent open**: your words could pick something in that list. Go back to the conversation in its terminal, then send again.
+- **The agent was started for one task**: an agent started with `claude -p` or `opencode run` reads no messages. Start it without the task to talk to it.
 - **Didn't catch that**: Cadence heard no words. Tap twice and try again.
 - **Couldn't choose an agent**: Cadence couldn't get an answer from an AI. The pill says why. Say the agent's name with your request and it goes straight there.
 
