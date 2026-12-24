@@ -62,6 +62,8 @@ The sidebar lists your agents by project and branch. Anyone waiting for you is a
 
 To change a key, open **Settings → Terminal → Keyboard shortcuts**.
 
+To copy text from a terminal, drag over it and press `⌘C`. If the program uses the mouse itself, like vim, tmux or Claude Code in full screen, hold `⇧` while you drag.
+
 Drop files from Finder on a terminal, a chat, your answer in the Inbox or a new agent's first message. Cadence adds their paths to the text. The agent reads them from there.
 
 ## What stops an agent
