@@ -20,7 +20,9 @@ The code works once, for 10 minutes. Both computers then show each other's agent
 
 Your agents can also send messages to agents on the other computer and start new ones there. If you don't want that, set the computer to **My agents only read**. To stop its agents from acting on this computer, choose **Its agents only read**.
 
-To remove a computer, click **Remove** next to it twice.
+Settings aren't copied between them. You set up your words, voice commands and AI connections on each computer.
+
+To remove a computer, click **Remove** next to it twice. The other computer forgets this one too, if both are on.
 
 ## Add a Linux server
 
@@ -38,7 +40,7 @@ Starting from an empty server? [Run Claude Code on a remote server](/guides/codi
 
 ## If a computer doesn't answer
 
-Settings shows **Not answering** beside a computer that's asleep, offline or doesn't have Cadence open. Its agents come back to your lists when it answers.
+Settings shows **Not answering** beside a computer that's asleep, offline or doesn't have Cadence open. Its agents come back to your lists when it answers. If it hasn't answered for a week, look on the other computer: this one may have been removed there. Remove it here too, then pair them again.
 
 For a server, check that `ssh you@your-server` works in Terminal.
 
