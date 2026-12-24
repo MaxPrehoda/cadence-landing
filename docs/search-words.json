@@ -32,7 +32,7 @@
   "agents-and-clis#agents-you-can-run": "which agents supported claude codex gemini cursor copilot opencode local model ollama chatgpt",
   "agents-and-clis#start-an-agent": "new agent open run launch claude codex project folder",
   "agents-and-clis#what-stops-an-agent": "end kill quit close stop by mistake get back closed tab",
-  "agents-and-clis#sign-in-to-claude": "login log in api key account token",
+  "agents-and-clis#sign-in-to-claude": "login log in api key account token please run /login 401 signed out again",
   "cloud#": "laptop lid closed sleep away keep running run while i night overnight",
   "iphone#pair-your-phone": "connect phone qr code link",
   "iphone#what-you-need": "android ipad ios watch",
@@ -62,7 +62,7 @@
   "troubleshooting#the-terminal-has-stopped-answering": "terminal frozen hangs stuck not responding restart unresponsive",
   "overview#when-it-sends": "delete drafts draft discard undo",
   "voice-commands#ask-for-anything-else": "make this more formal rewrite selected text api key",
-  "drive#find-and-manage-files": "move file rename folder same name twice",
+  "drive#find-and-manage-files": "move file rename folder same name twice file name windows not on my pc question mark colon in file name",
   "settings#iphone-computers": "agent sees my screen stop agent controlling my mac computer use mouse keyboard access unlink remove a computer stolen laptop",
   "troubleshooting#cadence-says-git-doesnt-run": "git is not installed missing xcode command line tools developer tools",
   "agents-and-clis#names": "rename an agent tab change its name",
@@ -70,8 +70,12 @@
   "sets#end-an-agent": "close an agent for good",
   "troubleshooting#an-agent-is-stuck-waiting": "keeps asking for permission stop it asking every step always allow waiting for me",
   "inbox#the-buttons-at-the-top": "always allow stop it asking permission mode approve everything yes to all stop asking me",
-  "agents-and-clis#find-your-way-around-the-window": "split the screen side by side drag drop a file into the chat keyboard only",
+  "agents-and-clis#find-your-way-around-the-window": "split the screen side by side drag drop a file into the chat keyboard only split view two agents at once panes",
   "director#ask-it-something": "what did my agents do summary of the day",
   "computers#use-what-runs-on-the-server": "forward a port ports forwarding tunnel localhost web page dev server preview",
-  "iphone#what-you-can-do": "live activity activities"
+  "iphone#what-you-can-do": "live activity activities",
+  "cloud#what-it-cant-do-there": "in the cloud plan mode planning my skills commands dont work missing settings.local.json allowed forbidden git lfs large files missing env",
+  "cloud#turn-it-on": "sign in expired again sign-in ran out revoked login",
+  "drive#pick-up-where-another-agent-stopped": "handoff notes hand over continue on another computer carry on elsewhere",
+  "drive#large-files-that-keep-changing": "slow upload video waits"
 }

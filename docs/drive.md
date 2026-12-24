@@ -50,6 +50,8 @@ The **Drive** tab shows your folders as a list or a grid. Drag files in to add t
 
 Right-click a file for **Show in Finder**, **Copy path**, **Rename**, **Move to…**, **Duplicate**, **Version history**, **Send to an agent…** and **Move to Trash**.
 
+Windows can't have a file name with `:`, `?`, `*`, `"`, `<`, `>` or `|` in it, or one that ends in a dot. Such a file stays on your other computers, and the **Drive** tab says which one it is. Rename it, and it goes to your PC too.
+
 **Move to…** lists your folders, the ones you used last at the top. Type to find one, or type a new name to make a folder. Return moves the file.
 
 Search looks inside every text file on this computer. A file that's still waiting to be downloaded is found by its name. You can also paste a file's whole path, as **Copy path** gives it. Type words, or a regular expression between slashes, like `/TODO|FIXME/`.
