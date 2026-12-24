@@ -168,12 +168,6 @@ Pick which connection each job tries first. **Automatic** uses Cadence's own ord
 | **Voice and speed** | Samantha, 190 words a minute | Any voice on your Mac. 120 to 300 words a minute. |
 | **Play replies on** | Same as your computer | Send them to headphones instead. While those aren't connected, replies play on your computer's own output. |
 
-**Sending requests**
-
-| Setting | Default | What it does |
-|---|---|---|
-| **Send to the last agent if you say no name** | On | Off: say the agent's name to send it a request. Dictation is never sent to an agent. |
-
 **Advanced**
 
 | Setting | Default | What it does |

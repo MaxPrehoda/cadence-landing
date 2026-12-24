@@ -81,7 +81,7 @@ Claude Code can go on by itself later, with `/loop` or on a schedule. Until then
 
 To wait longer than 60 seconds, change **Undo close time** in **Settings → Terminal**. The limit is 600.
 
-After that time, `⇧⌘T` opens the agent's conversation again in a new terminal. This works for Claude Code, Codex, OpenCode, Goose and Pi.
+After that time, `⇧⌘T` opens the agent's conversation again in a new terminal. This works for Claude Code, Codex, OpenCode, Goose, Pi, Gemini and Grok.
 
 An agent's own copy of the project begins at your last commit. What you haven't committed yet isn't in it, nor are files Git leaves out, such as `.env` or `node_modules`, or the contents of submodules. Commit first, or tell the agent where to find what it needs.
 
@@ -91,7 +91,7 @@ If an agent with its own copy of the project leaves unfinished work, Cadence kee
 
 ## Carry on with an agent that has ended
 
-When Claude Code, Codex, OpenCode, Goose or Pi has ended in a terminal, its conversation isn't lost. In its chat, press **Carry on**. If you had it open as a terminal, hover it in the sidebar, click **⋯**, then **Carry on with its agent**. The same conversation opens in a new terminal, and the old terminal stays open.
+When Claude Code, Codex, OpenCode, Goose, Pi, Gemini or Grok has ended in a terminal, its conversation isn't lost. In its chat, press **Carry on**. If you had it open as a terminal, hover it in the sidebar, click **⋯**, then **Carry on with its agent**. The same conversation opens in a new terminal, and the old terminal stays open. With Grok, this is for conversations held with one of xAI's models.
 
 ## See an agent as a chat
 

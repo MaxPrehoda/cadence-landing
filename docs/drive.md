@@ -27,7 +27,7 @@ If two agents changed the same lines, you get a card in the [Inbox](#/inbox) and
 
 ## Get an old version back
 
-- Cadence keeps the last 200 versions of every file. Open a file, drag along the history bar and press **Restore this version**.
+- Cadence keeps the last 200 versions of every file. Open a file, drag along the history bar and press **Restore this version**. A file you rename or move keeps its versions.
 - Deleted files stay in the **Trash** for 30 days, whichever computer deleted them. This includes files an agent deletes in a terminal. Press **Put back** to restore one, or **Put back all** to restore everything that was deleted in one go.
 
 ## What happens to deleted files
@@ -50,7 +50,7 @@ Right-click a file for **Show in Finder**, **Copy path**, **Rename**, **Move toâ
 
 **Move toâ€¦** lists your folders, the ones you used last at the top. Type to find one, or type a new name to make a folder. Return moves the file.
 
-Search looks inside every text file on this computer. A file that's still waiting to be downloaded is found by its name. Type words, or a regular expression between slashes, like `/TODO|FIXME/`.
+Search looks inside every text file on this computer. A file that's still waiting to be downloaded is found by its name. You can also paste a file's whole path, as **Copy path** gives it. Type words, or a regular expression between slashes, like `/TODO|FIXME/`.
 
 ## Give a file to an agent
 
