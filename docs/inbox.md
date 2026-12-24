@@ -66,6 +66,8 @@ On a Mac, point at Cadence's notification to answer without opening Cadence:
 
 If your Mac is locked, it asks for your password first. If the agent has moved on in the meantime, nothing is answered and Cadence tells you.
 
+If a notification has none of these buttons, macOS may still have to allow them. Open **Settings → General**. If there is a note below **Notifications**, click **Allow** or **Open System Settings** there.
+
 ## Finished work
 
 The recap is 25 words or fewer, written by Haiku, a small Claude model. Suggested replies appear when the agent asked you something or reported a failure.
