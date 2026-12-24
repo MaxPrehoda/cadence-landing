@@ -172,9 +172,21 @@ Each agent is named for its work in 2 to 6 words, like "Landing page download bu
 
 Agents also have a short name, like `claude-2`. Say it in [Talk](#/talk) to pick that agent. To rename a tab, double-click it. The toolbar, the Inbox, notifications and your iPhone use that name too.
 
+## Move a chat from another app
+
+On a Mac, chats you have open in other apps are in the sidebar too, each with its app's name. To go on with one in Cadence, point at its row and click **Move**. It closes in the other app and opens in Cadence, with the same conversation, title and project.
+
+To move several, point at the project's name and click **Move all**. The button says how many. You can also right-click a row to move all from its app. They move one after another.
+
+You can move Claude Code, Codex, Grok and Gemini. A row has no **Move** button when its program can't open the conversation again, or when Cadence isn't sure which conversation it is.
+
+A chat stays where it is while it works or waits for your answer, when words you haven't sent stand in its input box, or when it was started with an option that Cadence can't bring along. Point at **Move** and it says why. In some apps Cadence can't see the input box, so send or clear what you typed first.
+
+If a chat closes there and doesn't open in Cadence, nothing is lost. Its new terminal has the command that opens it again: press Return to run it.
+
 ## Claude Code you started in another app
 
-It shows on the toolbar and in the Inbox, but Cadence can't type into it. To send it work, [move it to Cadence](#/talk).
+It shows on the toolbar and in the Inbox, but Cadence can't type into it. To send it work, [move it to Cadence](#/agents-and-clis#move-a-chat-from-another-app).
 
 To skip that step, turn on **Settings → Terminal → Follow agents I start in my own terminal**. Then `claude`, `codex` or `pi` typed in Terminal, iTerm or your editor runs through Cadence, and you can answer it from the Inbox. Closing that tab ends the agent.
 
@@ -182,13 +194,13 @@ It needs zsh, the Mac's standard shell, and adds one line to `~/.zshrc`. Turning
 
 ## If you use herdr
 
-If [herdr](https://herdr.dev) is already on your Mac, your agents run there, in tabs of your terminal app. To run them in the Cadence window, turn on **Settings → Terminal → Use Cadence's own terminal for agents** and reopen Cadence. Agents already in herdr stay there, and Cadence lists one kind at a time.
+If [herdr](https://herdr.dev) is already on your Mac, your agents run there, in tabs of your terminal app. To run them in the Cadence window, turn on **Settings → Terminal → Use Cadence's own terminal for agents** and reopen Cadence. Agents already in herdr stay there until you [move them](#/agents-and-clis#move-a-chat-from-another-app), and Cadence lists one kind at a time.
 
 ## Agents in Herdr Desktop
 
 On a Mac, agents you start in the Herdr Desktop app show up in Cadence too, with nothing to turn on. Each one has a dot on the toolbar and a row in the Cadence window's sidebar, in the project it works on, with its title and its state.
 
-Click one and Herdr comes to the front with that agent's pane selected. If Cadence can't tell for certain which pane it is, it says so. You answer the agent in Herdr: Cadence only shows it.
+Click one and Herdr comes to the front with that agent's pane selected. If Cadence can't tell for certain which pane it is, it says so. You answer the agent in Herdr: Cadence only shows it, until you [move it](#/agents-and-clis#move-a-chat-from-another-app).
 
 If you turned on **Follow agents I start in my own terminal**, `claude`, `codex` and `pi` typed in Herdr Desktop run through Cadence, as in any other terminal, and you can answer them from the Inbox.
 
