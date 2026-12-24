@@ -36,6 +36,8 @@ A dot opens its agent in the Cadence window. To use another app, open **Settings
 
 If you pick Herdr Desktop, Cadence brings Herdr to the front, with the agent selected if it's already open there. It doesn't open the agent there for you.
 
+An agent on [another of your computers](#/computers) opens in the terminal app you picked, too.
+
 Agents you started as a Cadence chat open in the panel beside the toolbar. They're also in the Cadence window's sidebar, where they get a whole tab.
 
 ## See what each agent is doing
