@@ -2,7 +2,7 @@
 
 One key does everything. Hold Option to type with your voice. Tap it twice to give your agents work.
 
-On new installs it's the right Option key. If you set Cadence up before version 0.19, either Option key works.
+On new installs it's the right Option key. On Windows it's the right Alt key. If you set Cadence up before version 0.19, either Option key works.
 
 ## What the key does
 
