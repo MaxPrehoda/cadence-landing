@@ -34,6 +34,8 @@ Dots after a thin divider are Claude Code running in another app, like Terminal.
 
 A dot opens its agent in the Cadence window. To use another app, open **Settings → Terminal → Open agents in** and pick one, such as Terminal, iTerm, Ghostty, Warp or VS Code. **Try it** shows what a click will do.
 
+If you pick Herdr Desktop, Cadence brings Herdr to the front, with the agent selected if it's already open there. It doesn't open the agent there for you.
+
 Agents you started as a Cadence chat open in the panel beside the toolbar. They're also in the Cadence window's sidebar, where they get a whole tab.
 
 ## See what each agent is doing
