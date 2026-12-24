@@ -12,6 +12,7 @@ Cadence runs the coding agents you already use, like Claude Code and Codex, each
 There are faster ways:
 
 - Click **New agent** above the sidebar in the Cadence window for the agent you used last, in the folder you're in. The arrow beside it offers **New agent as a chat**, **New agent in a terminal**, **Group chat** and **New terminal**.
+- To write the first message or choose another folder in the Cadence window, click the arrow beside **New agent**, then **More options…** and **Pick a folder or first message…**. Projects you have open are at the top of the list, and you can drag a folder onto the field.
 - Tap Option twice and say what you need. See [Talk](#/talk).
 - Rest the pointer on the toolbar's dots and click **New** for another agent of the same kind, in the folder you used last.
 - Press `⌘T` in the Cadence window for a new shell, and type `claude` or `codex` as you always do.
