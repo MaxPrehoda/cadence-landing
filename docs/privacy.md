@@ -68,7 +68,7 @@ You connect these in **Settings → AI**: Claude Code, Codex, an Anthropic, Open
 | Feature | What is sent | When |
 |---|---|---|
 | **Rewritten dictation** | The text of what you said, and up to 3,000 characters from before your cursor or from the terminal you're in. Never audio, or what's in a password field. | Only if you choose **Rewritten to fit the app** |
-| **Smart commands** | What you said, the app and window in front, the text you've selected, and up to 500 characters of your clipboard | When you say the wake word and a command that isn't built in. Needs an Anthropic key. |
+| **Smart commands** | What you said, the app and window in front, the text you've selected, and up to 500 characters of your clipboard | When you say the wake word and a command that isn't built in. |
 | **Spoken summaries** | The agent's message | When updates are read aloud and one is over about 180 words |
 
 If Cadence can't read the text in a terminal, it takes a picture of the terminal and reads it on your Mac. The picture isn't sent or saved.

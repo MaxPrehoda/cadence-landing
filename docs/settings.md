@@ -47,7 +47,7 @@ See [Voice commands](#/voice-commands) for how to use these.
 |---|---|---|
 | **Wake word** | `computer` | Say it first to run a command instead of typing. |
 | **Listen for "Hey Cadence"** | Off | Keeps the mic on so you can talk without pressing your key. |
-| **Smart commands** | On | Handles requests that aren't on the built-in list. Needs an Anthropic API key. |
+| **Smart commands** | On | Handles requests that aren't on the built-in list, with the AI you connected. |
 | **Built-in commands** | | The list of what you can say. |
 | **Your commands** | None | A phrase that opens an app, presses keys or types text. |
 | **App nicknames** | None | Another name for an app. |
