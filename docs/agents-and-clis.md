@@ -103,6 +103,17 @@ It's the same agent in the same place. What you write in the chat is typed into 
 
 This works for agents on this computer: Claude Code, and on a Mac or Linux computer also Codex, OpenCode, Goose, Pi, Grok and Aider. OpenCode, Goose and Pi can use any model, including one that runs on your own computer. Other agents show as terminals.
 
+In each of these chats you read the whole conversation with the agent's changes, answer its questions with buttons, send pictures and stop the agent. The rest differs:
+
+| Agent | Shows its list of steps | Where a command like `/compact` answers | You can carry on after it has ended |
+|---|---|---|---|
+| Claude Code | Yes | In the chat | Yes |
+| Codex, OpenCode, Goose, Grok | Yes | In its terminal | Yes |
+| Pi | It keeps none | In its terminal | Yes |
+| Aider | It keeps none | In the chat | No |
+
+Aider sees a picture only if its model can. When two Aiders run in the same folder, Cadence can't tell their conversations apart. Use their terminals, or start each in a folder of its own.
+
 After `/new` or `/resume` inside Grok, Cadence can't tell which conversation is open and shows no chat. Go on in Grok's terminal, or quit Grok and start it again to get the chat back.
 
 ### Messages you send while it works
