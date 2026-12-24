@@ -16,7 +16,7 @@ You need [Cadence Pro](/pricing), a [paired iPhone](#/iphone) and a Claude Pro o
 3. The agent picks up the same conversation, with your files as they were. It now says **Cloud**. Message it and answer it as usual.
 4. When your Mac wakes, the agent comes home with its changed files, its commits and the rest of the conversation. Anything you send on the way waits and runs on your Mac.
 
-You can also send an agent there while your Mac is awake, with **Send to the cloud**. Then it stays until you bring it back, or for 7 quiet days.
+You can also send an agent there while your Mac is awake, with **Send to the cloud**. Then it stays until you bring it back, or for 7 quiet days. Messages it hasn't read yet go with it.
 
 ## Start a new agent while your Mac is off
 

@@ -23,7 +23,7 @@ Use it like any other folder. Finder, your editor and your terminal all open it.
 
 Cadence combines edits to different lines. CSV and TSV files are combined row by row. Lines that two computers add to the end of the same log, text file or note all stay.
 
-If two agents changed the same lines, you get a card in the [Inbox](#/inbox) and on your iPhone. Keep Claude's combined version, keep one agent's version, or keep both as separate files. You have two seconds to undo. Both agents get the result.
+If two agents changed the same lines, you get a card in the [Inbox](#/inbox) and on your iPhone. Keep Claude's combined version, keep one agent's version, or keep both as separate files. You have two seconds to undo. Both agents get the result. Until you choose, an agent that reads the file with `drive_read` is told that there are two versions, and which one it has.
 
 ## Get an old version back
 
