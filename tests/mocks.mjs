@@ -185,6 +185,7 @@ export function install() {
             return json(r.status, r.body);
         }
         if (u.host === 'api.resend.com' || u.host.endsWith('mailgun.net')) {
+            if (world.emailHold) await world.emailHold;
             if (world.emailFails) return json(500, { message: 'down' });
             const provider = u.host === 'api.resend.com' ? 'resend' : 'mailgun';
             const body = provider === 'resend' ? JSON.parse(init.body) : Object.fromEntries(new URLSearchParams(init.body));
