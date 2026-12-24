@@ -86,6 +86,7 @@
 - [Superwhisper alternatives for Mac](https://www.cadencevoice.ai/compare/superwhisper-alternatives)
 - [Conductor alternatives](https://www.cadencevoice.ai/compare/conductor-alternatives)
 - [Typeless vs Wispr Flow vs Willow](https://www.cadencevoice.ai/compare/typeless-vs-wispr-flow): free plans, prices and privacy
+- [T3 Code alternatives](https://www.cadencevoice.ai/compare/t3-code-alternatives): six other ways to run coding agents
 - [Wispr Flow vs Superwhisper](https://www.cadencevoice.ai/compare/wispr-flow-vs-superwhisper)
 - [Conductor vs cmux](https://www.cadencevoice.ai/compare/conductor-vs-cmux)
 - [Conductor vs Paradev (formerly Superset)](https://www.cadencevoice.ai/compare/conductor-vs-paradev)
