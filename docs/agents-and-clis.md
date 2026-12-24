@@ -37,6 +37,8 @@ Cadence can start all of these. It lists them while they run in its window and s
 
 If Cursor or Copilot is still working after you press **Stop**, Cadence tells you. Press `Ctrl+C` in its terminal then.
 
+If a terminal was open while Cadence updated, press **Restart the terminal** in **Settings → Terminal** once. Until then, some of what is new for agents doesn't work. Cadence asks before it interrupts an agent.
+
 
 Each one has to be installed and signed in on your Mac. **Settings → AI** can install Claude Code for you, and Codex if you have npm or Homebrew. Cadence doesn't manage their accounts or settings.
 
