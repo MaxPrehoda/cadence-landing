@@ -126,6 +126,8 @@ macOS asked whether Cadence may control your terminal app, and the answer was no
 2. Press `⌃⌥⌘P` (Control, Option, Command, P) to turn every plugin off. If that fixes it, a plugin was the cause. Press it again to bring them back as they were.
 3. Press `⇧⌘P`, choose **Plugins…** and turn off the one you suspect. **Remove…** takes away a plugin you installed.
 
+If Cadence's window doesn't come up twice in a row, Cadence starts with every plugin off and tells you.
+
 ## See the logs
 
 **Log** in the main window shows recent activity. For the full log, quit Cadence and start it from a terminal:

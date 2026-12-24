@@ -66,7 +66,7 @@ These work while the Inbox panel is in front.
 
 ## Keys in the main window
 
-Press `⇧⌘P` to see every command and its keys. Change any of them in **Settings → Terminal → Keyboard shortcuts**.
+Press `⇧⌘P` to see every command and its keys. Change any of them in **Settings → Terminal → Keyboard shortcuts**. **Guides and help…** in the same list opens these pages.
 
 ## If the key does nothing
 

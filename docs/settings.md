@@ -18,7 +18,7 @@ The rarer settings are under **Advanced**, at the bottom of a section.
 | **What you use Cadence for** | What you picked in setup | Ticks on or off: dictation, agents, iPhone, more than one computer. |
 | **Set up again** | | Starts setup from the beginning. |
 | **Show the toolbar** | On | The small bar at the edge of your screen. |
-| **Notifications** | On | Tells you when an agent finishes or needs you. |
+| **Notifications** | On | Tells you when an agent finishes or needs you, in a chat or in a terminal. While Cadence is in front, only approval requests and problems show. |
 | **Send anonymous usage counts** | On | Counts which features are used. Never your words, and no ID. See [Privacy](#/privacy). |
 | **Check for updates now** | | Looks for a new version. |
 | **Check for updates automatically** | On | Checks when Cadence opens. You choose when to install. |
@@ -79,7 +79,7 @@ See [Voice commands](#/voice-commands) for how to use these.
 | Setting | Default | What it does |
 |---|---|---|
 | **Font** | Cadence's choice | Any fixed-width font on your Mac. |
-| **Text size** | 13 pt | 8 to 32. |
+| **Text size** | 13 pt | 8 to 32. In a terminal, `⌘+` and `⌘-` change it for now, and `⌘0` goes back. |
 | **Line spacing** | 1 | 0.8 to 2. |
 | **Ligatures** | On | Joins pairs like `=>` into one symbol, in fonts that have them. |
 | **Cursor shape** | Block | Block, bar or underline. |
@@ -158,7 +158,7 @@ Pick which connection each job tries first. **Automatic** uses Cadence's own ord
 |---|---|---|
 | **What agents may do** | Ask first | **Ask first**: agents ask before they act. **Edit files**: they edit freely and ask for the rest. **Full access**: they don't ask. The Inbox panel shows the same switch as **Ask / Edits / Auto**. |
 | **Allow reading and searching without asking** | On | Lets agents read files and search, including the web. |
-| **Give agents their own copy of the project** | On | Each agent works on its own Git branch, in `~/.cadence/worktrees/`. |
+| **Give agents their own copy of the project** | On | An agent you tell Cadence to start works on its own Git branch, in `~/.cadence/worktrees/`. One you start with **+** or in a terminal works in the folder you chose. |
 
 **Spoken replies and requests**
 
@@ -208,7 +208,7 @@ With Cadence Drive on, you also get **Show Drive in the toolbar**, **Save agent 
 |---|---|
 | **Version** | The Cadence you have. |
 | **Report a problem** | **Copy details** copies your version, system and setup state. **Open a report** fills them into a public GitHub issue. |
-| **Links** | The website and the release notes. |
+| **Guides and links** | These guides, what's new in each release, privacy and the website. |
 
 ## In the toolbar's menu
 

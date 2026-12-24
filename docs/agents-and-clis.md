@@ -77,7 +77,7 @@ When you pick **Claude Code**, choose **Terminal** or **Cadence chat**:
 
 A git worktree is a second copy of your repo on its own branch. Two agents can work at once without changing each other's files.
 
-The [Director](#/director) also starts its agents as Cadence chats. Talk can reach those, and each one gets its own copy unless you turn off **Settings → AI → Give agents their own copy of the project**.
+The [Director](#/director) also starts its agents as Cadence chats. Talk can reach those, and each one gets its own copy unless you turn off **Settings → AI → Give agents their own copy of the project**. If you ask for a copy and Git can't make one, the agent doesn't start and Cadence tells you why.
 
 The copies are in `~/.cadence/worktrees/`, on branches named `cadence/<name>-<id>`. Ending an agent commits what it was working on and removes the copy. The branch stays, so you can review and merge it. To see what an agent changed, hover it in the sidebar, click **⋯**, then **Show what it changed**.
 
