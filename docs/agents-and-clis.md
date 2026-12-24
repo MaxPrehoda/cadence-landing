@@ -99,7 +99,7 @@ An agent in a terminal can show as a chat instead. Hover it in the sidebar, clic
 
 It's the same agent in the same place. What you write in the chat is typed into its terminal, and its questions show as buttons. Cadence remembers your choice for each agent. What you typed and didn't send is still there after you quit Cadence.
 
-This works for agents on this computer: Claude Code, and on a Mac or Linux computer also Codex, OpenCode, Goose and Pi. Other agents show as terminals.
+This works for agents on this computer: Claude Code, and on a Mac or Linux computer also Codex, OpenCode, Goose and Pi. OpenCode, Goose and Pi can use any model, including one that runs on your own computer. Other agents show as terminals.
 
 ### Messages you send while it works
 

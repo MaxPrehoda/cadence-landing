@@ -21,14 +21,14 @@ Use it like any other folder. Finder, your editor and your terminal all open it.
 
 ## When two agents edit the same file
 
-Cadence combines edits to different lines. CSV and TSV files are combined row by row.
+Cadence combines edits to different lines. CSV and TSV files are combined row by row. Lines that two computers add to the end of the same log, text file or note all stay.
 
 If two agents changed the same lines, you get a card in the [Inbox](#/inbox) and on your iPhone. Keep Claude's combined version, keep one agent's version, or keep both as separate files. You have two seconds to undo. Both agents get the result.
 
 ## Get an old version back
 
 - Cadence keeps the last 200 versions of every file. Open a file, drag along the history bar and press **Restore this version**.
-- Deleted files stay in the **Trash** for 30 days, whichever computer deleted them. Press **Put back** to restore one.
+- Deleted files stay in the **Trash** for 30 days, whichever computer deleted them. This includes files an agent deletes in a terminal. Press **Put back** to restore one, or **Put back all** to restore everything that was deleted in one go.
 
 ## What happens to deleted files
 
@@ -40,7 +40,7 @@ A computer that was off the whole time loses nothing. When it's back, files you 
 
 ## Large files that keep changing
 
-A log or a database that an agent writes to all the time would be sent again and again. If such a file is large, Drive sends it less often the longer that goes on, up to an hour apart. The **Drive** tab says when its newest version goes. Your other files sync right away as always.
+A log or a database that an agent writes to all the time would be sent again and again. If such a file is large, Drive sends it less often the longer that goes on, up to an hour apart. The **Drive** tab says when its newest version goes. A small file that changes every few seconds is sent up to a minute apart. Your other files sync right away as always.
 
 ## Find and manage files
 
@@ -103,7 +103,7 @@ Read any file and settle cards about clashing edits. In any app's share sheet, *
 - Pro includes 50 GB of storage, 5 GB during the free trial. Older versions, the Trash and agents in the cloud count too.
 - A file can be up to 512 MB.
 - Drive leaves 1 GB free on your disk. Files that don't fit are listed and arrive once you've made room.
-- A document that's open in Word or Excel gets its newer version when you close it. The copies Word keeps beside it while it's open don't sync.
+- A document that's open in Word or Excel gets its newer version when you close it. The copies Word keeps beside it while it's open don't sync. Agents on this computer are told to wait with their changes until you close it.
 - A Mac can't keep two files in one folder if only the capitals in their names differ. Drive asks you to rename one.
 - Windows doesn't allow some names, such as one with a colon. Drive lists those files there, and they sync everywhere else.
 - Files over 100 MB are listed on your other computers and download when you open them.
