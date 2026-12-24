@@ -10,7 +10,7 @@
     // Words around the one that counts: "how do I cancel my plan".
     const FILLER = new Set(('a an the my me i im you your it its is isnt are am be not much do does doesnt dont did didnt can cant cannot could wont ' +
         'to of for in on at with from and or so too very how what which where who why when have has had this that there press ' +
-        'work works working want need please').split(' '));
+        'work works working want need please use').split(' '));
     function wordsOf(q) {
         const typed = low(q).split(/\s+/).map(w => w.replace(/^["“”‘.,?!]+|["“”‘.,?!]+$/g, '')).filter(Boolean);
         const telling = typed.filter(w => !FILLER.has(w));
