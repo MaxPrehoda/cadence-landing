@@ -15,7 +15,7 @@
 //   phone:code:<email id>    JSON { hash, key }: the code's hash and the license it is for (10 minutes)
 //   phone:tries:<email id>   guesses at that code
 const crypto = require('node:crypto');
-const { allow, callerId, creditRefusal, getLicense, keysForEmail, kv, licenseId, liveStatus, readJson, signPhoneGrant } = require('./_billing');
+const { allow, callerId, creditRefusal, getLicense, giveBack, keysForEmail, kv, licenseId, liveStatus, readJson, signPhoneGrant } = require('./_billing');
 const { enabled } = require('./_credits');
 const { maySpend, rememberLicense } = require('./_entitlement');
 const mailer = require('./_email');
@@ -48,7 +48,9 @@ async function sendCode(address, who) {
         ['SET', codeKey(who), JSON.stringify({ hash: hash(who + ':' + code), key }), 'EX', LIFETIME],
         ['SET', triesKey(who), '0', 'EX', LIFETIME],
     ]);
-    await mailer.send(mailer.phoneCodeEmail(address, code));
+    // One that didn't go out isn't one of the three a day.
+    const { sent } = await mailer.send({ ...mailer.phoneCodeEmail(address, code), within: 6000 });
+    if (!sent) await giveBack('phone-code-to', who, 24 * 3600);
 }
 
 module.exports = async function handler(req, res) {

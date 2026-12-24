@@ -109,3 +109,78 @@ test('a refund: the license is off and the subscription ended', async () => {
         return hit;
     });
 });
+
+test('a top-up: one page to pay on, and the credits for what was paid there', async (t) => {
+    const real = Date.now();
+    let clock = real;
+    t.mock.method(Date, 'now', () => clock);
+    await atEveryCommand(async ({ world, api, lic }, cut, where) => {
+        clock = real;
+        Object.assign(process.env, { CADENCE_CREDITS: 'test', VERCEL_ENV: 'preview',
+            CADENCE_CREDITS_RELAY: 'https://relay.test', CADENCE_CREDITS_SECRET: 'x'.repeat(32) });
+        const key = 'CAD-AAAA-BBBB-CCCC-DDDD';
+        // Made by hand: its Stripe customer comes with the first top-up.
+        await api('_billing').setLicense(key, { plan: 'comp', status: 'active' });
+        const told = [];
+        const stores = globalThis.fetch;
+        globalThis.fetch = async (url, init) => {
+            if (url !== 'https://relay.test/api/credits/payment') return stores(url, init);
+            told.push(JSON.parse(init.body));
+            return Response.json({ ok: true });
+        };
+        const ask = (request_id = 'fixture_request_01') =>
+            call(api('credits-checkout'), { method: 'POST', body: { key, kind: 'topup', consent: true, request_id } });
+        const { hit } = await cut(() => ask());
+        // The person presses again, at once and half a minute later; then on another computer.
+        const pages = [];
+        for (const [wait, id] of [[0], [31_000], [0, 'fixture_request_02']]) {
+            clock += wait;
+            pages.push(await ask(id));
+        }
+        assert.deepEqual(pages.slice(1).map((r) => r.status), [200, 200], `${where}: ${JSON.stringify(pages.map((r) => r.body))}`);
+        assert.ok(pages[0].status === 200 || pages[0].body.error === 'checkout_in_progress', `${where}: ${JSON.stringify(pages[0])}`);
+        assert.equal(new Set(pages.filter((r) => r.status === 200).map((r) => r.body.url)).size, 1, `${where}: one page`);
+        const [session, ...more] = Object.values(world.stripe.sessions);
+        assert.deepEqual(more, [], where);
+        assert.equal(Object.keys(world.stripe.customers).length, 1, where);
+
+        const customer = lic(key).customer;
+        Object.assign(session, { customer, livemode: false, status: 'complete', payment_intent: 'pi_1' });
+        const pi = { id: 'pi_1', object: 'payment_intent', customer, livemode: false, status: 'succeeded', currency: 'usd', amount_received: 1000, metadata: session.metadata };
+        world.stripe.payment_intents.pi_1 = pi;
+        assert.equal((await call(api('stripe-webhook'), signedEvent('payment_intent.succeeded', pi))).status, 200, where);
+        assert.equal((await ask()).body.error, 'checkout_paid', where);
+        assert.deepEqual(told.map((d) => [d.payment_id, d.grant_micros]), [['pi_1', 6_900_000]], where);
+        return hit;
+    });
+});
+
+test('a paid or refunded top-up: the relay hears of it once Stripe has a 200', async () => {
+    for (const [type, back] of [['payment_intent.succeeded', 0], ['charge.refunded', 6_900_000], ['charge.dispute.created', 6_900_000]]) {
+        await atEveryCommand(async ({ world, api }, cut, where) => {
+            Object.assign(process.env, { CADENCE_CREDITS: 'test', VERCEL_ENV: 'preview',
+                CADENCE_CREDITS_RELAY: 'https://relay.test', CADENCE_CREDITS_SECRET: 'x'.repeat(32) });
+            const key = 'CAD-AAAA-BBBB-CCCC-DDDD';
+            await api('_billing').setLicense(key, { plan: 'monthly', customer: 'cus_1', status: 'active', period_end: 2_100_000_000 });
+            const told = [];
+            const stores = globalThis.fetch;
+            globalThis.fetch = async (url, init) => {
+                if (url !== 'https://relay.test/api/credits/payment') return stores(url, init);
+                told.push(JSON.parse(init.body));
+                return Response.json({ ok: true });
+            };
+            assert.equal((await call(api('credits-checkout'), { method: 'POST', body: { key, kind: 'topup', consent: true, request_id: 'fixture_request_01' } })).status, 200);
+            const [session] = Object.values(world.stripe.sessions);
+            Object.assign(session, { customer: 'cus_1', livemode: false, status: 'complete', payment_intent: 'pi_1' });
+            const pi = { id: 'pi_1', object: 'payment_intent', customer: 'cus_1', livemode: false, status: 'succeeded', currency: 'usd', amount_received: 1000, metadata: session.metadata };
+            world.stripe.payment_intents.pi_1 = pi;
+            const about = back ? { payment_intent: 'pi_1', livemode: false, amount_refunded: 1000, refunded: true } : pi;
+            const send = () => call(api('stripe-webhook'), signedEvent(type, about));
+            const { answer, hit } = await cut(send);
+            await delivered(world, answer, send);
+            assert.ok(told.length >= 1 && told.every((d) => d.payment_id === 'pi_1' && d.reversed_micros === back), `${type}, ${where}: ${JSON.stringify(told)}`);
+            assert.equal(Object.fromEntries(world.kv.get(`lic:${key}`)).status, 'active', where);
+            return hit;
+        });
+    }
+});

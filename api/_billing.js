@@ -695,6 +695,16 @@ async function allow(name, id, max, windowSeconds) {
     }
 }
 
+// Takes one back that brought nothing: an email that didn't go out. The SET
+// keeps a count that ran out meanwhile from coming back without an end.
+async function giveBack(name, id, windowSeconds) {
+    const rkey = `rl:${name}:${id}`;
+    await kv([
+        ['SET', rkey, '0', 'EX', windowSeconds, 'NX'],
+        ['DECR', rkey],
+    ]).catch((e) => console.error('[billing] rate limit', e.message));
+}
+
 // ---------------------------------------------------------------------------
 // Creating a license from a finished Checkout session (webhook and the
 // welcome page both call this, possibly at once; every write here can be
@@ -806,11 +816,20 @@ async function sendPurchaseEmail(key) {
 const EMAIL_TRIES = 8;
 async function purchaseEmailOwed(key) {
     if (!mailer.provider()) return false;
-    const lic = await getLicense(key);
-    if (!lic || !lic.email || lic.emailed) return false;
-    // Another delivery is sending it right now; it asks for the retry if it fails.
-    const [sending] = await kv([['EXISTS', `lic:mailing:${key}`]]);
-    if (sending) return false;
+    let lic;
+    // Somebody else is sending it right now. If that is the welcome page, only
+    // this delivery can ask for the retry, so it waits for how that ends (the
+    // email service has 8 seconds). One that never says counts as failed.
+    for (const until = Date.now() + 10_000; ; await new Promise((r) => setTimeout(r, 250))) {
+        lic = await getLicense(key);
+        if (!lic || !lic.email || lic.emailed) return false;
+        const [sending] = await kv([['EXISTS', `lic:mailing:${key}`]]);
+        if (!sending) break;
+        if (Date.now() >= until) return true;
+    }
+    // It can have gone out between the two looks.
+    lic = await getLicense(key);
+    if (!lic || lic.emailed) return false;
     if (Number(lic.email_tries || 0) >= EMAIL_TRIES) {
         console.error('[billing] purchase email given up after', EMAIL_TRIES, 'tries; send the key by hand');
         return false;
@@ -877,6 +896,7 @@ module.exports = {
     releaseDevice,
     callerId,
     allow,
+    giveBack,
     licenseFromSession,
     sendPurchaseEmail,
     purchaseEmailOwed,
