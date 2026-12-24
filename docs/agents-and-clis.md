@@ -46,7 +46,9 @@ Each one has to be installed and signed in on your Mac. **Settings → AI** can 
 
 ## Find your way around the window
 
-The sidebar lists your agents by project and branch. Anyone waiting for you is at the top, under **Needs you**.
+The sidebar lists every agent by project and branch, with the [Director](#/director) first. Agents that run in another app are in the same list, with the app's name beside them. Click one to read its conversation, or to go to it where it runs. Anyone waiting for you is at the top, under **Needs you**.
+
+While the sidebar is open, it takes the place of the tabs. Hide it, and the tabs are back.
 
 | Key | What it does |
 |---|---|
@@ -58,7 +60,7 @@ The sidebar lists your agents by project and branch. Anyone waiting for you is a
 | `⌘W` / `⌥⌘W` | Close a terminal / a tab |
 | `⇧⌘T` | Bring back what you closed last |
 | `⌘/` | Show or hide the sidebar |
-| `⇧⌘P` | Show every command |
+| `⇧⌘P` | Search agents, commands and what's in your terminals |
 
 To change a key, open **Settings → Terminal → Keyboard shortcuts**.
 
@@ -177,7 +179,7 @@ If [herdr](https://herdr.dev) is already on your Mac, your agents run there, in 
 
 ## Agents in Herdr Desktop
 
-On a Mac, agents you start in the Herdr Desktop app show up in Cadence too, with nothing to turn on. Each one has a dot on the toolbar and a row under **Herdr Desktop** in the Cadence window's sidebar, with its title, its state and the space it's in.
+On a Mac, agents you start in the Herdr Desktop app show up in Cadence too, with nothing to turn on. Each one has a dot on the toolbar and a row in the Cadence window's sidebar, in the project it works on, with its title and its state.
 
 Click one and Herdr comes to the front with that agent's pane selected. If Cadence can't tell for certain which pane it is, it says so. You answer the agent in Herdr: Cadence only shows it.
 

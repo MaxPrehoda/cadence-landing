@@ -105,8 +105,8 @@ See [Voice commands](#/voice-commands) for how to use these.
 | **Sidebar** | Left | Left, right or hidden. |
 | **Sidebar width** | 248 pt | 180 to 480. You can also drag its edge. |
 | **Group the sidebar by** | Project | Or computer, what agents are doing, or nothing. |
-| **Tabs** | Top | Top, bottom or hidden. |
-| **Status bar** | On | The line at the bottom with the folder, computer and theme. |
+| **Tabs** | Top | Top, bottom or hidden. They show while the sidebar is hidden. |
+| **Status bar** | On | The line at the bottom with the folder, computer, version and text size. |
 | **Title bars** | On | The thin bar on each terminal with its name and buttons. |
 | **Density** | Comfortable | Compact fits more on screen. |
 
