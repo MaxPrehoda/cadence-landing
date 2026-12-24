@@ -108,7 +108,7 @@ If you dictate on your phone with your Mac's speech model, the audio goes to you
 
 This is off until you turn it on, and it needs Pro. While it's on:
 
-- Your Mac keeps an encrypted copy of each Claude Code agent on Cadence's relay. The copy holds the repository's current commit, your uncommitted changes, the conversation, `~/.claude/CLAUDE.md`, the project's memory folder, a few Claude Code settings, your Git name and email, and your cloud sign-in to Claude. Each agent has its own key, made from your pairing. The relay can't read the copy.
+- Your Mac keeps an encrypted copy of each Claude Code agent on Cadence's relay. The copy holds the repository's current commit, your uncommitted changes, the conversation, `~/.claude/CLAUDE.md`, the project's memory folder, a few Claude Code settings, your Git name and email, your time zone, and your cloud sign-in to Claude. Each agent has its own key, made from your pairing. The relay can't read the copy.
 - If you choose **Drive folders for cloud agents**, the copy also holds the text files in them, up to 20 MB. Files named like secrets stay on your Mac.
 - If you turn on **Start new agents while this Mac is off**, your Mac also keeps encrypted copies of the 5 folders you used last there. Turning it off removes them.
 - When you tap **Continue in the cloud** on your phone, or start a new agent there, the relay is given that one agent's key. It passes the key to a private Vercel Sandbox in San Francisco. This is the only time the relay handles a key that opens your encrypted data. The sandbox opens that agent's copy and runs it with Claude Code, on your own Claude plan. It works on the files unencrypted.

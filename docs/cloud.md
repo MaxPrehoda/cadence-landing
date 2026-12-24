@@ -70,7 +70,7 @@ If the conversation went on at your Mac too, Cadence first saves your Mac's copy
   - the repository's current commit and your uncommitted changes
   - the conversation
   - `~/.claude/CLAUDE.md`, the project's memory folder and a few Claude Code settings
-  - your Git name and email, and your cloud sign-in to Claude
+  - your Git name and email, your time zone, and your cloud sign-in to Claude
 - **When you tap Continue in the cloud**, your phone gives the relay that one agent's key. The relay passes it to a private machine made for that agent. The machine opens the copy and works on it unencrypted, like Claude Code on your Mac. It never gets the keys to your other agents.
 - **The machine** is a Vercel Sandbox in San Francisco. The conversation goes to Anthropic through Claude Code, on your plan.
 - **When the agent comes home**, Cadence deletes the machine and everything the cloud saved. If your Mac never takes it back, the machine's disk is deleted after 14 days.
