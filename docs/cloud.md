@@ -58,6 +58,7 @@ It can read, edit, run commands and commit. But:
 - It doesn't have files that Git ignores. That often includes `.env`.
 - It doesn't have files named like secrets, such as `.env`, `id_rsa` or `credentials.json`, even if they are committed. They stay on your Mac. Your phone lists them before you send the agent.
 - It doesn't have what is in files kept with Git LFS, only the short text that stands for each.
+- It doesn't have what is in Git submodules. Their folders are empty there, and what an agent writes into one doesn't come home.
 - Skills, commands and subagents from your own `~/.claude` folder stay on your Mac. Those in the project go along.
 - After 15 minutes with nothing to do it pauses. Your next message wakes it up.
 
