@@ -38,10 +38,11 @@ async function inEveryOrder(names, before, look) {
                 deleted: ['customer.subscription.deleted', stale],
                 refunded: ['charge.refunded', { payment_intent: 'pi_1', refunded: true, invoice: 'in_1' }],
             };
+            const deliver = (name) => call(require('../api/stripe-webhook.js'), signedEvent(...events[name]));
             const send = async (name) => {
-                for (let n = 0; (await call(require('../api/stripe-webhook.js'), signedEvent(...events[name]))).status !== 200; n++) assert.ok(n < 4, name);
+                for (let n = 0; (await deliver(name)).status !== 200; n++) assert.ok(n < 4, name);
             };
-            await before(send, sub);
+            await before(send, sub, { world, deliver });
             const where = `${order.join(', ')}${together ? ' at once' : ''}`;
             for (let twice = 0; twice < 2; twice++) {
                 if (together) await Promise.all(order.map(send));
@@ -85,6 +86,40 @@ test('a refund that comes before its purchase: off, and nothing is charged again
     await inEveryOrder(['paid', 'created', 'updated'], (send) => send('refunded'), async ({ sub, where, ask }) => {
         assert.deepEqual([sub.status, (await ask()).status], ['canceled', 402], where);
     });
+});
+
+// Nothing else turns this one off: a cancel that didn't get through has to be asked for again.
+test('a refund before its purchase is delivered again until its subscription has ended', async () => {
+    const before = async (send, sub, { world, deliver }) => {
+        for (const status of [500, 429, 403]) {
+            world.stripe.refuse = ({ method }) => method === 'DELETE' && { status, message: 'no' };
+            assert.equal((await deliver('refunded')).status, 500, `the cancel answers ${status}`);
+            assert.equal(sub.status, 'active');
+        }
+        world.stripe.refuse = null;
+        assert.equal((await deliver('refunded')).status, 200);
+        const cancels = () => world.stripe.calls.filter((c) => c.method === 'DELETE').length;
+        const asked = cancels();
+        assert.equal((await deliver('refunded')).status, 200, 'it has ended already');
+        assert.equal(cancels(), asked);
+    };
+    await inEveryOrder(['paid', 'created'], before, async ({ sub, where, ask }) => {
+        assert.deepEqual([sub.status, (await ask()).status], ['canceled', 402], where);
+    });
+});
+
+test('a refund whose subscription this key may not read is no reason to deliver it for days', async () => {
+    const before = async (send, sub, { world, deliver }) => {
+        const answer = (status) => (world.stripe.refuse = ({ method, path }) => method === 'GET' && path.startsWith('subscriptions/') && { status, message: 'no' });
+        for (const status of [401, 403, 404]) {
+            answer(status);
+            assert.equal((await deliver('refunded')).status, 200, `${status}`);
+        }
+        answer(500);
+        assert.equal((await deliver('refunded')).status, 500);
+        world.stripe.refuse = null;
+    };
+    await inEveryOrder(['paid'], before, async ({ sub }) => assert.equal(sub.status, 'active'));
 });
 
 test('a refund before its purchase ends nothing else: another product, an earlier payment, a part of it', async () => {
