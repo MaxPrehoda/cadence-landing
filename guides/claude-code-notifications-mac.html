@@ -103,7 +103,7 @@
             "name": "Why does my Claude Code hook not show a notification?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Run chmod +x on the script, and start a new session after changing the settings. Then allow notifications from Script Editor in System Settings. That's where osascript notifications come from."
+                "text": "Run chmod +x on the script, and run /hooks to check that it's listed. Then allow notifications from Script Editor in System Settings. That's where osascript notifications come from."
             }
         },
         {
@@ -219,6 +219,7 @@
             <li><code>Notification</code> runs when Claude Code needs permission, or has been waiting for you a while.</li>
             <li><code>Stop</code> runs when Claude Code finishes its reply.</li>
         </ul>
+        <p>Want it quicker? The <a href="/guides/claude-code-hook-generator">hook generator</a> makes the settings for you, with no script. The steps below show Claude's own message in the banner.</p>
         <h3>1. Write the script</h3>
         <p>Save this as <code>~/.claude/hooks/notify.sh</code>. It shows Claude's message with the project folder as the title. It needs <code>jq</code> (<code>brew install jq</code>).</p>
 <pre><code>#!/bin/sh
@@ -243,7 +244,7 @@ osascript -e 'on run argv' \
 }</code></pre>
         <p>For permission requests only, set the <code>Notification</code> matcher to <code>"permission_prompt"</code> and remove the <code>Stop</code> entry.</p>
         <h3>3. Test it</h3>
-        <p>Start a new Claude Code session, because hooks load at the start. Run <code>/hooks</code> and check that both are listed. Then ask for something that needs permission.</p>
+        <p>Run <code>/hooks</code> in Claude Code and check that both are listed. It normally picks up the change by itself. If they're missing, start a new session. Then ask for something that needs permission.</p>
         <p>If no banner appears, open <strong>System Settings → Notifications</strong> and allow <strong>Script Editor</strong>. Notifications from <code>osascript</code> are listed under that name. A Focus mode can hide them too.</p>
 
         <h2 id="phone">Get alerts on your phone</h2>
@@ -279,7 +280,7 @@ osascript -e 'on run argv' \
         </div>
         <div class="qa">
             <h3>Why does my Claude Code hook not show a notification?</h3>
-            <p>Run <code>chmod +x</code> on the script, and start a new session after changing the settings. Then allow notifications from Script Editor in System Settings. That's where <code>osascript</code> notifications come from.</p>
+            <p>Run <code>chmod +x</code> on the script, and run <code>/hooks</code> to check that it's listed. Then allow notifications from Script Editor in System Settings. That's where <code>osascript</code> notifications come from.</p>
         </div>
         <div class="qa">
             <h3>Can Claude Code notify me when it is done?</h3>
@@ -304,6 +305,7 @@ osascript -e 'on run argv' \
         <p class="label">Related guides</p>
         <div class="related-grid">
             <a href="/guides/run-multiple-claude-code-agents">Run multiple Claude Code agents at once<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/compare/claude-code-gui-mac">Claude Code GUI for Mac<span class="arrow" aria-hidden="true">→</span></a>
             <a href="/guides/claude-code-on-iphone">Claude Code on iPhone<span class="arrow" aria-hidden="true">→</span></a>
             <a href="/guides/voice-control-claude-code">Voice control for Claude Code<span class="arrow" aria-hidden="true">→</span></a>
             <a href="/guides/coding-agents-on-a-server">Run Claude Code on a remote server<span class="arrow" aria-hidden="true">→</span></a>
