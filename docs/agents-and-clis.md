@@ -27,12 +27,12 @@ Cadence can start all of these. It lists them while they run in its window and s
 | OpenCode | Yes | Yes |
 | Goose | Yes | Yes |
 | Pi | Yes | Yes |
-| Gemini | In its terminal | Yes |
-| Grok | In its terminal | Yes |
+| Gemini | Yes | Yes |
+| Grok | Yes | Yes |
 | Copilot | In its terminal | Yes |
 | Cursor | In its terminal | Yes |
 | Omp | In its terminal | Yes |
-| Aider | In its terminal | Yes |
+| Aider | Yes | Yes |
 | Amp | In its terminal | In its terminal |
 
 If Cursor or Copilot is still working after you press **Stop**, Cadence tells you. Press `Ctrl+C` in its terminal then.
@@ -99,7 +99,7 @@ An agent in a terminal can show as a chat instead. Hover it in the sidebar, clic
 
 It's the same agent in the same place. What you write in the chat is typed into its terminal, and its questions show as buttons. Cadence remembers your choice for each agent. What you typed and didn't send is still there after you quit Cadence.
 
-This works for agents on this computer: Claude Code, and on a Mac or Linux computer also Codex, OpenCode, Goose and Pi. OpenCode, Goose and Pi can use any model, including one that runs on your own computer. Other agents show as terminals.
+This works for agents on this computer: Claude Code, and on a Mac or Linux computer also Codex, OpenCode, Goose, Pi, Gemini, Grok and Aider. OpenCode, Goose and Pi can use any model, including one that runs on your own computer. Other agents show as terminals.
 
 ### Messages you send while it works
 
