@@ -156,7 +156,7 @@ Pick which connection each job tries first. **Automatic** uses Cadence's own ord
 
 | Setting | Default | What it does |
 |---|---|---|
-| **What agents may do** | Ask first | **Ask first**: agents ask before they act. **Edit files**: they edit freely and ask for the rest. **Full access**: they don't ask. The Inbox panel shows the same switch as **Ask / Edits / Auto**. |
+| **What agents may do** | Ask first | **Ask first**: agents ask before they act. **Edit files**: they edit freely and ask for the rest. **Full access**: they don't ask. The Inbox panel shows the same switch as **Ask / Edits / Full access**. |
 | **Allow reading and searching without asking** | On | Lets agents read files and search, including the web. |
 | **Give agents their own copy of the project** | On | An agent you tell Cadence to start works on its own Git branch, in `~/.cadence/worktrees/`. One you start with **+** or in a terminal works in the folder you chose. |
 

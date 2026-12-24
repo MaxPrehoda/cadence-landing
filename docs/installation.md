@@ -40,7 +40,7 @@ Setup opens the first time you start Cadence. It asks what you want to use Caden
 | **Pick your key, then try it** | Keep the right Option key, or press any key or combination you'd rather use. |
 | **How should your words come out?** | Exactly as you said them, cleaned up, or rewritten to fit the app. |
 | **Your agents** | See which agents are on this Mac, sign in to them, and start one. |
-| **Want Cadence Pro?** | Try Pro free for 14 days with no card, or click **Not now**. |
+| **Want more than the free plan?** | Try Pro free for 14 days with no card, or click **Not now**. |
 | **Your iPhone**, **Your other computers** | Pair them. Your iPhone needs Plus or Pro. Other computers need Pro. |
 
 To go through it again, open **Settings → General** and click **Set up again**.
