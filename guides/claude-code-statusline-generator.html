@@ -244,7 +244,7 @@ p=$(get .context_window.used_percentage); p=${p%.*}
 if [ -n "$p" ]; then
   color=32; [ "$p" -ge 60 ] &amp;&amp; color=33; [ "$p" -ge 80 ] &amp;&amp; color=31
   bar=""; for i in 1 2 3 4 5 6 7 8 9 10; do
-    if [ "$i" -le $((p / 10)) ]; then bar="$bar█"; else bar="$bar░"; fi
+    if [ "$i" -le $((p / 10)) ]; then bar="${bar}█"; else bar="${bar}░"; fi
   done
   add $color "$bar $p%"
 fi
@@ -346,13 +346,13 @@ printf '%s\n' "$out"</code></pre>
         ['context', '', '32', ''],
         ['five', 'limit 5h five_hour', '35', '5h 24%'],
         ['week', 'limit week seven_day', '35', 'week 41%'],
-        ['cost', 'c=$(get .cost.total_cost_usd)\n[ -n "$c" ] && add 33 "\\$$(LC_ALL=C printf \'%.2f\' "$c")"', '33', '$1.27'],
+        ['cost', 'c=$(get .cost.total_cost_usd)\n[ -n "$c" ] && add 33 "\\$$(LC_ALL=C; printf \'%.2f\' "$c")"', '33', '$1.27'],
         ['lines', 'a=$(get .cost.total_lines_added); r=$(get .cost.total_lines_removed)\n[ "${a:-0}${r:-0}" != 00 ] && add 2 "+${a:-0} -${r:-0}"', '2', '+156 -23']
     ];
     function val(n) { var e = form.elements[n]; return e.type === 'checkbox' ? e.checked : e.value !== 'none'; }
     function context(bar) {
         return 'p=$(get .context_window.used_percentage); p=${p%.*}\nif [ -n "$p" ]; then\n  color=32; [ "$p" -ge 60 ] && color=33; [ "$p" -ge 80 ] && color=31\n' +
-            (bar ? '  bar=""; for i in 1 2 3 4 5 6 7 8 9 10; do\n    if [ "$i" -le $((p / 10)) ]; then bar="$bar█"; else bar="$bar░"; fi\n  done\n  add $color "$bar $p%"\n' : '  add $color "context $p%"\n') + 'fi';
+            (bar ? '  bar=""; for i in 1 2 3 4 5 6 7 8 9 10; do\n    if [ "$i" -le $((p / 10)) ]; then bar="${bar}█"; else bar="${bar}░"; fi\n  done\n  add $color "$bar $p%"\n' : '  add $color "context $p%"\n') + 'fi';
     }
     function script() {
         var on = ITEMS.filter(function (i) { return val(i[0]); });
