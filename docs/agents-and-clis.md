@@ -101,6 +101,8 @@ It's the same agent in the same place. What you write in the chat is typed into 
 
 This works for agents on this computer: Claude Code, and on a Mac or Linux computer also Codex, OpenCode, Goose, Pi, Gemini, Grok and Aider. OpenCode, Goose and Pi can use any model, including one that runs on your own computer. Other agents show as terminals.
 
+After `/new` or `/resume` inside Grok, Cadence can't tell which conversation is open and shows no chat. Go on in Grok's terminal, or quit Grok and start it again to get the chat back.
+
 ### Messages you send while it works
 
 The chat shows your message as waiting until the agent reads it. If you press **Stop** before that:
