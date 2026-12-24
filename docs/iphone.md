@@ -53,6 +53,8 @@ You can also keep your Mac awake from your phone while agents work. Tap your Mac
 
 Your words stay in the chat. **Not delivered** under a message means your Mac didn't get it, or the agent ended before it read it: tap **Retry** to send it again, or **Remove** to drop it. A message that waits for a busy agent is still there after you close the app.
 
+Your iPhone buzzes when an agent asks you something or has stopped. Finished work waits in your notifications without a buzz. To hear that too, turn on **Finished work buzzes too** in the app's **Settings**, under **Notifications**.
+
 If an answer from the Lock Screen can't be sent, a notification says **Couldn't answer**. If it says **Your answer may have arrived**, your Mac didn't reply: look at the chat before you send it again. If you typed a reply, your words are in the notification.
 
 ## Use your Mac's screen from your phone
