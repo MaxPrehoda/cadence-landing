@@ -9,6 +9,8 @@ You need [Cadence Pro](/pricing), a [paired iPhone](#/iphone) and a Claude Pro o
 1. On your Mac, open **Settings → iPhone & computers** and turn on **Continue in the cloud**. It shows up once you have Pro and a paired phone, and it's off until you turn it on.
 2. Press **Sign in**. Approve Claude Code on claude.com and paste the code it gives you.
 
+If Claude stops accepting that sign-in, the agent's chat says so. Press **Sign out** in the same place and sign in again. Then bring the agent back to your Mac. From there it can go to the cloud again.
+
 ## Use it
 
 1. When your Mac goes to sleep or loses its connection, your phone says so.
@@ -56,7 +58,7 @@ It can read, edit, run commands and commit. But:
 - Skills, commands and subagents from your own `~/.claude` folder stay on your Mac. Those in the project go along.
 - After 15 minutes with nothing to do it pauses. Your next message wakes it up.
 
-It asks before it acts as much as it did on your Mac. Your phone shows **Allow** and **Deny**. A question waits an hour for you. After that the agent says what it wanted to do and stops, and you can answer in your next message.
+It asks before it acts as much as it did on your Mac. Your phone shows **Allow** and **Deny**. An agent in plan mode plans there too, and shows you the plan before it starts. What `.claude/settings.local.json` in your project forbids is forbidden there as well. A question waits an hour for you. After that the agent says what it wanted to do and stops, and you can answer in your next message.
 
 ## If your Mac changed in the meantime
 
