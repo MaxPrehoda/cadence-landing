@@ -200,6 +200,7 @@
 <li>When your Mac wakes, the agent comes home with its changed files, its commits and the rest of the conversation. Anything you send on the way waits and runs on your Mac.</li>
 </ol>
 <p>If the agent made more than 100 MB of new files, the largest stay in the cloud and are deleted there. Folders such as <code>node_modules</code> are left out first. The chat names what stayed. Whatever the agent committed always comes home.</p>
+<p>If the agent made other branches, they come home too. What it put aside with <code>git stash</code> comes as a branch called <code>stash</code>.</p>
 <p>You can also send an agent there while your Mac is awake, with <strong>Send to the cloud</strong>. Then it stays until you bring it back, or for 7 quiet days. Messages it hasn&#39;t read yet go with it.</p>
 <h2 id="start-a-new-agent-while-your-mac-is-off">Start a new agent while your Mac is off</h2>
 <p>Turn on <strong>Settings → iPhone &amp; computers → Start new agents while this Mac is off</strong>. Your Mac then keeps encrypted copies of the 5 folders you used last, and your phone can start Claude Code in any of them. Turning it off removes the copies.</p>
@@ -248,7 +249,7 @@
 <p>It asks before it acts as much as it did on your Mac. Your phone shows <strong>Allow</strong> and <strong>Deny</strong>. A question waits an hour for you. After that the agent says what it wanted to do and stops, and you can answer in your next message.</p>
 <h2 id="if-your-mac-changed-in-the-meantime">If your Mac changed in the meantime</h2>
 <p>Cadence combines the cloud&#39;s work with yours. Your changes and commits stay, and the agent&#39;s are added to them.</p>
-<p>Sometimes they don&#39;t fit together, for example when you both changed the same lines or you switched to another branch. Then Cadence leaves that repository as it is and puts the agent&#39;s work on a branch of its own. The notification names the branch, such as <code>cadence/from-cloud-1a2b3c4d</code>. To bring it in, ask an agent on your Mac to merge it.</p>
+<p>Sometimes they don&#39;t fit together, for example when you both changed the same lines or you switched to another branch. Then Cadence leaves that repository as it is and puts the agent&#39;s work on a branch of its own. The notification names the branch, such as <code>cadence/from-cloud-1a2b3c4d</code>. The agent knows about it, too, as soon as you write to it again. To bring the work in, ask the agent to merge the branch.</p>
 <p>If the conversation went on at your Mac too, Cadence first saves your Mac&#39;s copy of it in <code>~/Library/Application Support/Cadence/cloud-backups/</code>.</p>
 <h2 id="what-happens-to-your-code">What happens to your code</h2>
 <ul>

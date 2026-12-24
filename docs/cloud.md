@@ -18,6 +18,8 @@ You need [Cadence Pro](/pricing), a [paired iPhone](#/iphone) and a Claude Pro o
 
 If the agent made more than 100 MB of new files, the largest stay in the cloud and are deleted there. Folders such as `node_modules` are left out first. The chat names what stayed. Whatever the agent committed always comes home.
 
+If the agent made other branches, they come home too. What it put aside with `git stash` comes as a branch called `stash`.
+
 You can also send an agent there while your Mac is awake, with **Send to the cloud**. Then it stays until you bring it back, or for 7 quiet days. Messages it hasn't read yet go with it.
 
 ## Start a new agent while your Mac is off
@@ -58,7 +60,7 @@ It asks before it acts as much as it did on your Mac. Your phone shows **Allow**
 
 Cadence combines the cloud's work with yours. Your changes and commits stay, and the agent's are added to them.
 
-Sometimes they don't fit together, for example when you both changed the same lines or you switched to another branch. Then Cadence leaves that repository as it is and puts the agent's work on a branch of its own. The notification names the branch, such as `cadence/from-cloud-1a2b3c4d`. To bring it in, ask an agent on your Mac to merge it.
+Sometimes they don't fit together, for example when you both changed the same lines or you switched to another branch. Then Cadence leaves that repository as it is and puts the agent's work on a branch of its own. The notification names the branch, such as `cadence/from-cloud-1a2b3c4d`. The agent knows about it, too, as soon as you write to it again. To bring the work in, ask the agent to merge the branch.
 
 If the conversation went on at your Mac too, Cadence first saves your Mac's copy of it in `~/Library/Application Support/Cadence/cloud-backups/`.
 
