@@ -32,7 +32,7 @@ If two agents changed the same lines, you get a card in the [Inbox](#/inbox) and
 
 ## What happens to deleted files
 
-Thirty days after you delete a file, its contents and all its older versions are erased from Cadence's servers for good. Older versions of a file you still have stay.
+Thirty days after you delete a file, its contents and all its older versions are erased from Cadence's servers for good. Of a file you still have, every version in its history stays. A version that drops out of the history is erased from the servers too, usually within a day.
 
 To free the space sooner, open the **Trash** in the **Drive** tab and press **Make room…**. Cadence says how much deleted files take up and asks before it erases them. What's in this computer's Trash can still be put back. Older versions, and files kept only on the servers, can't.
 
