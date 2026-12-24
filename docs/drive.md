@@ -38,6 +38,10 @@ To free the space sooner, open the **Trash** in the **Drive** tab and press **Ma
 
 A computer that was off the whole time loses nothing. When it's back, files you deleted go to its own Trash, and a file you changed there in the meantime stays.
 
+## Large files that keep changing
+
+A log or a database that an agent writes to all the time would be sent again and again. If such a file is large, Drive sends it less often the longer that goes on, up to an hour apart. The **Drive** tab says when its newest version goes. Your other files sync right away as always.
+
 ## Find and manage files
 
 The **Drive** tab shows your folders as a list or a grid. Drag files in to add them. If a name is taken, both files stay: the new one becomes `notes 2.md`.

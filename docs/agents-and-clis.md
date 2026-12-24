@@ -6,7 +6,7 @@ Cadence runs the coding agents you already use, like Claude Code and Codex, each
 
 1. Click **⋯** on the [toolbar](#/toolbar) and choose **New agent…**. Or click **+** in the [Inbox](#/inbox) panel.
 2. Pick an agent. Cadence starts with one that is installed on your computer and says when one is missing.
-3. Type a **Folder**, or leave it empty for your home folder. Add a **First message** if you want.
+3. Under **Folder**, type part of the folder's name and pick it, or drag the folder onto the field. Leave it empty for your home folder. Add a **First message** if you want.
 4. Click **Start**.
 
 There are faster ways:

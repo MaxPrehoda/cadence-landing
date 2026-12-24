@@ -16,6 +16,7 @@ Find what you see below and follow the steps. Try **Settings → General** first
 | **It may not have arrived.** | Look at the agent before you send the message again, so it doesn't get it twice. |
 | **The terminal didn't answer.** | Try again. If it keeps happening, press **Restart the terminal** in **Settings → Terminal**. Cadence asks before it interrupts an agent. |
 | **The folder … isn't there any more, or its disk isn't connected.** | Connect the disk, or put the folder back where it was. Then try again. |
+| **This terminal's folder is in the Trash now** | The agent wasn't started again, because its work would go with the Trash. Put the folder back where it was, then start the agent there. |
 | **This is a copy of a project that isn't at … any more.** | The project has a new name or place, and an agent has its own copy of it. Put the project back there, and the agent's changes show again. Nothing is lost. |
 | **This isn't the Drive folder Cadence knows.** | Something else took the place of `~/Cadence Drive`. Put yours back, and Drive continues by itself. |
 | **The Cadence on that computer is older** | Update Cadence on that computer, then try again. |

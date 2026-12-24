@@ -60,7 +60,7 @@ To choose an agent, Haiku gets:
 - your last few requests and where they went
 - the app and window in front of you
 - a screenshot of the display your pointer is on
-- the folders in `~/Developer` and the folders your agents work in
+- the folders where people usually keep projects, such as `~/Developer`, `~/Projects`, `~/code` and `~/GitHub`, and the folders your agents work in
 
 The agent only gets the screenshot when it needs to see your screen, like for a visual bug. Anything you select with the camera button always goes along.
 

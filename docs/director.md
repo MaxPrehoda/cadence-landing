@@ -7,11 +7,12 @@ Ask the Director what your agents are doing, or have it hand out work. It's a Cl
 - **Out loud**: tap Option twice and ask "what is everyone working on?" [Talk](#/talk) sends questions about your agents to the Director, and the answer opens in a panel.
 - **By typing**: click **Director** in the sidebar of the Cadence window, or in the [Inbox](#/inbox)'s list of agents.
 
-It starts the first time you need it and remembers the conversation.
+It starts the first time you need it and remembers the conversation. Asked about the day, it also counts agents that have ended, and says so when its list doesn't go back to the morning.
 
 Try these:
 
 - "Is anything stuck?"
+- "What did everyone do today?"
 - "Which agent touched the billing page today?"
 - "Start an agent for this repo and have it fix the failing tests."
 - "Tell the backend agent to add pagination, then check on it."
