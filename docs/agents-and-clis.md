@@ -76,7 +76,7 @@ To wait longer than 60 seconds, change **Undo close time** in **Settings → Ter
 
 ## Carry on with an agent that has ended
 
-When Claude Code or Codex has ended in a terminal, its conversation isn't lost. In its chat, press **Carry on**. If you had it open as a terminal, hover it in the sidebar, click **⋯**, then **Carry on with its agent**. The same conversation opens in a new terminal, and the old terminal stays open.
+When Claude Code, Codex, OpenCode, Goose or Pi has ended in a terminal, its conversation isn't lost. In its chat, press **Carry on**. If you had it open as a terminal, hover it in the sidebar, click **⋯**, then **Carry on with its agent**. The same conversation opens in a new terminal, and the old terminal stays open.
 
 ## See an agent as a chat
 

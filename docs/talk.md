@@ -64,6 +64,8 @@ To choose an agent, Haiku gets:
 
 The agent only gets the screenshot when it needs to see your screen, like for a visual bug. Anything you select with the camera button always goes along.
 
+An agent on your [server](#/computers) gets its own copy of the picture. An agent on another Mac or PC can't get pictures yet, so describe what you see.
+
 This runs on your own Claude Code login, with no API key. If Claude is out of usage and you're signed in to Codex, Codex does it instead. See [Privacy](#/privacy).
 
 ## Claude Code open in another app
