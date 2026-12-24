@@ -157,7 +157,11 @@ A git worktree is a second copy of your repo on its own branch. Two agents can w
 
 The [Director](#/director) also starts its agents as Cadence chats. Talk can reach those, and each one gets its own copy unless you turn off **Settings → AI → Give agents their own copy of the project**. If you ask for a copy and Git can't make one, the agent doesn't start and Cadence tells you why.
 
-The copies are in `~/.cadence/worktrees/`, on branches named `cadence/<name>-<id>`. Ending an agent commits what it was working on and removes the copy. The branch stays, so you can review and merge it. To see what an agent changed, hover it in the sidebar, click **⋯**, then **Show what it changed**.
+The copies are in `~/.cadence/worktrees/`, on branches named `cadence/<name>-<id>`. Ending an agent commits what it was working on and removes the copy. The branch stays, so you can review and merge it.
+
+An agent Cadence started for one of its ideas under **For you** keeps its copy. Once you have its work, type `git worktree remove` and the folder's path in the project to free the space. Git doesn't remove a copy with changes you haven't committed.
+
+To see what an agent changed, hover it in the sidebar, click **⋯**, then **Show what it changed**.
 
 ## Names
 

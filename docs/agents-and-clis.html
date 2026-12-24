@@ -481,7 +481,9 @@
 </tbody></table></div>
 <p>A git worktree is a second copy of your repo on its own branch. Two agents can work at once without changing each other&#39;s files.</p>
 <p>The <a href="/docs/director">Director</a> also starts its agents as Cadence chats. Talk can reach those, and each one gets its own copy unless you turn off <strong>Settings → AI → Give agents their own copy of the project</strong>. If you ask for a copy and Git can&#39;t make one, the agent doesn&#39;t start and Cadence tells you why.</p>
-<p>The copies are in <code>~/.cadence/worktrees/</code>, on branches named <code>cadence/&lt;name&gt;-&lt;id&gt;</code>. Ending an agent commits what it was working on and removes the copy. The branch stays, so you can review and merge it. To see what an agent changed, hover it in the sidebar, click <strong>⋯</strong>, then <strong>Show what it changed</strong>.</p>
+<p>The copies are in <code>~/.cadence/worktrees/</code>, on branches named <code>cadence/&lt;name&gt;-&lt;id&gt;</code>. Ending an agent commits what it was working on and removes the copy. The branch stays, so you can review and merge it.</p>
+<p>An agent Cadence started for one of its ideas under <strong>For you</strong> keeps its copy. Once you have its work, type <code>git worktree remove</code> and the folder&#39;s path in the project to free the space. Git doesn&#39;t remove a copy with changes you haven&#39;t committed.</p>
+<p>To see what an agent changed, hover it in the sidebar, click <strong>⋯</strong>, then <strong>Show what it changed</strong>.</p>
 <h2 id="names">Names</h2>
 <p>Each agent is named for its work in 2 to 6 words, like &quot;Landing page download button&quot;. Haiku, a small Claude model, writes the name and changes it if the work changes. If Claude Code names its own session, Cadence uses that.</p>
 <p>Agents also have a short name, like <code>claude-2</code>. Say it in <a href="/docs/talk">Talk</a> to pick that agent. To rename a tab, double-click it. The toolbar, the Inbox, notifications and your iPhone use that name too.</p>
