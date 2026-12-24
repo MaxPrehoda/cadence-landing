@@ -68,6 +68,7 @@
 - [Claude Code status line generator](https://www.cadencevoice.ai/guides/claude-code-statusline-generator): pick what to show and copy the script
 - [Resume a Codex session](https://www.cadencevoice.ai/guides/codex-resume-session): reopen, pick, fork or find a session
 - [Claude Code stuck or not responding](https://www.cadencevoice.ai/guides/claude-code-stuck): stop, check, retry and resume a stuck session
+- [Claude Code context window full](https://www.cadencevoice.ai/guides/claude-code-context-window-full): compact, clear and see what fills the window
 - [Claude Code with git worktrees](https://www.cadencevoice.ai/guides/claude-code-git-worktrees): commands, .env files and fixes
 - [Codex notifications on Mac](https://www.cadencevoice.ai/guides/codex-notifications-mac)
 - [Claude Code on iPhone](https://www.cadencevoice.ai/guides/claude-code-on-iphone)
