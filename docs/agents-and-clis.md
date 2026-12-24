@@ -42,7 +42,7 @@ The sidebar lists your agents by project and branch. Anyone waiting for you is a
 
 To change a key, open **Settings → Terminal → Keyboard shortcuts**.
 
-Drop files from Finder on a terminal, a chat or your answer in the Inbox to add their paths to your message. The agent reads them from there.
+Drop files from Finder on a terminal, a chat, your answer in the Inbox or a new agent's first message. Cadence adds their paths to the text. The agent reads them from there.
 
 ## What stops an agent
 
@@ -92,7 +92,7 @@ The copies are in `~/.cadence/worktrees/`, on branches named `cadence/<name>-<id
 
 Each agent is named for its work in 2 to 6 words, like "Landing page download button". Haiku, a small Claude model, writes the name and changes it if the work changes. If Claude Code names its own session, Cadence uses that.
 
-Agents also have a short name, like `claude-2`. Say it in [Talk](#/talk) to pick that agent. To rename a tab, double-click it.
+Agents also have a short name, like `claude-2`. Say it in [Talk](#/talk) to pick that agent. To rename a tab, double-click it. The toolbar, the Inbox, notifications and your iPhone use that name too.
 
 ## Claude Code you started in another app
 

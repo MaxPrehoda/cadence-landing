@@ -72,7 +72,7 @@ See [Voice commands](#/voice-commands) for how to use these.
 |---|---|---|
 | **Theme** | Cadence Night | Colors for the terminal and the window around it. |
 | **Follow light and dark mode** | Off | One theme by day and another by night. |
-| **Your themes** | None | Import one from Ghostty or iTerm, or edit a copy of a built-in one. |
+| **Your themes** | None | Import one from Ghostty or iTerm, or edit a copy of a built-in one. Up to 200. |
 
 **Text**
 
@@ -114,7 +114,7 @@ See [Voice commands](#/voice-commands) for how to use these.
 
 | Setting | Default | What it does |
 |---|---|---|
-| **Your commands** | None | Adds your own to the command list (`⇧⌘P`). |
+| **Your commands** | None | Adds your own to the command list (`⇧⌘P`). Up to 100. |
 | **Keyboard shortcuts** | | Click one, then press the new keys. |
 
 **After a restart** (shown when you use Cadence's own terminal)

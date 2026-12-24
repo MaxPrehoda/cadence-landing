@@ -28,7 +28,7 @@ Try these:
 | Start a new agent | No | `spawn_agent` |
 | Stop an agent | Yes | `kill_agent` |
 
-It can also read files and run commands that only look, like `git status` and `ls`. Any other command asks you in the Inbox.
+It can also read files and run commands that only look, like `ls`, `git status` and `git log`. Any other command asks you in the Inbox.
 
 If you set the button at the top of the [Inbox](#/inbox) to **Full access**, it never asks, even before stopping an agent.
 

@@ -23,6 +23,10 @@ It starts on the right edge and stays above every window, on every Space, over f
 | Blue, spinning | Working |
 | Amber | Needs you: a question, a plan to approve or a permission request |
 | Green | Done |
+| Red | Stopped by a problem |
+| Empty ring | Nothing to do right now |
+
+If you can't tell the colors apart, turn on **Differentiate without color** in your Mac's **System Settings → Accessibility → Display**. A question is then a square and a problem is a triangle.
 
 When every agent is working, the dots run together into one blue bar.
 
