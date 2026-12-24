@@ -58,7 +58,9 @@ It can read, edit, run commands and commit. But:
 - It doesn't have files that Git ignores. That often includes `.env`.
 - It doesn't have files named like secrets, such as `.env`, `id_rsa` or `credentials.json`, even if they are committed. They stay on your Mac. Your phone lists them before you send the agent.
 - It doesn't have what is in files kept with Git LFS, only the short text that stands for each.
+- It doesn't have what is in Git submodules. Their folders are empty there, and what an agent writes into one doesn't come home.
 - Skills, commands and subagents from your own `~/.claude` folder stay on your Mac. Those in the project go along.
+- It can't send your iPhone a notification, neither when it asks you something nor when it's finished. Open Cadence on your iPhone to look. A question waits for an hour.
 - After 15 minutes with nothing to do it pauses. Your next message wakes it up.
 
 It keeps the model you picked with `/model`, and it asks before it acts as much as it did on your Mac. Your phone shows **Allow** and **Deny**. An agent in plan mode plans there too, and shows you the plan before it starts. What `.claude/settings.local.json` in your project forbids is forbidden there as well. A question waits an hour for you. After that the agent says what it wanted to do and stops, and you can answer in your next message.
