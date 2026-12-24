@@ -95,7 +95,7 @@ When Claude Code, Codex, OpenCode, Goose, Pi, Gemini or Grok has ended in a term
 
 ## See an agent as a chat
 
-An agent in a terminal can show as a chat instead. Hover it in the sidebar, click **⋯**, then **Show as a chat**. **Show as a terminal** switches back.
+An agent in a terminal can show as a chat instead. Hover it in the sidebar, click **⋯**, then **Show as a chat**. **Show as a terminal** switches back. To start a new one this way, click the arrow beside **New agent** and choose **New agent as a chat**.
 
 It's the same agent in the same place. What you write in the chat is typed into its terminal, and its questions show as buttons. Cadence remembers your choice for each agent. What you typed and didn't send is still there after you quit Cadence.
 
@@ -107,7 +107,8 @@ The chat shows your message as waiting until the agent reads it. If you press **
 
 | Agent | What happens to your message |
 |---|---|
-| Goose | The agent starts on it |
+| Aider, Gemini, Goose | The agent starts on it |
+| Grok | The agent starts on it. If Grok had not begun to answer the message before it, that one comes back as not sent |
 | OpenCode | The agent reads it together with your next message |
 | Pi | It comes back as not sent. Choose **Send again** or **Discard** |
 
