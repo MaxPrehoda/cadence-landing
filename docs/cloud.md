@@ -48,7 +48,7 @@ It can read, edit, run commands and commit. But:
 - It doesn't have files that Git ignores. That often includes `.env`.
 - After 15 minutes with nothing to do it pauses. Your next message wakes it up.
 
-It asks before it acts as much as it did on your Mac. Your phone shows **Allow** and **Deny**.
+It asks before it acts as much as it did on your Mac. Your phone shows **Allow** and **Deny**. A question waits an hour for you. After that the agent says what it wanted to do and stops, and you can answer in your next message.
 
 ## If your Mac changed in the meantime
 
