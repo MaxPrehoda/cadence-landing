@@ -58,6 +58,7 @@
 - [Claude Code notifications on Mac](https://www.cadencevoice.ai/guides/claude-code-notifications-mac)
 - [Claude Code notification hook generator](https://www.cadencevoice.ai/guides/claude-code-hook-generator): makes the settings for a sound, banner or spoken alert
 - [Make Claude Code stop asking for permission](https://www.cadencevoice.ai/guides/claude-code-stop-asking-for-permission): auto mode, allow rules, and why prompts keep coming
+- [Does Claude Code keep running when you close your laptop?](https://www.cadencevoice.ai/guides/keep-claude-code-running-laptop-closed): what pauses it, and how to keep it going
 - [Claude Code with git worktrees](https://www.cadencevoice.ai/guides/claude-code-git-worktrees): commands, .env files and fixes
 - [Codex notifications on Mac](https://www.cadencevoice.ai/guides/codex-notifications-mac)
 - [Claude Code on iPhone](https://www.cadencevoice.ai/guides/claude-code-on-iphone)
@@ -79,6 +80,7 @@
 - [Claude Code GUI for Mac](https://www.cadencevoice.ai/compare/claude-code-gui-mac): six apps compared
 - [Superwhisper alternatives for Mac](https://www.cadencevoice.ai/compare/superwhisper-alternatives)
 - [Conductor alternatives](https://www.cadencevoice.ai/compare/conductor-alternatives)
+- [Typeless vs Wispr Flow vs Willow](https://www.cadencevoice.ai/compare/typeless-vs-wispr-flow): free plans, prices and privacy
 - [Wispr Flow vs Superwhisper](https://www.cadencevoice.ai/compare/wispr-flow-vs-superwhisper)
 - [Conductor vs cmux](https://www.cadencevoice.ai/compare/conductor-vs-cmux)
 - [Conductor vs Paradev (formerly Superset)](https://www.cadencevoice.ai/compare/conductor-vs-paradev)

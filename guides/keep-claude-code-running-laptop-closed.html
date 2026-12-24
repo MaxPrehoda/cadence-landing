@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Does Claude Code Keep Running When You Close Your Laptop?</title>
+    <meta name="description" content="Closing the lid puts your Mac to sleep, and Claude Code pauses with it. How to keep it running with the lid open, with the lid closed, or with your laptop off.">
+    <meta name="author" content="Cadence Labs">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.cadencevoice.ai/guides/keep-claude-code-running-laptop-closed">
+    <meta name="theme-color" content="#0b0b0c">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Cadence">
+    <meta property="og:title" content="Does Claude Code Keep Running When You Close Your Laptop?">
+    <meta property="og:description" content="Closing the lid puts your Mac to sleep, and Claude Code pauses with it. How to keep it running with the lid open, with the lid closed, or with your laptop off.">
+    <meta property="og:url" content="https://www.cadencevoice.ai/guides/keep-claude-code-running-laptop-closed">
+    <meta property="og:image" content="https://www.cadencevoice.ai/art/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Does Claude Code Keep Running When You Close Your Laptop?">
+    <meta name="twitter:description" content="Closing the lid puts your Mac to sleep, and Claude Code pauses with it. How to keep it running with the lid open, with the lid closed, or with your laptop off.">
+    <meta name="twitter:image" content="https://www.cadencevoice.ai/art/og.png">
+    <link rel="icon" type="image/png" href="/icon.png">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Does Claude Code keep running when you close your laptop?",
+    "description": "Closing the lid puts your Mac to sleep, and Claude Code pauses with it. How to keep it running with the lid open, with the lid closed, or with your laptop off.",
+    "image": "https://www.cadencevoice.ai/art/og.png",
+    "datePublished": "2026-12-23",
+    "dateModified": "2026-12-23",
+    "inLanguage": "en-US",
+    "proficiencyLevel": "Beginner",
+    "keywords": "does Claude Code keep running when I close my laptop, keep Claude Code running on Mac, Claude Code Mac sleep, Claude Code prevent Mac sleep, Claude Code lid closed, caffeinate Claude Code, Claude Code overnight",
+    "author": {
+        "@type": "Organization",
+        "name": "Cadence Labs",
+        "url": "https://www.cadencevoice.ai/"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "Cadence",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.cadencevoice.ai/icon.png"
+        }
+    },
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.cadencevoice.ai/guides/keep-claude-code-running-laptop-closed"
+    },
+    "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://www.cadencevoice.ai/guides",
+        "name": "Cadence guides"
+    }
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Cadence",
+            "item": "https://www.cadencevoice.ai/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guides",
+            "item": "https://www.cadencevoice.ai/guides"
+        },
+        {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Does Claude Code keep running when you close your laptop?",
+            "item": "https://www.cadencevoice.ai/guides/keep-claude-code-running-laptop-closed"
+        }
+    ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "Does Claude Code keep running when my screen is locked?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, as long as the Mac itself stays awake. A locked or dark screen doesn't pause it. Sleep does."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Does caffeinate work with the lid closed?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Not with -i. That only stops the Mac sleeping when nobody is using it. For a closed lid, connect power, an external display, a keyboard and a mouse."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Can Claude Code run overnight?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Leave the lid open and the charger in, and start it with caffeinate -i claude. It still stops if it hits your usage limit or needs an answer from you."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "What happens to my work if the Mac sleeps?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Files that were already changed stay changed. The session pauses, and you can carry on when the Mac wakes."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Does Claude Code run after I close the terminal?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Closing the window ends that session. Run claude --continue in the same folder to pick up the conversation, or keep it alive in tmux."
+            }
+        }
+    ]
+}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/site.css">
+    <script src="/site.js" defer></script>
+    <link rel="stylesheet" href="/guides/guides.css">
+    <script>
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+        document.addEventListener('click', (e) => { if (e.target.closest('a[href="/download"]')) window.va('event', { name: 'download', data: { arch: 'arm64' } }); });
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script defer src="/platform.js"></script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+    <div class="nav-in">
+        <a href="/" class="wordmark">Cadence</a>
+        <nav aria-label="Primary">
+            <a class="opt" href="/docs.html">Docs</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/download" class="btn">Download</a>
+        </nav>
+    </div>
+</header>
+
+<main class="guide">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Cadence</a><span class="sep">/</span><a href="/guides">Guides</a><span class="sep">/</span><span>Closed laptop</span></nav>
+
+    <h1 class="guide-title">Does Claude Code keep running when you close your laptop?</h1>
+
+    <p class="guide-dek">No. The Mac goes to sleep, and Claude Code pauses with it. Here's how to keep it going.</p>
+
+    <p class="stamp">Last updated: <time datetime="2026-12-23">December 23, 2026</time> · Cadence Labs</p>
+
+    <div class="answer panel">
+        <p class="label">Short answer</p>
+        <p>Closing the lid pauses Claude Code until you open it again. Your files are safe.</p>
+        <p>To keep it running with the lid closed, plug in power and an external display. To keep it running with your laptop off, start it in the cloud with <code>claude --cloud</code> or use a server.</p>
+    </div>
+
+    <nav class="toc" aria-label="On this page">
+        <p class="label">On this page</p>
+        <ol>
+            <li><a href="#what">What stops it and what doesn't</a></li>
+            <li><a href="#idle">Lid open: stop the Mac falling asleep</a></li>
+            <li><a href="#lid">Lid closed: use a display and power</a></li>
+            <li><a href="#cloud">Laptop away: run it somewhere else</a></li>
+            <li><a href="#phone">Does Remote Control keep it running?</a></li>
+            <li><a href="#questions">Common questions</a></li>
+        </ol>
+    </nav>
+
+    <article class="guide-body prose">
+        <!-- Sources, checked 2026-12-23: https://code.claude.com/docs/en/agent-view ; https://code.claude.com/docs/en/remote-control ; https://code.claude.com/docs/en/claude-code-on-the-web ; https://code.claude.com/docs/en/desktop-scheduled-tasks ; man caffeinate ; https://support.apple.com/en-us/102501 ; https://support.apple.com/en-us/102282. The caffeinate line was seen on our own Mac with ps. -->
+        <h2 id="what">What stops it and what doesn't</h2>
+        <div class="table-wrap"><table>
+            <thead><tr><th scope="col">What happens</th><th scope="col">Claude Code</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">The screen turns off or locks</th><td>Keeps running, as long as the Mac stays awake</td></tr>
+                <tr><th scope="row">You close the lid</th><td>Pauses with the Mac</td></tr>
+                <tr><th scope="row">You close the terminal window</th><td>Stops</td></tr>
+                <tr><th scope="row">You shut down or restart</th><td>Stops</td></tr>
+            </tbody>
+        </table></div>
+        <p>A pause isn't lost work. Files Claude already changed are still there, and background sessions <a href="https://code.claude.com/docs/en/agent-view" rel="noopener">carry on when the Mac wakes</a>. If a session stopped, open the same folder and pick up the last conversation:</p>
+        <pre><code>claude --continue</code></pre>
+
+        <h2 id="idle">Lid open: stop the Mac falling asleep</h2>
+        <p>Claude Code already helps here. On our Mac, running sessions had started Apple's <code>caffeinate</code> tool, which stops the Mac sleeping just because nobody touched it.</p>
+        <p>To be sure for a long job, start Claude through it yourself:</p>
+        <pre><code>caffeinate -i claude</code></pre>
+        <p>The Mac can sleep again once you quit Claude. The screen can still turn off, and that's fine.</p>
+        <p>To see what's keeping your Mac awake right now:</p>
+        <pre><code>pmset -g assertions</code></pre>
+
+        <h2 id="lid">Lid closed: use a display and power</h2>
+        <p><code>caffeinate -i</code> doesn't cover closing the lid. Apple's way to run a closed MacBook needs all of these:</p>
+        <ul>
+            <li>an external display</li>
+            <li>power</li>
+            <li>an external keyboard and mouse</li>
+        </ul>
+        <p>Connect them, then close the lid. On a Mac with Apple silicon, you may have to <a href="https://support.apple.com/en-us/102282" rel="noopener">allow the accessories</a> first.</p>
+        <p>Some small apps keep a closed MacBook awake without a display. We haven't tested them. Don't put a MacBook in a bag while one is on, because it can get hot.</p>
+
+        <h2 id="cloud">Laptop away: run it somewhere else</h2>
+        <h3>Start it in Claude's cloud</h3>
+        <p>A <a href="https://code.claude.com/docs/en/claude-code-on-the-web" rel="noopener">cloud session</a> runs on Anthropic's computers, so your laptop can be shut. It works from your GitHub repository, so push your work first:</p>
+        <pre><code>claude --cloud "Fix the failing login tests"</code></pre>
+        <p>You can bring that session back to your terminal later with <code>--teleport</code>. You can't send a terminal session you already started up to the cloud this way.</p>
+        <h3>Use a server</h3>
+        <p>A small Linux server never closes its lid. Our guide to <a href="/guides/coding-agents-on-a-server">running coding agents on a server</a> covers the setup.</p>
+        <h3>Move a session you already started</h3>
+        <p><a href="/">Cadence</a>, our Mac app, can do this. Close the laptop mid-task, tap <strong>Continue in the cloud</strong> on your iPhone, and Claude Code picks up the same conversation. When your Mac wakes, the work comes home. It needs Cadence Pro and your own Claude Pro or Max plan. The <a href="/docs/cloud">docs</a> list what it can't do.</p>
+
+        <h2 id="phone">Does Remote Control keep it running?</h2>
+        <p>No. <a href="https://code.claude.com/docs/en/remote-control" rel="noopener">Remote Control</a> lets you watch and steer a session from your phone, but the work still happens on your Mac. If the Mac sleeps, the session waits, then reconnects when the Mac is back online.</p>
+
+        <h2 id="questions">Common questions</h2>
+        <div class="qa">
+            <h3>Does Claude Code keep running when my screen is locked?</h3>
+            <p>Yes, as long as the Mac itself stays awake. A locked or dark screen doesn't pause it. Sleep does.</p>
+        </div>
+        <div class="qa">
+            <h3>Does caffeinate work with the lid closed?</h3>
+            <p>Not with <code>-i</code>. That only stops the Mac sleeping when nobody is using it. For a closed lid, connect power, an external display, a keyboard and a mouse.</p>
+        </div>
+        <div class="qa">
+            <h3>Can Claude Code run overnight?</h3>
+            <p>Yes. Leave the lid open and the charger in, and start it with <code>caffeinate -i claude</code>. It still stops if it hits your usage limit or needs an answer from you.</p>
+        </div>
+        <div class="qa">
+            <h3>What happens to my work if the Mac sleeps?</h3>
+            <p>Files that were already changed stay changed. The session pauses, and you can carry on when the Mac wakes.</p>
+        </div>
+        <div class="qa">
+            <h3>Does Claude Code run after I close the terminal?</h3>
+            <p>No. Closing the window ends that session. Run <code>claude --continue</code> in the same folder to pick up the conversation, or keep it alive in tmux.</p>
+        </div>
+    </article>
+
+    <aside class="try panel" aria-labelledby="try-cadence">
+        <h2 id="try-cadence">Try Cadence</h2>
+        <p>All your agents in one window. See which one needs you and answer it with one key. Free, no account. macOS 13 or later on Apple Silicon.</p>
+        <div class="row">
+            <a class="btn" href="/download">Download for Mac</a>
+            <code>brew install --cask maxprehoda/tap/cadence</code>
+        </div>
+    </aside>
+
+    <div class="related">
+        <p class="label">Related guides</p>
+        <div class="related-grid">
+            <a href="/guides/coding-agents-on-a-server">Run coding agents on a server<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/guides/claude-code-on-iphone">Claude Code on iPhone<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/guides/claude-code-notifications-mac">Claude Code notifications on Mac<span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/guides/claude-code-stop-asking-for-permission">Make Claude Code stop asking for permission<span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <a href="/docs/inbox">Docs: Inbox<span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+</main>
+
+<footer>
+    <span>© 2026 Cadence Labs</span>
+    <ul><li><a href="/docs.html">Docs</a></li><li><a href="/drive">Drive</a></li><li><a href="/guides">Guides</a></li><li><a href="/compare">Compare</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/blog/">Writing</a></li><li><a href="/changelog.html">Changelog</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="mailto:support@cadencevoice.ai">Support</a></li></ul>
+</footer>
+
+</body>
+</html>

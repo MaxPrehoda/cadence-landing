@@ -175,6 +175,12 @@
         <priority>0.7</priority>
     </url>
     <url>
+        <loc>https://www.cadencevoice.ai/guides/keep-claude-code-running-laptop-closed</loc>
+        <lastmod>2026-12-23</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
         <loc>https://www.cadencevoice.ai/guides/claude-code-hook-generator</loc>
         <lastmod>2026-12-23</lastmod>
         <changefreq>monthly</changefreq>
@@ -529,6 +535,12 @@
     </url>
     <url>
         <loc>https://www.cadencevoice.ai/compare/wispr-flow-alternatives</loc>
+        <lastmod>2026-12-23</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://www.cadencevoice.ai/compare/typeless-vs-wispr-flow</loc>
         <lastmod>2026-12-23</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
