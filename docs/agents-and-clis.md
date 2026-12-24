@@ -73,8 +73,11 @@ Drop files from Finder on a terminal, a chat, your answer in the Inbox or a new 
 | Close the window, quit Cadence or update it | The agent keeps running |
 | Quit Cadence while the Director or a Cadence chat is working | It stops where it is. On a Mac, Cadence asks you first |
 | Close its tab or terminal | The agent ends after 60 seconds. Press `⇧⌘T` before then to get it back |
+| Close one that goes on by itself later | It won't go on any more. Cadence says so when you close it |
 | End it from the toolbar or the Inbox | The agent ends right away |
 | Restart your Mac | Claude Code, Codex and Pi reopen their conversation when you open Cadence |
+
+Claude Code can go on by itself later, with `/loop` or on a schedule. Until then its tab says when, for example **Waits until 3:20 PM**.
 
 To wait longer than 60 seconds, change **Undo close time** in **Settings → Terminal**. The limit is 600.
 
@@ -94,7 +97,7 @@ When Claude Code, Codex, OpenCode, Goose or Pi has ended in a terminal, its conv
 
 An agent in a terminal can show as a chat instead. Hover it in the sidebar, click **⋯**, then **Show as a chat**. **Show as a terminal** switches back.
 
-It's the same agent in the same place. What you write in the chat is typed into its terminal, and its questions show as buttons. Cadence remembers your choice for each agent.
+It's the same agent in the same place. What you write in the chat is typed into its terminal, and its questions show as buttons. Cadence remembers your choice for each agent. What you typed and didn't send is still there after you quit Cadence.
 
 This works for agents on this computer: Claude Code, and on a Mac or Linux computer also Codex, OpenCode, Goose and Pi. Other agents show as terminals.
 

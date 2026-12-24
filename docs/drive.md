@@ -103,7 +103,7 @@ Read any file and settle cards about clashing edits. In any app's share sheet, *
 - Pro includes 50 GB of storage, 5 GB during the free trial. Older versions, the Trash and agents in the cloud count too.
 - A file can be up to 512 MB.
 - Drive leaves 1 GB free on your disk. Files that don't fit are listed and arrive once you've made room.
-- A document that's open in Word or Excel gets its newer version when you close it.
+- A document that's open in Word or Excel gets its newer version when you close it. The copies Word keeps beside it while it's open don't sync.
 - A Mac can't keep two files in one folder if only the capitals in their names differ. Drive asks you to rename one.
 - Windows doesn't allow some names, such as one with a colon. Drive lists those files there, and they sync everywhere else.
 - Files over 100 MB are listed on your other computers and download when you open them.
