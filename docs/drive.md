@@ -38,6 +38,8 @@ To free the space sooner, open the **Trash** in the **Drive** tab and press **Ma
 
 A computer that was off the whole time loses nothing. When it's back, files you deleted go to its own Trash, and a file you changed there in the meantime stays.
 
+If many files vanish from the folder at once, or you put an older copy of it back from a backup, Drive deletes nothing on your other computers at first. It asks in the **Drive** tab: **Put them back** or **Delete everywhere**.
+
 ## Large files that keep changing
 
 A log or a database that an agent writes to all the time would be sent again and again. If such a file is large, Drive sends it less often the longer that goes on, up to an hour apart. The **Drive** tab says when its newest version goes. A small file that changes every few seconds is sent up to a minute apart. Your other files sync right away as always.
@@ -103,10 +105,10 @@ Read any file and settle cards about clashing edits. In any app's share sheet, *
 - Pro includes 50 GB of storage, 5 GB during the free trial. Older versions, the Trash and agents in the cloud count too.
 - A file can be up to 512 MB.
 - Drive leaves 1 GB free on your disk. Files that don't fit are listed and arrive once you've made room.
-- A document that's open in Word or Excel gets its newer version when you close it. The copies Word keeps beside it while it's open don't sync. Agents on this computer are told to wait with their changes until you close it.
+- A document that's open in Word, Excel, PowerPoint or LibreOffice gets its newer version when you close it. The copies Word keeps beside it while it's open don't sync. Agents on this computer are told to wait with their changes until you close it.
 - A Mac can't keep two files in one folder if only the capitals in their names differ. Drive asks you to rename one.
 - Windows doesn't allow some names, such as one with a colon. Drive lists those files there, and they sync everywhere else.
 - Files over 100 MB are listed on your other computers and download when you open them.
 - An empty folder syncs once there's a file in it.
 - A link to a file or folder somewhere else doesn't sync, and neither does what's behind it. Put the file or folder itself in the drive.
-- What a tool can make again stays on its own computer: `node_modules`, and build folders such as a Rust project's `target`. So does a project's `.git` folder. Commits travel through Git, as always.
+- What a tool can make again stays on its own computer: `node_modules`, and build folders such as a Rust project's `target`. So does a project's `.git` folder. Commits travel through Git, as always. If an earlier version of Cadence already synced such a build folder, update all your computers, then delete the folder once. The next build makes it again, and it stays there.
