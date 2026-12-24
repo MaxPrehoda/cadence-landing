@@ -195,12 +195,44 @@
 </ol>
 <p>There are faster ways:</p>
 <ul>
-<li>Click <strong>New agent</strong> above the sidebar in the Cadence window for the agent you used last, in the folder you&#39;re in. The arrow beside it offers <strong>New agent as a chat</strong>, <strong>New agent in a terminal</strong>, <strong>Group chat</strong> and <strong>New terminal</strong>.</li>
+<li>Press <code>⌘N</code>, or click <strong>New agent</strong> above the sidebar in the Cadence window, for the agent you used last, in the folder you&#39;re in. The arrow beside it offers <strong>New agent as a chat</strong>, <strong>New agent in a terminal</strong>, <strong>Group chat</strong> and <strong>New terminal</strong>.</li>
 <li>To write the first message or choose another folder in the Cadence window, click the arrow beside <strong>New agent</strong>, then <strong>More options…</strong> and <strong>Pick a folder or first message…</strong>. Projects you have open are at the top of the list, and you can drag a folder onto the field.</li>
 <li>Tap Option twice and say what you need. See <a href="/docs/talk">Talk</a>.</li>
 <li>Rest the pointer on the toolbar&#39;s dots and click <strong>New</strong> for another agent of the same kind, in the folder you used last.</li>
 <li>Press <code>⌘T</code> in the Cadence window for a new shell, and type <code>claude</code> or <code>codex</code> as you always do.</li>
 </ul>
+<h3 id="from-the-dock-finder-and-shortcuts">From the Dock, Finder and Shortcuts</h3>
+<p>On a Mac you can start one without going to Cadence first:</p>
+<ul>
+<li><strong>Dock</strong>: drop a folder on Cadence, and the agent you used last starts there. For your home folder or a whole disk, Cadence asks first. Drop up to five at once, and each gets an agent. The number on the icon is how many agents need you. Right-click it to go to one, start a new one or talk to the Director.</li>
+<li><strong>Finder</strong>: right-click a folder, then <strong>Services</strong> and <strong>New Cadence Agent Here</strong>.</li>
+<li><strong>Shortcuts, Spotlight and Siri</strong>: these actions are there for you to use or to build into a shortcut of your own:</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th scope="col">Action</th>
+<th scope="col">What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Start an Agent</strong></td>
+<td>Starts an agent in the folder you choose, and gives it your first message if you write one</td>
+</tr>
+<tr>
+<td><strong>Ask the Director</strong></td>
+<td>Sends your message to the <a href="/docs/director">Director</a></td>
+</tr>
+<tr>
+<td><strong>Show an Agent</strong></td>
+<td>Brings an agent that is running to the front</td>
+</tr>
+<tr>
+<td><strong>Get Agents That Need You</strong></td>
+<td>Lists the agents that wait for your answer</td>
+</tr>
+</tbody></table></div>
+<p>To Siri, say &quot;Start an agent in Cadence&quot;, &quot;Ask the Cadence Director&quot;, &quot;Which agents need me in Cadence&quot; or &quot;Show an agent in Cadence&quot;.</p>
 <h2 id="agents-you-can-run">Agents you can run</h2>
 <p>Cadence can start all of these. It lists them while they run in its window and shows whether each one is working, done or waiting for you. The rest depends on the agent:</p>
 <div class="table-wrap"><table>
@@ -492,9 +524,10 @@
 <h2 id="move-a-chat-from-another-app">Move a chat from another app</h2>
 <p>On a Mac, chats you have open in other apps are in the sidebar too, each with its app&#39;s name. To go on with one in Cadence, point at its row and click <strong>Move</strong>. It closes in the other app and opens in Cadence, with the same conversation, title and project.</p>
 <p>To move several, point at the project&#39;s name and click <strong>Move all</strong>. The button says how many. You can also right-click a row to move all from its app. They move one after another.</p>
-<p>You can move Claude Code, Codex, Grok and Gemini. A row has no <strong>Move</strong> button when its program can&#39;t open the conversation again, or when Cadence isn&#39;t sure which conversation it is.</p>
-<p>A chat stays where it is while it works or waits for your answer, when words you haven&#39;t sent stand in its input box, or when it was started with an option that Cadence can&#39;t bring along. Point at <strong>Move</strong> and it says why. In some apps Cadence can&#39;t see the input box, so send or clear what you typed first.</p>
-<p>If a chat closes there and doesn&#39;t open in Cadence, nothing is lost. Its new terminal has the command that opens it again: press Return to run it.</p>
+<p>You can move Claude Code, Codex, Grok and Gemini. A row has no <strong>Move</strong> button when its program can&#39;t open the conversation again, or when another program started the chat.</p>
+<p>A chat stays where it is while it works or waits for your answer, when it was started with an option that Cadence can&#39;t bring along, or when Cadence can&#39;t tell which conversation it is. Its <strong>Move</strong> button is dimmed then. Point at it to see why.</p>
+<p>Send or clear what you typed in the chat before you move it. If Cadence sees words you haven&#39;t sent, it doesn&#39;t move the chat and tells you. In some apps it can&#39;t see them.</p>
+<p>If a chat closes there and doesn&#39;t open in Cadence, nothing is lost. Cadence shows you the command that opens it again. It is usually in the new terminal already: press Return to run it.</p>
 <h2 id="claude-code-you-started-in-another-app">Claude Code you started in another app</h2>
 <p>It shows on the toolbar and in the Inbox, but Cadence can&#39;t type into it. To send it work, <a href="/docs/agents-and-clis#move-a-chat-from-another-app">move it to Cadence</a>.</p>
 <p>To skip that step, turn on <strong>Settings → Terminal → Follow agents I start in my own terminal</strong>. Then <code>claude</code>, <code>codex</code> or <code>pi</code> typed in Terminal, iTerm or your editor runs through Cadence, and you can answer it from the Inbox. Closing that tab ends the agent.</p>

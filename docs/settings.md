@@ -18,7 +18,7 @@ The rarer settings are under **Advanced**, at the bottom of a section.
 | **What you use Cadence for** | What you picked in setup | Ticks on or off: dictation, agents, iPhone, more than one computer. |
 | **Set up again** | | Starts setup from the beginning. |
 | **Show the toolbar** | On | The small bar at the edge of your screen. |
-| **Notifications** | On | Tells you when an agent finishes or needs you, in a chat or in a terminal. On a Mac, click one to go to its agent. While Cadence is in front, its window tells you instead: a Mac then shows a notification only when somebody sees or controls your screen. |
+| **Notifications** | On | Tells you when an agent finishes or needs you, in a chat or in a terminal. On a Mac, click one to go to its agent, or [answer it there](#/inbox#answer-from-a-notification). While Cadence is in front, its window tells you instead: a Mac then shows a notification only when somebody sees or controls your screen. |
 | **Send anonymous usage counts** | On | Counts which features are used. Never your words, and no ID. See [Privacy](#/privacy). |
 | **Check for updates now** | | Looks for a new version. |
 | **Check for updates automatically** | On | Checks when Cadence opens. You choose when to install. |

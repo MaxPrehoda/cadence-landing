@@ -11,11 +11,28 @@ Cadence runs the coding agents you already use, like Claude Code and Codex, each
 
 There are faster ways:
 
-- Click **New agent** above the sidebar in the Cadence window for the agent you used last, in the folder you're in. The arrow beside it offers **New agent as a chat**, **New agent in a terminal**, **Group chat** and **New terminal**.
+- Press `⌘N`, or click **New agent** above the sidebar in the Cadence window, for the agent you used last, in the folder you're in. The arrow beside it offers **New agent as a chat**, **New agent in a terminal**, **Group chat** and **New terminal**.
 - To write the first message or choose another folder in the Cadence window, click the arrow beside **New agent**, then **More options…** and **Pick a folder or first message…**. Projects you have open are at the top of the list, and you can drag a folder onto the field.
 - Tap Option twice and say what you need. See [Talk](#/talk).
 - Rest the pointer on the toolbar's dots and click **New** for another agent of the same kind, in the folder you used last.
 - Press `⌘T` in the Cadence window for a new shell, and type `claude` or `codex` as you always do.
+
+### From the Dock, Finder and Shortcuts
+
+On a Mac you can start one without going to Cadence first:
+
+- **Dock**: drop a folder on Cadence, and the agent you used last starts there. For your home folder or a whole disk, Cadence asks first. Drop up to five at once, and each gets an agent. The number on the icon is how many agents need you. Right-click it to go to one, start a new one or talk to the Director.
+- **Finder**: right-click a folder, then **Services** and **New Cadence Agent Here**.
+- **Shortcuts, Spotlight and Siri**: these actions are there for you to use or to build into a shortcut of your own:
+
+| Action | What it does |
+|---|---|
+| **Start an Agent** | Starts an agent in the folder you choose, and gives it your first message if you write one |
+| **Ask the Director** | Sends your message to the [Director](#/director) |
+| **Show an Agent** | Brings an agent that is running to the front |
+| **Get Agents That Need You** | Lists the agents that wait for your answer |
+
+To Siri, say "Start an agent in Cadence", "Ask the Cadence Director", "Which agents need me in Cadence" or "Show an agent in Cadence".
 
 ## Agents you can run
 
@@ -178,11 +195,13 @@ On a Mac, chats you have open in other apps are in the sidebar too, each with it
 
 To move several, point at the project's name and click **Move all**. The button says how many. You can also right-click a row to move all from its app. They move one after another.
 
-You can move Claude Code, Codex, Grok and Gemini. A row has no **Move** button when its program can't open the conversation again, or when Cadence isn't sure which conversation it is.
+You can move Claude Code, Codex, Grok and Gemini. A row has no **Move** button when its program can't open the conversation again, or when another program started the chat.
 
-A chat stays where it is while it works or waits for your answer, when words you haven't sent stand in its input box, or when it was started with an option that Cadence can't bring along. Point at **Move** and it says why. In some apps Cadence can't see the input box, so send or clear what you typed first.
+A chat stays where it is while it works or waits for your answer, when it was started with an option that Cadence can't bring along, or when Cadence can't tell which conversation it is. Its **Move** button is dimmed then. Point at it to see why.
 
-If a chat closes there and doesn't open in Cadence, nothing is lost. Its new terminal has the command that opens it again: press Return to run it.
+Send or clear what you typed in the chat before you move it. If Cadence sees words you haven't sent, it doesn't move the chat and tells you. In some apps it can't see them.
+
+If a chat closes there and doesn't open in Cadence, nothing is lost. Cadence shows you the command that opens it again. It is usually in the new terminal already: press Return to run it.
 
 ## Claude Code you started in another app
 
