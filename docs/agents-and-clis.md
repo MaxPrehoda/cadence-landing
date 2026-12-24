@@ -17,6 +17,23 @@ There are faster ways:
 - Rest the pointer on the toolbar's dots and click **New** for another agent of the same kind, in the folder you used last.
 - Press `⌘T` in the Cadence window for a new shell, and type `claude` or `codex` as you always do.
 
+### From the Dock, Finder and Shortcuts
+
+On a Mac you can start one without going to Cadence first:
+
+- **Dock**: drop a folder on Cadence, and the agent you used last starts there. Drop up to five at once, and each gets an agent. The number on the icon is how many agents need you. Right-click it to go to one, start a new one or talk to the Director.
+- **Finder**: right-click a folder, then **Services** and **New Cadence Agent Here**.
+- **Shortcuts, Spotlight and Siri**: these actions are there for you to use or to build into a shortcut of your own:
+
+| Action | What it does |
+|---|---|
+| **Start an Agent** | Starts an agent in the folder you choose, and gives it your first message if you write one |
+| **Ask the Director** | Sends your message to the [Director](#/director) |
+| **Show an Agent** | Brings an agent that is running to the front |
+| **Get Agents That Need You** | Lists the agents that wait for your answer |
+
+To Siri, say "Start an agent in Cadence", "Ask the Cadence Director", "Which agents need me in Cadence" or "Show an agent in Cadence".
+
 ## Agents you can run
 
 Cadence can start all of these. It lists them while they run in its window and shows whether each one is working, done or waiting for you. The rest depends on the agent:
