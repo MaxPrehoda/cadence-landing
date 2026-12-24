@@ -11,6 +11,8 @@ You need [Cadence Pro](/pricing), a [paired iPhone](#/iphone) and a Claude Pro o
 
 If Claude stops accepting that sign-in, the agent's chat says so. Press **Sign out** in the same place and sign in again. Then bring the agent back to your Mac. From there it can go to the cloud again.
 
+An agent that is in the cloud when you sign out keeps using that sign-in until it comes home. If you don't want that, bring it back first.
+
 ## Use it
 
 1. When your Mac goes to sleep or loses its connection, your phone says so.
