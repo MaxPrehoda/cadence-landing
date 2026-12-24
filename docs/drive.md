@@ -78,6 +78,12 @@ A skill is a folder of instructions an agent can follow. Put one in `skills/` an
 
 If your Pro plan ends, syncing pauses. Your files are still in the folder.
 
+## Use a different license key
+
+Drive goes with the license key. When you paste a different one on this computer, everything in your Drive folder joins that key's drive, and every computer on that key gets it. The computers on the old key keep what they have.
+
+If the key is someone else's and you don't want to share your files, press **Turn off on this Mac** and take them out of `~/Cadence Drive` first.
+
 ## On your iPhone
 
 Read any file and settle cards about clashing edits. In any app's share sheet, **Save to Cadence Drive** adds a photo, screenshot or PDF, with a note to an agent if you like. See [iPhone](#/iphone).
