@@ -97,6 +97,14 @@ You have version 0.4.0 or older. Download the [latest version](https://github.co
 
 If your agents run in herdr, herdr has to be running. Click **+** in the Inbox panel and press **Start herdr**.
 
+## An agent can't use a connector
+
+Connectors (MCP servers) belong to the agent, not to Cadence. The agent says in its terminal when one needs a sign-in or didn't start.
+
+1. Open the agent's terminal.
+2. In Claude Code, type `/mcp`. Pick the connector there to sign in or connect it again.
+3. For Codex, run `codex mcp list` in another tab to see the names, then `codex mcp login` with the name.
+
 ## Cadence says git doesn't run
 
 An agent can't get its own copy of the project, and you can't see its changes. git comes with Apple's command line tools. A new Mac doesn't have them, and an update of macOS can break them.

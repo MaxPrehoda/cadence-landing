@@ -339,6 +339,13 @@
 <li>If it says an old Anthropic key in your shell is overriding the sign-in, remove <code>ANTHROPIC_API_KEY</code> from your shell&#39;s startup file.</li>
 </ol>
 <p>If your agents run in herdr, herdr has to be running. Click <strong>+</strong> in the Inbox panel and press <strong>Start herdr</strong>.</p>
+<h2 id="an-agent-cant-use-a-connector">An agent can&#39;t use a connector</h2>
+<p>Connectors (MCP servers) belong to the agent, not to Cadence. The agent says in its terminal when one needs a sign-in or didn&#39;t start.</p>
+<ol>
+<li>Open the agent&#39;s terminal.</li>
+<li>In Claude Code, type <code>/mcp</code>. Pick the connector there to sign in or connect it again.</li>
+<li>For Codex, run <code>codex mcp list</code> in another tab to see the names, then <code>codex mcp login</code> with the name.</li>
+</ol>
 <h2 id="cadence-says-git-doesnt-run">Cadence says git doesn&#39;t run</h2>
 <p>An agent can&#39;t get its own copy of the project, and you can&#39;t see its changes. git comes with Apple&#39;s command line tools. A new Mac doesn&#39;t have them, and an update of macOS can break them.</p>
 <ol>
