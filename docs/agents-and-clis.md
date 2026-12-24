@@ -47,6 +47,7 @@ To change a key, open **Settings → Terminal → Keyboard shortcuts**.
 | You do this | What happens |
 |---|---|
 | Close the window, quit Cadence or update it | The agent keeps running |
+| Quit Cadence while the Director or a Cadence chat is working | It stops where it is. On a Mac, Cadence asks you first |
 | Close its tab or terminal | The agent ends after 60 seconds. Press `⇧⌘T` before then to get it back |
 | End it from the toolbar or the Inbox | The agent ends right away |
 | Restart your Mac | Claude Code, Codex and Pi reopen their conversation when you open Cadence |
