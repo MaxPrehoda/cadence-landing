@@ -26,7 +26,7 @@ Cadence can start all of these. It lists them while they run in its window and s
 | Codex | Yes | Yes |
 | OpenCode | Yes | Yes |
 | Goose | Yes | Yes |
-| Pi | Yes | In its terminal |
+| Pi | Yes | Yes |
 | Gemini | In its terminal | Yes |
 | Grok | In its terminal | Yes |
 | Copilot | In its terminal | Yes |
