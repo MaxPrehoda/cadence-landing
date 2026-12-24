@@ -190,7 +190,7 @@
 <ol>
 <li>Click <strong>⋯</strong> on the <a href="/docs/toolbar">toolbar</a> and choose <strong>New agent…</strong>. Or click <strong>+</strong> in the <a href="/docs/inbox">Inbox</a> panel.</li>
 <li>Pick an agent. Cadence starts with one that is installed on your computer and says when one is missing.</li>
-<li>Type a <strong>Folder</strong>, or leave it empty for your home folder. Add a <strong>First message</strong> if you want.</li>
+<li>Under <strong>Folder</strong>, type part of the folder&#39;s name and pick it, or drag the folder onto the field. Leave it empty for your home folder. Add a <strong>First message</strong> if you want.</li>
 <li>Click <strong>Start</strong>.</li>
 </ol>
 <p>There are faster ways:</p>
@@ -322,6 +322,7 @@
 </tr>
 </tbody></table></div>
 <p>To change a key, open <strong>Settings → Terminal → Keyboard shortcuts</strong>.</p>
+<p>To copy text from a terminal, drag over it and press <code>⌘C</code>. If the program uses the mouse itself, like vim, tmux or Claude Code in full screen, hold <code>⇧</code> while you drag.</p>
 <p>Drop files from Finder on a terminal, a chat, your answer in the Inbox or a new agent&#39;s first message. Cadence adds their paths to the text. The agent reads them from there.</p>
 <h2 id="what-stops-an-agent">What stops an agent</h2>
 <div class="table-wrap"><table>
@@ -344,6 +345,10 @@
 <td>The agent ends after 60 seconds. Press <code>⇧⌘T</code> before then to get it back</td>
 </tr>
 <tr>
+<td>Close one that goes on by itself later</td>
+<td>It won&#39;t go on any more. Cadence says so when you close it</td>
+</tr>
+<tr>
 <td>End it from the toolbar or the Inbox</td>
 <td>The agent ends right away</td>
 </tr>
@@ -352,14 +357,17 @@
 <td>Claude Code, Codex and Pi reopen their conversation when you open Cadence</td>
 </tr>
 </tbody></table></div>
+<p>Claude Code can go on by itself later, with <code>/loop</code> or on a schedule. Until then its tab says when, for example <strong>Waits until 3:20 PM</strong>.</p>
 <p>To wait longer than 60 seconds, change <strong>Undo close time</strong> in <strong>Settings → Terminal</strong>. The limit is 600.</p>
 <p>After that time, <code>⇧⌘T</code> opens the agent&#39;s conversation again in a new terminal. This works for Claude Code, Codex, OpenCode, Goose and Pi.</p>
+<p>An agent&#39;s own copy of the project begins at your last commit. What you haven&#39;t committed yet isn&#39;t in it, nor are files Git leaves out, such as <code>.env</code> or <code>node_modules</code>, or the contents of submodules. Commit first, or tell the agent where to find what it needs.</p>
+<p><strong>Changes</strong> also shows what an agent did inside a submodule, file by file.</p>
 <p>If an agent with its own copy of the project leaves unfinished work, Cadence keeps the copy and tells you where it is.</p>
 <h2 id="carry-on-with-an-agent-that-has-ended">Carry on with an agent that has ended</h2>
 <p>When Claude Code, Codex, OpenCode, Goose or Pi has ended in a terminal, its conversation isn&#39;t lost. In its chat, press <strong>Carry on</strong>. If you had it open as a terminal, hover it in the sidebar, click <strong>⋯</strong>, then <strong>Carry on with its agent</strong>. The same conversation opens in a new terminal, and the old terminal stays open.</p>
 <h2 id="see-an-agent-as-a-chat">See an agent as a chat</h2>
 <p>An agent in a terminal can show as a chat instead. Hover it in the sidebar, click <strong>⋯</strong>, then <strong>Show as a chat</strong>. <strong>Show as a terminal</strong> switches back.</p>
-<p>It&#39;s the same agent in the same place. What you write in the chat is typed into its terminal, and its questions show as buttons. Cadence remembers your choice for each agent.</p>
+<p>It&#39;s the same agent in the same place. What you write in the chat is typed into its terminal, and its questions show as buttons. Cadence remembers your choice for each agent. What you typed and didn&#39;t send is still there after you quit Cadence.</p>
 <p>This works for agents on this computer: Claude Code, and on a Mac or Linux computer also Codex, OpenCode, Goose and Pi. Other agents show as terminals.</p>
 <h3 id="messages-you-send-while-it-works">Messages you send while it works</h3>
 <p>The chat shows your message as waiting until the agent reads it. If you press <strong>Stop</strong> before that:</p>
@@ -383,6 +391,13 @@
 <td>It comes back as not sent. Choose <strong>Send again</strong> or <strong>Discard</strong></td>
 </tr>
 </tbody></table></div>
+<h3 id="sent-too-early">Sent too early</h3>
+<p><code>Return</code> sends, <code>⇧Return</code> starts a new line. If a message went out half written:</p>
+<ol>
+<li>If it still waits above the box and has an <strong>Edit</strong> button, click that. The agent never sees the first version.</li>
+<li>If the agent has begun on it, press <code>Esc</code> in the empty box to stop it.</li>
+<li>Press <code>↑</code> to get your words back, finish them and send again.</li>
+</ol>
 <p>If your agents open in another app, like Ghostty, the chat opens in the Cadence window and clicking the agent still opens your app.</p>
 <h2 id="two-ways-to-run-claude-code">Two ways to run Claude Code</h2>
 <p>When you pick <strong>Claude Code</strong>, choose <strong>Terminal</strong> or <strong>Cadence chat</strong>:</p>

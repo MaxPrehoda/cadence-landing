@@ -68,6 +68,8 @@ These work while the Inbox panel is in front.
 
 Press `⇧⌘P` to see every command and its keys. Change any of them in **Settings → Terminal → Keyboard shortcuts**. **Guides and help…** in the same list opens these pages.
 
+To reach buttons and lists with `Tab`, turn on **Keyboard navigation** in macOS System Settings, under Keyboard. While it is off, macOS stops only at text fields.
+
 ## If the key does nothing
 
 Open **Settings → General → Permissions** and allow **Input Monitoring**. More fixes are in [Troubleshooting](#/troubleshooting).

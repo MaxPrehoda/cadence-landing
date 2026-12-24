@@ -15,6 +15,14 @@ Find what you see below and follow the steps. Try **Settings → General** first
 | **That agent isn't running any more** | Its message wasn't sent. Start the agent again, then send it. |
 | **It may not have arrived.** | Look at the agent before you send the message again, so it doesn't get it twice. |
 | **The terminal didn't answer.** | Try again. If it keeps happening, press **Restart the terminal** in **Settings → Terminal**. Cadence asks before it interrupts an agent. |
+| **The folder … isn't there any more, or its disk isn't connected.** | Connect the disk, or put the folder back where it was. Then try again. |
+| **This terminal's folder is in the Trash now** | The agent wasn't started again, because its work would go with the Trash. Put the folder back where it was, then start the agent there. |
+| **This is a copy of a project that isn't at … any more.** | The project has a new name or place, and an agent has its own copy of it. Put the project back there, and the agent's changes show again. Nothing is lost. |
+| **This isn't the Drive folder Cadence knows.** | Something else took the place of `~/Cadence Drive`. Put yours back, and Drive continues by itself. |
+| **… shows a different key than before.** | If the server was set up again, run `ssh` with its name in a terminal: it says which old key to remove. If it wasn't, ask whoever looks after it before you connect. |
+| **This project belongs to another account** | Git doesn't read it until you say you trust it. If you do, run the command Cadence shows, then try again. |
+| **The Cadence on that computer is older** | Update Cadence on that computer, then try again. |
+| **Your plan is paused** | Cadence couldn't check your license for a while. Connect to the internet, and your plan turns back on by itself. |
 | **Some settings couldn't be read** | Those settings are back to normal. Set them again in Settings. |
 
 ## The key does nothing
@@ -92,6 +100,34 @@ You have version 0.4.0 or older. Download the [latest version](https://github.co
 
 If your agents run in herdr, herdr has to be running. Click **+** in the Inbox panel and press **Start herdr**.
 
+## Claude Code works in a terminal, but not in a Cadence chat
+
+An agent in a terminal starts in your own shell and has everything your startup file (`~/.zshrc`) sets. A Cadence chat, the Director and Talk start without it. If your network needs a proxy that is only set there, they can't reach Claude.
+
+Put it into Claude Code's own settings, `~/.claude/settings.json`. It then counts everywhere:
+
+```json
+{ "env": { "HTTPS_PROXY": "http://proxy.example.com:8080" } }
+```
+
+If the file already has something in it, add `env` to what is there. Then send your message again.
+
+## An agent says "Operation not permitted"
+
+macOS asks once before a program may read your Desktop, Documents, Downloads, an external disk or a network drive. If the answer was no, every agent gets this error there.
+
+1. Open **System Settings → Privacy & Security → Files and Folders**.
+2. Open **Cadence** in the list and turn the folder on. If Cadence is there twice, do it for both: one is the app, the other its terminals.
+3. Tell the agent to try again.
+
+## An agent can't use a connector
+
+Connectors (MCP servers) belong to the agent, not to Cadence. The agent says in its terminal when one needs a sign-in or didn't start.
+
+1. Open the agent's terminal.
+2. In Claude Code, type `/mcp`. Pick the connector there to sign in or connect it again.
+3. For Codex, run `codex mcp list` in another tab to see the names, then `codex mcp login` with the name.
+
 ## Cadence says git doesn't run
 
 An agent can't get its own copy of the project, and you can't see its changes. git comes with Apple's command line tools. A new Mac doesn't have them, and an update of macOS can break them.
@@ -102,10 +138,11 @@ An agent can't get its own copy of the project, and you can't see its changes. g
 
 ## Talk says it couldn't choose an agent
 
-Your request wasn't sent. Talk uses Claude Code to pick the agent, or Codex if Claude isn't available.
+Your request wasn't sent. Talk uses Claude Code to pick the agent, or Codex if Claude isn't available. With an AI key connected, it works without either.
 
 1. Run `claude` in a terminal and check that you're signed in and not out of usage.
-2. Try again. Or name the agent, like "claude-2, run the tests", and it goes straight there.
+2. If you use an AI key, open **Settings → AI** and press **Test** next to it.
+3. Try again. Or name the agent, like "claude-2, run the tests", and it goes straight there.
 
 ## Talk gives work to the wrong agent
 

@@ -23,7 +23,7 @@ To always type, open **Settings → General** and set **Talk opens ready to** to
 
 ## Where your task goes
 
-Haiku, a small Claude model, reads your request and picks one:
+An AI reads your request and picks one. It's Haiku, a small Claude model, unless you chose another:
 
 | It decides to | When | What happens |
 |---|---|---|
@@ -54,19 +54,21 @@ Ask for a Claude Code skill in plain words ("grill me on this plan") or by name 
 
 ## What Claude sees
 
-To choose an agent, Haiku gets:
+To choose an agent, Claude gets:
 
 - each agent's name, recap, status, folder, last request and latest output, including Claude Code you opened in other terminals and agents on computers you've linked
 - your last few requests and where they went
 - the app and window in front of you
 - a screenshot of the display your pointer is on
-- the folders in `~/Developer` and the folders your agents work in
+- the folders where people usually keep projects, such as `~/Developer`, `~/Projects`, `~/code` and `~/GitHub`, and the folders your agents work in
 
 The agent only gets the screenshot when it needs to see your screen, like for a visual bug. Anything you select with the camera button always goes along.
 
 An agent on your [server](#/computers) gets its own copy of the picture. An agent on another Mac or PC can't get pictures yet, so describe what you see.
 
-This runs on your own Claude Code login, with no API key. If Claude is out of usage and you're signed in to Codex, Codex does it instead. See [Privacy](#/privacy).
+This runs on your own Claude Code login, with no API key. If Claude is out of usage and you're signed in to Codex, Codex does it instead.
+
+To have another AI choose, open **Settings → AI** and set **Commands and request routing** to it. If you have neither Claude Code nor Codex, the AI key you connected is used by itself. These AIs get your words and the list, but no picture of your whole screen. See [Privacy](#/privacy).
 
 ## Claude Code open in another app
 
@@ -78,7 +80,7 @@ Press `Return` and the same conversation reopens in Cadence, with the same model
 
 - **That agent is waiting on your answer**: your words could be taken as the answer, like saying yes to a permission request. Answer it in the [Inbox](#/inbox) first, then send again.
 - **Didn't catch that**: Cadence heard no words. Tap twice and try again.
-- **Couldn't choose an agent**: Cadence couldn't get an answer from Claude or Codex. The pill says why. Say the agent's name with your request and it goes straight there.
+- **Couldn't choose an agent**: Cadence couldn't get an answer from an AI. The pill says why. Say the agent's name with your request and it goes straight there.
 
 ## Talk or dictation
 

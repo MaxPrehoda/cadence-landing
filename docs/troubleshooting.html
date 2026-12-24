@@ -231,6 +231,38 @@
 <td>Try again. If it keeps happening, press <strong>Restart the terminal</strong> in <strong>Settings → Terminal</strong>. Cadence asks before it interrupts an agent.</td>
 </tr>
 <tr>
+<td><strong>The folder … isn&#39;t there any more, or its disk isn&#39;t connected.</strong></td>
+<td>Connect the disk, or put the folder back where it was. Then try again.</td>
+</tr>
+<tr>
+<td><strong>This terminal&#39;s folder is in the Trash now</strong></td>
+<td>The agent wasn&#39;t started again, because its work would go with the Trash. Put the folder back where it was, then start the agent there.</td>
+</tr>
+<tr>
+<td><strong>This is a copy of a project that isn&#39;t at … any more.</strong></td>
+<td>The project has a new name or place, and an agent has its own copy of it. Put the project back there, and the agent&#39;s changes show again. Nothing is lost.</td>
+</tr>
+<tr>
+<td><strong>This isn&#39;t the Drive folder Cadence knows.</strong></td>
+<td>Something else took the place of <code>~/Cadence Drive</code>. Put yours back, and Drive continues by itself.</td>
+</tr>
+<tr>
+<td><strong>… shows a different key than before.</strong></td>
+<td>If the server was set up again, run <code>ssh</code> with its name in a terminal: it says which old key to remove. If it wasn&#39;t, ask whoever looks after it before you connect.</td>
+</tr>
+<tr>
+<td><strong>This project belongs to another account</strong></td>
+<td>Git doesn&#39;t read it until you say you trust it. If you do, run the command Cadence shows, then try again.</td>
+</tr>
+<tr>
+<td><strong>The Cadence on that computer is older</strong></td>
+<td>Update Cadence on that computer, then try again.</td>
+</tr>
+<tr>
+<td><strong>Your plan is paused</strong></td>
+<td>Cadence couldn&#39;t check your license for a while. Connect to the internet, and your plan turns back on by itself.</td>
+</tr>
+<tr>
 <td><strong>Some settings couldn&#39;t be read</strong></td>
 <td>Those settings are back to normal. Set them again in Settings.</td>
 </tr>
@@ -319,6 +351,26 @@
 <li>If it says an old Anthropic key in your shell is overriding the sign-in, remove <code>ANTHROPIC_API_KEY</code> from your shell&#39;s startup file.</li>
 </ol>
 <p>If your agents run in herdr, herdr has to be running. Click <strong>+</strong> in the Inbox panel and press <strong>Start herdr</strong>.</p>
+<h2 id="claude-code-works-in-a-terminal-but-not-in-a-cadence-chat">Claude Code works in a terminal, but not in a Cadence chat</h2>
+<p>An agent in a terminal starts in your own shell and has everything your startup file (<code>~/.zshrc</code>) sets. A Cadence chat, the Director and Talk start without it. If your network needs a proxy that is only set there, they can&#39;t reach Claude.</p>
+<p>Put it into Claude Code&#39;s own settings, <code>~/.claude/settings.json</code>. It then counts everywhere:</p>
+<pre><code class="language-json">{ &quot;env&quot;: { &quot;HTTPS_PROXY&quot;: &quot;http://proxy.example.com:8080&quot; } }
+</code></pre>
+<p>If the file already has something in it, add <code>env</code> to what is there. Then send your message again.</p>
+<h2 id="an-agent-says-operation-not-permitted">An agent says &quot;Operation not permitted&quot;</h2>
+<p>macOS asks once before a program may read your Desktop, Documents, Downloads, an external disk or a network drive. If the answer was no, every agent gets this error there.</p>
+<ol>
+<li>Open <strong>System Settings → Privacy &amp; Security → Files and Folders</strong>.</li>
+<li>Open <strong>Cadence</strong> in the list and turn the folder on. If Cadence is there twice, do it for both: one is the app, the other its terminals.</li>
+<li>Tell the agent to try again.</li>
+</ol>
+<h2 id="an-agent-cant-use-a-connector">An agent can&#39;t use a connector</h2>
+<p>Connectors (MCP servers) belong to the agent, not to Cadence. The agent says in its terminal when one needs a sign-in or didn&#39;t start.</p>
+<ol>
+<li>Open the agent&#39;s terminal.</li>
+<li>In Claude Code, type <code>/mcp</code>. Pick the connector there to sign in or connect it again.</li>
+<li>For Codex, run <code>codex mcp list</code> in another tab to see the names, then <code>codex mcp login</code> with the name.</li>
+</ol>
 <h2 id="cadence-says-git-doesnt-run">Cadence says git doesn&#39;t run</h2>
 <p>An agent can&#39;t get its own copy of the project, and you can&#39;t see its changes. git comes with Apple&#39;s command line tools. A new Mac doesn&#39;t have them, and an update of macOS can break them.</p>
 <ol>
@@ -327,9 +379,10 @@
 <li>Try again in Cadence. You don&#39;t have to restart it.</li>
 </ol>
 <h2 id="talk-says-it-couldnt-choose-an-agent">Talk says it couldn&#39;t choose an agent</h2>
-<p>Your request wasn&#39;t sent. Talk uses Claude Code to pick the agent, or Codex if Claude isn&#39;t available.</p>
+<p>Your request wasn&#39;t sent. Talk uses Claude Code to pick the agent, or Codex if Claude isn&#39;t available. With an AI key connected, it works without either.</p>
 <ol>
 <li>Run <code>claude</code> in a terminal and check that you&#39;re signed in and not out of usage.</li>
+<li>If you use an AI key, open <strong>Settings → AI</strong> and press <strong>Test</strong> next to it.</li>
 <li>Try again. Or name the agent, like &quot;claude-2, run the tests&quot;, and it goes straight there.</li>
 </ol>
 <h2 id="talk-gives-work-to-the-wrong-agent">Talk gives work to the wrong agent</h2>

@@ -42,6 +42,8 @@ Notifications also pass through Apple. [Privacy](#/privacy) says what each one c
 | **Read your shared files** and settle clashing edits (Pro). | **Drive**. See [Cadence Drive](#/drive). |
 | **Keep an agent going when your Mac sleeps** (Pro). | The agent's page. See [Continue in the cloud](#/cloud). |
 
+The status on your Lock Screen says when its news is old, for example because your Mac went to sleep.
+
 You can also keep your Mac awake from your phone while agents work.
 
 ## If a message doesn't get through

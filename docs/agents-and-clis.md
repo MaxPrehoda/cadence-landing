@@ -6,7 +6,7 @@ Cadence runs the coding agents you already use, like Claude Code and Codex, each
 
 1. Click **⋯** on the [toolbar](#/toolbar) and choose **New agent…**. Or click **+** in the [Inbox](#/inbox) panel.
 2. Pick an agent. Cadence starts with one that is installed on your computer and says when one is missing.
-3. Type a **Folder**, or leave it empty for your home folder. Add a **First message** if you want.
+3. Under **Folder**, type part of the folder's name and pick it, or drag the folder onto the field. Leave it empty for your home folder. Add a **First message** if you want.
 4. Click **Start**.
 
 There are faster ways:
@@ -62,6 +62,8 @@ The sidebar lists your agents by project and branch. Anyone waiting for you is a
 
 To change a key, open **Settings → Terminal → Keyboard shortcuts**.
 
+To copy text from a terminal, drag over it and press `⌘C`. If the program uses the mouse itself, like vim, tmux or Claude Code in full screen, hold `⇧` while you drag.
+
 Drop files from Finder on a terminal, a chat, your answer in the Inbox or a new agent's first message. Cadence adds their paths to the text. The agent reads them from there.
 
 ## What stops an agent
@@ -71,12 +73,19 @@ Drop files from Finder on a terminal, a chat, your answer in the Inbox or a new 
 | Close the window, quit Cadence or update it | The agent keeps running |
 | Quit Cadence while the Director or a Cadence chat is working | It stops where it is. On a Mac, Cadence asks you first |
 | Close its tab or terminal | The agent ends after 60 seconds. Press `⇧⌘T` before then to get it back |
+| Close one that goes on by itself later | It won't go on any more. Cadence says so when you close it |
 | End it from the toolbar or the Inbox | The agent ends right away |
 | Restart your Mac | Claude Code, Codex and Pi reopen their conversation when you open Cadence |
+
+Claude Code can go on by itself later, with `/loop` or on a schedule. Until then its tab says when, for example **Waits until 3:20 PM**.
 
 To wait longer than 60 seconds, change **Undo close time** in **Settings → Terminal**. The limit is 600.
 
 After that time, `⇧⌘T` opens the agent's conversation again in a new terminal. This works for Claude Code, Codex, OpenCode, Goose and Pi.
+
+An agent's own copy of the project begins at your last commit. What you haven't committed yet isn't in it, nor are files Git leaves out, such as `.env` or `node_modules`, or the contents of submodules. Commit first, or tell the agent where to find what it needs.
+
+**Changes** also shows what an agent did inside a submodule, file by file.
 
 If an agent with its own copy of the project leaves unfinished work, Cadence keeps the copy and tells you where it is.
 
@@ -88,7 +97,7 @@ When Claude Code, Codex, OpenCode, Goose or Pi has ended in a terminal, its conv
 
 An agent in a terminal can show as a chat instead. Hover it in the sidebar, click **⋯**, then **Show as a chat**. **Show as a terminal** switches back.
 
-It's the same agent in the same place. What you write in the chat is typed into its terminal, and its questions show as buttons. Cadence remembers your choice for each agent.
+It's the same agent in the same place. What you write in the chat is typed into its terminal, and its questions show as buttons. Cadence remembers your choice for each agent. What you typed and didn't send is still there after you quit Cadence.
 
 This works for agents on this computer: Claude Code, and on a Mac or Linux computer also Codex, OpenCode, Goose and Pi. Other agents show as terminals.
 
@@ -101,6 +110,14 @@ The chat shows your message as waiting until the agent reads it. If you press **
 | Goose | The agent starts on it |
 | OpenCode | The agent reads it together with your next message |
 | Pi | It comes back as not sent. Choose **Send again** or **Discard** |
+
+### Sent too early
+
+`Return` sends, `⇧Return` starts a new line. If a message went out half written:
+
+1. If it still waits above the box and has an **Edit** button, click that. The agent never sees the first version.
+2. If the agent has begun on it, press `Esc` in the empty box to stop it.
+3. Press `↑` to get your words back, finish them and send again.
 
 If your agents open in another app, like Ghostty, the chat opens in the Cadence window and clicking the agent still opens your app.
 

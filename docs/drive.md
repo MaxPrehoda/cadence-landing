@@ -38,6 +38,10 @@ To free the space sooner, open the **Trash** in the **Drive** tab and press **Ma
 
 A computer that was off the whole time loses nothing. When it's back, files you deleted go to its own Trash, and a file you changed there in the meantime stays.
 
+## Large files that keep changing
+
+A log or a database that an agent writes to all the time would be sent again and again. If such a file is large, Drive sends it less often the longer that goes on, up to an hour apart. The **Drive** tab says when its newest version goes. Your other files sync right away as always.
+
 ## Find and manage files
 
 The **Drive** tab shows your folders as a list or a grid. Drag files in to add them. If a name is taken, both files stay: the new one becomes `notes 2.md`.
@@ -78,6 +82,12 @@ A skill is a folder of instructions an agent can follow. Put one in `skills/` an
 
 If your Pro plan ends, syncing pauses. Your files are still in the folder.
 
+## Use a different license key
+
+Drive goes with the license key. When you paste a different one on this computer, everything in your Drive folder joins that key's drive, and every computer on that key gets it. The computers on the old key keep what they have.
+
+If the key is someone else's and you don't want to share your files, press **Turn off on this Mac** and take them out of `~/Cadence Drive` first.
+
 ## On your iPhone
 
 Read any file and settle cards about clashing edits. In any app's share sheet, **Save to Cadence Drive** adds a photo, screenshot or PDF, with a note to an agent if you like. See [iPhone](#/iphone).
@@ -93,7 +103,7 @@ Read any file and settle cards about clashing edits. In any app's share sheet, *
 - Pro includes 50 GB of storage, 5 GB during the free trial. Older versions, the Trash and agents in the cloud count too.
 - A file can be up to 512 MB.
 - Drive leaves 1 GB free on your disk. Files that don't fit are listed and arrive once you've made room.
-- A document that's open in Word or Excel gets its newer version when you close it.
+- A document that's open in Word or Excel gets its newer version when you close it. The copies Word keeps beside it while it's open don't sync.
 - A Mac can't keep two files in one folder if only the capitals in their names differ. Drive asks you to rename one.
 - Windows doesn't allow some names, such as one with a colon. Drive lists those files there, and they sync everywhere else.
 - Files over 100 MB are listed on your other computers and download when you open them.

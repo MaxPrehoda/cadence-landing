@@ -5,7 +5,7 @@ Hold Option in any app and speak. Your words appear at the cursor. Your Mac turn
 ## Two ways to dictate
 
 - **Hold.** Hold Option, speak, let go. On new installs it's the right Option key. [Change it](#/hotkeys) to any key you like.
-- **Hands off.** Click the **mic** on the [toolbar](#/toolbar) to start. Click it again to stop.
+- **Hands off.** Click the **mic** on the [toolbar](#/toolbar) to start. Click it again to stop, or tap your dictation key.
 
 Words appear while you talk. When you stop, Cadence swaps in the tidied version. To see only the final text, turn off **Type as you speak** in **Settings → Dictation**.
 
@@ -57,6 +57,7 @@ On our own test recordings:
 
 ## Good to know
 
+- Commas, full stops and question marks come by themselves, from how you speak. Say "new line" or "comma" and Cadence writes those words. For a new line, let go of the key, press `Return` (in a chat `⇧Return`), and speak on.
 - Dictation works without the internet once its models are downloaded. Rewriting to fit the app and agents need it.
 - Cadence keeps the half second before you press the key, and listens for up to 600 ms after you let go. Your first and last words aren't cut off.
 - It pastes your words with `⌘V`, then puts your old clipboard back.
