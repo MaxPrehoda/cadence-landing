@@ -59,4 +59,6 @@ Settings shows **Not answering** beside a computer that's asleep, offline or doe
 
 For a server, check that `ssh you@your-server` works in Terminal.
 
+After an update of Cadence, a server may say **its update starts once no terminal is open there**. Your agents there keep working until then. Close its terminals when it suits you, and the server uses the new version the next time you connect.
+
 Next: [Cadence Drive](#/drive), one folder on all your computers.

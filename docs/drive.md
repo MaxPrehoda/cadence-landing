@@ -50,6 +50,8 @@ The **Drive** tab shows your folders as a list or a grid. Drag files in to add t
 
 Right-click a file for **Show in Finder**, **Copy path**, **Rename**, **Move to…**, **Duplicate**, **Version history**, **Send to an agent…** and **Move to Trash**.
 
+Windows can't have a file name with `:`, `?`, `*`, `"`, `<`, `>` or `|` in it, or one that ends in a dot. Such a file stays on your other computers, and the **Drive** tab says which one it is. Rename it, and it goes to your PC too.
+
 **Move to…** lists your folders, the ones you used last at the top. Type to find one, or type a new name to make a folder. Return moves the file.
 
 Search looks inside every text file on this computer. A file that's still waiting to be downloaded is found by its name. You can also paste a file's whole path, as **Copy path** gives it. Type words, or a regular expression between slashes, like `/TODO|FIXME/`.
@@ -113,4 +115,5 @@ Read any file and settle cards about clashing edits. In any app's share sheet, *
 - An empty folder syncs once there's a file in it.
 - A link to a file or folder somewhere else doesn't sync, and neither does what's behind it. Put the file or folder itself in the drive.
 - A database that a program has open, such as one of SQLite's, is several files that change together. Use it on one computer at a time, and close the program there before you open it on another.
+- Permissions you give Claude Code in a project with "don't ask again" stay on the computer where you gave them. A `.claude/settings.local.json` that Drive already has goes on syncing.
 - What a tool can make again stays on its own computer: `node_modules`, and build folders such as a Rust project's `target`. So does a project's `.git` folder. Commits travel through Git, as always. If an earlier version of Cadence already synced such a build folder, update all your computers, then delete the folder once. The next build makes it again, and it stays there.

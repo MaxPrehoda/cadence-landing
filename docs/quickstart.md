@@ -2,7 +2,7 @@
 
 Start an agent, give it work by voice and answer its first question. It takes about ten minutes.
 
-You need Cadence [installed](#/installation), with Claude Code signed in.
+You need Cadence and Claude Code [installed](#/installation). If you haven't signed in to Claude Code yet, you do that in step 1.
 
 ## 1. Start an agent
 
@@ -13,7 +13,7 @@ You need Cadence [installed](#/installation), with Claude Code signed in.
 
 The agent opens in a tab. Once it has something to do, the tab is named for the work, like "Settings page dark mode".
 
-If Claude Code asks whether you trust the folder, answer it. Your first message waits until you do.
+The first time on a computer, Claude Code asks a few things before it starts: its colors, how you sign in, and to press Return after its notes. Answer them in its terminal, with the arrow keys and Return. In a new folder it also asks whether you trust the files there. Until you've answered, Cadence shows that it needs you, and your first message waits. After 15 minutes it stops waiting: a notification tells you, and your words are under **History**.
 
 ## 2. Find the toolbar
 

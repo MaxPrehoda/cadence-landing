@@ -18,7 +18,7 @@ The rarer settings are under **Advanced**, at the bottom of a section.
 | **What you use Cadence for** | What you picked in setup | Ticks on or off: dictation, agents, iPhone, more than one computer. |
 | **Set up again** | | Starts setup from the beginning. |
 | **Show the toolbar** | On | The small bar at the edge of your screen. |
-| **Notifications** | On | Tells you when an agent finishes or needs you, in a chat or in a terminal. While Cadence is in front, only approval requests and problems show. |
+| **Notifications** | On | Tells you when an agent finishes or needs you, in a chat or in a terminal. On a Mac, click one to go to its agent. While Cadence is in front, its window tells you instead: a Mac then shows a notification only when somebody sees or controls your screen. |
 | **Send anonymous usage counts** | On | Counts which features are used. Never your words, and no ID. See [Privacy](#/privacy). |
 | **Check for updates now** | | Looks for a new version. |
 | **Check for updates automatically** | On | Checks when Cadence opens. You choose when to install. |
@@ -105,8 +105,8 @@ See [Voice commands](#/voice-commands) for how to use these.
 | **Sidebar** | Left | Left, right or hidden. |
 | **Sidebar width** | 248 pt | 180 to 480. You can also drag its edge. |
 | **Group the sidebar by** | Project | Or computer, what agents are doing, or nothing. |
-| **Tabs** | Top | Top, bottom or hidden. |
-| **Status bar** | On | The line at the bottom with the folder, computer and theme. |
+| **Tabs** | Top | Top, bottom or hidden. They show while the sidebar is hidden. |
+| **Status bar** | On | The line at the bottom with the folder, computer, version and text size. |
 | **Title bars** | On | The thin bar on each terminal with its name and buttons. |
 | **Density** | Comfortable | Compact fits more on screen. |
 

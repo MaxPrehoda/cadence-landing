@@ -8,16 +8,20 @@ Find what you see below and follow the steps. Try **Settings → General** first
 | --- | --- |
 | **Couldn't … Try again.** | Press the button once more. If it fails again, press **Open the Log** in **Settings → About**: the newest lines say why. |
 | **Check your internet connection and try again.** | Cadence couldn't reach the internet. Check your Wi-Fi, a VPN or a firewall. |
-| **This Mac's disk is full.** | Free some space, then do it again. Drive continues by itself. |
+| **… disk is full.** | Free some space, then do it again. Drive continues by itself. |
 | **No AI is connected.** | Open **Settings → AI** and connect one. The Claude or Codex already on your Mac works. |
 | **Claude isn't signed in** | Run `claude` in a terminal and sign in. For Codex, run `codex`. |
 | **Claude is at its usage limit** | Wait until the limit resets, or use another agent. **Usage** shows when that is. |
 | **That agent isn't running any more** | Its message wasn't sent. Start the agent again, then send it. |
+| **… it may need an update** | The agent didn't start, because its program is too old for what Cadence asked of it. Update the program, for example with `claude update`, then start the agent again. |
 | **It may not have arrived.** | Look at the agent before you send the message again, so it doesn't get it twice. |
 | **The terminal didn't answer.** | Try again. If it keeps happening, press **Restart the terminal** in **Settings → Terminal**. Cadence asks before it interrupts an agent. |
 | **The folder … isn't there any more, or its disk isn't connected.** | Connect the disk, or put the folder back where it was. Then try again. |
 | **This terminal's folder is in the Trash now** | The agent wasn't started again, because its work would go with the Trash. Put the folder back where it was, then start the agent there. |
 | **This is a copy of a project that isn't at … any more.** | The project has a new name or place, and an agent has its own copy of it. Put the project back there, and the agent's changes show again. Nothing is lost. |
+| **What you did in … in the cloud didn't fit with what changed on this computer since.** | Nothing is lost: the agent's work is on the branch that Cadence names. To bring it in, ask the agent to merge that branch. More about [work from the cloud](#/cloud). |
+| **Some work didn't come back from the cloud** | The last thing the agent did there couldn't be saved. It goes on here from just before that, so ask it for that step again if you still need it. |
+| **Cadence couldn't save your waiting messages** | They are kept only until Cadence quits. Do what the message says, or wait until the agents have them, before you quit. |
 | **This isn't the Drive folder Cadence knows.** | Something else took the place of `~/Cadence Drive`. Put yours back, and Drive continues by itself. |
 | **… shows a different key than before.** | If the server was set up again, run `ssh` with its name in a terminal: it says which old key to remove. If it wasn't, ask whoever looks after it before you connect. |
 | **This project belongs to another account** | Git doesn't read it until you say you trust it. If you do, run the command Cadence shows, then try again. |
@@ -156,6 +160,8 @@ Your request wasn't sent. Talk uses Claude Code to pick the agent, or Codex if C
 3. Cadence asks first. Press **Restart now**.
 
 A restart ends everything that runs in Cadence's terminal, not only the tab in front. Agents with a saved session reopen where they left off.
+
+If an agent's terminal comes back empty, its conversation isn't lost. For Claude Code, type `claude --resume` there and choose it. For Codex, type `codex resume`.
 
 ## An agent is stuck waiting
 

@@ -213,6 +213,17 @@ test('a refunded Pro is ended and its subscription cancelled even while the rela
     assert.ok(crypto.verify(null, Buffer.from('cadence:live:revoke-pro:v1:' + lid + ':' + time), world.publicKey, Buffer.from(signature, 'base64url')));
 });
 
+test('a refund among wrong credit settings is told to Stripe as not done, so the grant is taken back later', async t => {
+    t.mock.method(console, 'error', () => {});
+    subscribed(true);
+    process.env.CADENCE_CREDITS_RELAY = 'https://other-relay.test';
+    assert.equal((await refundPro()).status, 500);
+    assert.deepEqual(deliveries, []);
+    process.env.CADENCE_CREDITS_RELAY = RELAY;
+    assert.equal((await refundPro()).status, 200);
+    assert.deepEqual(deliveries.map(({ kind, license_id }) => ({ kind, license_id })), [{ kind: 'revoke_pro', license_id: lid }]);
+});
+
 test('production as it is today, without any credit setting, refunds Pro and tells no relay', async () => {
     for (const name of ['CADENCE_CREDITS', 'CADENCE_CREDITS_RELAY', 'CADENCE_CREDITS_SECRET']) delete process.env[name];
     subscribed(true);

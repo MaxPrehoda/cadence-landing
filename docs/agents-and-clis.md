@@ -46,7 +46,9 @@ Each one has to be installed and signed in on your Mac. **Settings → AI** can 
 
 ## Find your way around the window
 
-The sidebar lists your agents by project and branch. Anyone waiting for you is at the top, under **Needs you**.
+The sidebar lists every agent by project and branch, with the [Director](#/director) first. Agents that run in another app are in the same list, with the app's name beside them. Click one to go to it where it runs. Anyone waiting for you is at the top, under **Needs you**.
+
+While the sidebar is open, it takes the place of the tabs. Hide it, and the tabs are back. `⇧⌘←` and `⇧⌘→` move a tab in their order, with either.
 
 | Key | What it does |
 |---|---|
@@ -58,13 +60,15 @@ The sidebar lists your agents by project and branch. Anyone waiting for you is a
 | `⌘W` / `⌥⌘W` | Close a terminal / a tab |
 | `⇧⌘T` | Bring back what you closed last |
 | `⌘/` | Show or hide the sidebar |
-| `⇧⌘P` | Show every command |
+| `⇧⌘P` | Search agents, commands and what's in your terminals |
 
 To change a key, open **Settings → Terminal → Keyboard shortcuts**.
 
 To copy text from a terminal, drag over it and press `⌘C`. If the program uses the mouse itself, like vim, tmux or Claude Code in full screen, hold `⇧` while you drag.
 
 Drop files from Finder on a terminal, a chat, your answer in the Inbox or a new agent's first message. Cadence adds their paths to the text. The agent reads them from there.
+
+Aider gets a picture differently: Cadence adds it to Aider's chat, and Aider sends it along with every message until you take it out. The chat shows the command for that. If Aider's model can't see pictures, its chat says so.
 
 ## What stops an agent
 
@@ -100,6 +104,19 @@ An agent in a terminal can show as a chat instead. Hover it in the sidebar, clic
 It's the same agent in the same place. What you write in the chat is typed into its terminal, and its questions show as buttons. Cadence remembers your choice for each agent. What you typed and didn't send is still there after you quit Cadence.
 
 This works for agents on this computer: Claude Code, and on a Mac or Linux computer also Codex, OpenCode, Goose, Pi, Grok and Aider. OpenCode, Goose and Pi can use any model, including one that runs on your own computer. Other agents show as terminals.
+
+In each of these chats you read the whole conversation with the agent's changes, answer its questions with buttons, send pictures and stop the agent. The rest differs:
+
+| Agent | Shows its list of steps | Where a command like `/compact` answers | You can carry on after it has ended |
+|---|---|---|---|
+| Claude Code | Yes | In the chat | Yes |
+| Codex, OpenCode, Goose, Grok | Yes | In its terminal | Yes |
+| Pi | It keeps none | In its terminal | Yes |
+| Aider | It keeps none | In the chat | No |
+
+The chats on the iPhone do the same, but an agent that has ended is carried on with on your computer.
+
+Aider sees a picture only if its model can. When two Aiders run in the same folder, Cadence can't tell their conversations apart. Use their terminals, or start each in a folder of its own.
 
 After `/new` or `/resume` inside Grok, Cadence can't tell which conversation is open and shows no chat. Go on in Grok's terminal, or quit Grok and start it again to get the chat back.
 
@@ -162,7 +179,7 @@ If [herdr](https://herdr.dev) is already on your Mac, your agents run there, in 
 
 ## Agents in Herdr Desktop
 
-On a Mac, agents you start in the Herdr Desktop app show up in Cadence too, with nothing to turn on. Each one has a dot on the toolbar and a row under **Herdr Desktop** in the Cadence window's sidebar, with its title, its state and the space it's in.
+On a Mac, agents you start in the Herdr Desktop app show up in Cadence too, with nothing to turn on. Each one has a dot on the toolbar and a row in the Cadence window's sidebar, in the project it works on, with its title and its state.
 
 Click one and Herdr comes to the front with that agent's pane selected. If Cadence can't tell for certain which pane it is, it says so. You answer the agent in Herdr: Cadence only shows it.
 

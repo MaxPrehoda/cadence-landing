@@ -186,12 +186,14 @@
             <article id="article" class="prose" data-doc="cloud"><!--DOC:ARTICLE-->
 <h1>Continue in the cloud</h1>
 <p>Close your laptop and Claude Code can keep going. Tap once on your phone, and the agent carries on in the cloud until your Mac is back.</p>
-<p>You need <a href="/pricing">Cadence Pro</a>, a <a href="/docs/iphone">paired iPhone</a> and a Claude Pro or Max plan. The cloud uses your own Claude plan.</p>
+<p>You need a Mac, <a href="/pricing">Cadence Pro</a>, a <a href="/docs/iphone">paired iPhone</a> and a Claude Pro or Max plan. Cadence for Windows can&#39;t send agents there yet. The cloud uses your own Claude plan.</p>
 <h2 id="turn-it-on">Turn it on</h2>
 <ol>
 <li>On your Mac, open <strong>Settings → iPhone &amp; computers</strong> and turn on <strong>Continue in the cloud</strong>. It shows up once you have Pro and a paired phone, and it&#39;s off until you turn it on.</li>
 <li>Press <strong>Sign in</strong>. Approve Claude Code on claude.com and paste the code it gives you.</li>
 </ol>
+<p>If Claude stops accepting that sign-in, the agent&#39;s chat says so. Press <strong>Sign out</strong> in the same place and sign in again. Then bring the agent back to your Mac. From there it can go to the cloud again.</p>
+<p>An agent that is in the cloud when you sign out keeps using that sign-in until it comes home. If you don&#39;t want that, bring it back first.</p>
 <h2 id="use-it">Use it</h2>
 <ol>
 <li>When your Mac goes to sleep or loses its connection, your phone says so.</li>
@@ -236,17 +238,22 @@
 <td>Up to five agents</td>
 </tr>
 </tbody></table></div>
-<p>If an agent can&#39;t go, the app tells you why.</p>
+<p>If an agent can&#39;t go, the app tells you why. Agents in the cloud share their storage with <a href="/docs/drive">Cadence Drive</a>. When it&#39;s full, make room in Drive&#39;s <strong>Trash</strong> and send the agent again.</p>
 <h2 id="what-it-cant-do-there">What it can&#39;t do there</h2>
 <p>It can read, edit, run commands and commit. But:</p>
 <ul>
 <li>It can&#39;t push, pull or open pull requests. Its commits reach your Mac when it comes home.</li>
 <li>It can&#39;t reach your other folders (except the Drive folders you chose), local databases, MCP servers, or passwords and keys stored on your Mac.</li>
+<li>It runs on Linux. It can install most tools itself, but Xcode, the iPhone simulator and other Mac programs don&#39;t run there.</li>
 <li>It doesn&#39;t have files that Git ignores. That often includes <code>.env</code>.</li>
 <li>It doesn&#39;t have files named like secrets, such as <code>.env</code>, <code>id_rsa</code> or <code>credentials.json</code>, even if they are committed. They stay on your Mac. Your phone lists them before you send the agent.</li>
+<li>It doesn&#39;t have what is in files kept with Git LFS, only the short text that stands for each.</li>
+<li>It doesn&#39;t have what is in Git submodules. Their folders are empty there, and what an agent writes into one doesn&#39;t come home.</li>
+<li>Skills, commands and subagents from your own <code>~/.claude</code> folder stay on your Mac. Those in the project go along.</li>
+<li>It can&#39;t send your iPhone a notification, neither when it asks you something nor when it&#39;s finished. Open Cadence on your iPhone to look. A question waits for an hour.</li>
 <li>After 15 minutes with nothing to do it pauses. Your next message wakes it up.</li>
 </ul>
-<p>It asks before it acts as much as it did on your Mac. Your phone shows <strong>Allow</strong> and <strong>Deny</strong>. A question waits an hour for you. After that the agent says what it wanted to do and stops, and you can answer in your next message.</p>
+<p>It keeps the model you picked with <code>/model</code>, and it asks before it acts as much as it did on your Mac. Your phone shows <strong>Allow</strong> and <strong>Deny</strong>. An agent in plan mode plans there too, and shows you the plan before it starts. What <code>.claude/settings.local.json</code> in your project forbids is forbidden there as well. A question waits an hour for you. After that the agent says what it wanted to do and stops, and you can answer in your next message.</p>
 <h2 id="if-your-mac-changed-in-the-meantime">If your Mac changed in the meantime</h2>
 <p>Cadence combines the cloud&#39;s work with yours. Your changes and commits stay, and the agent&#39;s are added to them.</p>
 <p>Sometimes they don&#39;t fit together, for example when you both changed the same lines or you switched to another branch. Then Cadence leaves that repository as it is and puts the agent&#39;s work on a branch of its own. The notification names the branch, such as <code>cadence/from-cloud-1a2b3c4d</code>. The agent knows about it, too, as soon as you write to it again. To bring the work in, ask the agent to merge the branch.</p>
@@ -257,7 +264,7 @@
 <li>the repository&#39;s current commit and your uncommitted changes</li>
 <li>the conversation</li>
 <li><code>~/.claude/CLAUDE.md</code>, the project&#39;s memory folder and a few Claude Code settings</li>
-<li>your Git name and email, and your cloud sign-in to Claude</li>
+<li>your Git name and email, your time zone, and your cloud sign-in to Claude</li>
 </ul>
 </li>
 <li><strong>When you tap Continue in the cloud</strong>, your phone gives the relay that one agent&#39;s key. The relay passes it to a private machine made for that agent. The machine opens the copy and works on it unencrypted, like Claude Code on your Mac. It never gets the keys to your other agents.</li>

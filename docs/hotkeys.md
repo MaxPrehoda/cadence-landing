@@ -2,7 +2,7 @@
 
 One key does everything. Hold Option to type with your voice. Tap it twice to give your agents work.
 
-On new installs it's the right Option key. If you set Cadence up before version 0.19, either Option key works.
+On new installs it's the right Option key. On Windows it's the right Alt key. If you set Cadence up before version 0.19, either Option key works.
 
 ## What the key does
 
@@ -66,7 +66,7 @@ These work while the Inbox panel is in front.
 
 ## Keys in the main window
 
-Press `⇧⌘P` to see every command and its keys. Change any of them in **Settings → Terminal → Keyboard shortcuts**. **Guides and help…** in the same list opens these pages.
+Press `⇧⌘P` to search your agents, your terminals and every command with its keys. Change any of them in **Settings → Terminal → Keyboard shortcuts**. **Guides and help…** in the same list opens these pages.
 
 To reach buttons and lists with `Tab`, turn on **Keyboard navigation** in macOS System Settings, under Keyboard. While it is off, macOS stops only at text fields.
 

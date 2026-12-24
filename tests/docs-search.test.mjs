@@ -154,6 +154,19 @@ const TYPED = [
     ['forward a port', 'computers#use-what-runs-on-the-server'],
     ['summary of the day', 'director#ask-it-something'],
     ['too many windows', 'sets#put-agents-away'],
+    ['plan mode in the cloud', 'cloud#what-it-cant-do-there'],
+    ["my skills don't work in the cloud", 'cloud#what-it-cant-do-there'],
+    ['git lfs', 'cloud#what-it-cant-do-there'],
+    ['cloud sign in expired', 'cloud#turn-it-on'],
+    ['please run /login', 'agents-and-clis#sign-in-to-claude'],
+    ['split view', 'agents-and-clis#find-your-way-around-the-window'],
+    ['handoff notes', 'drive#pick-up-where-another-agent-stopped'],
+    ['continue on another computer', 'drive#pick-up-where-another-agent-stopped'],
+    ['question mark in file name', 'drive#find-and-manage-files'],
+    ['file not on my pc', 'drive#find-and-manage-files'],
+    ['drive slow upload', 'drive#large-files-that-keep-changing'],
+    ['put back', 'drive#get-an-old-version-back'],
+    ['german keyboard', 'hotkeys#keys-in-the-main-window'],
 ];
 const index = search.prepareDocs(sections);
 const places = (q) => search.findDocs(index, q).map(e => e.id + '#' + e.at);

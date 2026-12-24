@@ -2,12 +2,16 @@
 
 Close your laptop and Claude Code can keep going. Tap once on your phone, and the agent carries on in the cloud until your Mac is back.
 
-You need [Cadence Pro](/pricing), a [paired iPhone](#/iphone) and a Claude Pro or Max plan. The cloud uses your own Claude plan.
+You need a Mac, [Cadence Pro](/pricing), a [paired iPhone](#/iphone) and a Claude Pro or Max plan. Cadence for Windows can't send agents there yet. The cloud uses your own Claude plan.
 
 ## Turn it on
 
 1. On your Mac, open **Settings → iPhone & computers** and turn on **Continue in the cloud**. It shows up once you have Pro and a paired phone, and it's off until you turn it on.
 2. Press **Sign in**. Approve Claude Code on claude.com and paste the code it gives you.
+
+If Claude stops accepting that sign-in, the agent's chat says so. Press **Sign out** in the same place and sign in again. Then bring the agent back to your Mac. From there it can go to the cloud again.
+
+An agent that is in the cloud when you sign out keeps using that sign-in until it comes home. If you don't want that, bring it back first.
 
 ## Use it
 
@@ -42,7 +46,7 @@ Only text files go along, the newest first, up to 20 MB. Files named like secret
 | **Age** | Agents active in the last three days |
 | **At once** | Up to five agents |
 
-If an agent can't go, the app tells you why.
+If an agent can't go, the app tells you why. Agents in the cloud share their storage with [Cadence Drive](#/drive). When it's full, make room in Drive's **Trash** and send the agent again.
 
 ## What it can't do there
 
@@ -50,11 +54,16 @@ It can read, edit, run commands and commit. But:
 
 - It can't push, pull or open pull requests. Its commits reach your Mac when it comes home.
 - It can't reach your other folders (except the Drive folders you chose), local databases, MCP servers, or passwords and keys stored on your Mac.
+- It runs on Linux. It can install most tools itself, but Xcode, the iPhone simulator and other Mac programs don't run there.
 - It doesn't have files that Git ignores. That often includes `.env`.
 - It doesn't have files named like secrets, such as `.env`, `id_rsa` or `credentials.json`, even if they are committed. They stay on your Mac. Your phone lists them before you send the agent.
+- It doesn't have what is in files kept with Git LFS, only the short text that stands for each.
+- It doesn't have what is in Git submodules. Their folders are empty there, and what an agent writes into one doesn't come home.
+- Skills, commands and subagents from your own `~/.claude` folder stay on your Mac. Those in the project go along.
+- It can't send your iPhone a notification, neither when it asks you something nor when it's finished. Open Cadence on your iPhone to look. A question waits for an hour.
 - After 15 minutes with nothing to do it pauses. Your next message wakes it up.
 
-It asks before it acts as much as it did on your Mac. Your phone shows **Allow** and **Deny**. A question waits an hour for you. After that the agent says what it wanted to do and stops, and you can answer in your next message.
+It keeps the model you picked with `/model`, and it asks before it acts as much as it did on your Mac. Your phone shows **Allow** and **Deny**. An agent in plan mode plans there too, and shows you the plan before it starts. What `.claude/settings.local.json` in your project forbids is forbidden there as well. A question waits an hour for you. After that the agent says what it wanted to do and stops, and you can answer in your next message.
 
 ## If your Mac changed in the meantime
 
@@ -70,7 +79,7 @@ If the conversation went on at your Mac too, Cadence first saves your Mac's copy
   - the repository's current commit and your uncommitted changes
   - the conversation
   - `~/.claude/CLAUDE.md`, the project's memory folder and a few Claude Code settings
-  - your Git name and email, and your cloud sign-in to Claude
+  - your Git name and email, your time zone, and your cloud sign-in to Claude
 - **When you tap Continue in the cloud**, your phone gives the relay that one agent's key. The relay passes it to a private machine made for that agent. The machine opens the copy and works on it unencrypted, like Claude Code on your Mac. It never gets the keys to your other agents.
 - **The machine** is a Vercel Sandbox in San Francisco. The conversation goes to Anthropic through Claude Code, on your plan.
 - **When the agent comes home**, Cadence deletes the machine and everything the cloud saved. If your Mac never takes it back, the machine's disk is deleted after 14 days.

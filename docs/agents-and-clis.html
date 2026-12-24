@@ -276,7 +276,8 @@
 <p>Each one has to be installed and signed in on your Mac. <strong>Settings → AI</strong> can install Claude Code for you, and Codex if you have npm or Homebrew. Cadence doesn&#39;t manage their accounts or settings.</p>
 <p><strong>Local model</strong> runs an open model on your Mac, inside Claude Code&#39;s terminal. Cadence sets up Ollama (about 175 MB) and downloads the model. It&#39;s free, and less capable than Claude, so give it smaller tasks.</p>
 <h2 id="find-your-way-around-the-window">Find your way around the window</h2>
-<p>The sidebar lists your agents by project and branch. Anyone waiting for you is at the top, under <strong>Needs you</strong>.</p>
+<p>The sidebar lists every agent by project and branch, with the <a href="/docs/director">Director</a> first. Agents that run in another app are in the same list, with the app&#39;s name beside them. Click one to go to it where it runs. Anyone waiting for you is at the top, under <strong>Needs you</strong>.</p>
+<p>While the sidebar is open, it takes the place of the tabs. Hide it, and the tabs are back. <code>⇧⌘←</code> and <code>⇧⌘→</code> move a tab in their order, with either.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -318,12 +319,13 @@
 </tr>
 <tr>
 <td><code>⇧⌘P</code></td>
-<td>Show every command</td>
+<td>Search agents, commands and what&#39;s in your terminals</td>
 </tr>
 </tbody></table></div>
 <p>To change a key, open <strong>Settings → Terminal → Keyboard shortcuts</strong>.</p>
 <p>To copy text from a terminal, drag over it and press <code>⌘C</code>. If the program uses the mouse itself, like vim, tmux or Claude Code in full screen, hold <code>⇧</code> while you drag.</p>
 <p>Drop files from Finder on a terminal, a chat, your answer in the Inbox or a new agent&#39;s first message. Cadence adds their paths to the text. The agent reads them from there.</p>
+<p>Aider gets a picture differently: Cadence adds it to Aider&#39;s chat, and Aider sends it along with every message until you take it out. The chat shows the command for that. If Aider&#39;s model can&#39;t see pictures, its chat says so.</p>
 <h2 id="what-stops-an-agent">What stops an agent</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -369,6 +371,43 @@
 <p>An agent in a terminal can show as a chat instead. Hover it in the sidebar, click <strong>⋯</strong>, then <strong>Show as a chat</strong>. <strong>Show as a terminal</strong> switches back. To start a new one this way, click the arrow beside <strong>New agent</strong> and choose <strong>New agent as a chat</strong>.</p>
 <p>It&#39;s the same agent in the same place. What you write in the chat is typed into its terminal, and its questions show as buttons. Cadence remembers your choice for each agent. What you typed and didn&#39;t send is still there after you quit Cadence.</p>
 <p>This works for agents on this computer: Claude Code, and on a Mac or Linux computer also Codex, OpenCode, Goose, Pi, Grok and Aider. OpenCode, Goose and Pi can use any model, including one that runs on your own computer. Other agents show as terminals.</p>
+<p>In each of these chats you read the whole conversation with the agent&#39;s changes, answer its questions with buttons, send pictures and stop the agent. The rest differs:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th scope="col">Agent</th>
+<th scope="col">Shows its list of steps</th>
+<th scope="col">Where a command like <code>/compact</code> answers</th>
+<th scope="col">You can carry on after it has ended</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Claude Code</td>
+<td>Yes</td>
+<td>In the chat</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Codex, OpenCode, Goose, Grok</td>
+<td>Yes</td>
+<td>In its terminal</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Pi</td>
+<td>It keeps none</td>
+<td>In its terminal</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Aider</td>
+<td>It keeps none</td>
+<td>In the chat</td>
+<td>No</td>
+</tr>
+</tbody></table></div>
+<p>The chats on the iPhone do the same, but an agent that has ended is carried on with on your computer.</p>
+<p>Aider sees a picture only if its model can. When two Aiders run in the same folder, Cadence can&#39;t tell their conversations apart. Use their terminals, or start each in a folder of its own.</p>
 <p>After <code>/new</code> or <code>/resume</code> inside Grok, Cadence can&#39;t tell which conversation is open and shows no chat. Go on in Grok&#39;s terminal, or quit Grok and start it again to get the chat back.</p>
 <h3 id="messages-you-send-while-it-works">Messages you send while it works</h3>
 <p>The chat shows your message as waiting until the agent reads it. If you press <strong>Stop</strong> before that:</p>
@@ -453,7 +492,7 @@
 <h2 id="if-you-use-herdr">If you use herdr</h2>
 <p>If <a target="_blank" rel="noopener" href="https://herdr.dev">herdr</a> is already on your Mac, your agents run there, in tabs of your terminal app. To run them in the Cadence window, turn on <strong>Settings → Terminal → Use Cadence&#39;s own terminal for agents</strong> and reopen Cadence. Agents already in herdr stay there, and Cadence lists one kind at a time.</p>
 <h2 id="agents-in-herdr-desktop">Agents in Herdr Desktop</h2>
-<p>On a Mac, agents you start in the Herdr Desktop app show up in Cadence too, with nothing to turn on. Each one has a dot on the toolbar and a row under <strong>Herdr Desktop</strong> in the Cadence window&#39;s sidebar, with its title, its state and the space it&#39;s in.</p>
+<p>On a Mac, agents you start in the Herdr Desktop app show up in Cadence too, with nothing to turn on. Each one has a dot on the toolbar and a row in the Cadence window&#39;s sidebar, in the project it works on, with its title and its state.</p>
 <p>Click one and Herdr comes to the front with that agent&#39;s pane selected. If Cadence can&#39;t tell for certain which pane it is, it says so. You answer the agent in Herdr: Cadence only shows it.</p>
 <p>If you turned on <strong>Follow agents I start in my own terminal</strong>, <code>claude</code>, <code>codex</code> and <code>pi</code> typed in Herdr Desktop run through Cadence, as in any other terminal, and you can answer them from the Inbox.</p>
 <h2 id="sign-in-to-claude">Sign in to Claude</h2>
