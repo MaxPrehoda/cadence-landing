@@ -94,3 +94,4 @@ Read any file and settle cards about clashing edits. In any app's share sheet, *
 - A file can be up to 512 MB.
 - Files over 100 MB are listed on your other computers and download when you open them.
 - An empty folder syncs once there's a file in it.
+- A link to a file or folder somewhere else doesn't sync, and neither does what's behind it. Put the file or folder itself in the drive.
