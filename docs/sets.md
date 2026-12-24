@@ -1,6 +1,6 @@
 # Sets
 
-Put a group of agents away when you're not watching them. They keep working, and one number on the toolbar stands in for all their dots.
+Put a group of agents away when you're not watching them. They keep working. On the toolbar, one number stands for the whole group instead of a dot for each agent.
 
 ## Put agents away
 

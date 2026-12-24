@@ -1,6 +1,6 @@
 # Agents and CLIs
 
-Cadence runs the coding agents you already use, each in its own tab. Start one in a folder and it keeps going, even after you quit Cadence.
+Cadence runs the coding agents you already use, like Claude Code and Codex, each in its own tab. Start one in a folder and it keeps going, even after you quit Cadence.
 
 ## Start an agent
 
