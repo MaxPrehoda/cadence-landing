@@ -161,7 +161,7 @@ Your request wasn't sent. Talk uses Claude Code to pick the agent, or Codex if C
 
 A restart ends everything that runs in Cadence's terminal, not only the tab in front. Agents with a saved session reopen where they left off.
 
-If an agent wasn't started again, its terminal says why. Its conversation isn't lost. For Claude Code, type `claude --resume` in its folder and choose it. For Codex, type `codex resume`.
+If an agent wasn't started again, its terminal says why. Its conversation isn't lost. For Claude Code, type `claude --resume` in its folder and choose it. For Codex, type `codex resume`. For Pi, type `pi --resume`.
 
 ## An agent is stuck waiting
 
