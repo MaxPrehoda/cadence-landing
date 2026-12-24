@@ -264,6 +264,7 @@
 <li>Files over 100 MB are listed on your other computers and download when you open them.</li>
 <li>An empty folder syncs once there&#39;s a file in it.</li>
 <li>A link to a file or folder somewhere else doesn&#39;t sync, and neither does what&#39;s behind it. Put the file or folder itself in the drive.</li>
+<li>A database that a program has open, such as one of SQLite&#39;s, is several files that change together. Use it on one computer at a time, and close the program there before you open it on another.</li>
 <li>What a tool can make again stays on its own computer: <code>node_modules</code>, and build folders such as a Rust project&#39;s <code>target</code>. So does a project&#39;s <code>.git</code> folder. Commits travel through Git, as always. If an earlier version of Cadence already synced such a build folder, update all your computers, then delete the folder once. The next build makes it again, and it stays there.</li>
 </ul>
             <!--/DOC:ARTICLE--></article>
