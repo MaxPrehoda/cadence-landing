@@ -100,6 +100,14 @@ You have version 0.4.0 or older. Download the [latest version](https://github.co
 
 If your agents run in herdr, herdr has to be running. Click **+** in the Inbox panel and press **Start herdr**.
 
+## An agent says "Operation not permitted"
+
+macOS asks once before a program may read your Desktop, Documents, Downloads, an external disk or a network drive. If the answer was no, every agent gets this error there.
+
+1. Open **System Settings → Privacy & Security → Files and Folders**.
+2. Open **Cadence** in the list and turn the folder on. If Cadence is there twice, do it for both: one is the app, the other its terminals.
+3. Tell the agent to try again.
+
 ## An agent can't use a connector
 
 Connectors (MCP servers) belong to the agent, not to Cadence. The agent says in its terminal when one needs a sign-in or didn't start.

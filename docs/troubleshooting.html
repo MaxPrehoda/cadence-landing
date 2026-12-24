@@ -351,6 +351,13 @@
 <li>If it says an old Anthropic key in your shell is overriding the sign-in, remove <code>ANTHROPIC_API_KEY</code> from your shell&#39;s startup file.</li>
 </ol>
 <p>If your agents run in herdr, herdr has to be running. Click <strong>+</strong> in the Inbox panel and press <strong>Start herdr</strong>.</p>
+<h2 id="an-agent-says-operation-not-permitted">An agent says &quot;Operation not permitted&quot;</h2>
+<p>macOS asks once before a program may read your Desktop, Documents, Downloads, an external disk or a network drive. If the answer was no, every agent gets this error there.</p>
+<ol>
+<li>Open <strong>System Settings → Privacy &amp; Security → Files and Folders</strong>.</li>
+<li>Open <strong>Cadence</strong> in the list and turn the folder on. If Cadence is there twice, do it for both: one is the app, the other its terminals.</li>
+<li>Tell the agent to try again.</li>
+</ol>
 <h2 id="an-agent-cant-use-a-connector">An agent can&#39;t use a connector</h2>
 <p>Connectors (MCP servers) belong to the agent, not to Cadence. The agent says in its terminal when one needs a sign-in or didn&#39;t start.</p>
 <ol>
