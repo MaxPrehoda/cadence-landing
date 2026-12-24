@@ -118,6 +118,11 @@
           "id": "cloud",
           "title": "Continue in the cloud",
           "seoTitle": "Continue in the cloud: keep Claude Code going · Cadence Docs"
+        },
+        {
+          "id": "plugins",
+          "title": "Plugins",
+          "seoTitle": "Plugins: change how Cadence looks and works · Cadence Docs"
         }
       ]
     },

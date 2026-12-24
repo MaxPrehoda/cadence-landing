@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--DOC:HEAD-->
+    <title>Plugins: change how Cadence looks and works · Cadence Docs</title>
+
+    <meta name="description" content="A plugin changes how Cadence looks or adds something to it, like a panel beside your terminals, an item on the toolbar or other colors. Say what you want…">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.cadencevoice.ai/docs/plugins">
+    <meta name="theme-color" content="#0b0b0c">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Cadence">
+    <meta property="og:title" content="Plugins: change how Cadence looks and works · Cadence Docs">
+    <meta property="og:description" content="A plugin changes how Cadence looks or adds something to it, like a panel beside your terminals, an item on the toolbar or other colors. Say what you want…">
+    <meta property="og:url" content="https://www.cadencevoice.ai/docs/plugins">
+    <meta property="og:image" content="https://www.cadencevoice.ai/art/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Plugins: change how Cadence looks and works · Cadence Docs">
+    <meta name="twitter:description" content="A plugin changes how Cadence looks or adds something to it, like a panel beside your terminals, an item on the toolbar or other colors. Say what you want…">
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Plugins","description":"A plugin changes how Cadence looks or adds something to it, like a panel beside your terminals, an item on the toolbar or other colors. Say what you want…","url":"https://www.cadencevoice.ai/docs/plugins","inLanguage":"en","image":"https://www.cadencevoice.ai/art/og.png","dateModified":"2026-12-16","about":{"@type":"SoftwareApplication","name":"Cadence","operatingSystem":"macOS 13+","applicationCategory":"DeveloperApplication"},"publisher":{"@type":"Organization","name":"Cadence Labs","url":"https://www.cadencevoice.ai/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cadence","item":"https://www.cadencevoice.ai/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://www.cadencevoice.ai/docs"},{"@type":"ListItem","position":3,"name":"Plugins","item":"https://www.cadencevoice.ai/docs/plugins"}]}]</script>
+    <!--/DOC:HEAD-->
+    <meta name="twitter:image" content="https://www.cadencevoice.ai/art/og.png">
+
+    <link rel="icon" type="image/png" href="/icon.png">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/site.css">
+    <script src="/site.js" defer></script>
+
+    <script>
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+        document.addEventListener('click', (e) => { if (e.target.closest('a[href="/download"]')) window.va('event', { name: 'download', data: { arch: 'arm64' } }); });
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+
+    <style>
+        .layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 72px; max-width: 1200px; margin: 0 auto; padding: 72px 24px 0; }
+
+        /* ---- the list of pages ---- */
+        aside.sidebar { position: sticky; z-index: 6; top: 72px; align-self: start; max-height: calc(100vh - 72px); overflow-y: auto; overscroll-behavior: contain; padding: 48px 4px 48px; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.2) transparent; }
+        .search-wrap { position: relative; margin-bottom: 30px; }
+        .search { width: 100%; height: 44px; padding: 0 40px 0 14px; border: 1px solid rgba(255,255,255,.16); border-radius: 12px; background: var(--surface); color: #fff; font: 400 16px/1 var(--sans); -webkit-appearance: none; appearance: none; }
+        .search::placeholder { color: #8d8a86; }
+        .search::-webkit-search-cancel-button { display: none; }
+        .search-key { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); padding: 3px 7px; border-radius: 6px; background: rgba(255,255,255,.1); color: var(--text-2); font: 500 13px/1.2 var(--sans); pointer-events: none; }
+        .search:focus + .search-key, .search:not(:placeholder-shown) + .search-key { display: none; }
+        .toc-section { margin-bottom: 26px; }
+        .toc-heading { margin: 0 0 6px 12px; font-size: 14px; font-weight: 500; color: #8d8a86; }
+        .toc-list { list-style: none; }
+        .toc-link { display: block; padding: 7px 12px; border-radius: 10px; color: var(--text-2); font-size: 16px; line-height: 1.35; text-decoration: none; transition: background .12s, color .12s; }
+        .toc-link.active { background: rgba(255,255,255,.1); color: #fff; font-weight: 500; }
+        .toc-link.hidden { display: none; }
+        @media (hover: hover) { .toc-link:hover { color: #fff; } }
+
+        /* ---- search results: beside the list of pages, over the article ---- */
+        .hits { position: fixed; z-index: 18; width: min(680px, calc(100vw - 48px)); max-height: calc(100dvh - 148px); overflow-y: auto; overscroll-behavior: contain; padding: 8px; border-radius: 20px; background: var(--raised); box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 30px 80px rgba(0,0,0,.6); animation: hits-in .16s cubic-bezier(.23,1,.32,1); scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.2) transparent; }
+        @keyframes hits-in { from { opacity: 0; transform: translateY(-6px); } }
+        .content-inner { transition: opacity .16s; }
+        .searching .content-inner { opacity: .28; }
+        .hit { display: block; padding: 13px 16px 14px; border-radius: 13px; text-decoration: none; scroll-margin: 8px; }
+        .hit[aria-selected=true] { background: rgba(255,255,255,.1); }
+        .hit b { display: block; font-size: 17px; font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; }
+        .hit b i { color: var(--text-2); font-style: normal; font-weight: 500; }
+        .hit span { display: block; margin-top: 3px; color: var(--text-2); font-size: 16px; line-height: 1.45; overflow-wrap: anywhere; }
+        .hit mark { padding: 0 2px; margin: 0 -2px; border-radius: 4px; background: rgba(48,128,255,.42); color: #fff; }
+        .hits-foot { position: sticky; bottom: -8px; display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 6px -8px -8px; padding: 12px 24px 13px; border-top: 1px solid var(--line); background: var(--raised); color: var(--text-2); font-size: 14px; }
+        .hits-foot button, .no-hits button { padding: 0; border: 0; background: none; color: #fff; font: 500 14px/1.4 var(--sans); text-decoration: underline; text-decoration-color: rgba(255,255,255,.4); text-underline-offset: 3px; cursor: pointer; }
+        .hits-foot kbd { margin-right: 3px; font-size: 12px; }
+        .no-hits { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 22px; align-items: center; padding: 22px 22px 24px; }
+        .no-hits svg { width: 92px; height: 92px; overflow: visible; }
+        .no-hits h2 { font-size: 24px; line-height: 1.2; letter-spacing: -0.03em; overflow-wrap: anywhere; }
+        .no-hits p { margin-top: 8px; color: var(--text-2); font-size: 16px; } .no-hits a { color: #fff; }
+        .no-hits button { font-size: 16px; }
+        .no-hits .eyes { transform-box: fill-box; animation: puzzled 3.2s ease-in-out infinite; }
+        @keyframes puzzled { 0%, 22%, 100% { transform: translateX(-.7px); } 36%, 68% { transform: translateX(.9px); } }
+        /* Where a result took you */
+        .found { border-radius: 8px; box-shadow: 0 0 0 8px rgba(48,128,255,0); animation: found 3s ease-out; }
+        @keyframes found { 0%, 45% { background: rgba(48,128,255,.24); box-shadow: 0 0 0 8px rgba(48,128,255,.24); } 100% { background: rgba(48,128,255,0); box-shadow: 0 0 0 8px rgba(48,128,255,0); } }
+
+        /* ---- the page ---- */
+        main.content { min-width: 0; padding: 60px 0 0; }
+        .content-inner { max-width: 760px; }
+        article.prose :is(h1, h2, h3)[tabindex="-1"]:focus { outline: none; }
+        article.prose h1 { margin: 0 0 22px; color: #fff; font-size: clamp(38px, 5vw, 60px); line-height: 1.03; letter-spacing: -0.04em; }
+        article.prose > h1 + p { margin-bottom: 26px; font-size: 21px; line-height: 1.45; }
+        article.prose h2:first-of-type { margin-top: 48px; }
+        article.prose td code, article.prose td kbd { white-space: nowrap; }
+        article.prose :is(h2, h3) { scroll-margin-top: 144px; }
+        @media (prefers-reduced-motion: reduce) {
+            .hits, .no-hits .eyes, .found { animation: none; }
+            .content-inner { transition: none; }
+        }
+
+        /* code colours on the dark surface */
+        .hljs-comment, .hljs-quote { color: #8d8a86; }
+        .hljs-string, .hljs-attr, .hljs-regexp { color: #8fe3a5; }
+        .hljs-keyword, .hljs-built_in, .hljs-literal, .hljs-number { color: #8ab8ff; }
+
+        .doc-footer { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 68px; }
+        .doc-footer a { display: flex; flex-direction: column; gap: 3px; padding: 18px 20px; border-radius: 14px; background: var(--surface); font-weight: 600; text-decoration: none; transition: background .16s; }
+        .doc-footer .lbl { color: var(--text-2); font-size: 15px; font-weight: 400; }
+        .doc-footer .next { align-items: flex-end; text-align: right; }
+        .doc-footer .empty { visibility: hidden; }
+        @media (hover: hover) { .doc-footer a:hover { background: #202023; } }
+
+        .doc-status { padding: 32px 0; color: var(--text-2); }
+        .doc-status.error { color: #ff9388; }
+
+        .mobile-bar { display: none; }
+        @media (max-width: 920px) {
+            html { scroll-padding-top: 160px; }
+            .layout { display: block; }
+            .mobile-bar { display: block; position: sticky; top: 72px; z-index: 15; margin: 0 -24px; padding: 8px 24px 12px; background: rgba(11,11,12,.94); }
+            .mobile-toggle { display: flex; align-items: center; gap: 10px; width: 100%; height: 48px; padding: 0 16px; border: 0; border-radius: 12px; background: var(--surface); color: #fff; font: 500 16px/1 var(--sans); text-align: left; cursor: pointer; }
+            .mobile-toggle .lbl { color: var(--text-2); font-weight: 400; }
+            .mobile-toggle .cur { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.3; }
+            .mobile-toggle .chev { width: 9px; height: 9px; border-right: 2px solid var(--text-2); border-bottom: 2px solid var(--text-2); transform: translateY(-2px) rotate(45deg); transition: transform .15s; }
+            .mobile-toggle[aria-expanded="true"] .chev { transform: translateY(2px) rotate(-135deg); }
+            aside.sidebar { display: none; position: fixed; z-index: 16; left: 24px; right: 24px; top: 148px; max-height: calc(100dvh - 172px); padding: 16px 12px 4px; border-radius: 16px; background: var(--raised); box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 30px 80px rgba(0,0,0,.6); }
+            aside.sidebar.open { display: block; }
+            .search-key { display: none; }
+            .searching .content-inner { opacity: 1; }
+            .hits { position: static; width: auto; max-height: none; margin: -16px -6px 12px; padding: 0; border-radius: 0; background: none; box-shadow: none; animation: none; }
+            .hits:not([hidden]):not(.none) + #toc { display: none; } .hits.none { margin-bottom: 22px; border-bottom: 1px solid var(--line); border-radius: 0; }
+            .hit { padding: 12px 10px 13px; } .hits-foot { position: static; margin: 4px 0 0; padding: 12px 10px; background: none; } .hits-foot .keys { display: none; }
+            .no-hits { grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding: 4px 6px 20px; } .no-hits svg { width: 64px; height: 64px; } .no-hits h2 { font-size: 20px; }
+            main.content { padding-top: 28px; }
+            article.prose > h1 + p { font-size: 19px; }
+            .doc-footer { grid-template-columns: 1fr; }
+            .doc-footer .next { align-items: flex-start; text-align: left; }
+            .doc-footer .empty { display: none; }
+        }
+    </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+
+<header class="nav" id="nav">
+    <div class="nav-in">
+        <a href="/" class="wordmark">Cadence</a>
+        <nav aria-label="Primary">
+            <a class="opt" href="/docs.html">Docs</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/download" class="btn">Download</a>
+        </nav>
+    </div>
+</header>
+
+<div class="layout">
+    <div class="mobile-bar" id="mobile-bar">
+        <button class="mobile-toggle" id="mobile-toggle" aria-controls="sidebar" aria-expanded="false">
+            <span class="lbl">Docs</span>
+            <span class="cur" id="mobile-current">Plugins</span>
+            <span class="chev" aria-hidden="true"></span>
+        </button>
+    </div>
+
+    <aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+        <div class="search-wrap">
+            <input type="search" class="search" id="search"
+                   placeholder="Search docs" aria-label="Search documentation"
+                   role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list"
+                   autocomplete="off" spellcheck="false">
+            <span class="search-key" aria-hidden="true">/</span>
+        </div>
+        <div class="hits" id="hits" hidden></div>
+        <p class="sr" id="hits-said" role="status"></p>
+        <div id="toc"><!--DOC:TOC-->
+            <div class="toc-section"><div class="toc-heading">Getting started</div><ul class="toc-list" aria-label="Getting started"><li><a class="toc-link" href="/docs/introduction" data-id="introduction">Introduction</a></li><li><a class="toc-link" href="/docs/installation" data-id="installation">Installation</a></li><li><a class="toc-link" href="/docs/quickstart" data-id="quickstart">Quickstart</a></li></ul></div>
+            <div class="toc-section"><div class="toc-heading">Agents</div><ul class="toc-list" aria-label="Agents"><li><a class="toc-link" href="/docs/toolbar" data-id="toolbar">Toolbar</a></li><li><a class="toc-link" href="/docs/inbox" data-id="inbox">Inbox</a></li><li><a class="toc-link" href="/docs/talk" data-id="talk">Talk</a></li><li><a class="toc-link" href="/docs/triple-tap" data-id="triple-tap">Triple tap</a></li><li><a class="toc-link" href="/docs/overview" data-id="overview">See every agent</a></li><li><a class="toc-link" href="/docs/director" data-id="director">Director</a></li><li><a class="toc-link" href="/docs/agents-and-clis" data-id="agents-and-clis">Agents and CLIs</a></li><li><a class="toc-link" href="/docs/sets" data-id="sets">Sets</a></li><li><a class="toc-link" href="/docs/drive" data-id="drive">Cadence Drive</a></li><li><a class="toc-link" href="/docs/group-chat" data-id="group-chat">Group chat and AI usage</a></li></ul></div>
+            <div class="toc-section"><div class="toc-heading">Dictation</div><ul class="toc-list" aria-label="Dictation"><li><a class="toc-link" href="/docs/dictation" data-id="dictation">Dictation</a></li><li><a class="toc-link" href="/docs/hotkeys" data-id="hotkeys">Hotkeys</a></li><li><a class="toc-link" href="/docs/text-polish" data-id="text-polish">Text Polish</a></li></ul></div>
+            <div class="toc-section"><div class="toc-heading">More</div><ul class="toc-list" aria-label="More"><li><a class="toc-link" href="/docs/voice-commands" data-id="voice-commands">Voice commands</a></li><li><a class="toc-link" href="/docs/iphone" data-id="iphone">iPhone (beta)</a></li><li><a class="toc-link" href="/docs/computers" data-id="computers">Other computers</a></li><li><a class="toc-link" href="/docs/cloud" data-id="cloud">Continue in the cloud</a></li><li><a class="toc-link active" href="/docs/plugins" data-id="plugins" aria-current="page">Plugins</a></li></ul></div>
+            <div class="toc-section"><div class="toc-heading">Reference</div><ul class="toc-list" aria-label="Reference"><li><a class="toc-link" href="/docs/settings" data-id="settings">Settings reference</a></li><li><a class="toc-link" href="/docs/troubleshooting" data-id="troubleshooting">Troubleshooting</a></li><li><a class="toc-link" href="/docs/privacy" data-id="privacy">Privacy</a></li></ul></div><!--/DOC:TOC--></div>
+    </aside>
+
+    <main class="content" id="main">
+        <div class="content-inner">
+            <article id="article" class="prose" data-doc="plugins"><!--DOC:ARTICLE-->
+<h1>Plugins</h1>
+<p>A plugin changes how Cadence looks or adds something to it, like a panel beside your terminals, an item on the toolbar or other colors. Say what you want and an agent makes it for you, or install one that somebody shared.</p>
+<p>Everything here starts in Cadence&#39;s window. Press <code>⇧⌘P</code> and choose <strong>Plugins…</strong>.</p>
+<h2 id="make-one">Make one</h2>
+<ol>
+<li>Press <code>⇧⌘P</code> and choose <strong>Change how Cadence looks or works…</strong>.</li>
+<li>An agent opens in a new tab and asks what you want. Say it in your own words, for example &quot;show today&#39;s git branches in the sidebar&quot;.</li>
+<li>Watch it appear. Cadence shows each change as soon as the agent saves it, so there is nothing to restart.</li>
+</ol>
+<p>You need Claude Code, Codex, OpenCode or Pi for this. The agent writes ordinary files in <code>~/.cadence/plugins</code>, so you can also change them yourself. Cadence itself stays as it is.</p>
+<h2 id="install-one-that-somebody-shared">Install one that somebody shared</h2>
+<ol>
+<li>In <strong>Plugins…</strong>, open <strong>Find more</strong>.</li>
+<li>Search, or paste the address of a plugin on GitHub. Pick one to see what it adds and what it can do.</li>
+<li>If you trust it, click <strong>Install</strong>.</li>
+</ol>
+<p>Nobody has checked these plugins. What a plugin runs can do anything you can do on your computer, and its pages can read your agents&#39; names, questions and work and type into your terminals. <strong>See its code</strong> opens it on GitHub.</p>
+<p>When a newer version is there, <strong>Update…</strong> shows up beside the plugin. You see again what it can do before you update. If you changed the plugin&#39;s files, the update replaces your changes, and Cadence tells you first.</p>
+<h2 id="turn-one-off-or-remove-it">Turn one off, or remove it</h2>
+<p>In <strong>Plugins…</strong>, use the switch beside a plugin to turn it off. What it changed goes back to how it was.</p>
+<p><strong>Remove…</strong> takes away a plugin you installed. What it saved stays, in case you install it again. One you made yourself goes when you delete its folder: <strong>Show files</strong> opens it.</p>
+<p>To turn all of them off at once, press <code>⌃⌥⌘P</code> (Control, Option, Command, P). Press it again to bring them back. This also works when a plugin covers the window. If something looks wrong, see <a href="/docs/troubleshooting">Troubleshooting</a>.</p>
+<h2 id="share-yours">Share yours</h2>
+<p>A shared plugin is a public repository on GitHub. Give the repository the topic <code>cadence-plugin</code>, and everyone can find it under <strong>Find more</strong>.</p>
+<p>The agent that made it can do this for you. Ask it to look through the files for names, passwords and anything else of yours first, because everyone can read them.</p>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li>Plugins stay on this computer. To have one on your other computer, share it or copy its folder.</li>
+<li>To write one without an agent, run <code>cadence term plugin guide</code> in one of Cadence&#39;s terminals. It prints the whole guide.</li>
+</ul>
+            <!--/DOC:ARTICLE--></article>
+            <nav class="doc-footer" id="doc-footer" aria-label="Previous and next"><!--DOC:FOOT--><a class="prev" href="/docs/cloud"><span class="lbl">Previous</span><span>Continue in the cloud</span></a><a class="next" href="/docs/settings"><span class="lbl">Next</span><span>Settings reference</span></a><!--/DOC:FOOT--></nav>
+        </div>
+    </main>
+</div>
+
+<footer>
+    <span>© 2026 Cadence Labs</span>
+    <ul><li><a href="/docs.html">Docs</a></li><li><a href="/drive">Drive</a></li><li><a href="/guides">Guides</a></li><li><a href="/compare">Compare</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/blog/">Writing</a></li><li><a href="/changelog.html">Changelog</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="mailto:support@cadencevoice.ai">Support</a></li></ul>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.0/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+<script src="/docs/finish.js"></script>
+<script src="/docs/find.js"></script>
+
+<script>
+(() => {
+    const TOC_EL    = document.getElementById('toc');
+    const ARTICLE   = document.getElementById('article');
+    const SEARCH    = document.getElementById('search');
+    const HITS      = document.getElementById('hits');
+    const HITS_SAID = document.getElementById('hits-said');
+    const FOOTER    = document.getElementById('doc-footer');
+    const SIDEBAR   = document.getElementById('sidebar');
+    const MOB_TOG   = document.getElementById('mobile-toggle');
+    const MOB_CUR   = document.getElementById('mobile-current');
+
+    function setMobileOpen(open) {
+        SIDEBAR.classList.toggle('open', open);
+        MOB_TOG.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    let manifest = null;
+    let flat     = [];   // flattened ordered list of docs for prev/next
+
+    // marked + highlight setup
+    marked.setOptions({
+        gfm: true,
+        breaks: false,
+        smartypants: false,
+        headerIds: true,
+        mangle: false,
+        highlight(code, lang) {
+            try {
+                if (lang && hljs.getLanguage(lang)) {
+                    return hljs.highlight(code, { language: lang }).value;
+                }
+                return hljs.highlightAuto(code).value;
+            } catch { return code; }
+        }
+    });
+
+    // Each doc has its own URL, /docs/<id> (vercel.json serves this page for
+    // it). A local preview has no rewrites, so it keeps #/<id> routes; old
+    // #/<id> links still work everywhere.
+    const PRETTY = !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && location.protocol !== 'file:';
+    const docHref = (id) => PRETTY ? `/docs/${id}` : `#/${id}`;
+
+    // Rewrite doc-relative links so they go to that doc's URL.
+    const renderer = new marked.Renderer();
+    const baseLink = renderer.link.bind(renderer);
+    renderer.link = (href, title, text) => {
+        if (typeof href === 'string' && href.startsWith('#/')) {
+            return `<a href="${docHref(href.slice(2))}">${text}</a>`;
+        }
+        const html = baseLink(href, title, text);
+        // open external links in new tab
+        if (typeof href === 'string' && /^https?:/i.test(href)) {
+            return html.replace('<a ', '<a target="_blank" rel="noopener" ');
+        }
+        return html;
+    };
+    // A screen reader says the column's name with each cell.
+    const baseCell = renderer.tablecell.bind(renderer);
+    renderer.tablecell = (text, flags) => baseCell(text, flags).replace(/^<th(?=[ >])/, '<th scope="col"');
+    marked.use({ renderer });
+
+    // The heading in an address: /docs/inbox#keys, or #/inbox/keys in a local preview.
+    const partHref = (id, at) => docHref(id) + (at ? (PRETTY ? '#' : '/') + at : '');
+    function parsePart() {
+        const m = window.location.hash.match(PRETTY ? /^#([\w\-]+)$/ : /^#\/[\w\-]+\/([\w\-]+)/);
+        return m ? m[1] : '';
+    }
+
+    function parseRoute() {
+        const h = (window.location.hash || '').match(/^#\/([\w\-]+)/);
+        const p = window.location.pathname.match(/^\/docs\/([\w\-]+)\/?$/);
+        const id = h ? h[1] : p ? p[1] : null;
+        return id || (manifest ? manifest.sections[0].items[0].id : 'introduction');
+    }
+
+    function buildToc() {
+        TOC_EL.innerHTML = '';
+        flat = [];
+        manifest.sections.forEach(section => {
+            const wrap = document.createElement('div');
+            wrap.className = 'toc-section';
+            const h = document.createElement('div');
+            h.className = 'toc-heading';
+            h.textContent = section.title;
+            wrap.appendChild(h);
+            const ul = document.createElement('ul');
+            ul.className = 'toc-list';
+            ul.setAttribute('aria-label', section.title);
+            section.items.forEach(item => {
+                flat.push(item);
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.className = 'toc-link';
+                a.href = docHref(item.id);
+                a.textContent = item.title;
+                a.dataset.id = item.id;
+                li.appendChild(a);
+                ul.appendChild(li);
+            });
+            wrap.appendChild(ul);
+            TOC_EL.appendChild(wrap);
+        });
+    }
+
+    function updateActive(id) {
+        document.querySelectorAll('.toc-link').forEach(a => {
+            a.classList.toggle('active', a.dataset.id === id);
+            if (a.dataset.id === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+        });
+    }
+
+    function updateFooter(id) {
+        const idx = flat.findIndex(d => d.id === id);
+        FOOTER.innerHTML = '';
+        const prev = idx > 0 ? flat[idx - 1] : null;
+        const next = idx >= 0 && idx < flat.length - 1 ? flat[idx + 1] : null;
+
+        const prevA = document.createElement('a');
+        prevA.className = 'prev';
+        if (prev) {
+            prevA.href = docHref(prev.id);
+            prevA.innerHTML = `<span class="lbl">Previous</span><span>${prev.title}</span>`;
+        } else {
+            prevA.className = 'prev empty';
+            prevA.href = '#';
+        }
+        FOOTER.appendChild(prevA);
+
+        const nextA = document.createElement('a');
+        nextA.className = 'next';
+        if (next) {
+            nextA.href = docHref(next.id);
+            nextA.innerHTML = `<span class="lbl">Next</span><span>${next.title}</span>`;
+        } else {
+            nextA.className = 'next empty';
+            nextA.href = '#';
+        }
+        FOOTER.appendChild(nextA);
+    }
+
+    // Pages are pre-rendered (scripts/build-docs.mjs): on first load the
+    // article is already in the HTML, so only wire it up.
+    let prerendered = ARTICLE.dataset.doc || null;
+
+    let navigation = 0;
+    async function loadDoc(id) {
+        const request = ++navigation;
+        if (prerendered && prerendered === id) {
+            prerendered = null;
+            ARTICLE.querySelectorAll('pre code').forEach(el => { try { hljs.highlightElement(el); } catch {} });
+            updateActive(id);
+            updateFooter(id);
+            const item = flat.find(d => d.id === id);
+            if (MOB_CUR) MOB_CUR.textContent = item ? item.title : 'Contents';
+            return;
+        }
+        prerendered = null;
+        // Already showing: only the place on the page changes.
+        if (ARTICLE.dataset.doc === id && ARTICLE.querySelector('h1')) return;
+        if (!flat.some(d => d.id === id)) {
+            ARTICLE.dataset.doc = '';
+            ARTICLE.innerHTML = `<h1>That page isn't in the docs.</h1><p>The link may be old. Search for what you need, or start from the <a href="${docHref('introduction')}">introduction</a>.</p>`;
+            document.title = 'Page not found · Cadence Docs';
+            updateActive(''); FOOTER.innerHTML = '';
+            if (MOB_CUR) MOB_CUR.textContent = 'Pick a page';
+            return;
+        }
+        ARTICLE.dataset.doc = id;
+        ARTICLE.innerHTML = '<div class="doc-status">Loading…</div>';
+        try {
+            const r = await fetch(`/docs/${id}.md`, { cache: 'no-cache' });
+            if (!r.ok) throw new Error(`${r.status} ${r.statusText}`);
+            const md = await r.text();
+            if (request !== navigation) return;
+            ARTICLE.innerHTML = finishDoc(marked.parse(md));
+            ARTICLE.querySelectorAll('pre code').forEach(el => {
+                try { hljs.highlightElement(el); } catch {}
+            });
+            updateActive(id);
+            updateFooter(id);
+            const item = flat.find(d => d.id === id);
+            document.title = item ? (item.seoTitle || `${item.title} · Cadence Docs`) : 'Cadence Docs';
+            if (item) {
+                const url = `https://www.cadencevoice.ai/docs/${id}`;
+                document.querySelector('link[rel="canonical"]')?.setAttribute('href', url);
+                document.querySelector('meta[property="og:url"]')?.setAttribute('content', url);
+            }
+            if (MOB_CUR) MOB_CUR.textContent = item ? item.title : 'Contents';
+            // close mobile sidebar after navigation
+            setMobileOpen(false);
+            // scroll to top of article
+            window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+        } catch (err) {
+            if (request !== navigation) return;
+            ARTICLE.dataset.doc = '';
+            ARTICLE.innerHTML = `<div class="doc-status error">This page didn't load (${err.message}).</div>
+                <p>Start from the <a href="${docHref('introduction')}">introduction</a>.</p>`;
+        }
+    }
+
+    function onHashChange() {
+        const id = parseRoute();
+        // An old #/<id> link: show it at the doc's own URL.
+        if (PRETTY && /^#\/[\w\-]+/.test(window.location.hash)) {
+            history.replaceState(null, '', `/docs/${id}`);
+        }
+        const part = parsePart();
+        loadDoc(id).then(() => { setMobileOpen(false); if (part) show(part); });
+    }
+
+    // The page changed without loading: the keyboard and a screen reader go on
+    // from its heading, not from the link that is gone.
+    function goOnFrom(part) {
+        const head = (part && ARTICLE.querySelector('#' + CSS.escape(part))) || ARTICLE.querySelector('h1');
+        if (head) { head.tabIndex = -1; head.focus({ preventScroll: true }); }
+    }
+
+    // Scrolls to a heading, and lights up the line a search found there.
+    function show(part, words) {
+        const head = part && ARTICLE.querySelector('#' + CSS.escape(part));
+        if (head) head.scrollIntoView({ block: 'start', behavior: 'instant' });
+        if (!words) return;
+        const lines = [];
+        for (let el = head ? head.nextElementSibling : ARTICLE.querySelector('h1 + *'); el && !/^H[23]$/.test(el.tagName); el = el.nextElementSibling) {
+            const inner = [...el.querySelectorAll('li, tbody tr, blockquote p')];
+            lines.push(...(inner.length ? inner : [el]));
+        }
+        const has = (n, w) => n.textContent.toLowerCase().includes(w);
+        const line = lines.find(n => words.every(w => has(n, w))) || lines.find(n => words.some(w => has(n, w))) || head;
+        if (!line) return;
+        line.classList.remove('found'); void line.offsetWidth; line.classList.add('found');
+        if (line.getBoundingClientRect().bottom > innerHeight - 40) line.scrollIntoView({ block: 'center', behavior: 'instant' });
+    }
+
+    // Moving between docs stays on this page.
+    document.addEventListener('click', (e) => {
+        if (!PRETTY || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const a = e.target.closest('a[href^="/docs/"]');
+        const m = a && a.getAttribute('href').match(/^\/docs\/([\w\-]+)(?:#([\w\-]+))?$/);
+        if (!m) return;
+        e.preventDefault();
+        const to = a.getAttribute('href');
+        if (location.pathname + location.hash !== to) history.pushState(null, '', to);
+        loadDoc(m[1]).then(() => { setMobileOpen(false); m[2] ? show(m[2]) : window.scrollTo(0, 0); goOnFrom(m[2]); });
+    });
+    window.addEventListener('popstate', onHashChange);
+
+    // ---- search: looks through the words of every page (docs/search.json) ----
+    const FIRST = 8; // results shown before "Show all"
+    let index = null, asked = null, hits = [], picked = 0, showAll = false;
+    const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const getIndex = () => asked || (asked = fetch('/docs/search.json')
+        .then(r => r.ok ? r.json() : Promise.reject(new Error(r.status)))
+        .then(list => { index = prepareDocs(list); })
+        .catch(err => { asked = null; throw err; }));
+
+    const find = (q) => findDocs(index, q); // docs/find.js
+
+    // The words you typed, marked in a line that is cut to about two rows.
+    function snippet(e, words) {
+        const count = (l) => words.filter(w => l.toLowerCase().includes(w)).length;
+        let line = e.lines.reduce((best, l) => count(l) > count(best) ? l : best, e.lines[0] || '');
+        const at = Math.max(0, Math.min(...words.map(w => { const i = line.toLowerCase().indexOf(w); return i < 0 ? Infinity : i; }).concat(line.length)));
+        if (line.length > 170) {
+            let from = at > 110 && at < line.length ? at - 60 : 0;
+            if (from) from = line.indexOf(' ', from) + 1;
+            let cut = line.slice(from, from + 165);
+            if (from + 165 < line.length) cut = cut.replace(/\s+\S*$/, '') + '…';
+            line = (from ? '…' : '') + cut;
+        }
+        return lit(line, words);
+    }
+    function lit(line, words) {
+        const re = new RegExp(words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).sort((a, b) => b.length - a.length).join('|'), 'gi');
+        let out = '', last = 0;
+        for (const m of line.matchAll(re)) { out += esc(line.slice(last, m.index)) + `<mark>${esc(m[0])}</mark>`; last = m.index + m[0].length; }
+        return out + esc(line.slice(last));
+    }
+
+    const PUZZLED = '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#9c68ff"><path d="M6.9 8.2l.5-6.4 5 3zM17.1 8.2l-.5-6.4-5 3z" stroke="#9c68ff" stroke-width=".9" stroke-linejoin="round"/><rect x="6" y="3.6" width="12" height="16.8" rx="6"/></g><circle cx="9.6" cy="10.6" r="3.3" fill="#fff"/><circle cx="14.4" cy="10.6" r="2" fill="#fff"/><g class="eyes" fill="#0b0b0c"><rect x="8.8" y="9.1" width="1.64" height="2.9" rx=".82"/><rect x="13.9" y="9.7" width=".99" height="1.76" rx=".5"/></g><path d="M19 2.6c.2-2.3 3.5-2.2 3.4.1 0 1.5-1.7 1.5-1.7 3" fill="none" stroke="#9c68ff" stroke-width="1.5" stroke-linecap="round"/><circle cx="20.7" cy="8" r=".95" fill="#9c68ff"/></svg>';
+
+    function place() {
+        if (HITS.hidden || matchMedia('(max-width: 920px)').matches) { HITS.style.left = HITS.style.top = ''; return; }
+        const r = SEARCH.getBoundingClientRect(), gap = 28;
+        HITS.style.left = Math.min(r.right + gap, innerWidth - HITS.offsetWidth - 24) + 'px';
+        HITS.style.top = Math.max(r.top, 80) + 'px';
+    }
+    function pick(i) {
+        const rows = HITS.querySelectorAll('.hit');
+        if (!rows.length) { SEARCH.removeAttribute('aria-activedescendant'); return; }
+        picked = (i + rows.length) % rows.length;
+        rows.forEach((r, n) => r.setAttribute('aria-selected', n === picked));
+        SEARCH.setAttribute('aria-activedescendant', rows[picked].id);
+        rows[picked].scrollIntoView({ block: 'nearest' });
+    }
+    function closeSearch() {
+        SEARCH.value = ''; hits = []; showAll = false;
+        HITS.hidden = true; HITS.innerHTML = ''; HITS_SAID.textContent = '';
+        SEARCH.setAttribute('aria-expanded', 'false'); SEARCH.removeAttribute('aria-activedescendant');
+        document.body.classList.remove('searching');
+    }
+    // `said` is all a screen reader hears by itself; the picked result it reads from the list.
+    function draw(html, none, said) {
+        HITS.innerHTML = html; HITS.hidden = false; HITS_SAID.textContent = said;
+        HITS.classList.toggle('none', !!none);
+        SEARCH.setAttribute('aria-expanded', 'true');
+        document.body.classList.add('searching');
+        place();
+    }
+    async function applySearch(keep) {
+        const q = SEARCH.value.trim();
+        if (!q) return closeSearch();
+        hits = [];
+        if (!index) {
+            if (HITS.hidden) draw('<div class="no-hits" style="display:block"><p style="margin:0">Searching…</p></div>', true, 'Searching…');
+            try { await getIndex(); } catch {
+                if (SEARCH.value.trim()) draw('<div class="no-hits" style="display:block"><h2>Search didn\'t load.</h2><p>Check your connection. <button type="button" data-again>Try again</button></p></div>', true, "Search didn't load. Check your connection.");
+                return;
+            }
+            return applySearch(keep); // you may have typed more while it loaded
+        }
+        if (!keep) showAll = false;
+        const words = wordsOf(q);
+        hits = find(q);
+        if (!hits.length) {
+            draw(`<div class="no-hits">${PUZZLED}<div><h2>Nothing for “${esc(q)}”.</h2><p>Try one short word, like <button type="button" data-try="inbox">inbox</button> or <button type="button" data-try="permission">permission</button>. Every page is in the list ${matchMedia('(max-width: 920px)').matches ? 'below' : 'on the left'}.</p><p>Still stuck? <a href="mailto:support@cadencevoice.ai?subject=${encodeURIComponent('Looking for: ' + q)}">Email us</a>. A person answers.</p></div></div>`, true, `Nothing for “${q}”. Try one short word.`);
+            SEARCH.removeAttribute('aria-activedescendant');
+            return;
+        }
+        const shown = showAll ? hits : hits.slice(0, FIRST);
+        const left = hits.length - shown.length;
+        draw(`<div role="listbox" aria-label="Results">${shown.map((e, i) => `<a class="hit" role="option" tabindex="-1" id="hit-${i}" href="${partHref(e.id, e.at)}"><b>${lit(e.page, words)}${e.head ? ` <i>› ${lit(e.head, words)}</i>` : ''}</b><span>${snippet(e, words)}</span></a>`).join('')}</div>
+            <div class="hits-foot"><span>${left ? `${shown.length} of ${hits.length} places. <button type="button" data-all>Show all ${hits.length}</button>` : hits.length === 1 ? '1 place' : `${hits.length} places`}</span><span class="keys"><kbd>↑</kbd><kbd>↓</kbd> move&ensp;<kbd>return</kbd> open&ensp;<kbd>esc</kbd> close</span></div>`, false, hits.length === 1 ? '1 place' : `${hits.length} places`);
+        pick(keep ? picked : 0);
+    }
+    function openHit(i) {
+        const e = hits[i], words = wordsOf(SEARCH.value), to = partHref(e.id, e.at);
+        closeSearch(); SEARCH.blur();
+        if (PRETTY) { if (location.pathname + location.hash !== to) history.pushState(null, '', to); }
+        else history.pushState(null, '', to);
+        loadDoc(e.id).then(() => { setMobileOpen(false); if (!e.at) window.scrollTo(0, 0); show(e.at, words); goOnFrom(e.at); });
+    }
+
+    SEARCH.addEventListener('focus', () => { getIndex().catch(() => {}); });
+    SEARCH.addEventListener('input', () => applySearch());
+    SEARCH.addEventListener('keydown', (e) => {
+        if (HITS.hidden || e.isComposing) return;
+        if (e.key === 'ArrowDown') { e.preventDefault(); pick(picked + 1); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); pick(picked - 1); }
+        else if (e.key === 'Enter' && hits.length && !e.repeat) { e.preventDefault(); openHit(picked); }
+    });
+    HITS.addEventListener('pointermove', (e) => { const h = e.target.closest('.hit'); if (h && h.getAttribute('aria-selected') !== 'true') pick([...HITS.querySelectorAll('.hit')].indexOf(h)); });
+    HITS.addEventListener('click', (e) => {
+        const b = e.target.closest('button'), h = e.target.closest('.hit');
+        if (b) {
+            e.stopPropagation();
+            if (b.dataset.try) SEARCH.value = b.dataset.try;
+            if ('all' in b.dataset) showAll = true;
+            applySearch('all' in b.dataset); SEARCH.focus();
+        } else if (h && !(e.metaKey || e.ctrlKey || e.shiftKey)) {
+            e.preventDefault(); e.stopPropagation();
+            openHit([...HITS.querySelectorAll('.hit')].indexOf(h));
+        }
+    });
+    document.addEventListener('pointerdown', (e) => { if (!HITS.hidden && !matchMedia('(max-width: 920px)').matches && !e.target.closest('#hits, .search-wrap')) closeSearch(); });
+    addEventListener('resize', place);
+    SIDEBAR.addEventListener('scroll', place);
+
+    // '/' to focus search
+    document.addEventListener('keydown', (e) => {
+        if (e.key === '/' && document.activeElement !== SEARCH &&
+            !e.metaKey && !e.ctrlKey && !e.altKey) {
+            e.preventDefault();
+            if (matchMedia('(max-width: 920px)').matches) setMobileOpen(true);
+            SEARCH.focus();
+        }
+        if (e.key === 'Escape' && (!HITS.hidden || document.activeElement === SEARCH)) {
+            closeSearch();
+            SEARCH.blur();
+        }
+    });
+
+    MOB_TOG.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setMobileOpen(!SIDEBAR.classList.contains('open'));
+    });
+    document.addEventListener('click', (e) => {
+        if (SIDEBAR.classList.contains('open') && !SIDEBAR.contains(e.target)) setMobileOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && SIDEBAR.classList.contains('open') && document.activeElement !== SEARCH) { setMobileOpen(false); MOB_TOG.focus(); }
+    });
+
+    window.addEventListener('hashchange', onHashChange);
+
+    // Boot
+    fetch('/docs/index.json', { cache: 'no-cache' })
+        .then(r => r.ok ? r.json() : Promise.reject(new Error(r.statusText)))
+        .then(json => {
+            manifest = json;
+            buildToc();
+            onHashChange();
+        })
+        .catch(err => {
+            ARTICLE.innerHTML = `<div class="doc-status error">The docs didn't load (${err.message}). Reload the page.</div>`;
+        });
+})();
+</script>
+
+</body>
+</html>
