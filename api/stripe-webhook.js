@@ -206,14 +206,21 @@ module.exports = async function handler(req, res) {
                     break;
                 }
                 const [key] = subId ? await kv([['GET', `lic:sub:${subId}`]]) : [null];
-                if (!key) break;
+                if (!subId) break;
                 const sub = await stripe('GET', `subscriptions/${subId}`);
+                // No license yet: its purchase hasn't arrived. Ended now, the
+                // subscription makes one that is off. Not one of Spore's.
+                if (!key && sub.metadata?.product !== 'cadence-pro') break;
                 const latest = typeof sub.latest_invoice === 'string' ? sub.latest_invoice : sub.latest_invoice?.id;
                 // A prior delivery may have revoked locally and then lost the
                 // relay response. Finish that revocation even after renewal.
-                const revoked = (await getLicense(key))?.status === 'revoked';
+                const revoked = key && (await getLicense(key))?.status === 'revoked';
                 if (!revoked && latest && latest !== (await invoiceForPayment(obj, pi))) {
                     console.log('[stripe-webhook] refund of an earlier subscription payment; license left on');
+                    break;
+                }
+                if (!key) {
+                    if (sub.status !== 'canceled') await cancelSubscription(subId, 'payment refunded before its purchase arrived');
                     break;
                 }
                 if (await endLicense(key, 'refunded', sub.status !== 'canceled' && subId, 'payment refunded')) {

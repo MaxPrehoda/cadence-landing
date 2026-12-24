@@ -79,3 +79,30 @@ test('a refund beside other news of the subscription: off, and nothing is charge
         assert.deepEqual([sub.status, (await ask()).status], ['canceled', 402], where);
     });
 });
+
+// The webhook was away for hours: Stripe delivers what it missed in any order, and the refund only once.
+test('a refund that comes before its purchase: off, and nothing is charged again', async () => {
+    await inEveryOrder(['paid', 'created', 'updated'], (send) => send('refunded'), async ({ sub, where, ask }) => {
+        assert.deepEqual([sub.status, (await ask()).status], ['canceled', 402], where);
+    });
+});
+
+test('a refund before its purchase ends nothing else: another product, an earlier payment, a part of it', async () => {
+    const others = {
+        'another product': (sub) => { sub.metadata = { product: 'spore' }; },
+        'no product': (sub) => { sub.metadata = {}; },
+        'an earlier payment': (sub) => { sub.latest_invoice = 'in_2'; },
+    };
+    for (const [what, change] of Object.entries(others)) {
+        const before = async (send, sub) => {
+            const own = { ...sub };
+            change(sub);
+            await send('refunded');
+            assert.equal(sub.status, 'active', what);
+            Object.assign(sub, own);
+        };
+        await inEveryOrder(['paid'], before, async ({ sub, ask }) => {
+            assert.deepEqual([sub.status, (await ask()).status], ['active', 200], what);
+        });
+    }
+});
