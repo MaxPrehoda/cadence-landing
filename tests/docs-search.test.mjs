@@ -124,6 +124,22 @@ const TYPED = [
     ['make this more formal', 'voice-commands#ask-for-anything-else'],
     ['install a plugin', 'plugins#install-one-that-somebody-shared'],
     ['same file name twice', 'drive#find-and-manage-files'],
+    ['my agent is stuck', 'troubleshooting#an-agent-is-stuck-waiting'],
+    ['stop it talking', 'voice-commands#hear-when-an-agent-finishes'],
+    ['git is not installed', 'troubleshooting#cadence-says-git-doesnt-run'],
+    ['agent forgot everything', 'agents-and-clis#carry-on-with-an-agent-that-has-ended'],
+    ['agent is waiting for me', 'troubleshooting#an-agent-is-stuck-waiting'],
+    ['rename an agent', 'agents-and-clis#names'],
+    ['close all agents', 'sets#put-agents-away'],
+    ['it keeps asking for permission', 'troubleshooting#an-agent-is-stuck-waiting'],
+    ['always allow', 'inbox#the-buttons-at-the-top'],
+    ['drag a file into the chat', 'agents-and-clis#find-your-way-around-the-window'],
+    ['send a picture to claude', 'talk#what-claude-sees'],
+    ['split the screen', 'agents-and-clis#find-your-way-around-the-window'],
+    ['agent on my server', 'computers#add-a-linux-server'],
+    ['forward a port', 'computers#use-what-runs-on-the-server'],
+    ['summary of the day', 'director#ask-it-something'],
+    ['too many windows', 'sets#put-agents-away'],
 ];
 const index = search.prepareDocs(sections);
 const places = (q) => search.findDocs(index, q).map(e => e.id + '#' + e.at);

@@ -227,6 +227,13 @@
 <p>If Cadence can&#39;t sign in yet, click <strong>Sign in</strong> and enter the server&#39;s password once. If the server has no password, run the command Cadence shows on the server instead.</p>
 <p>To start an agent there, click the arrow beside <strong>New agent</strong> and choose <strong>On a server…</strong>. It keeps working while your computer sleeps.</p>
 <p>Starting from an empty server? <a href="/guides/coding-agents-on-a-server">Run Claude Code on a remote server</a> goes from the SSH key to the first agent.</p>
+<h2 id="use-what-runs-on-the-server">Use what runs on the server</h2>
+<p>If an agent starts a website on the server, you can open it on your Mac:</p>
+<ol>
+<li>At the top of the agent&#39;s terminal, click the two arrows (<strong>Ports on</strong> and the server&#39;s name).</li>
+<li>Press <strong>Open what this terminal is serving</strong>. Or type the port, like <code>3000</code>, and press <strong>Forward</strong>.</li>
+</ol>
+<p>The panel lists every port that&#39;s connected. <strong>Stop</strong> ends one, and all of them close when you quit Cadence. Only your Mac can use a port, unless you tick <strong>Let other devices on the network use it</strong>.</p>
 <h2 id="if-a-computer-doesnt-answer">If a computer doesn&#39;t answer</h2>
 <p>Settings shows <strong>Not answering</strong> beside a computer that&#39;s asleep, offline or doesn&#39;t have Cadence open. Its agents come back to your lists when it answers. If it hasn&#39;t answered for a week, look on the other computer: this one may have been removed there. Remove it here too, then pair them again.</p>
 <p>For a server, check that <code>ssh you@your-server</code> works in Terminal.</p>

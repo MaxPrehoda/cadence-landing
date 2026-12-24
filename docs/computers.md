@@ -38,6 +38,15 @@ To start an agent there, click the arrow beside **New agent** and choose **On a 
 
 Starting from an empty server? [Run Claude Code on a remote server](/guides/coding-agents-on-a-server) goes from the SSH key to the first agent.
 
+## Use what runs on the server
+
+If an agent starts a website on the server, you can open it on your Mac:
+
+1. At the top of the agent's terminal, click the two arrows (**Ports on** and the server's name).
+2. Press **Open what this terminal is serving**. Or type the port, like `3000`, and press **Forward**.
+
+The panel lists every port that's connected. **Stop** ends one, and all of them close when you quit Cadence. Only your Mac can use a port, unless you tick **Let other devices on the network use it**.
+
 ## If a computer doesn't answer
 
 Settings shows **Not answering** beside a computer that's asleep, offline or doesn't have Cadence open. Its agents come back to your lists when it answers. If it hasn't answered for a week, look on the other computer: this one may have been removed there. Remove it here too, then pair them again.
