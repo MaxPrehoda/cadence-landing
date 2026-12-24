@@ -44,6 +44,12 @@ Notifications also pass through Apple. [Privacy](#/privacy) says what each one c
 
 You can also keep your Mac awake from your phone while agents work.
 
+## If a message doesn't get through
+
+Your words stay in the chat. **Not delivered** under a message means your Mac didn't get it: tap **Retry** to send it again, or **Remove** to drop it. A message that waits for a busy agent is still there after you close the app.
+
+If an answer from the Lock Screen can't be sent, a notification says **Couldn't answer**. If you typed a reply, your words are in it.
+
 ## Use your Mac's screen from your phone
 
 On the Mac, turn on **Settings → iPhone & computers → Control this computer from my phone**. Then you can see the screen on your phone, click and type. It's off by default. Your Mac shows a notice while your phone is connected, with a button to stop it.
