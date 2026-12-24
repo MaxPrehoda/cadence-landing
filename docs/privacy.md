@@ -134,8 +134,6 @@ The app sends a few anonymous counts to `cadencevoice.ai`, so we can tell whethe
 |---|---|---|
 | The app was opened | Once a day | Nothing |
 | First launch and setup finished | Once | Nothing |
-| Each step of setup | Once | The step, whether you did or skipped it, what you said you'd use Cadence for, and that the dictation test worked |
-| Settings opened right after setup, or a search result opened there | Once a section after setup. Once an hour for search. | The section |
 | You dictated | At most once an hour | Nothing |
 | You used Talk | At most once an hour per result | The result, such as `sent` or `started` |
 | You answered an Inbox card | At most once an hour per type | The type, such as `plan` |
