@@ -28,7 +28,7 @@ The rarer settings are under **Advanced**, at the bottom of a section.
 
 | Setting | Default | What it does |
 |---|---|---|
-| **Microphone** | Automatic | Automatic follows your Mac's choice. |
+| **Microphone** | Automatic | Automatic follows your Mac's choice. If the microphone goes away while you dictate, Cadence changes to another one and the toolbar says that a few words may be missing. |
 | **Prefer the built-in mic over headsets** | On | Uses the Mac's mic when a Bluetooth headset is connected. Applies when Microphone is Automatic. |
 | **Type as you speak** | On | Words appear while you talk, then get tidied when you stop. |
 | **Writing style** | Cleaned up | Exactly as said, cleaned up, or rewritten. See [Text Polish](#/text-polish). |
@@ -166,7 +166,7 @@ Pick which connection each job tries first. **Automatic** uses Cadence's own ord
 |---|---|---|
 | **Read agents' updates aloud** | On | You hear when an agent finishes or needs you. |
 | **Voice and speed** | Samantha, 190 words a minute | Any voice on your Mac. 120 to 300 words a minute. |
-| **Play replies on** | Same as your computer | Send them to headphones instead. |
+| **Play replies on** | Same as your computer | Send them to headphones instead. While those aren't connected, replies play on your computer's own output. |
 | **Send to the last agent if you say no name** | On | Off: say the agent's name to send it a request. Dictation is never sent to an agent. |
 
 **Advanced**
@@ -212,7 +212,7 @@ With Cadence Drive on, you also get **Show Drive in the toolbar**, **Save agent 
 
 ## In the toolbar's menu
 
-Click **⋯** on the toolbar for **Keep this Mac awake** (off), **Edge of the screen** (right), **Display**, **Hide for a while** (10 min, 1 hour or 8 hours) and **Hide the toolbar**.
+Click **⋯** on the toolbar for **Keep this Mac awake** (off), **Edge of the screen** (right), **Display**, **Hide for a while** (10 min, 1 hour or 8 hours) and **Hide the toolbar**. Two displays of the same model are numbered from left to right.
 
 ## The settings file
 
