@@ -73,6 +73,7 @@
 - [Cadence vs Claude Squad](https://www.cadencevoice.ai/compare/claude-squad)
 - [Cadence vs One](https://www.cadencevoice.ai/compare/one)
 - [Wispr Flow alternatives for Mac](https://www.cadencevoice.ai/compare/wispr-flow-alternatives)
+- [Claude Code GUI for Mac](https://www.cadencevoice.ai/compare/claude-code-gui-mac): six apps compared
 - [Superwhisper alternatives for Mac](https://www.cadencevoice.ai/compare/superwhisper-alternatives)
 - [Conductor alternatives](https://www.cadencevoice.ai/compare/conductor-alternatives)
 - [Wispr Flow vs Superwhisper](https://www.cadencevoice.ai/compare/wispr-flow-vs-superwhisper)
