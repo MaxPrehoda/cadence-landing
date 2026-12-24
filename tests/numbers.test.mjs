@@ -16,8 +16,8 @@ const words = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<(script|st
     .replace(/<meta\b[^>]*\scontent="([^"]*)"[^>]*>/g, ' $1 ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&#39;|&rsquo;/g, "'").replace(/\*\*/g, '').replace(/\s+/g, ' ');
 const text = new Map(files.map(f => [f, words(readFileSync(join(ROOT, f), 'utf8'))]));
 
-/** Two pages give cmux's prices in the same words. */
-const OURS = /^(?!compare\/(?:cmux|conductor-alternatives)\.)/;
+/** Some pages give cmux's prices in the same words. */
+const OURS = /^(?!compare\/(?:cmux|conductor-alternatives|conductor-vs-cmux)\.)/;
 
 /** [what, value, where it is decided, how a page says it (the group is the value), which pages] */
 const FACTS = [
@@ -63,4 +63,21 @@ for (const [what, value, decided, says, where = /./] of FACTS) {
 test('what search engines are told costs the same', () => {
     const prices = files.flatMap(f => [...readFileSync(join(ROOT, f), 'utf8').matchAll(/"price":\s*"?([\d.]+)"?/g)].map(m => [f, Number(m[1])]));
     assert.deepEqual(prices.filter(([, p]) => ![0, 5, 20, 50, 200].includes(p)), []);
+});
+
+// The patterns above know their sentences. This one knows none, so a price in a
+// new sentence, or alone on a card, is looked at too.
+test('no page of ours names a price that nobody decided', () => {
+    const decided = new Set([...FACTS.filter(([, , , says]) => says.source.includes('\\$')).map(([, value]) => value), '0']);
+    const said = [...text].filter(([f]) => !/^(?:compare|guides)\//.test(f)).flatMap(([f, t]) => [...t.matchAll(/.{0,30}\$ ?(\d+(?:,\d{3})*(?:\.\d+)?).{0,20}/g)].map(m => [f, m[1], m[0].trim()]));
+    assert.ok(said.length > 20);
+    assert.deepEqual(said.filter(([, v]) => !decided.has(v)), []);
+});
+
+test('the yearly price stands under the plan it belongs to', () => {
+    for (const f of ['index.html', 'pricing.html']) {
+        const cards = [...text.get(f).matchAll(/\$ ?(\d+)(?:(?!\$).){0,900}?Or \$(\d+) a year/g)].map(m => [m[1], m[2]]);
+        assert.ok(cards.length, f);
+        for (const [month, year] of cards) assert.equal({ 5: '50', 20: '200' }[month], year, `${f}: $${month} a month, $${year} a year`);
+    }
 });
