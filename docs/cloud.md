@@ -2,7 +2,7 @@
 
 Close your laptop and Claude Code can keep going. Tap once on your phone, and the agent carries on in the cloud until your Mac is back.
 
-You need [Cadence Pro](/pricing), a [paired iPhone](#/iphone) and a Claude Pro or Max plan. The cloud uses your own Claude plan.
+You need a Mac, [Cadence Pro](/pricing), a [paired iPhone](#/iphone) and a Claude Pro or Max plan. Cadence for Windows can't send agents there yet. The cloud uses your own Claude plan.
 
 ## Turn it on
 
