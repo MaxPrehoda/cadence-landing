@@ -56,6 +56,10 @@ Drop files from Finder on a terminal or a chat to add their paths to your messag
 
 To wait longer than 60 seconds, change **Undo close time** in **Settings → Terminal**. The limit is 600.
 
+## Carry on with an agent that has ended
+
+When Claude Code or Codex has ended in a terminal, its conversation isn't lost. In its chat, press **Carry on**. If you had it open as a terminal, hover it in the sidebar, click **⋯**, then **Carry on with its agent**. The same conversation opens in a new terminal, and the old terminal stays open.
+
 ## See an agent as a chat
 
 An agent in a terminal can show as a chat instead. Hover it in the sidebar, click **⋯**, then **Show as a chat**. **Show as a terminal** switches back.

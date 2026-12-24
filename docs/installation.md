@@ -81,6 +81,7 @@ Cadence looks for a new version when it opens and every hour. When one is ready,
 
 Agents in terminals keep running while Cadence restarts. If a Cadence chat or a group chat is in the middle of an answer, Cadence asks first: **Update when they finish** waits, and **Update now** cuts the answer off. It never restarts while you dictate.
 
+- To read what a version brought, click **What's new** next to its number.
 - To check now, open **Settings → General** and click **Check now**.
 - To stop checking, turn off **Check for updates automatically** in the same place.
 - On 0.5.4 or older, download the new version and drag it into Applications yourself.

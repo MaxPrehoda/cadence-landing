@@ -112,6 +112,18 @@ const TYPED = [
     ['new project', 'agents-and-clis#start-an-agent'],
     ['error message', 'troubleshooting#cadence-shows-a-message'],
     ['reset everything', 'troubleshooting#start-over-with-default-settings'],
+    ['move a file to another folder', 'drive#find-and-manage-files'],
+    ['how much storage do I get', 'drive#limits'],
+    ['storage full', 'drive#limits'],
+    ["what's new", 'installation#update'],
+    ['terminal frozen', 'troubleshooting#the-terminal-has-stopped-answering'],
+    ['agent ended by mistake', 'agents-and-clis#carry-on-with-an-agent-that-has-ended'],
+    ['delete a draft', 'overview#when-it-sends'],
+    ['stop agent controlling my mac', 'settings#iphone-computers'],
+    ['notification when agent is done', 'settings#general'],
+    ['make this more formal', 'voice-commands#ask-for-anything-else'],
+    ['install a plugin', 'plugins#install-one-that-somebody-shared'],
+    ['same file name twice', 'drive#find-and-manage-files'],
 ];
 const index = search.prepareDocs(sections);
 const places = (q) => search.findDocs(index, q).map(e => e.id + '#' + e.at);

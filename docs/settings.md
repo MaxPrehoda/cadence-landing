@@ -184,7 +184,7 @@ Pick which connection each job tries first. **Automatic** uses Cadence's own ord
 | **Paired phones** | | **Remove** signs a phone out at once. |
 | **Notifications on my iPhone** | **Everything** | **Only questions** skips finished work. **Off** silences both. Your Inbox stays the same. |
 | **Control this computer from my phone** | Off | See and use this Mac's screen from your phone. |
-| **Let agents ask to see this screen** | Off | You approve each session and each action. A session ends after 3 minutes idle or 15 minutes in all. |
+| **Let agents ask to see this screen** | Off | You approve each session and each action. A session ends after 3 minutes idle or 15 minutes in all. While it lasts, the toolbar's panel names the agent and has a **Stop** button. |
 | **Continue in the cloud** | Off | Shows up with Pro and a paired phone. See [Continue in the cloud](#/cloud). |
 | **Start new agents while this Mac is off** | Off | Shows up with **Continue in the cloud**. Keeps encrypted copies of the 5 folders you used last, so your phone can start Claude Code in one. |
 | **Drive folders for cloud agents** | None | Shows up with **Continue in the cloud** and Cadence Drive. An agent in the cloud can read and edit the folders you pick. |

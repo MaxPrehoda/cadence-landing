@@ -52,3 +52,5 @@ When what you said sounds finished, a five-second countdown starts. Then it send
 - Click **Mute** to turn the mic off and only type.
 
 Threw one away by mistake? Click **Undo discard**. For an older one, open **Draft history** and click **Restore draft**. It goes back in the box, and the microphone is muted so nothing gets added.
+
+**Draft history** also lets you delete one draft, or all of them with **Delete all drafts**. Press twice, because a deleted draft can't be brought back.

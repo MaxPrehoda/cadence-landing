@@ -65,7 +65,7 @@ On our own test recordings:
 
 ## Find something you dictated
 
-Open **Feed** in the main window, then **History**. It keeps your last 50 dictations and the app each one went to. They're stored on your Mac. Point at one to copy it or type it again at the cursor.
+Open **Feed** in the main window, then **History**. It keeps your last 50 dictations and the app each one went to. They're stored on your Mac. Press the copy button next to one to copy it, or point at it to type it again at the cursor.
 
 ## Save recordings
 

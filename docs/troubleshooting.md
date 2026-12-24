@@ -104,6 +104,14 @@ Your request wasn't sent. Talk uses Claude Code to pick the agent, or Codex if C
 - Say the agent's name: "tell backend to add pagination".
 - If two agents are on the same thing, close the one you don't need.
 
+## The terminal has stopped answering
+
+1. Wait a moment. A very busy computer can take a while to answer.
+2. If the message stays, press **Restart** next to it. It's also in **Settings → Terminal**.
+3. Cadence asks first. Press **Restart now**.
+
+A restart ends everything that runs in Cadence's terminal, not only the tab in front. Agents with a saved session reopen where they left off.
+
 ## An agent is stuck waiting
 
 1. Open the [Inbox](#/inbox) and answer its question.

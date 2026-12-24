@@ -32,7 +32,7 @@ If two agents changed the same lines, you get a card in the [Inbox](#/inbox) and
 
 ## Find and manage files
 
-The **Drive** tab shows your folders as a list or a grid. Drag files in to add them.
+The **Drive** tab shows your folders as a list or a grid. Drag files in to add them. If a name is taken, both files stay: the new one becomes `notes 2.md`.
 
 Right-click a file for **Show in Finder**, **Copy path**, **Rename**, **Move to…**, **Duplicate**, **Version history**, **Send to an agent…** and **Move to Trash**.
 
