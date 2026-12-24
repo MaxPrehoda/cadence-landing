@@ -109,6 +109,7 @@ Turn on **Settings → Voice commands → Listen for "Hey Cadence"**. Cadence th
 - "Hey Cadence, open Slack" opens Slack.
 - "Hey Cadence, see you tomorrow at nine" types "See you tomorrow at nine" where your cursor is.
 - Speech without "Hey Cadence" at the start is ignored. After a pause, say it again.
+- While a video plays or people talk near you without a pause, Cadence can miss it. Use your key then.
 
 It's off by default, and we suggest leaving it off:
 
