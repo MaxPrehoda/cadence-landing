@@ -52,6 +52,8 @@ It can read, edit, run commands and commit. But:
 - It can't reach your other folders (except the Drive folders you chose), local databases, MCP servers, or passwords and keys stored on your Mac.
 - It doesn't have files that Git ignores. That often includes `.env`.
 - It doesn't have files named like secrets, such as `.env`, `id_rsa` or `credentials.json`, even if they are committed. They stay on your Mac. Your phone lists them before you send the agent.
+- It doesn't have what is in files kept with Git LFS, only the short text that stands for each.
+- Skills, commands and subagents from your own `~/.claude` folder stay on your Mac. Those in the project go along.
 - After 15 minutes with nothing to do it pauses. Your next message wakes it up.
 
 It asks before it acts as much as it did on your Mac. Your phone shows **Allow** and **Deny**. A question waits an hour for you. After that the agent says what it wanted to do and stops, and you can answer in your next message.
