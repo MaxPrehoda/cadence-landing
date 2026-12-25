@@ -64,7 +64,7 @@ On a Mac, point at Cadence's notification to answer without opening Cadence:
 - **Reply** answers a question in your own words. On an agent that has finished, it sends the next message.
 - **Show** goes to the agent.
 
-If your Mac is locked, it asks for your password first. If the agent has moved on in the meantime, nothing is answered and Cadence tells you.
+If your Mac is locked, it asks for your password first. If the agent has moved on in the meantime, nothing is answered and Cadence tells you. A reply you typed is then kept in Cadence, under **History**.
 
 If a notification has none of these buttons, macOS may still have to allow them. Open **Settings → General**. If there is a note below **Notifications**, click **Allow** or **Open System Settings** there.
 
