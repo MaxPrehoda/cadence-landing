@@ -118,7 +118,7 @@ const TYPED = [
     ['symlink', 'drive#limits'],
     ['dotfiles', 'drive#limits'],
     ['shortcuts app', 'agents-and-clis#from-the-dock-finder-and-shortcuts'],
-    ['deny a command', 'inbox#answer-from-a-notification'],
+    ['deny a command', 'inbox#what-shows-up'],
     ['cadence.log', 'troubleshooting#see-the-logs'],
     ["what's new", 'installation#update'],
     ['terminal frozen', 'troubleshooting#the-terminal-has-stopped-answering'],
