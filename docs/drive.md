@@ -112,7 +112,7 @@ Read any file and settle cards about clashing edits. In any app's share sheet, *
 - A Mac can't keep two files in one folder if only the capitals in their names differ. Drive asks you to rename one.
 - Windows doesn't allow some names, such as one with a colon. Drive lists those files there, and they sync everywhere else.
 - Files over 100 MB are listed on your other computers and download when you open them.
-- Only one Cadence at a time is open on a computer. If you open a second copy of the app, the one that's already open comes to the front.
+- One Cadence at a time syncs the folder on a computer. If you open a second copy of the app, Drive says so there and waits until you quit one of the two.
 - An empty folder syncs once there's a file in it.
 - A link to a file or folder somewhere else doesn't sync, and neither does what's behind it. Put the file or folder itself in the drive.
 - A database that a program has open, such as one of SQLite's, is several files that change together. Use it on one computer at a time, and close the program there before you open it on another.
