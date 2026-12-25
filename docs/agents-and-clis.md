@@ -195,6 +195,8 @@ Agents also have a short name, like `claude-2`. Say it in [Talk](#/talk) to pick
 
 On a Mac, chats you have open in other apps are in the sidebar too, each with its app's name. To go on with one in Cadence, point at its row and click **Move**. It closes in the other app and opens in Cadence, with the same conversation, title and project.
 
+The chat opens in a new terminal. What you set only in the old window, such as a Python environment, an AWS profile or an API key, isn't there. If Claude runs there through Amazon Bedrock or Google Vertex AI, don't move the chat: it could go on over another sign-in.
+
 To move several, point at the project's name and click **Move all**. The button says how many. You can also right-click a row to move all from its app. They move one after another.
 
 You can move Claude Code chats. A row has no **Move** button when its program can't open the conversation again, or when another program started the chat.
