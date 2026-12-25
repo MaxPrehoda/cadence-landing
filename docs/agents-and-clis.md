@@ -197,6 +197,8 @@ To move several, point at the project's name and click **Move all**. The button 
 
 You can move Claude Code chats. A row has no **Move** button when its program can't open the conversation again, or when another program started the chat.
 
+Chats of a second Claude account, in a folder such as `~/.claude-work`, are in the sidebar too, but they can't move yet.
+
 A chat stays where it is while it works or waits for your answer, when it was started with an option that Cadence can't bring along, or when Cadence can't tell which conversation it is. Its **Move** button is dimmed then. Point at it to see why.
 
 Send or clear what you typed in the chat before you move it. If Cadence sees words you haven't sent, it doesn't move the chat and tells you. In some apps it can't see them.
