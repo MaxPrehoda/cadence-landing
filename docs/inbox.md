@@ -56,18 +56,6 @@ A question you've begun to answer is yours. Once you type or pick something, her
 - **On a plan**, start with "yes", "approve" or "go" to approve it. Anything else keeps the agent planning, with your words as feedback.
 - **On a permission request**, start with "yes", "allow", "approve" or "ok" to allow it. Anything else says no and gives the agent your words, like "no, use yarn instead". A plain "ja", "oui" or "sí" is a yes too, and so is the one word for it in Portuguese, Italian, Russian, Japanese, Chinese and Korean.
 
-## Answer from a notification
-
-On a Mac, point at Cadence's notification to answer without opening Cadence:
-
-- **Approve** and **Deny** answer a request, such as a short command. You see them only when the notification shows everything you would allow. For an edit, look at the change in Cadence first.
-- **Reply** answers a question in your own words. On an agent that has finished, it sends the next message.
-- **Show** goes to the agent.
-
-If your Mac is locked, it asks for your password first. If the agent has moved on in the meantime, nothing is answered and Cadence tells you. A reply you typed is then kept in Cadence, under **History**.
-
-If a notification has none of these buttons, macOS may still have to allow them. Open **Settings → General**. If there is a note below **Notifications**, click **Allow** or **Open System Settings** there.
-
 ## Finished work
 
 The recap is 25 words or fewer, written by Haiku, a small Claude model. Suggested replies appear when the agent asked you something or reported a failure.
