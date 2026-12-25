@@ -195,7 +195,7 @@ Agents also have a short name, like `claude-2`. Say it in [Talk](#/talk) to pick
 
 On a Mac, chats you have open in other apps are in the sidebar too, each with its app's name. To go on with one in Cadence, point at its row and click **Move**. It closes in the other app and opens in Cadence, with the same conversation, title and project.
 
-The chat opens in a new terminal. What you set only in the old window, such as a Python environment, an AWS profile or an API key, isn't there. Cadence says so before the chat closes, and nothing happens until you click **Move** in that question. You can turn it off with **Ask before moving**.
+The chat opens in a new terminal. What you set only in the old window, such as a Python environment, your AWS account or an API key, isn't there. Cadence says so before the chat closes, and nothing happens until you click **Move** in that question. You can turn it off with **Ask before moving**.
 
 If Claude runs there through Amazon Bedrock or Google Vertex AI, and that was set only in the old window, the chat stays there, and Cadence tells you why.
 
