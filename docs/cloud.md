@@ -40,7 +40,7 @@ Only text files go along, the newest first, up to 20 MB. Files named like secret
 
 | | What can go |
 |---|---|
-| **Agents** | Claude Code only. Others stay on your Mac. |
+| **Agents** | Claude Code only. Others stay on your Mac. So does a Claude Code with its own settings folder (`CLAUDE_CONFIG_DIR`), for example for a second account. |
 | **Projects** | Git repositories. An agent takes its own plus others it worked in, up to four in all. |
 | **Size** | Up to 300 MB for a repository, 100 MB of uncommitted changes in each, and 400 MB in total |
 | **Age** | Agents active in the last three days |
