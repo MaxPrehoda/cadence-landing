@@ -70,15 +70,24 @@ It can read, edit, run commands and commit. But:
 - It can't push, pull or open pull requests. Its commits reach your Mac when it comes home.
 - It can't reach your other folders (except the Drive folders you chose), local databases, MCP servers, or passwords and keys stored on your Mac.
 - It runs on Linux. It can install most tools itself, but Xcode, the iPhone simulator and other Mac programs don't run there.
-- It doesn't have files that Git ignores. That often includes `.env`. What an agent saves outside your project, or where Git ignores it, such as results in a `data/` folder, doesn't come home, and it is deleted with the cloud computer once the agent is back. The chat names ignored results after the turn. If you need it, ask the agent to save it in another folder of the project.
+- It doesn't have files that Git ignores. That often includes `.env`. What an agent saves where Git ignores it, such as results in a `data/` folder, still comes home. What comes, and what doesn't, is under **Results that Git ignores** below.
 - It doesn't have files named like secrets, such as `.env`, `id_rsa` or `credentials.json`, even if they are committed. They stay on your Mac. Your phone lists them before you send the agent.
 - It doesn't have what is in files kept with Git LFS, only the short text that stands for each.
-- It doesn't have what is in Git submodules. Their folders are empty there, and what an agent writes into one doesn't come home.
+- It doesn't have what is in Git submodules. Their folders are empty there. What an agent writes into one comes home packed, not in its place.
 - Skills, commands and subagents from your own `~/.claude` folder stay on your Mac. Those in the project go along.
 - It can't send your iPhone a notification, neither when it asks you something nor when it's finished. Open Cadence on your iPhone to look. A question waits for an hour.
 - After 15 minutes with nothing to do it pauses. Your next message wakes it up.
 
 It keeps the model you picked with `/model`, and it asks before it acts as much as it did on your Mac. Your phone shows **Allow** and **Deny**. An agent in plan mode plans there too, and shows you the plan before it starts. What `.claude/settings.local.json` in your project forbids is forbidden there as well. A question waits an hour for you. After that the agent says what it wanted to do and stops, and you can answer in your next message.
+
+## Results that Git ignores
+
+What an agent saves in a folder that Git ignores comes home with it, or a little later if it's large. What can be built or installed again, such as `node_modules`, doesn't.
+
+- **Nothing of yours is overwritten.** If a file of that name is here already, the cloud's goes into a backup folder of Cadence, and Cadence tells you where.
+- **Some files come packed.** That is so for files outside your project, and for those whose names begin with a dot, such as `.env`. They go into that backup folder too, and so do files that are named like secrets.
+- **Up to 1 GB comes by itself.** If there's more, Cadence asks you first.
+- **What hasn't come stays in the cloud for 14 days.** A notification tells you. Under **Still in the cloud** in **Settings → iPhone & computers** you bring it here or delete it. Until then the agent works on your Mac, but it can't go to the cloud again.
 
 ## If your Mac changed in the meantime
 
