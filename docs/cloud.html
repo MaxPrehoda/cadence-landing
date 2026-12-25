@@ -273,6 +273,7 @@
 <li><strong>Work the cloud saves late doesn&#39;t disturb the agent on your Mac.</strong> If the cloud saves more after the agent is back, those changes go into the backup folder, and Cadence tells you where. Only new results in ignored folders go into your project, and never over a file that&#39;s there.</li>
 <li><strong>What hasn&#39;t come stays in the cloud for 14 days.</strong> A notification tells you. Under <strong>Still in the cloud</strong> in <strong>Settings → iPhone &amp; computers</strong> you bring it here or delete it. Until then the agent works on your Mac, but it can&#39;t go to the cloud again.</li>
 </ul>
+<p>This doesn&#39;t hold for an agent you sent to the cloud before the update that brought it. There, files in an ignored folder are deleted when the agent comes back. Before you bring it back, ask it to copy them into a folder that Git doesn&#39;t ignore.</p>
 <h2 id="if-your-mac-changed-in-the-meantime">If your Mac changed in the meantime</h2>
 <p>Cadence combines the cloud&#39;s work with yours. Your changes and commits stay, and the agent&#39;s are added to them.</p>
 <p>Sometimes they don&#39;t fit together, for example when you both changed the same lines or you switched to another branch. Then Cadence leaves that repository as it is and puts the agent&#39;s work on a branch of its own. The notification names the branch, such as <code>cadence/from-cloud-1a2b3c4d</code>. The agent knows about it, too, as soon as you write to it again. To bring the work in, ask the agent to merge the branch.</p>
