@@ -211,6 +211,8 @@ It shows on the toolbar and in the Inbox, but Cadence can't type into it. To sen
 
 To skip that step, turn on **Settings → Terminal → Follow agents I start in my own terminal**. Then `claude`, `codex` or `pi` typed in Terminal, iTerm or your editor runs through Cadence, and you can answer it from the Inbox. Closing that tab ends the agent.
 
+The agent keeps the width of its tab while you look at it in Cadence. If you type to it in Cadence, it takes the width of Cadence's window. Type in the tab again and it changes back.
+
 It needs zsh, the Mac's standard shell, and adds one line to `~/.zshrc`. Turning it off takes the line out.
 
 ## If you use herdr
