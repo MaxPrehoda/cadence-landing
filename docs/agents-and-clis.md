@@ -11,11 +11,28 @@ Cadence runs the coding agents you already use, like Claude Code and Codex, each
 
 There are faster ways:
 
-- Click **New agent** above the sidebar in the Cadence window for the agent you used last, in the folder you're in. The arrow beside it offers **New agent as a chat**, **New agent in a terminal**, **Group chat** and **New terminal**.
+- Press `⌘N`, or click **New agent** above the sidebar in the Cadence window, for the agent you used last, in the folder you're in. The arrow beside it offers **New agent as a chat**, **New agent in a terminal**, **Group chat** and **New terminal**.
 - To write the first message or choose another folder in the Cadence window, click the arrow beside **New agent**, then **More options…** and **Pick a folder or first message…**. Projects you have open are at the top of the list, and you can drag a folder onto the field.
 - Tap Option twice and say what you need. See [Talk](#/talk).
 - Rest the pointer on the toolbar's dots and click **New** for another agent of the same kind, in the folder you used last.
 - Press `⌘T` in the Cadence window for a new shell, and type `claude` or `codex` as you always do.
+
+### From the Dock, Finder and Shortcuts
+
+On a Mac you can start one without going to Cadence first:
+
+- **Dock**: drop a folder on Cadence, and the agent you used last starts there. For your home folder or a whole disk, Cadence asks first. Drop up to five at once, and each gets an agent. The number on the icon is the same as in the [Inbox](#/inbox): how many questions wait for you. Right-click it to go to one, start a new one or talk to the Director.
+- **Finder**: right-click a folder, then **Services** and **New Cadence Agent Here**.
+- **Shortcuts, Spotlight and Siri**: these actions are there for you to use or to build into a shortcut of your own:
+
+| Action | What it does |
+|---|---|
+| **Start an Agent** | Starts an agent in the folder you choose, and gives it your first message if you write one |
+| **Ask the Director** | Sends your message to the [Director](#/director) |
+| **Show an Agent** | Brings an agent that is running to the front |
+| **Get Agents That Need You** | Lists the agents that wait for your answer |
+
+To Siri, say "Start an agent in Cadence", "Ask the Cadence Director", "Which agents need me in Cadence" or "Show an agent in Cadence".
 
 ## Agents you can run
 
@@ -132,6 +149,8 @@ The chat shows your message as waiting until the agent reads it. If you press **
 | OpenCode | The agent reads it together with your next message |
 | Pi | It comes back as not sent. Choose **Send again** or **Discard** |
 
+If the terminal is restarted before Claude Code has read your message, it comes back as not sent too.
+
 ### Sent too early
 
 `Return` sends, `⇧Return` starts a new line. If a message went out half written:
@@ -158,7 +177,11 @@ A git worktree is a second copy of your repo on its own branch. Two agents can w
 
 The [Director](#/director) also starts its agents as Cadence chats. Talk can reach those, and each one gets its own copy unless you turn off **Settings → AI → Give agents their own copy of the project**. If you ask for a copy and Git can't make one, the agent doesn't start and Cadence tells you why.
 
-The copies are in `~/.cadence/worktrees/`, on branches named `cadence/<name>-<id>`. Ending an agent commits what it was working on and removes the copy. The branch stays, so you can review and merge it. To see what an agent changed, hover it in the sidebar, click **⋯**, then **Show what it changed**.
+The copies are in `~/.cadence/worktrees/`, on branches named `cadence/<name>-<id>`. Ending an agent commits what it was working on and removes the copy. The branch stays, so you can review and merge it.
+
+An agent Cadence started for one of its ideas under **For you** keeps its copy. Once you have its work, type `git worktree remove` and the folder's path in the project to free the space. Git doesn't remove a copy with changes you haven't committed.
+
+To see what an agent changed, hover it in the sidebar, click **⋯**, then **Show what it changed**.
 
 ## Names
 
@@ -166,9 +189,25 @@ Each agent is named for its work in 2 to 6 words, like "Landing page download bu
 
 Agents also have a short name, like `claude-2`. Say it in [Talk](#/talk) to pick that agent. To rename a tab, double-click it. The toolbar, the Inbox, notifications and your iPhone use that name too.
 
+## Move a chat from another app
+
+On a Mac, chats you have open in other apps are in the sidebar too, each with its app's name. To go on with one in Cadence, point at its row and click **Move**. It closes in the other app and opens in Cadence, with the same conversation, title and project.
+
+To move several, point at the project's name and click **Move all**. The button says how many. You can also right-click a row to move all from its app. They move one after another.
+
+You can move Claude Code chats. A row has no **Move** button when its program can't open the conversation again, or when another program started the chat.
+
+A chat stays where it is while it works or waits for your answer, when it was started with an option that Cadence can't bring along, or when Cadence can't tell which conversation it is. Its **Move** button is dimmed then. Point at it to see why.
+
+Send or clear what you typed in the chat before you move it. If Cadence sees words you haven't sent, it doesn't move the chat and tells you. In some apps it can't see them.
+
+The first time you move a chat out of Terminal or iTerm, macOS asks whether Cadence may control that app. Cadence needs this to see whether you typed something you haven't sent. If you chose **Don't Allow**, turn it on in **System Settings → Privacy & Security → Automation**, then move the chat again.
+
+If a chat closes there and doesn't open in Cadence, nothing is lost. Cadence shows you the command that opens it again. It is usually in the new terminal already: press Return to run it.
+
 ## Claude Code you started in another app
 
-It shows on the toolbar and in the Inbox, but Cadence can't type into it. To send it work, [move it to Cadence](#/talk).
+It shows on the toolbar and in the Inbox, but Cadence can't type into it. To send it work, [move it to Cadence](#/agents-and-clis#move-a-chat-from-another-app).
 
 To skip that step, turn on **Settings → Terminal → Follow agents I start in my own terminal**. Then `claude`, `codex` or `pi` typed in Terminal, iTerm or your editor runs through Cadence, and you can answer it from the Inbox. Closing that tab ends the agent.
 
@@ -176,13 +215,13 @@ It needs zsh, the Mac's standard shell, and adds one line to `~/.zshrc`. Turning
 
 ## If you use herdr
 
-If [herdr](https://herdr.dev) is already on your Mac, your agents run there, in tabs of your terminal app. To run them in the Cadence window, turn on **Settings → Terminal → Use Cadence's own terminal for agents** and reopen Cadence. Agents already in herdr stay there, and Cadence lists one kind at a time.
+If [herdr](https://herdr.dev) is already on your Mac, your agents run there, in tabs of your terminal app. To run them in the Cadence window, turn on **Settings → Terminal → Use Cadence's own terminal for agents** and reopen Cadence. Agents already in herdr stay there until you [move them](#/agents-and-clis#move-a-chat-from-another-app), and Cadence lists one kind at a time.
 
 ## Agents in Herdr Desktop
 
 On a Mac, agents you start in the Herdr Desktop app show up in Cadence too, with nothing to turn on. Each one has a dot on the toolbar and a row in the Cadence window's sidebar, in the project it works on, with its title and its state.
 
-Click one and Herdr comes to the front with that agent's pane selected. If Cadence can't tell for certain which pane it is, it says so. You answer the agent in Herdr: Cadence only shows it.
+Click one and Herdr comes to the front with that agent's pane selected. If Cadence can't tell for certain which pane it is, it says so. You answer the agent in Herdr: Cadence only shows it, until you [move it](#/agents-and-clis#move-a-chat-from-another-app).
 
 If you turned on **Follow agents I start in my own terminal**, `claude`, `codex` and `pi` typed in Herdr Desktop run through Cadence, as in any other terminal, and you can answer them from the Inbox.
 

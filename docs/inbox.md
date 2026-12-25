@@ -62,6 +62,8 @@ The recap is 25 words or fewer, written by Haiku, a small Claude model. Suggeste
 
 A finished card goes away once you move past it or close the panel.
 
+Work that Cadence started for you stays under **Finished work** in **Your judgment**, the button at the top of the Inbox. **Open review** shows what changed, and **Discuss with an agent** starts an agent that has read it. If the task **Ended without a commit**, the review lists the changed files that are still in its folder.
+
 ## Claude Code in another app
 
 The Inbox also shows Claude Code you opened yourself in Terminal or another app. Press `Return` to go there and answer. When it's finished, **Move to Cadence** reopens the same conversation in Cadence. From then on you can answer it from the Inbox.
