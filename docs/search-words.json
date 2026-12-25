@@ -35,6 +35,7 @@
   "agents-and-clis#what-stops-an-agent": "end kill quit close stop by mistake get back closed tab",
   "agents-and-clis#sign-in-to-claude": "login log in api key account token please run /login 401 signed out again",
   "cloud#": "laptop lid closed sleep away keep running run while i night overnight",
+  "cloud#let-an-agent-go-by-itself": "close the lid closed laptop asleep automatically finish while the mac sleeps",
   "iphone#pair-your-phone": "connect phone qr code link",
   "iphone#what-you-need": "android ipad ios watch",
   "drive#what-happens-to-deleted-files": "erase delete for good free space storage full empty trash servers",
