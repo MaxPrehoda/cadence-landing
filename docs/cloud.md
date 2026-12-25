@@ -87,6 +87,7 @@ What an agent saves in a folder that Git ignores comes home with it, or a little
 - **Nothing of yours is overwritten.** If a file of that name is here already, the cloud's goes into a backup folder of Cadence, and Cadence tells you where.
 - **Some files come packed.** That is so for files outside your project, and for those whose names begin with a dot, such as `.env`. They go into that backup folder too, and so do files that are named like secrets.
 - **Up to 1 GB comes by itself.** If there's more, Cadence asks you first.
+- **Work the cloud saves late doesn't change your project.** If it saves more after the agent is back on your Mac, that work goes into the backup folder, and Cadence tells you where. The agent on your Mac goes on undisturbed.
 - **What hasn't come stays in the cloud for 14 days.** A notification tells you. Under **Still in the cloud** in **Settings → iPhone & computers** you bring it here or delete it. Until then the agent works on your Mac, but it can't go to the cloud again.
 
 ## If your Mac changed in the meantime
