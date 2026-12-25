@@ -57,8 +57,8 @@ If a program on the server wants you to sign in, click the link in its terminal.
 
 Settings shows **Not answering** beside a computer that's asleep, offline or doesn't have Cadence open. Its agents come back to your lists when it answers. If it hasn't answered for a week, look on the other computer: this one may have been removed there. Remove it here too, then pair them again.
 
-For a server, check that `ssh you@your-server` works in Terminal.
+For a server, check that `ssh you@your-server` works in Terminal. If its row has a **Sign in** button, press it. A terminal asks for the password or your key's passphrase, or shows the server's key for you to confirm.
 
-After an update of Cadence, a server may say **its update starts once no terminal is open there**. Your agents there keep working until then. Close its terminals when it suits you, and the server uses the new version the next time you connect.
+After an update of Cadence, a server may say **updates the next time it connects with no terminal open**. Your agents there keep working until then. Close its terminals when it suits you, and the server uses the new version the next time you connect.
 
 Next: [Cadence Drive](#/drive), one folder on all your computers.
