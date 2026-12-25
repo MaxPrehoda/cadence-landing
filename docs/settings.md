@@ -192,7 +192,7 @@ Pick which connection each job tries first. **Automatic** uses Cadence's own ord
 | **Linux servers** | | Adds a server by its SSH address. Cadence sets it up, and you can start agents on it. See [Other computers](#/computers). |
 | **Let phones connect on Wi-Fi** (Advanced) | Off, until you pair a phone | Also shows this Mac's address and port (8756). |
 
-With Cadence Drive on, you also get **Show Drive in the toolbar**, **Save agent briefs** and **Share skills with every agent** (all on), and **Turn off on this Mac**.
+With Cadence Drive on, you also get **Show Drive in the toolbar**, **Save handoff notes** and **Share skills with every agent** (all on), and **Turn off on this Mac**.
 
 ## Pro & usage
 

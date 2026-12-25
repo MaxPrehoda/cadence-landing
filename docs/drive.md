@@ -83,7 +83,7 @@ A skill is a folder of instructions an agent can follow. Put one in `skills/` an
 
 ## Turn parts of it off
 
-**Settings → iPhone & computers → Cadence Drive** has three switches: **Show Drive in the toolbar**, **Save agent briefs** (the notes) and **Share skills with every agent**. They're all on to start with. **Turn off on this Mac** stops syncing here and leaves your files.
+**Settings → iPhone & computers → Cadence Drive** has three switches: **Show Drive in the toolbar**, **Save handoff notes** and **Share skills with every agent**. They're all on to start with. **Turn off on this Mac** stops syncing here and leaves your files.
 
 If your Pro plan ends, syncing pauses. Your files are still in the folder.
 
