@@ -9,6 +9,8 @@ Ask the Director what your agents are doing, or have it hand out work. The Direc
 
 The Director starts the first time you need it and remembers the conversation. What you decided, who has which work and what the Director promised you are kept as notes, also across days.
 
+To see the notes, press the line above the Director's conversation, then **What the Director remembers** at the end of the list. The newest note comes first. You can delete any of them there, or say "forget that". A deleted note is gone for good. What was said in the chat stays there.
+
 Try these:
 
 - "Is anything stuck?"

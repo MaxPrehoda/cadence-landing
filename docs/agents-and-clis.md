@@ -136,6 +136,8 @@ The chats on the iPhone do the same, but an agent that has ended is carried on w
 
 Aider sees a picture only if its model can. When two Aiders run in the same folder, Cadence can't tell their conversations apart. Use their terminals, or start each in a folder of its own.
 
+If you have begun a line in Goose's or Aider's terminal, a message from the chat isn't sent along with it, and Cadence tells you so. Send or clear the line first.
+
 After `/new` or `/resume` inside Grok, Cadence can't tell which conversation is open and shows no chat. Go on in Grok's terminal, or quit Grok and start it again to get the chat back.
 
 ### Messages you send while it works

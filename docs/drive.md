@@ -23,7 +23,7 @@ Use it like any other folder. Finder, your editor and your terminal all open it.
 
 Cadence combines edits to different lines. CSV and TSV files are combined row by row. Lines that two computers add to the end of the same log, text file or note all stay.
 
-If two agents changed the same lines, you get a card in the [Inbox](#/inbox) and on your iPhone. Keep Claude's combined version, keep one agent's version, or keep both as separate files. You have two seconds to undo. Both agents get the result. If the file has changed too much since the card came, your answer changes nothing, and the card comes back with the file as it is now. In a very long file, or one that differs in very many places, the card shows the first lines that differ, and there is no combined version by Claude: **Combine them** then puts both versions one after the other. Until you choose, an agent that reads the file with `drive_read` is told that there are two versions, and which one it has.
+If two agents changed the same lines, you get a card in the [Inbox](#/inbox) and on your iPhone. Keep Claude's combined version, keep one agent's version, or keep both as separate files. You have two seconds to undo. Both agents get the result. If the file has changed too much since the card came, your answer changes nothing, and the card comes back with the file as it is now. If you rename the file while the card waits, the card goes with it. In a very long file, or one that differs in very many places, the card shows the first lines that differ, and there is no combined version by Claude: **Combine them** then puts both versions one after the other. Until you choose, an agent that reads the file with `drive_read` is told that there are two versions, and which one it has.
 
 ## Get an old version back
 
@@ -114,7 +114,7 @@ Read any file and settle cards about clashing edits. In any app's share sheet, *
 - Files over 100 MB are listed on your other computers and download when you open them.
 - One Cadence at a time syncs the folder on a computer. If you open a second copy of the app, Drive says so there and waits until you quit one of the two.
 - An empty folder syncs once there's a file in it.
-- A link to a file or folder somewhere else doesn't sync, and neither does what's behind it. Put the file or folder itself in the drive.
+- A link to a file or folder somewhere else doesn't sync, and neither does what's behind it. Put the file or folder itself in the drive. If a file is only a link, saving it from your iPhone, restoring an old version or an agent's Drive tool changes nothing, and Drive says so.
 - A database that a program has open, such as one of SQLite's, is several files that change together. Use it on one computer at a time, and close the program there before you open it on another.
 - Permissions you give Claude Code in a project with "don't ask again" stay on the computer where you gave them. A `.claude/settings.local.json` that Drive already has goes on syncing.
 - What a tool can make again stays on its own computer: `node_modules`, and build folders such as a Rust project's `target`. So does a project's `.git` folder. Commits travel through Git, as always. If an earlier version of Cadence already synced such a build folder, update all your computers, then delete the folder once. The next build makes it again, and it stays there.

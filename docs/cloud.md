@@ -39,6 +39,8 @@ If it asks you something there, you get no notification while your Mac sleeps. O
 
 Your Mac stays awake for up to 26 seconds to send them. One that doesn't make it in time is paused, and goes on when your Mac wakes. That can happen with an agent that has just started, because its first copy takes longer.
 
+A message you had begun in the agent's terminal stands there again when the agent comes home. If it can't be put back, a notification tells you what it said.
+
 ## Start a new agent while your Mac is off
 
 Turn on **Settings → iPhone & computers → Start new agents while this Mac is off**. Your Mac then keeps encrypted copies of the 5 folders you used last, and your phone can start Claude Code in any of them. Turning it off removes the copies.

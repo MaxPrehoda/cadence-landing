@@ -60,9 +60,9 @@ A question you've begun to answer is yours. Once you type or pick something, her
 
 The recap is 25 words or fewer, written by Haiku, a small Claude model. Suggested replies appear when the agent asked you something or reported a failure.
 
-A finished card goes away once you move past it or close the panel.
+A finished card goes away once you move past it or close the panel. With more than two finished agents, the button under the card marks them all as read.
 
-Work that Cadence started for you stays under **Finished work** in **Your judgment**, the button at the top of the Inbox. **Open review** shows what changed, and **Discuss with an agent** starts an agent that has read it. If the task **Ended without a commit**, the review lists the changed files that are still in its folder.
+Work that Cadence started for you stays under **Finished work** in **Your judgment**, the button at the top of the Inbox. **Open review** shows what changed, and **Discuss with an agent** starts an agent that has read it. If the task **Ended without a commit**, the review lists the changed files that are still in its folder. If the agent and the branch it began from changed the same lines, the review names the files that clash.
 
 ## Claude Code in another app
 
