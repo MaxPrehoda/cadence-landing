@@ -70,7 +70,7 @@ It can read, edit, run commands and commit. But:
 - It can't push, pull or open pull requests. Its commits reach your Mac when it comes home.
 - It can't reach your other folders (except the Drive folders you chose), local databases, MCP servers, or passwords and keys stored on your Mac.
 - It runs on Linux. It can install most tools itself, but Xcode, the iPhone simulator and other Mac programs don't run there.
-- It doesn't have files that Git ignores. That often includes `.env`. What an agent writes where Git ignores it, such as results in a `data/` folder, doesn't come home, and it is deleted with the cloud computer once the agent is back. If you need it, ask the agent to save it in another folder.
+- It doesn't have files that Git ignores. That often includes `.env`. What an agent saves outside your project, or where Git ignores it, such as results in a `data/` folder, doesn't come home, and it is deleted with the cloud computer once the agent is back. If you need it, ask the agent to save it in another folder of the project.
 - It doesn't have files named like secrets, such as `.env`, `id_rsa` or `credentials.json`, even if they are committed. They stay on your Mac. Your phone lists them before you send the agent.
 - It doesn't have what is in files kept with Git LFS, only the short text that stands for each.
 - It doesn't have what is in Git submodules. Their folders are empty there, and what an agent writes into one doesn't come home.
