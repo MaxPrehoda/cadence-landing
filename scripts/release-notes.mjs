@@ -26,6 +26,7 @@
 //   ### New        (also: What's New, Added)
 //   ### Changed    (also: Improved, Improvements)
 //   ### Fixed      (also: Fixes, Bug Fixes)
+//   ### Known      (also: Known issues; shown from 0.49.0 on)
 //
 // Other sections (Installation, Upgrading, Requirements, Downloads) stay on
 // GitHub. Without a lede, the bold lead of the first item is the subtitle.
@@ -71,10 +72,17 @@ const SECTIONS = [
     ['New', /^(what'?s new|new|new features?|added|features?)$/i],
     ['Changed', /^(changed|changes|improved|improvements)$/i],
     ['Fixed', /^(fixed|fixes|bug ?fixes)$/i],
+    ['Known', /^known( issues)?$/i],
 ];
 
+// Older posts stay as they were read.
+const showsKnown = (version) => {
+    const [major, minor] = version.split('.').map(Number);
+    return major > 0 || minor >= 49;
+};
+
 // Split a release body into its lede and its sections.
-function parseBody(body) {
+function parseBody(body, version) {
     const md = (body || '').replace(/\r\n/g, '\n');
     const parts = md.split(/^#{2,3}[ \t]+(.+)$/m);
     const sections = [];
@@ -88,7 +96,7 @@ function parseBody(body) {
             continue;
         }
         const kind = SECTIONS.find(([, re]) => re.test(heading))?.[0];
-        if (!kind || !content) continue;
+        if (!kind || !content || (kind === 'Known' && !showsKnown(version))) continue;
         const same = sections.find((s) => s.kind === kind);
         if (same) same.md += `\n${content}`;
         else sections.push({ kind, md: content });
@@ -125,7 +133,7 @@ function dateParts(iso) {
 
 function toRelease(r) {
     const version = r.tag_name.replace(/^v/, '');
-    const parsed = parseBody(r.body);
+    const parsed = parseBody(r.body, version);
     const dek = dekOf(parsed);
     return {
         tag: r.tag_name,
