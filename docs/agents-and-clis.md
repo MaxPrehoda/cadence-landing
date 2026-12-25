@@ -195,11 +195,13 @@ On a Mac, chats you have open in other apps are in the sidebar too, each with it
 
 To move several, point at the project's name and click **Move all**. The button says how many. You can also right-click a row to move all from its app. They move one after another.
 
-You can move Claude Code, Codex, Grok and Gemini. A row has no **Move** button when its program can't open the conversation again, or when another program started the chat.
+You can move Claude Code chats. A row has no **Move** button when its program can't open the conversation again, or when another program started the chat.
 
 A chat stays where it is while it works or waits for your answer, when it was started with an option that Cadence can't bring along, or when Cadence can't tell which conversation it is. Its **Move** button is dimmed then. Point at it to see why.
 
 Send or clear what you typed in the chat before you move it. If Cadence sees words you haven't sent, it doesn't move the chat and tells you. In some apps it can't see them.
+
+The first time you move a chat out of Terminal or iTerm, macOS asks whether Cadence may control that app. Cadence needs this to see whether you typed something you haven't sent. If you chose **Don't Allow**, turn it on in **System Settings → Privacy & Security → Automation**, then move the chat again.
 
 If a chat closes there and doesn't open in Cadence, nothing is lost. Cadence shows you the command that opens it again. It is usually in the new terminal already: press Return to run it.
 
