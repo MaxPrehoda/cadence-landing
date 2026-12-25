@@ -18,7 +18,7 @@ You need Claude Code, Codex, OpenCode or Pi for this. The agent writes ordinary 
 2. Search, or paste the address of a plugin on GitHub. Pick one to see what it adds and what it can do.
 3. If you trust it, click **Install**.
 
-Nobody has checked these plugins. What a plugin runs can do anything you can do on your computer, and its pages can read your agents' names, questions and work and type into your terminals. **See its code** opens it on GitHub.
+Nobody has checked these plugins. What a plugin runs can do anything you can do on your computer, and its pages can read your agents' names, questions and work, type into your terminals and use the internet. **See its code** opens it on GitHub.
 
 When a newer version is there, **Update…** shows up beside the plugin. You see again what it can do before you update. If you changed the plugin's files, the update replaces your changes, and Cadence tells you first.
 
