@@ -204,6 +204,15 @@
 <p>If the agent made more than 100 MB of new files, the largest stay in the cloud and are deleted there. Folders such as <code>node_modules</code> are left out first. The chat names what stayed. Whatever the agent committed always comes home.</p>
 <p>If the agent made other branches, they come home too. What it put aside with <code>git stash</code> comes as a branch called <code>stash</code>.</p>
 <p>You can also send an agent there while your Mac is awake, with <strong>Send to the cloud</strong>. Then it stays until you bring it back, or for 7 quiet days. Messages it hasn&#39;t read yet go with it.</p>
+<h2 id="let-an-agent-go-by-itself">Let an agent go by itself</h2>
+<p>You can choose agents that go to the cloud without a tap when your Mac falls asleep:</p>
+<ol>
+<li>Right-click the agent in the sidebar of the Cadence window.</li>
+<li>Turn on <strong>Finish in the cloud if this Mac sleeps</strong>.</li>
+</ol>
+<p>If the agent is working when your Mac falls asleep, or when you close the lid, it stops for a moment and finishes in the cloud. It comes home with its work once you use your Mac again, or once your Mac has been awake for 30 seconds. An agent that isn&#39;t working, or that waits for your answer, stays where it is. An agent doesn&#39;t go a second time within an hour unless you used your Mac in between.</p>
+<p>If it asks you something there, you get no notification while your Mac sleeps. Open Cadence on your iPhone to answer. After an hour without an answer, the agent stops.</p>
+<p>Your Mac stays awake for up to 26 seconds to send them. One that doesn&#39;t make it in time is paused, and goes on when your Mac wakes. That can happen with an agent that has just started, because its first copy takes longer.</p>
 <h2 id="start-a-new-agent-while-your-mac-is-off">Start a new agent while your Mac is off</h2>
 <p>Turn on <strong>Settings → iPhone &amp; computers → Start new agents while this Mac is off</strong>. Your Mac then keeps encrypted copies of the 5 folders you used last, and your phone can start Claude Code in any of them. Turning it off removes the copies.</p>
 <h2 id="give-it-folders-from-cadence-drive">Give it folders from Cadence Drive</h2>
@@ -219,7 +228,7 @@
 </thead>
 <tbody><tr>
 <td><strong>Agents</strong></td>
-<td>Claude Code only. Others stay on your Mac.</td>
+<td>Claude Code only. Others stay on your Mac. So does a Claude Code with its own settings folder (<code>CLAUDE_CONFIG_DIR</code>), for example for a second account.</td>
 </tr>
 <tr>
 <td><strong>Projects</strong></td>

@@ -6,7 +6,7 @@
     <!--DOC:HEAD-->
     <title>The Director: an agent that manages your agents · Docs</title>
 
-    <meta name="description" content="Ask the Director what your agents are doing, or have it hand out work. It's a Claude session that can see them all, on your own Claude Code sign-in.">
+    <meta name="description" content="Ask the Director what your agents are doing, or have it hand out work. The Director is a Claude session that sees all of your agents, on your own Claude…">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://www.cadencevoice.ai/docs/director">
     <meta name="theme-color" content="#0b0b0c">
@@ -14,15 +14,15 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Cadence">
     <meta property="og:title" content="The Director: an agent that manages your agents · Docs">
-    <meta property="og:description" content="Ask the Director what your agents are doing, or have it hand out work. It's a Claude session that can see them all, on your own Claude Code sign-in.">
+    <meta property="og:description" content="Ask the Director what your agents are doing, or have it hand out work. The Director is a Claude session that sees all of your agents, on your own Claude…">
     <meta property="og:url" content="https://www.cadencevoice.ai/docs/director">
     <meta property="og:image" content="https://www.cadencevoice.ai/art/og.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="The Director: an agent that manages your agents · Docs">
-    <meta name="twitter:description" content="Ask the Director what your agents are doing, or have it hand out work. It's a Claude session that can see them all, on your own Claude Code sign-in.">
-    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Director","description":"Ask the Director what your agents are doing, or have it hand out work. It's a Claude session that can see them all, on your own Claude Code sign-in.","url":"https://www.cadencevoice.ai/docs/director","inLanguage":"en","image":"https://www.cadencevoice.ai/art/og.png","dateModified":"2026-12-16","about":{"@type":"SoftwareApplication","name":"Cadence","operatingSystem":"macOS 13+","applicationCategory":"DeveloperApplication"},"publisher":{"@type":"Organization","name":"Cadence Labs","url":"https://www.cadencevoice.ai/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cadence","item":"https://www.cadencevoice.ai/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://www.cadencevoice.ai/docs"},{"@type":"ListItem","position":3,"name":"Director","item":"https://www.cadencevoice.ai/docs/director"}]}]</script>
+    <meta name="twitter:description" content="Ask the Director what your agents are doing, or have it hand out work. The Director is a Claude session that sees all of your agents, on your own Claude…">
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Director","description":"Ask the Director what your agents are doing, or have it hand out work. The Director is a Claude session that sees all of your agents, on your own Claude…","url":"https://www.cadencevoice.ai/docs/director","inLanguage":"en","image":"https://www.cadencevoice.ai/art/og.png","dateModified":"2026-12-16","about":{"@type":"SoftwareApplication","name":"Cadence","operatingSystem":"macOS 13+","applicationCategory":"DeveloperApplication"},"publisher":{"@type":"Organization","name":"Cadence Labs","url":"https://www.cadencevoice.ai/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cadence","item":"https://www.cadencevoice.ai/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://www.cadencevoice.ai/docs"},{"@type":"ListItem","position":3,"name":"Director","item":"https://www.cadencevoice.ai/docs/director"}]}]</script>
     <!--/DOC:HEAD-->
     <meta name="twitter:image" content="https://www.cadencevoice.ai/art/og.png">
 
@@ -185,64 +185,89 @@
         <div class="content-inner">
             <article id="article" class="prose" data-doc="director"><!--DOC:ARTICLE-->
 <h1>Director</h1>
-<p>Ask the Director what your agents are doing, or have it hand out work. It&#39;s a Claude session that can see them all, on your own Claude Code sign-in.</p>
+<p>Ask the Director what your agents are doing, or have it hand out work. The Director is a Claude session that sees all of your agents, on your own Claude Code sign-in.</p>
 <h2 id="ask-it-something">Ask it something</h2>
 <ul>
 <li><strong>Out loud</strong>: tap Option twice and ask &quot;what is everyone working on?&quot; <a href="/docs/talk">Talk</a> sends questions about your agents to the Director, and the answer opens in a panel.</li>
 <li><strong>By typing</strong>: click <strong>Director</strong> in the sidebar of the Cadence window, or in the <a href="/docs/inbox">Inbox</a>&#39;s list of agents.</li>
 </ul>
-<p>It starts the first time you need it and remembers the conversation. Asked about the day, it also counts agents that have ended, and says so when its list doesn&#39;t go back to the morning.</p>
+<p>The Director starts the first time you need it and remembers the conversation. What you decided, who has which work and what the Director promised you are kept as notes, also across days.</p>
 <p>Try these:</p>
 <ul>
 <li>&quot;Is anything stuck?&quot;</li>
-<li>&quot;What did everyone do today?&quot;</li>
-<li>&quot;Which agent touched the billing page today?&quot;</li>
-<li>&quot;Start an agent for this repo and have it fix the failing tests.&quot;</li>
-<li>&quot;Tell the backend agent to add pagination, then check on it.&quot;</li>
-<li>&quot;Which terminal printed that migration error?&quot;</li>
+<li>&quot;What did we ship today?&quot;</li>
+<li>&quot;What did the UI agent decide about the sidebar?&quot;</li>
+<li>&quot;Who changed the billing page?&quot;</li>
+<li>&quot;What did I ask for this morning that isn&#39;t done?&quot;</li>
+<li>&quot;Start three agents on the checkout, one per browser, and tell me when they are done.&quot;</li>
+<li>&quot;Tell the backend agent to add pagination.&quot;</li>
 </ul>
+<h2 id="the-directors-chat">The Director&#39;s chat</h2>
+<p>The chat in the Cadence window opens with your agents: first the ones that need you, then the ones that are working, finished or quiet. Once you talk, one line above the conversation keeps the count. Click the line to see everyone.</p>
+<ul>
+<li><strong>Answer an agent</strong> with the buttons under its question.</li>
+<li><strong>Stop an agent</strong> that is working, or click its name to open it.</li>
+<li><strong>Type @</strong> to pick an agent by name.</li>
+<li><strong>Full width</strong> gives the chat all the room beside the sidebar.</li>
+</ul>
+<p>Each agent the Director wrote to or started gets a card under the reply, with what the agent is doing now. A team shows its progress in one row.</p>
+<p>If a computer, another app or Cadence&#39;s own terminals don&#39;t answer, the chat says so. Their agents are listed under <strong>Not answering</strong>. In a team&#39;s row, an agent that Cadence hasn&#39;t heard from for a minute is marked <strong>not heard from</strong>.</p>
 <h2 id="what-it-can-do">What it can do</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th scope="col">It can</th>
 <th scope="col">Asks you first</th>
-<th scope="col">Tool</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>List every agent and what it&#39;s on</td>
+<td>List every agent, what it&#39;s on and since when</td>
 <td>No</td>
-<td><code>list_agents</code></td>
 </tr>
 <tr>
-<td>Read what one agent is doing</td>
+<td>Read an agent&#39;s conversation on this Mac</td>
 <td>No</td>
-<td><code>agent_status</code></td>
 </tr>
 <tr>
-<td>Search what your terminals printed</td>
+<td>Search chats, terminals, the Feed and Cadence Drive</td>
 <td>No</td>
-<td><code>search_terminals</code></td>
+</tr>
+<tr>
+<td>Say how a project stands: branch, uncommitted work, open pull requests</td>
+<td>No</td>
 </tr>
 <tr>
 <td>Send an agent a message</td>
-<td>No</td>
-<td><code>message_agent</code></td>
+<td>Only if the agent is working and you didn&#39;t ask for the message, or if it tells the agent to push, delete, deploy or publish and you didn&#39;t say so</td>
 </tr>
 <tr>
-<td>Start a new agent</td>
-<td>No</td>
-<td><code>spawn_agent</code></td>
+<td>Start an agent, or a team of up to six</td>
+<td>Only if a brief says to push, delete, deploy or publish and you didn&#39;t say so</td>
 </tr>
 <tr>
-<td>Stop an agent</td>
-<td>Yes</td>
-<td><code>kill_agent</code></td>
+<td>Tell you when an agent or a team is through, stuck or asking</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Pass your answer on to an agent that asks something</td>
+<td>No. It never answers yes on its own</td>
+</tr>
+<tr>
+<td>Stop what an agent is doing</td>
+<td>No, but only when you say so. The agent stays</td>
+</tr>
+<tr>
+<td>End agents</td>
+<td>Yes, one card names all of them</td>
+</tr>
+<tr>
+<td>Bring back an agent that ended, with its conversation</td>
+<td>No</td>
 </tr>
 </tbody></table></div>
-<p>It can also read files and run commands that only look, like <code>ls</code>, <code>git status</code> and <code>git log</code>. Any other command asks you in the Inbox.</p>
+<p>The Director can also read files and run commands that only look, like <code>ls</code>, <code>git status</code> and <code>git log</code>. Any other command asks you in the Inbox.</p>
 <p>The Director asks whatever you set the button at the top of the <a href="/docs/inbox">Inbox</a> to. <strong>Edits</strong> and <strong>Full access</strong> are for your other agents.</p>
+<p>Open pull requests are listed when GitHub&#39;s <code>gh</code> program is installed and signed in.</p>
 <h2 id="which-agents-it-can-reach">Which agents it can reach</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -252,24 +277,20 @@
 </tr>
 </thead>
 <tbody><tr>
-<td>Running in a terminal in Cadence</td>
-<td>Read it, message it, stop it</td>
+<td>In Cadence on this Mac</td>
+<td>Read it, message it, stop it, end it</td>
 </tr>
 <tr>
-<td>A Cadence chat the Director started</td>
-<td>Read it, message it, stop it</td>
+<td>Your own chat</td>
+<td>The same, but it changes nothing there unless you name the chat</td>
 </tr>
 <tr>
-<td>A Cadence chat you started from <strong>New agent</strong></td>
-<td>Nothing. Talk to that one yourself</td>
-</tr>
-<tr>
-<td>Claude Code you opened in another app</td>
-<td>Read it. Use <a href="/docs/talk">Talk</a> to move it into Cadence</td>
+<td>In another app on this Mac</td>
+<td>See its state and last words. Its conversation too, if you let Cadence read chats of other apps</td>
 </tr>
 <tr>
 <td>On another computer you&#39;ve linked</td>
-<td>Read it and message it, unless you set that computer to read only</td>
+<td>See its state, last words and screen, and message it, unless you set that computer to read only</td>
 </tr>
 </tbody></table></div>
 <h2 id="when-cadence-isnt-sure-who-you-mean">When Cadence isn&#39;t sure who you mean</h2>

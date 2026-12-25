@@ -374,7 +374,7 @@
 </code></pre>
 <p>If the file already has something in it, add <code>env</code> to what is there. Then send your message again.</p>
 <h2 id="an-agent-says-operation-not-permitted">An agent says &quot;Operation not permitted&quot;</h2>
-<p>macOS asks once before a program may read your Desktop, Documents, Downloads, an external disk or a network drive. If the answer was no, every agent gets this error there.</p>
+<p>macOS asks once before a program may read your Desktop, Documents, Downloads, an external disk or a network drive. If the answer was no, every agent gets this error there. A new agent doesn&#39;t start in such a folder: Cadence says that it can&#39;t open it.</p>
 <ol>
 <li>Open <strong>System Settings → Privacy &amp; Security → Files and Folders</strong>.</li>
 <li>Open <strong>Cadence</strong> in the list and turn the folder on. If Cadence is there twice, do it for both: one is the app, the other its terminals.</li>
@@ -462,9 +462,13 @@
 <p><strong>Open the Log</strong> in <strong>Settings → About</strong> shows recent activity. For the full log, quit Cadence and start it from a terminal:</p>
 <pre><code class="language-sh">/Applications/Cadence.app/Contents/MacOS/Cadence
 </code></pre>
-<p>Crashes are saved in <code>~/Library/Logs/Cadence/panics.log</code>.</p>
+<p>Two files are written without you doing anything. They are in <code>~/Library/Logs/Cadence</code>:</p>
+<ul>
+<li><code>panics.log</code>: crashes.</li>
+<li><code>cadence.log</code>: when something went wrong and where in Cadence&#39;s code, how much processor time and memory Cadence used, and whether a notification was shown. None of your words, file names or folders are in it, so it&#39;s the one to send to support first.</li>
+</ul>
 <blockquote>
-<p>Since 0.41.0, the log says how many words you dictated, not which ones. It can still name files and folders. Read it before you send it to anyone.</p>
+<p>Since 0.41.0, the full log says how many words you dictated, not which ones. It can still name files and folders. Read it before you send it to anyone.</p>
 </blockquote>
 <h2 id="start-over-with-default-settings">Start over with default settings</h2>
 <ol>

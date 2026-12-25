@@ -26,6 +26,19 @@ If the agent made other branches, they come home too. What it put aside with `gi
 
 You can also send an agent there while your Mac is awake, with **Send to the cloud**. Then it stays until you bring it back, or for 7 quiet days. Messages it hasn't read yet go with it.
 
+## Let an agent go by itself
+
+You can choose agents that go to the cloud without a tap when your Mac falls asleep:
+
+1. Right-click the agent in the sidebar of the Cadence window.
+2. Turn on **Finish in the cloud if this Mac sleeps**.
+
+If the agent is working when your Mac falls asleep, or when you close the lid, it stops for a moment and finishes in the cloud. It comes home with its work once you use your Mac again, or once your Mac has been awake for 30 seconds. An agent that isn't working, or that waits for your answer, stays where it is. An agent doesn't go a second time within an hour unless you used your Mac in between.
+
+If it asks you something there, you get no notification while your Mac sleeps. Open Cadence on your iPhone to answer. After an hour without an answer, the agent stops.
+
+Your Mac stays awake for up to 26 seconds to send them. One that doesn't make it in time is paused, and goes on when your Mac wakes. That can happen with an agent that has just started, because its first copy takes longer.
+
 ## Start a new agent while your Mac is off
 
 Turn on **Settings → iPhone & computers → Start new agents while this Mac is off**. Your Mac then keeps encrypted copies of the 5 folders you used last, and your phone can start Claude Code in any of them. Turning it off removes the copies.
@@ -40,7 +53,7 @@ Only text files go along, the newest first, up to 20 MB. Files named like secret
 
 | | What can go |
 |---|---|
-| **Agents** | Claude Code only. Others stay on your Mac. |
+| **Agents** | Claude Code only. Others stay on your Mac. So does a Claude Code with its own settings folder (`CLAUDE_CONFIG_DIR`), for example for a second account. |
 | **Projects** | Git repositories. An agent takes its own plus others it worked in, up to four in all. |
 | **Size** | Up to 300 MB for a repository, 100 MB of uncommitted changes in each, and 400 MB in total |
 | **Age** | Agents active in the last three days |

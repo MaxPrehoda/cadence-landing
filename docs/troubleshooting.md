@@ -118,7 +118,7 @@ If the file already has something in it, add `env` to what is there. Then send y
 
 ## An agent says "Operation not permitted"
 
-macOS asks once before a program may read your Desktop, Documents, Downloads, an external disk or a network drive. If the answer was no, every agent gets this error there.
+macOS asks once before a program may read your Desktop, Documents, Downloads, an external disk or a network drive. If the answer was no, every agent gets this error there. A new agent doesn't start in such a folder: Cadence says that it can't open it.
 
 1. Open **System Settings → Privacy & Security → Files and Folders**.
 2. Open **Cadence** in the list and turn the folder on. If Cadence is there twice, do it for both: one is the app, the other its terminals.
@@ -218,9 +218,12 @@ If Cadence's window doesn't come up twice in a row, Cadence starts with every pl
 /Applications/Cadence.app/Contents/MacOS/Cadence
 ```
 
-Crashes are saved in `~/Library/Logs/Cadence/panics.log`.
+Two files are written without you doing anything. They are in `~/Library/Logs/Cadence`:
 
-> Since 0.41.0, the log says how many words you dictated, not which ones. It can still name files and folders. Read it before you send it to anyone.
+- `panics.log`: crashes.
+- `cadence.log`: when something went wrong and where in Cadence's code, how much processor time and memory Cadence used, and whether a notification was shown. None of your words, file names or folders are in it, so it's the one to send to support first.
+
+> Since 0.41.0, the full log says how many words you dictated, not which ones. It can still name files and folders. Read it before you send it to anyone.
 
 ## Start over with default settings
 
