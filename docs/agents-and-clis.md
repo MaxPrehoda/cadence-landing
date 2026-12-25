@@ -197,7 +197,7 @@ On a Mac, chats you have open in other apps are in the sidebar too, each with it
 
 The chat opens in a new terminal. What you set only in the old window, such as a Python environment, your AWS account or an API key, isn't there. Cadence says so before the chat closes, and nothing happens until you click **Move** in that question. You can turn it off with **Ask before moving**.
 
-To take those settings along, click **Move** and choose **Move with that window's settings…**. Quit Claude in the old window, then paste the line Cadence gives you in that same window. The chat goes on in Cadence with what you set there. Cadence doesn't keep those settings: after a restart of its terminals, the chat waits for you with the line to continue it. It can't go to the cloud.
+To take those settings along, click **Move** and choose **Move with that window's settings…**. Quit Claude in the old window, then paste the line Cadence gives you in that same window. The chat goes on in Cadence with what you set there. Cadence doesn't keep those settings. After a restart of its terminals, the chat doesn't start again by itself. Its terminal shows the line to continue it. If the chat needs those settings, set them there again first. It can't go to the cloud.
 
 You see this choice only where a shell stays open in that window after you quit Claude, and once Cadence's terminals have restarted since the update that brought it.
 

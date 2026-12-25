@@ -90,7 +90,7 @@ What an agent saves in a folder that Git ignores comes home with it, or a little
 - **Work the cloud saves late doesn't disturb the agent on your Mac.** If the cloud saves more after the agent is back, those changes go into the backup folder, and Cadence tells you where. Only new results in ignored folders go into your project, and never over a file that's there.
 - **What hasn't come stays in the cloud for 14 days.** A notification tells you. Under **Still in the cloud** in **Settings → iPhone & computers** you bring it here or delete it. Until then the agent works on your Mac, but it can't go to the cloud again.
 
-This doesn't hold for an agent you sent to the cloud before the update that brought it. There, files in an ignored folder are deleted when the agent comes back. Before you bring it back, ask it to copy them into a folder that Git doesn't ignore.
+This doesn't hold for an agent you sent to the cloud before the update that brought it. There, files in an ignored folder or outside your project are deleted when the agent comes back. Before you bring it back, ask it to copy them into a folder of the project that Git doesn't ignore.
 
 ## If your Mac changed in the meantime
 
