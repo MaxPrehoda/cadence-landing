@@ -118,7 +118,7 @@ If the file already has something in it, add `env` to what is there. Then send y
 
 ## An agent says "Operation not permitted"
 
-macOS asks once before a program may read your Desktop, Documents, Downloads, an external disk or a network drive. If the answer was no, every agent gets this error there.
+macOS asks once before a program may read your Desktop, Documents, Downloads, an external disk or a network drive. If the answer was no, every agent gets this error there. A new agent doesn't start in such a folder: Cadence says that it can't open it.
 
 1. Open **System Settings → Privacy & Security → Files and Folders**.
 2. Open **Cadence** in the list and turn the folder on. If Cadence is there twice, do it for both: one is the app, the other its terminals.
