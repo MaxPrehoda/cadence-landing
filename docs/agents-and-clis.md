@@ -205,7 +205,7 @@ If Claude runs there through Amazon Bedrock or Google Vertex AI, and that was se
 
 To move several, point at the project's name and click **Move all**. The button says how many. You can also right-click a row to move all from its app. They move one after another.
 
-You can move Claude Code and Codex chats. Only Claude Code chats can take their window's settings along. If a Codex chat may also be open in the Codex app, quit that app first. A row has no **Move** button when its program can't open the conversation again, or when another program started the chat.
+You can move Claude Code and Codex chats. Only Claude Code chats can take their window's settings along. If a Codex chat may also be open in the Codex app, quit that app first. If Codex has an update waiting, it asks about that first in the new terminal: press `Esc` to go on with your chat. A row has no **Move** button when its program can't open the conversation again, or when another program started the chat.
 
 Chats of a second Claude account, in a folder such as `~/.claude-work`, are in the sidebar too, but they can't move yet.
 

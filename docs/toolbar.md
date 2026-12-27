@@ -52,7 +52,7 @@ Rest the pointer on the dots for about half a second. A list opens with each age
 - Right-click a row and choose **End** to stop the agent. Click again to confirm.
 - **New** starts another agent of the kind you use, in the folder you used last.
 - **Put away** hides your agents as a [set](#/sets).
-- **Clean up** lets you end several at once. Agents nobody has touched for three and a half hours are already picked.
+- **Clean up** lets you end several at once. Agents nobody has touched for three and a half hours are already picked, except those whose helpers are still working or that go on by themselves later.
 
 ## The ⋯ menu
 
