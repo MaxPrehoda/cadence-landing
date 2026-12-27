@@ -61,7 +61,7 @@ Only text files go along, the newest first, up to 20 MB. Files named like secret
 | **Age** | Agents active in the last three days |
 | **At once** | Up to five agents |
 
-If an agent can't go, the app tells you why. Agents in the cloud share their storage with [Cadence Drive](#/drive). When it's full, make room in Drive's **Trash** and send the agent again.
+If an agent can't go, the app tells you why. One at work in a `/loop` that chooses its own times stays on your Mac, because the loop would end. Agents in the cloud share their storage with [Cadence Drive](#/drive). When it's full, make room in Drive's **Trash** and send the agent again.
 
 ## What it can't do there
 
