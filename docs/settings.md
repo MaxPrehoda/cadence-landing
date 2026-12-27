@@ -100,7 +100,7 @@ See [Voice commands](#/voice-commands) for how to use these.
 
 | Setting | Default | What it does |
 |---|---|---|
-| **See-through background** | 100% (solid) | Lower shows your desktop behind the terminal. Down to 30%. |
+| **See-through background** | 100% (solid) | Lower shows your desktop behind the terminal. Down to 30%. It stays solid while **Increase Contrast** or **Reduce transparency** is on in macOS. |
 | **Blur what's behind** | On | Softens the desktop behind a see-through background. |
 | **Sidebar** | Left | Left, right or hidden. |
 | **Sidebar width** | 248 pt | 180 to 480. You can also drag its edge. |

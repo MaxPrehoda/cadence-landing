@@ -78,7 +78,7 @@ It can read, edit, run commands and commit. But:
 - It can't send your iPhone a notification, neither when it asks you something nor when it's finished. Open Cadence on your iPhone to look. A question waits for an hour.
 - After 15 minutes with nothing to do it pauses. Your next message wakes it up.
 
-It keeps the model you picked with `/model`, and it asks before it acts as much as it did on your Mac. Your phone shows **Allow** and **Deny**. An agent in plan mode plans there too, and shows you the plan before it starts. What `.claude/settings.local.json` in your project forbids is forbidden there as well. A question waits an hour for you. After that the agent says what it wanted to do and stops, and you can answer in your next message.
+It keeps the model you picked with `/model`, or on your iPhone while it's there, and it asks before it acts as much as it did on your Mac. Your phone shows **Allow** and **Deny**. An agent in plan mode plans there too, and shows you the plan before it starts. What `.claude/settings.local.json` in your project forbids is forbidden there as well. A question waits an hour for you. After that the agent says what it wanted to do and stops, and you can answer in your next message.
 
 ## Results that Git ignores
 
@@ -90,7 +90,7 @@ What an agent saves in a folder that Git ignores comes home with it, or a little
 - **Work the cloud saves late doesn't disturb the agent on your Mac.** If the cloud saves more after the agent is back, those changes go into the backup folder, and Cadence tells you where. Only new results in ignored folders go into your project, and never over a file that's there.
 - **What hasn't come stays in the cloud for 14 days.** A notification tells you. Under **Still in the cloud** in **Settings → iPhone & computers** you bring it here or delete it. Until then the agent works on your Mac, but it can't go to the cloud again.
 
-This doesn't hold for an agent you sent to the cloud before the update that brought it. There, files in an ignored folder or outside your project are deleted when the agent comes back. Before you bring it back, ask it to copy them into a folder of the project that Git doesn't ignore.
+This also holds for an agent you sent to the cloud with an older Cadence. Before its computer in the cloud is deleted, Cadence looks through it once. That can take a few minutes, and the agent works on your Mac meanwhile.
 
 ## If your Mac changed in the meantime
 
