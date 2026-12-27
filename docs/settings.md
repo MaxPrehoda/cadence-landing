@@ -125,7 +125,7 @@ See [Voice commands](#/voice-commands) for how to use these.
 | **Start the terminal when I log in** | Off | Agents are running before you open Cadence. |
 | **Bring agents back after a restart** | On | Claude and Codex reopen the conversation they were in. |
 | **Let agents come back with checks off** | Off | Off: an agent that skipped permission checks comes back with them on. |
-| **Keep terminal history across restarts** | On | What each terminal showed comes back. Stored encrypted on this Mac. |
+| **Keep terminal history across restarts** | On | What each terminal showed comes back. Stored encrypted on this Mac. Turn it off, and what was saved is deleted. |
 
 **Keep a copy**
 

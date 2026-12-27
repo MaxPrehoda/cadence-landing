@@ -99,7 +99,7 @@ Aider gets a picture differently: Cadence adds it to Aider's chat, and Aider sen
 | End it from the toolbar or the Inbox | The agent ends right away |
 | Restart your Mac | Claude Code and Codex reopen their conversation when you open Cadence. Pi doesn't. Type `pi --resume` in its terminal and choose it |
 
-Claude Code can go on by itself later, with `/loop` or on a schedule. If that's within about an hour, its tab says when, for example **Waits until 3:20 PM**. If an agent has answered but helpers it started are still at work, its tab says **Helpers working**, and it doesn't look finished. When you close an agent that isn't finished, Cadence says what ends with it. For agents on a server, Cadence can't tell.
+Claude Code can go on by itself later, with `/loop` or on a schedule. If that's within about an hour, its tab says when, for example **Waits until 3:20 PM**. If an agent has answered but helpers it started are still at work, its tab says **Helpers working**, and it doesn't look finished. When you close an agent that isn't finished, Cadence says what ends with it. On a server, this works once the server has restarted with this version of Cadence.
 
 To wait longer than 60 seconds, change **Undo close time** in **Settings → Terminal**. The limit is 600.
 
