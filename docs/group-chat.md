@@ -57,7 +57,7 @@ A long chat can get full or become too long for a model. Cadence says so, and yo
 
 ## What AI usage is
 
-Every reply uses a part of what Pro includes in a month. Cadence shows it in percent, for example **12% used**. If Cadence closes while a reply on Pro is still being written, the whole reply can count, even if you never see the rest.
+Every reply uses a part of what Pro includes in a month. Cadence shows it in percent, for example **12% used**.
 
 - Before you send, the group chat shows the most a round can use.
 - After a reply, you see what it used.
