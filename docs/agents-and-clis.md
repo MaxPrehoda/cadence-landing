@@ -233,6 +233,8 @@ You can move the chats of these programs:
 - **OpenCode**, if it runs in Herdr Desktop. In other terminals Cadence can't tell which conversation is open. Its model and agent, such as Plan, come along. The chat stays if another one has the same title, or while OpenCode also runs outside a terminal, such as its app or a server.
 - **Pi**, if it runs in Herdr Desktop. In other terminals Cadence can't tell which conversation is open. The chat also stays while Pi runs outside a terminal, such as in an editor, or if you started Pi with options.
 
+A chat from the **Hermes** app doesn't move. Click **Open** on its row to have it in Cadence as well: it stays open in Hermes, and both show the same conversation. You see such a row only for chats that Hermes's background service runs, and Cadence needs the `hermes` command on your Mac to open them.
+
 A row has no **Move** button when its program can't open the conversation again, or when another program started the chat.
 
 Chats of a second Claude account, in a folder such as `~/.claude-work`, are in the sidebar too, but they can't move yet.
