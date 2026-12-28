@@ -73,7 +73,7 @@ An agent takes your notification settings and the list of your iPhones along whe
 - An iPhone you pair in the meantime hears nothing from it.
 - When you remove an iPhone, your other iPhones hear nothing from it either. Open the chat to look.
 
-Neither Apple nor Cadence's server can read what the notification says about your agent. They only see that an agent needs you or has finished.
+Neither Apple nor Cadence's server can read what the notification says about your agent. Besides your iPhone's address, they only see that an agent needs you or has finished.
 
 ## What it can't do there
 
