@@ -79,7 +79,7 @@ See [Voice commands](#/voice-commands) for how to use these.
 | Setting | Default | What it does |
 |---|---|---|
 | **Font** | Cadence's choice | Any fixed-width font on your Mac. |
-| **Text size** | 13 pt | 8 to 32. In a terminal, `⌘+` and `⌘-` change it for now, and `⌘0` goes back. |
+| **Text size** | 13 pt | 8 to 32. In a terminal, `⌘+` and `⌘-` change it for now, and `⌘0` goes back. In a chat in the terminal window, the same keys change the text of all chats there, and Cadence keeps that size. |
 | **Line spacing** | 1 | 0.8 to 2. |
 | **Ligatures** | On | Joins pairs like `=>` into one symbol, in fonts that have them. |
 | **Cursor shape** | Block | Block, bar or underline. |
@@ -95,6 +95,7 @@ See [Voice commands](#/voice-commands) for how to use these.
 | **Copy when you select** | Off | Copies text as soon as you select it. |
 | **Undo close time** | 60 seconds | How long a closed terminal keeps running, so you can bring it back. Up to 600. |
 | **Bell** | Mark the tab | Or nothing, or a beep. |
+| **Notices from programs** | On | Shows what a script or build sends as a notification while you look elsewhere. Agents have notifications of their own. |
 
 **Window**
 
