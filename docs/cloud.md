@@ -35,7 +35,7 @@ You can choose agents that go to the cloud without a tap when your Mac falls asl
 
 If the agent is working when your Mac falls asleep, or when you close the lid, it stops for a moment and finishes in the cloud. It comes home with its work once you use your Mac again, or once your Mac has been awake for 30 seconds. An agent that isn't working, or that waits for your answer, stays where it is. An agent doesn't go a second time within an hour unless you used your Mac in between.
 
-If it asks you something there, you get no notification while your Mac sleeps. Open Cadence on your iPhone to answer. After an hour without an answer, the agent stops.
+If it asks you something there, your iPhone gets a notification. Tap it to open the agent's chat and answer. After an hour without an answer, the agent stops.
 
 Your Mac stays awake for up to 26 seconds to send them. One that doesn't make it in time is paused, and goes on when your Mac wakes. That can happen with an agent that has just started, because its first copy takes longer.
 
@@ -63,6 +63,18 @@ Only text files go along, the newest first, up to 20 MB. Files named like secret
 
 If an agent can't go, the app tells you why. One at work in a `/loop` that chooses its own times stays on your Mac, because the loop would end. Agents in the cloud share their storage with [Cadence Drive](#/drive). When it's full, make room in Drive's **Trash** and send the agent again.
 
+## Notifications while it's there
+
+Your iPhone tells you when an agent in the cloud has waited 20 seconds for your answer, and when it's finished. You don't get one while you have its chat open. One agent sends at most 12 an hour and 60 a day.
+
+An agent takes your notification settings and the list of your iPhones along when it leaves. So if you change something while it's away, it goes by the old settings until it's home again:
+
+- If you turn notifications off or choose **Only questions**, you still hear from that agent as before.
+- An iPhone you pair in the meantime hears nothing from it.
+- When you remove an iPhone, your other iPhones hear nothing from it either. Open the chat to look.
+
+Neither Apple nor Cadence's server can read what the notification says about your agent. They only see that an agent needs you or has finished.
+
 ## What it can't do there
 
 It can read, edit, run commands and commit. But:
@@ -75,7 +87,7 @@ It can read, edit, run commands and commit. But:
 - It doesn't have what is in files kept with Git LFS, only the short text that stands for each.
 - It doesn't have what is in Git submodules. Their folders are empty there. What an agent writes into one comes home packed, not in its place.
 - Skills, commands and subagents from your own `~/.claude` folder stay on your Mac. Those in the project go along.
-- It can't send your iPhone a notification, neither when it asks you something nor when it's finished. Open Cadence on your iPhone to look. A question waits for an hour.
+- Its notifications have no answer buttons. Tap one to open the chat, and answer there. A question waits for an hour.
 - After 15 minutes with nothing to do it pauses. Your next message wakes it up.
 
 It keeps the model you picked with `/model`, or on your iPhone while it's there, and it asks before it acts as much as it did on your Mac. Your phone shows **Allow** and **Deny**. An agent in plan mode plans there too, and shows you the plan before it starts. What `.claude/settings.local.json` in your project forbids is forbidden there as well. A question waits an hour for you. After that the agent says what it wanted to do and stops, and you can answer in your next message.

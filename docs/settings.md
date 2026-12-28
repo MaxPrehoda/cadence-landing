@@ -46,7 +46,7 @@ See [Voice commands](#/voice-commands) for how to use these.
 | Setting | Default | What it does |
 |---|---|---|
 | **Wake word** | `computer` | Say it first to run a command instead of typing. |
-| **Listen for "Hey Cadence"** | Off | Keeps the mic on so you can talk without pressing your key. |
+| **Listen for "Hey Cadence"** | Off | Keeps the mic on so you can talk without pressing your key. It pauses while your computer is locked. |
 | **Smart commands** | On | Handles requests that aren't on the built-in list, with the AI you connected. |
 | **Built-in commands** | | The list of what you can say. |
 | **Your commands** | None | A phrase that opens an app, presses keys or types text. |
@@ -149,7 +149,7 @@ Pick which connection each job tries first. **Automatic** uses Cadence's own ord
 |---|---|---|
 | **Commands and request routing** | Automatic | Understands spoken commands. |
 | **Rewriting dictation** | Automatic | Used by the **Rewritten to fit the app** style. |
-| **Daily work review** | Automatic | Finds the ideas under **For you**, once a day. This counts toward the AI plan or key it uses. **Off**: Cadence only looks when you press **Check again**. |
+| **Daily work review** | Automatic | Finds the ideas under **For you**, once a day. This counts toward the AI plan or key it uses. When 90% of your Claude Code or Codex limit is used, it uses the other one or waits until the limit starts again. **Off**: Cadence only looks when you press **Check again**. |
 | **Spoken summaries** | Automatic | Shortens long updates before reading them aloud. |
 
 **Agents**

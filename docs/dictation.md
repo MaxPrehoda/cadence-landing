@@ -35,12 +35,12 @@ Open **Settings → Dictation → Microphone**. **Automatic** uses the Mac's def
 
 ## Speech models
 
-English works out of the box. For other languages, pick Parakeet v3 in **Settings → Dictation → Advanced → Speech model**.
+English works out of the box. If your computer is set to one of the 24 other languages Parakeet v3 knows, such as German, Spanish or French, Cadence downloads that model when you first set it up. The first screen says so. To change it later, open **Settings → Dictation → Advanced → Speech model**.
 
 | Model | Size | Good for |
 |---|---|---|
 | **Parakeet v2 (English, recommended)** | 630 MB | The default. The fastest and most accurate in our tests. |
-| **Parakeet v3 (25 languages)** | 640 MB | Other languages. |
+| **Parakeet v3 (25 languages)** | 640 MB | English and 24 other European languages. |
 | Tiny, Base, Small, Medium (English) | 75 to 539 MB | Smaller downloads. Less accurate. |
 | **Large v3 Turbo (Q5)** | 574 MB | Download it and keep Parakeet in use. It double-checks the names you added. |
 | Large v3 Turbo | 1.6 GB | The full-size version of the one above. |

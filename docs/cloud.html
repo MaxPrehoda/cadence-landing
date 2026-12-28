@@ -211,7 +211,7 @@
 <li>Turn on <strong>Finish in the cloud if this Mac sleeps</strong>.</li>
 </ol>
 <p>If the agent is working when your Mac falls asleep, or when you close the lid, it stops for a moment and finishes in the cloud. It comes home with its work once you use your Mac again, or once your Mac has been awake for 30 seconds. An agent that isn&#39;t working, or that waits for your answer, stays where it is. An agent doesn&#39;t go a second time within an hour unless you used your Mac in between.</p>
-<p>If it asks you something there, you get no notification while your Mac sleeps. Open Cadence on your iPhone to answer. After an hour without an answer, the agent stops.</p>
+<p>If it asks you something there, your iPhone gets a notification. Tap it to open the agent&#39;s chat and answer. After an hour without an answer, the agent stops.</p>
 <p>Your Mac stays awake for up to 26 seconds to send them. One that doesn&#39;t make it in time is paused, and goes on when your Mac wakes. That can happen with an agent that has just started, because its first copy takes longer.</p>
 <p>A message you had begun in the agent&#39;s terminal stands there again when the agent comes home. If it can&#39;t be put back, a notification tells you what it said.</p>
 <h2 id="start-a-new-agent-while-your-mac-is-off">Start a new agent while your Mac is off</h2>
@@ -249,6 +249,15 @@
 </tr>
 </tbody></table></div>
 <p>If an agent can&#39;t go, the app tells you why. One at work in a <code>/loop</code> that chooses its own times stays on your Mac, because the loop would end. Agents in the cloud share their storage with <a href="/docs/drive">Cadence Drive</a>. When it&#39;s full, make room in Drive&#39;s <strong>Trash</strong> and send the agent again.</p>
+<h2 id="notifications-while-its-there">Notifications while it&#39;s there</h2>
+<p>Your iPhone tells you when an agent in the cloud has waited 20 seconds for your answer, and when it&#39;s finished. You don&#39;t get one while you have its chat open. One agent sends at most 12 an hour and 60 a day.</p>
+<p>An agent takes your notification settings and the list of your iPhones along when it leaves. So if you change something while it&#39;s away, it goes by the old settings until it&#39;s home again:</p>
+<ul>
+<li>If you turn notifications off or choose <strong>Only questions</strong>, you still hear from that agent as before.</li>
+<li>An iPhone you pair in the meantime hears nothing from it.</li>
+<li>When you remove an iPhone, your other iPhones hear nothing from it either. Open the chat to look.</li>
+</ul>
+<p>Neither Apple nor Cadence&#39;s server can read what the notification says about your agent. They only see that an agent needs you or has finished.</p>
 <h2 id="what-it-cant-do-there">What it can&#39;t do there</h2>
 <p>It can read, edit, run commands and commit. But:</p>
 <ul>
@@ -260,7 +269,7 @@
 <li>It doesn&#39;t have what is in files kept with Git LFS, only the short text that stands for each.</li>
 <li>It doesn&#39;t have what is in Git submodules. Their folders are empty there. What an agent writes into one comes home packed, not in its place.</li>
 <li>Skills, commands and subagents from your own <code>~/.claude</code> folder stay on your Mac. Those in the project go along.</li>
-<li>It can&#39;t send your iPhone a notification, neither when it asks you something nor when it&#39;s finished. Open Cadence on your iPhone to look. A question waits for an hour.</li>
+<li>Its notifications have no answer buttons. Tap one to open the chat, and answer there. A question waits for an hour.</li>
 <li>After 15 minutes with nothing to do it pauses. Your next message wakes it up.</li>
 </ul>
 <p>It keeps the model you picked with <code>/model</code>, or on your iPhone while it&#39;s there, and it asks before it acts as much as it did on your Mac. Your phone shows <strong>Allow</strong> and <strong>Deny</strong>. An agent in plan mode plans there too, and shows you the plan before it starts. What <code>.claude/settings.local.json</code> in your project forbids is forbidden there as well. A question waits an hour for you. After that the agent says what it wanted to do and stops, and you can answer in your next message.</p>

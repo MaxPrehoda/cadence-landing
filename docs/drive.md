@@ -89,9 +89,12 @@ If your Pro plan ends, syncing pauses. Your files are still in the folder.
 
 ## Use a different license key
 
-Drive goes with the license key. When you paste a different one on this computer, everything in your Drive folder joins that key's drive, and every computer on that key gets it. The computers on the old key keep what they have.
+Drive goes with the license key. When you paste a different one on this computer, Drive stops syncing and asks: **Add the files in your Drive folder to this license's drive?**
 
-If the key is someone else's and you don't want to share your files, press **Turn off on this Mac** and take them out of `~/Cadence Drive` first.
+- **Add them**: every computer on that key gets your files, and this one gets theirs. The computers on the old key keep what they have.
+- **Keep Drive off**: choose this if the key is someone else's. Your files stay in `~/Cadence Drive` on this computer. Cadence asks again if you turn Drive on.
+
+It doesn't ask when you buy Cadence after your free trial. Your files just come along. If you paste someone else's key while your trial still runs, it doesn't ask either: press **Turn off on this Mac** first.
 
 ## On your iPhone
 
