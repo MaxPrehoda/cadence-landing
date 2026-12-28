@@ -98,6 +98,8 @@ Drive goes with the license key. When you paste a different one on this computer
 
 It doesn't ask when you buy Cadence after your free trial. Your files just come along. If you paste someone else's key while your trial still runs, it doesn't ask either: press **Turn off on this Mac** first.
 
+Drive also keeps what it remembered of the drive you used before, such as earlier texts of your files. After 30 days it deletes that from this computer for good. Your files aren't touched. The text of a file that is no longer in the folder stays, and so does a version Drive was still asking you about.
+
 ## On your iPhone
 
 Read any file and settle cards about clashing edits. In any app's share sheet, **Save to Cadence Drive** adds a photo, screenshot or PDF, with a note to an agent if you like. See [iPhone](#/iphone).

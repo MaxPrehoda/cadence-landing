@@ -84,6 +84,8 @@ To change a key, open **Settings → Terminal → Keyboard shortcuts**.
 
 To copy text from a terminal, drag over it and press `⌘C`. If the program uses the mouse itself, like vim, tmux or Claude Code in full screen, hold `⇧` while you drag.
 
+If you drop something on an agent that isn't a file on your Mac yet, such as a picture from a web page, Cadence keeps a copy in `~/.cadence/drops/`. The copy goes to the Trash 30 days after that agent has ended. Files of your own are never touched. What you dropped anywhere else, such as on the Director, on a plain terminal or on an agent on a server, stays until you delete it.
+
 To open a file whose path stands in a terminal, hold `⌘` and click the path. Nothing is started that way: scripts open as text, and programs are only shown in Finder. This works for files on this computer.
 
 Drop files from Finder on a terminal, a chat, your answer in the Inbox or a new agent's first message. Cadence adds their paths to the text. The agent reads them from there.
@@ -183,7 +185,7 @@ The [Director](#/director) also starts its agents as Cadence chats. Talk can rea
 
 The copies are in `~/.cadence/worktrees/`, on branches named `cadence/<name>-<id>`. Ending an agent commits what it was working on and removes the copy. The branch stays, so you can review and merge it. If the agent left something there that Git ignores and your project doesn't have, such as results in `data/`, the copy stays and a notification says where it is.
 
-An agent Cadence started for one of its ideas under **For you** keeps its copy. Once you have its work, type `git worktree remove` and the folder's path in the project to free the space. Git doesn't remove a copy with changes you haven't committed.
+An agent Cadence started for one of its ideas under **For you** keeps its copy until its work is merged into the branch it began from and nobody is in the copy any more. Then Cadence removes the copy by itself. The branch stays, and anything the agent hadn't committed is saved on it first. If the copy has something your project and Git don't have, it stays. To keep a copy in any case, type `git worktree lock` and its path in the project. On Windows, and to free the space sooner, type `git worktree remove` and the path. Git doesn't remove a copy with changes you haven't committed.
 
 To see what an agent changed, hover it in the sidebar, click **⋯**, then **Show what it changed**.
 
