@@ -117,8 +117,14 @@ test("white words on blue can be read: the darker blue under them, 4.5 to 1", ()
     assert.ok(fill, `${file} names the blue for fills`);
     assert.ok(1.05 / (light(fill) + 0.05) >= 4.5, `${file}: ${fill} under white`);
   }
-  // The bars of the wave on the home page have no words in them.
-  for (const file of ["index.html", "download.html", "site.css"])
-    for (const [rule, name] of readFileSync(join(ROOT, file), "utf8").matchAll(/^\s*([^{}\n]+)\{[^}]*background:\s*var\(--blue\)/gm))
-      assert.match(name, /\bi\b|wave|bar/, `${file}: ${rule.trim().slice(0, 90)}`);
+  // Every rule of every page. Only the bars of the wave have no words in them.
+  const lighter = [];
+  for (const file of ["site.css", ...walk(ROOT)])
+    for (const rule of readFileSync(join(ROOT, file), "utf8").split("}")) {
+      const open = rule.lastIndexOf("{");
+      if (open < 0 || !/background(-color)?:[^;]*(var\(--blue\)|#3080ff)/i.test(rule.slice(open))) continue;
+      const name = rule.slice(rule.lastIndexOf("\n", open) + 1, open).trim();
+      if (name !== ".wave i") lighter.push(`${file}: ${name.slice(-90)}`);
+    }
+  assert.deepEqual(lighter, []);
 });
