@@ -7,7 +7,7 @@ Hold Option in any app and speak. Your words appear at the cursor. Your Mac turn
 - **Hold.** Hold Option, speak, let go. On new installs it's the right Option key. [Change it](#/hotkeys) to any key you like.
 - **Hands off.** Click the **mic** on the [toolbar](#/toolbar) to start. Click it again to stop, or tap your dictation key.
 
-Words appear while you talk. When you stop, Cadence swaps in the tidied version. To see only the final text, turn off **Type as you speak** in **Settings → Dictation**.
+Words appear while you talk. When you stop, Cadence swaps in the tidied version. To see only the final text, turn off **Type as you speak** in **Settings → Dictation**. If you dictate over selected text that has pictures, links or mixed formatting, your words appear only when you stop, so that text is still whole if you cancel.
 
 To speak a reply to an agent, press `V` in the [Inbox](#/inbox) or click the mic in the agent's chat.
 

@@ -108,3 +108,23 @@ test("the first thing the keyboard reaches is the way past the menu", () => each
 }));
 
 test("a table's headings say what they head", () => each((p) => p.seen.filter((n) => n.tag === "th" && !n.attrs.scope).map((n) => `th ${said(n)}`)));
+
+test("white words on blue can be read: the darker blue under them, 4.5 to 1", () => {
+  const light = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)).reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i], 0);
+  for (const file of ["site.css", "index.html"]) {
+    const fill = /--blue-fill:\s*(#[0-9a-f]{6})/i.exec(readFileSync(join(ROOT, file), "utf8"))?.[1];
+    assert.ok(fill, `${file} names the blue for fills`);
+    assert.ok(1.05 / (light(fill) + 0.05) >= 4.5, `${file}: ${fill} under white`);
+  }
+  // Every rule of every page. Only the bars of the wave have no words in them.
+  const lighter = [];
+  for (const file of ["site.css", ...walk(ROOT)])
+    for (const rule of readFileSync(join(ROOT, file), "utf8").split("}")) {
+      const open = rule.lastIndexOf("{");
+      if (open < 0 || !/background(-color)?:[^;]*(var\(--blue\)|#3080ff)/i.test(rule.slice(open))) continue;
+      const name = rule.slice(rule.lastIndexOf("\n", open) + 1, open).trim();
+      if (name !== ".wave i") lighter.push(`${file}: ${name.slice(-90)}`);
+    }
+  assert.deepEqual(lighter, []);
+});
