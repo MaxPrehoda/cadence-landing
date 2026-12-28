@@ -102,7 +102,7 @@ You have version 0.4.0 or older. Download the [latest version](https://github.co
 4. Open **Settings → AI → Advanced → Claude Code sign-in** and press **Save and test**.
 5. If it says an old Anthropic key in your shell is overriding the sign-in, remove `ANTHROPIC_API_KEY` from your shell's startup file.
 
-If your agents run in herdr, herdr has to be running. Click **+** in the Inbox panel and press **Start herdr**.
+If you chose herdr for your agents, herdr has to be running. Click **+** in the Inbox panel and press **Start herdr**.
 
 ## Claude Code works in a terminal, but not in a Cadence chat
 

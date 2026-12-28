@@ -61,7 +61,7 @@ See [Voice commands](#/voice-commands) for how to use these.
 
 | Setting | Default | What it does |
 |---|---|---|
-| **Use Cadence's own terminal for agents** | On, unless you use herdr | Agents keep running when you quit Cadence. A change takes effect the next time it opens. |
+| **Use Cadence's own terminal for agents** | On | Agents keep running when you quit Cadence. Turned off, new agents start in herdr, if you have it. A change takes effect the next time Cadence opens. |
 | **Open agents in** | Cadence | The app that opens when you click an agent in the toolbar or the Inbox. Pick a terminal, an editor, another app or your own command. **Try it** opens your newest agent there. |
 | **Follow agents I start in my own terminal** | Your choice in setup | Agents you start in another terminal show up in Cadence. Adds one line to `~/.zshrc`. Works with zsh. |
 | **Show agents I start myself in** | The tab I typed in | Or in Cadence's terminal, where the agent keeps running after you close the tab. |
@@ -259,7 +259,7 @@ Change settings in the app where you can. To edit `settings.json` by hand, quit 
 | `slack_token` | `null` |
 | `cdp_port` | `9222` |
 | `obsidian_vault_path` | `null` |
-| `terminal_runtime` | `"cadence"`, unless you use herdr |
+| `terminal_runtime` | `"cadence"` |
 | `agents_terminal_app` | `null` |
 | `agent_permission_mode` | `"ask"` |
 | `agent_auto_allow_reads` | `true` |
