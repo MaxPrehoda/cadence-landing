@@ -51,6 +51,8 @@ The menu below the message box says who gets your message: all agents in order, 
 
 Your chat is saved on your computer and is there when you open the group chat again. **New chat** starts an empty one. Until you send something in it, **Bring back the last chat** returns to the one before.
 
+If your Pro plan ends, the chat stays on your computer, but you can't open it until that plan is on again.
+
 A long chat can get full or become too long for a model. Cadence says so, and you start a new one.
 
 ## What AI usage is
