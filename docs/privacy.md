@@ -79,7 +79,7 @@ You connect these in **Settings → AI**: Claude Code, Codex, an Anthropic, Open
 
 If Cadence can't read the text in a terminal, it takes a picture of the terminal and reads it on your Mac. The picture isn't sent or saved.
 
-With an Ollama model on your own Mac, the request stays there as long as that model answers. If a connection fails, Ollama included, Cadence may send the request to another AI you use.
+With an Ollama model on your own Mac, what you give it stays there as long as that model answers in time. If a connection fails, Ollama included, Cadence may send the request to another AI you use. A request with a screenshot goes to Claude or Codex.
 
 ## What goes through AI models in Cadence Pro
 
