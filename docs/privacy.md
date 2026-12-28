@@ -82,7 +82,7 @@ If one connection fails, Cadence may send the request to another one you've conn
 
 ## What goes through AI models in Cadence Pro
 
-Cadence Pro includes replies from AI models inside Cadence, without your own account at the company that makes the model. These messages aren't end-to-end encrypted. Cadence's relay reads each one, so that it can pass it on and work out the cost.
+Cadence Pro includes replies from AI models inside Cadence, without your own account at the company that makes the model. This is so in a group chat, and in a chat with one AI while it runs on Pro. These messages aren't end-to-end encrypted. Cadence's relay reads each one, so that it can pass it on and work out the cost.
 
 | | |
 |---|---|
@@ -93,6 +93,8 @@ Cadence Pro includes replies from AI models inside Cadence, without your own acc
 | **What the relay doesn't keep** | The text of your messages and of the replies. The chat is saved on your Mac. |
 
 The relay doesn't delete its records on its own. It also checks which country a request comes from, because some models aren't offered everywhere, and doesn't save that.
+
+A chat with one AI that runs on your own Claude or ChatGPT plan doesn't go through the relay. It goes from your Mac to Anthropic or OpenAI, through Claude Code or Codex. If your plan's limit is reached, the chat can go on with Pro. The whole chat then goes through the relay with your next message. Cadence does this only after you have said yes to it once on this Mac.
 
 ## Your iPhone
 

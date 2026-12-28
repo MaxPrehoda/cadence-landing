@@ -302,7 +302,7 @@
 <p>If Cadence can&#39;t read the text in a terminal, it takes a picture of the terminal and reads it on your Mac. The picture isn&#39;t sent or saved.</p>
 <p>If one connection fails, Cadence may send the request to another one you&#39;ve connected. With an Ollama model on your own Mac, the request stays there.</p>
 <h2 id="what-goes-through-ai-models-in-cadence-pro">What goes through AI models in Cadence Pro</h2>
-<p>Cadence Pro includes replies from AI models inside Cadence, without your own account at the company that makes the model. These messages aren&#39;t end-to-end encrypted. Cadence&#39;s relay reads each one, so that it can pass it on and work out the cost.</p>
+<p>Cadence Pro includes replies from AI models inside Cadence, without your own account at the company that makes the model. This is so in a group chat, and in a chat with one AI while it runs on Pro. These messages aren&#39;t end-to-end encrypted. Cadence&#39;s relay reads each one, so that it can pass it on and work out the cost.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -332,6 +332,7 @@
 </tr>
 </tbody></table></div>
 <p>The relay doesn&#39;t delete its records on its own. It also checks which country a request comes from, because some models aren&#39;t offered everywhere, and doesn&#39;t save that.</p>
+<p>A chat with one AI that runs on your own Claude or ChatGPT plan doesn&#39;t go through the relay. It goes from your Mac to Anthropic or OpenAI, through Claude Code or Codex. If your plan&#39;s limit is reached, the chat can go on with Pro. The whole chat then goes through the relay with your next message. Cadence does this only after you have said yes to it once on this Mac.</p>
 <h2 id="your-iphone">Your iPhone</h2>
 <ul>
 <li><strong>On the same Wi-Fi</strong>, your phone and your Mac talk directly. Only phones you&#39;ve paired can see your agents or answer them. What they send each other is encrypted with AES-256-GCM too, with a key made from your pairing, so nobody else on the network can read it. Only three things are open: that Cadence is running there, its version and your Mac&#39;s name.</li>
