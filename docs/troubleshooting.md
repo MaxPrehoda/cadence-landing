@@ -51,6 +51,7 @@ If the toolbar says something, this is what it means:
 | **No mic audio** | Nothing came from the microphone. Allow Cadence in **System Settings → Privacy & Security → Microphone**, and check that the right mic is picked. |
 | **Mic is silent** | The mic is muted or its volume is at zero. Raise it in **System Settings → Sound → Input**. |
 | **Didn't hear you** | The mic works, but Cadence heard no words. Speak a little louder or closer to it. |
+| **Dictation started again** | An error stopped dictation for a moment. Check the last words you said, and say again what's missing. |
 | **Words on clipboard** | You went to another place before the words were typed. Press `⌘V` where you want them. |
 | **Accessibility is off** | See the next section. |
 
