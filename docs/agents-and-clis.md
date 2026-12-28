@@ -199,9 +199,11 @@ Agents also have a short name, like `claude-2`. Say it in [Talk](#/talk) to pick
 
 On a Mac, chats you have open in other apps are in the sidebar too, each with its app's name. To go on with one in Cadence, point at its row and click **Move**. It closes in the other app and opens in Cadence, with the same conversation, title and project.
 
-The chat opens in a new terminal. What you set only in the old window, such as a Python environment, your AWS account or an API key, isn't there. Cadence says so before the chat closes, and nothing happens until you click **Move** in that question. You can turn it off with **Ask before moving**.
+A card in the sidebar also says how many of them can come. **Bring them here** moves them all, one after another. **Not now** closes the card. The second time, it stays away.
 
-To take those settings along, click **Move** and choose **Move with that window's settings…**. Quit Claude in the old window, then paste the line Cadence gives you in that same window. The chat goes on in Cadence with what you set there. Cadence doesn't keep those settings. After a restart of its terminals, the chat doesn't start again by itself. Its terminal shows the line to continue it. If the chat needs those settings, set them there again first. It can't go to the cloud.
+The chat opens in a new terminal. What you set only in the old window, such as a Python environment, your AWS account or an API key, isn't there. Move works at once. Cadence asks first only if it finds that something would be lost or change for that chat. If you want the question every time, right-click such a row and turn on **Ask before moving**.
+
+To take those settings along, right-click the row and choose **Move with that window's settings…**. Quit Claude in the old window, then paste the line Cadence gives you in that same window. The chat goes on in Cadence with what you set there. Cadence doesn't keep those settings. After a restart of its terminals, the chat doesn't start again by itself. Its terminal shows the line to continue it. If the chat needs those settings, set them there again first. It can't go to the cloud.
 
 You see this choice only where a shell stays open in that window after you quit Claude, and once Cadence's terminals have restarted since the update that brought it.
 
@@ -217,7 +219,7 @@ A chat stays where it is while it works or waits for your answer, when it was st
 
 Send or clear what you typed in the chat before you move it. If Cadence sees words you haven't sent, it doesn't move the chat and tells you. In some apps it can't see them.
 
-The first time you move a chat out of Terminal or iTerm, macOS asks whether Cadence may control that app. Cadence needs this to see whether you typed something you haven't sent. If you chose **Don't Allow**, turn it on in **System Settings → Privacy & Security → Automation**, then move the chat again.
+The first time you move a chat out of Terminal or iTerm, macOS asks whether Cadence may control that app. Cadence needs this to see whether you typed something you haven't sent. If you chose **Don't Allow**, Cadence can't see such words. You can still move the chat: Cadence then asks first and says that they would be lost. To let it look, turn it on in **System Settings → Privacy & Security → Automation**.
 
 If a chat closes there and doesn't open in Cadence, nothing is lost. Cadence shows you the command that opens it again. It is usually in the new terminal already: press Return to run it.
 
