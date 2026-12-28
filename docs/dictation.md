@@ -65,11 +65,15 @@ On our own test recordings:
 - It pastes your words with `⌘V`, then puts your old clipboard back.
 - It needs the **Accessibility** permission to type. Without it, your words stay on the clipboard and you paste them yourself.
 - In a password field, nothing appears until you stop.
-- If a field takes only part of your words, or the terminal you dictated into closes, Cadence tells you. All your words are on the clipboard then, and in **History**.
+- If a field takes only part of your words, or the terminal you dictated into closes, Cadence tells you. All your words are on the clipboard then, and in **Feed**, under **Dictation**.
 
 ## Find something you dictated
 
-Open **Feed** in the Cadence window, then **Dictation**. It keeps your last 50 dictations and the app each one went to. They're stored on your Mac. Press the copy button next to one to copy it, or point at it to type it again at the cursor.
+Open **Feed** in the Cadence window, then **Dictation**. It keeps your last 50 dictations, by day, with the time and the app each one went to. They're stored on your Mac. Point at one to copy it or to type it again at the cursor. With more than five, you can search them at the top.
+
+Messages to your agents that weren't sent stand below, under **Unsent messages**. Press that line to open them, then **Restore draft** to put one back in the box.
+
+To delete the list, press **Delete dictation history** at the end, then once more. This doesn't delete saved recordings. For those, see below.
 
 ## Save recordings
 

@@ -171,11 +171,13 @@ If your agents open in another app, like Ghostty, the chat opens in the Cadence 
 
 Click **Feed** in the Cadence window. **Today** shows, newest first, which agents finished, which stopped with an error and which asked you something, with the time. A finished agent has its short summary under its name. Click one to open it.
 
-At the top you see who waits for your answer, who stopped and what is ready to look at. You answer in the [Inbox](#/inbox). If Cadence has an idea what could come next, it stands below that. Nothing starts until you press **Start**.
+At the top you see who stopped, who may be stuck and what is ready to look at. While the sidebar is hidden, you also see how many agents wait for your answer. You answer in the [Inbox](#/inbox). If Cadence has an idea what could come next, it stands below that. Nothing starts until you press **Start**.
+
+For today and yesterday, the list also shows what Cadence answered for you and the work it started itself, with its commits.
 
 If an agent finished while Cadence was closed, it is listed without a time.
 
-Cadence keeps this list for 14 days, up to 1,000 entries, on this computer only. To empty it, press **Clear**, then once more.
+Cadence keeps this list for 14 days, up to 1,000 entries, on this computer only. To empty it, press **Clear** at the end of the list, then once more. The agents at the top stay.
 
 ## Two ways to run Claude Code
 
