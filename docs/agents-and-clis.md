@@ -169,7 +169,7 @@ If your agents open in another app, like Ghostty, the chat opens in the Cadence 
 
 ## See what happened today
 
-Click **Feed** in the Cadence window. **Today** shows, newest first, which agents finished, which stopped with an error and which asked you something, with the time. A finished agent has its short summary under its name. Click one to open it.
+Click **Feed** in the Cadence window. **Today** shows, newest first, which agents finished, which stopped with an error and which asked you something, with the time. A finished agent has its short summary under its name. Click a line to open its agent, if the agent is still open.
 
 At the top you see who stopped, who may be stuck and what is ready to look at. While the sidebar is hidden, you also see how many agents wait for your answer. You answer in the [Inbox](#/inbox). If Cadence has an idea what could come next, it stands below that. Nothing starts until you press **Start**.
 
