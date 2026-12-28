@@ -229,7 +229,7 @@ You can move the chats of these programs:
 - **Codex**, if you started it with `codex --no-daemon`. A Codex started with plain `codex` has no **Move** button yet. If the chat may also be open in the Codex app, quit that app first. If Codex has an update waiting, it asks about that first in the new terminal: press `Esc` to go on with your chat.
 - **Gemini.** The chat stays if another Gemini in the same folder may have the same conversation open.
 - **Grok.** The chat stays after `/new`, `/resume` or `/fork`: Cadence can't tell then which conversation is open.
-- **Goose**, if its mode is `auto`. In the other modes Goose asks you before it acts, and might not once it is opened again, so the chat stays. It also stays while the Goose app or another Goose in the same folder is open, or if another Goose chat in the same folder has changed since you started this one.
+- **Goose**, if it runs in Herdr Desktop and its mode is `auto`. From other terminals it can't move yet. In the other modes Goose asks you before it acts, and might not once it is opened again, so the chat stays. It also stays while the Goose app or another Goose in the same folder is open, or if another Goose chat in the same folder has changed since you started this one.
 - **OpenCode**, if it runs in Herdr Desktop. In other terminals Cadence can't tell which conversation is open. Its model and agent, such as Plan, come along. The chat stays if another one has the same title, or while OpenCode also runs outside a terminal, such as its app or a server.
 - **Pi**, if it runs in Herdr Desktop. In other terminals Cadence can't tell which conversation is open. The chat also stays while Pi runs outside a terminal, such as in an editor, or if you started Pi with options.
 
