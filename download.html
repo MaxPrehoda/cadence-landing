@@ -191,14 +191,14 @@
             try {
                 const r = await fetch('/api/waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ email: v, list: 'iphone', company: form.company.value }) });
-                const j = await r.json().catch(() => ({}));
                 if (r.ok) {
                     form.classList.add('done');
-                    say(j.already ? 'You’re already on the list. We’ll email you when it’s ready.' : 'You’re on the list. We’ll email you once, when the iPhone app is ready.', 'ok');
+                    say('You’re on the list. We’ll email you once, when the iPhone app is ready.', 'ok');
                     if (window.va) window.va('event', { name: 'waitlist_join', data: { list: 'iphone', where: 'download' } });
                     return;
                 }
                 if (r.status === 422) { email.setAttribute('aria-invalid', 'true'); throw { shown: 'That email doesn’t look right.' }; }
+                if (r.status === 429) throw { shown: 'That’s a lot of tries. Try again in an hour.' };
                 throw { fallback: true };
             } catch (err) {
                 btn.disabled = false; btn.textContent = 'Notify me';

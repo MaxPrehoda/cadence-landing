@@ -47,6 +47,10 @@ const SESSION_RE = /^cs_(test|live)_[A-Za-z0-9]{10,}$/;
 const SHOWN_FOR = 86400; // the welcome link shows the key for a day from its first showing
 const SHOWN_BY = 14 * 86400; // and never later than two weeks after the license was made
 
+// Each look at a Checkout asks Stripe, whose answers are counted for the whole
+// account. The welcome page asks about twenty times at most.
+const maySee = (req) => allow('session', callerId(req), 90, 600);
+
 function sessionFresh(lic) {
     if (!lic) return false;
     const now = Math.floor(Date.now() / 1000);
@@ -70,6 +74,7 @@ module.exports = async function handler(req, res) {
             if (body.release_to_app === true) {
                 const sid = String(body.session_id || '');
                 if (!SESSION_RE.test(sid)) return res.status(400).json({ error: 'bad_request' });
+                if (!(await maySee(req))) return res.status(429).json({ error: 'slow_down' });
                 let session;
                 try {
                     session = await stripe('GET', `checkout/sessions/${sid}`);
@@ -186,6 +191,7 @@ module.exports = async function handler(req, res) {
             }
             const sessionId = String(req.query.session_id || '');
             if (SESSION_RE.test(sessionId)) {
+                if (!(await maySee(req))) return res.status(429).json({ error: 'slow_down' });
                 let session;
                 try {
                     session = await stripe('GET', `checkout/sessions/${sessionId}`);

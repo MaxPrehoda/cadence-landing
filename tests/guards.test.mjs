@@ -134,13 +134,38 @@ test('the Mac link goes to an address that is one, twice a day, and five times a
     assert.deepEqual(asked, [200, 200, 200, 200, 200, 429]);
 });
 
-test('the waiting list keeps an address once, and says so when the store failed', async () => {
+test('the waiting list keeps an address once, tells nobody who is on it, and says so when the store failed', async () => {
     const join = (body) => post('waitlist', body);
-    assert.deepEqual((await join({ email: ' A@Example.com ' })).body, { ok: true, already: false });
-    assert.deepEqual((await join({ email: 'a@example.com' })).body, { ok: true, already: true });
+    assert.deepEqual((await join({ email: ' A@Example.com ' })).body, { ok: true });
+    assert.deepEqual((await join({ email: 'a@example.com' })).body, { ok: true });
     assert.equal((await join({ email: 'robot@example.com', company: 'Robots' })).status, 200);
     assert.equal((await join({ email: 'a@b' })).status, 422);
     assert.deepEqual([...world.kv.get('waitlist:iphone')], ['a@example.com']);
     world.kvDown = true;
     assert.equal((await join({ email: 'b@example.com' })).status, 502);
+});
+
+test('one visitor joins the waiting list twenty times an hour at most', async () => {
+    const from = (ip, n) => call(route('waitlist'), { method: 'POST', body: { email: `p${n}@example.com` }, headers: { 'x-forwarded-for': ip } });
+    const said = [];
+    for (let n = 0; n < 21; n++) said.push((await from('198.51.100.5', n)).status);
+    assert.deepEqual([said.filter((s) => s === 200).length, said.at(-1)], [20, 429]);
+    assert.equal(world.kv.get('waitlist:iphone').size, 20);
+    assert.equal((await from('198.51.100.6', 99)).status, 200);
+});
+
+test('one visitor cannot use up what Stripe answers with made-up Checkouts', async () => {
+    const look = (ip) => call(route('license'), { query: { session_id: 'cs_live_madeupmadeup' }, headers: { 'x-forwarded-for': ip } });
+    const yes = (ip) => call(route('license'), { method: 'POST', body: { session_id: 'cs_live_madeupmadeup', release_to_app: true }, headers: { 'x-forwarded-for': ip } });
+    for (let n = 0; n < 90; n++) assert.equal((await look('198.51.100.5')).status, 404);
+    const asked = world.stripe.calls.length;
+    assert.deepEqual([(await look('198.51.100.5')).status, (await yes('198.51.100.5')).status], [429, 429]);
+    assert.equal(world.stripe.calls.length, asked);
+    assert.equal((await look('198.51.100.6')).status, 404);
+});
+
+test('usage counts take the names on the list and no others', async () => {
+    for (const name of ['constructor', 'toString', '__proto__', 'nothing', 7, null]) {
+        assert.equal((await call(route('telemetry'), { method: 'POST', body: { name } })).status, 422, String(name));
+    }
 });

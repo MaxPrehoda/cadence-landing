@@ -53,7 +53,7 @@ module.exports = async function handler(req, res) {
     } catch {
         return res.status(400).end();
     }
-    const allowed = EVENTS[body && body.name];
+    const allowed = Object.hasOwn(EVENTS, body?.name) && EVENTS[body.name];
     if (!allowed) return res.status(422).end();
 
     const data = { version: VERSION.test(String(body.v)) ? String(body.v) : 'unknown' };

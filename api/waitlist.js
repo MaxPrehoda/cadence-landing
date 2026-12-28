@@ -1,4 +1,7 @@
-// POST /api/waitlist  { email, list?, company? }  ->  { ok, already }
+// POST /api/waitlist  { email, list?, company? }  ->  { ok }
+//
+// The answer is the same for an address that is on the list already, so the
+// form tells nobody who is. 20 tries an hour per visitor (429).
 //
 // Stores waitlist sign-ups in Upstash Redis (Vercel Marketplace "Upstash for
 // Redis" / Vercel KV). There are two lists: "iphone" (the iPhone app, the
@@ -10,6 +13,8 @@
 // Read a list: in the Upstash console run  SMEMBERS waitlist:iphone  or
 // SMEMBERS waitlist:windows  (sign-up times are in the hashes
 // waitlist:iphone:joined and waitlist:windows:joined).
+
+const { allow, callerId } = require('./_billing');
 
 const LISTS = new Set(['iphone', 'windows']);
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,255}\.[^\s@]{2,}$/;
@@ -48,7 +53,7 @@ module.exports = async function handler(req, res) {
     }
 
     // Honeypot: real people never fill the hidden "company" field.
-    if (body.company) return res.status(200).json({ ok: true, already: false });
+    if (body.company) return res.status(200).json({ ok: true });
 
     const email = String(body.email || '').trim().toLowerCase();
     const list = LISTS.has(body.list) ? body.list : 'iphone';
@@ -58,6 +63,8 @@ module.exports = async function handler(req, res) {
 
     const kv = creds();
     if (!kv) return res.status(503).json({ error: 'not_configured' });
+
+    if (!(await allow('waitlist', callerId(req), 20, 3600))) return res.status(429).json({ error: 'too_many' });
 
     const key = `waitlist:${list}`;
     try {
@@ -70,9 +77,8 @@ module.exports = async function handler(req, res) {
             ]),
         });
         if (!r.ok) throw new Error(`upstash ${r.status}`);
-        const [added] = await r.json();
-        if (added.error) throw new Error(added.error);
-        return res.status(200).json({ ok: true, already: added.result === 0 });
+        for (const { error } of await r.json()) if (error) throw new Error(error);
+        return res.status(200).json({ ok: true });
     } catch (e) {
         console.error('[waitlist]', e.message);
         return res.status(502).json({ error: 'store_failed' });
