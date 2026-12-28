@@ -34,6 +34,14 @@ Each agent the Director wrote to or started gets a card under the reply, with wh
 
 If a computer, another app or Cadence's own terminals don't answer, the chat says so. Their agents are listed under **Not answering**. In a team's row, an agent that Cadence hasn't heard from for a minute is marked **not heard from**.
 
+### Begin a new conversation
+
+Press the line above the conversation, then **New conversation** at the end of the list. The Director keeps its notes and its teams. If it's still working or has asked you something, finish that first.
+
+Your earlier conversations stay on this Mac, and the Director can still look things up in them. To read one yourself, press `⇧⌘P` and type a word from it. **Back to now** takes you back to the chat.
+
+To delete one, open it and press **Delete**. It's then gone from Cadence for good. The Director's notes stay, and Claude Code keeps its own copy until it clears it.
+
 ## What it can do
 
 | It can | Asks you first |
