@@ -7,7 +7,7 @@ You don't make a Cadence account. Plus and Pro use a license key.
 ## What stays on your Mac
 
 - **Audio from your Mac's microphone.** Models on your Mac (Silero VAD, and Parakeet or Whisper) turn it into text.
-- **What your agents did**, as the **Today** page in Feed lists it: each agent's name, folder and computer, the time and the short summary or the error, for 14 days. The questions they asked you aren't written down there, only that they asked.
+- **What your agents did**, as the **Today** page in Feed lists it: each agent's name, folder and computer, the time and the short summary or the error, for 14 days and up to 1,000 entries. The questions they asked you aren't written down there, only that they asked.
 - **Cleaned-up dictation.** The **Cleaned up** style runs on your Mac. **Rewritten to fit the app** usually doesn't (see below).
 - **Built-in voice commands**, and the ones you make.
 - **Your last 50 dictations**, your notes and your settings.
