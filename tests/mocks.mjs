@@ -234,6 +234,7 @@ export async function call(handler, { method = 'GET', query = {}, body, headers 
         setHeader: (k, v) => { out.headers[k] = v; },
         status: (n) => { out.status = n; return res; },
         json: (b) => { out.body = b; return res; },
+        end: () => res,
         redirect: (n, to) => { out.status = n; out.location = to; return res; },
     };
     await handler(req, res);
