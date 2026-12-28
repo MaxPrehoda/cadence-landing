@@ -231,9 +231,9 @@ It needs zsh, the Mac's standard shell, and adds one line to `~/.zshrc`. Turning
 
 ## If you use herdr
 
-New agents start in Cadence's own terminal, also when [herdr](https://herdr.dev) is on your Mac. Agents that already run in herdr go on there and stay in Cadence's list, marked "in herdr", until you [move them](#/agents-and-clis#move-a-chat-from-another-app).
+New agents start in Cadence's own terminal, also when [herdr](https://herdr.dev) is on your Mac. Agents that already run in herdr go on there and stay in Cadence's list, marked "in herdr". In Cadence and on your iPhone you can see them, and you answer them in herdr. To answer one in Cadence, [move it](#/agents-and-clis#move-a-chat-from-another-app).
 
-To have new agents start in herdr, turn off **Settings → Terminal → Use Cadence's own terminal for agents** and reopen Cadence. To change back, pick **Cadence terminal** under **Open agents in**: Cadence turns the switch on and reopens.
+To run all your agents in herdr and answer them from Cadence, turn off **Settings → Terminal → Use Cadence's own terminal for agents** and reopen Cadence. To change back, pick **Cadence terminal** under **Open agents in**: Cadence turns the switch on and reopens.
 
 ## Agents in Herdr Desktop
 
