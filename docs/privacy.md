@@ -15,7 +15,7 @@ You don't make a Cadence account. Plus and Pro use a license key.
 - **The record of your answers** that Cadence learns from. Parts of it go to Claude when Cadence guesses an answer (see below).
 - **Agents' files and changes**, in your own Git repositories and `~/.cadence/worktrees/`.
 
-Cadence's own files are in `~/Library/Application Support/com.cadence.app/`. The AI keys you add under **Connections** are encrypted there, with a key in your Mac's keychain. A Slack token, or a key you type under **Claude Code sign-in**, is in `settings.json`, a plain file that only your Mac user can read.
+Cadence's own files are in `~/Library/Application Support/com.cadence.app/`. Your earlier conversations with the Director are there too, until you delete them. The AI keys you add under **Connections** are encrypted there, with a key in your Mac's keychain. A Slack token, or a key you type under **Claude Code sign-in**, is in `settings.json`, a plain file that only your Mac user can read.
 
 With Pro, some things are also copied to your other computers. See **Your computers and Cadence Drive** below.
 
