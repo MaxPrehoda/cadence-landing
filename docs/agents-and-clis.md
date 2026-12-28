@@ -167,6 +167,16 @@ If the terminal is restarted before Claude Code has read your message, it comes 
 
 If your agents open in another app, like Ghostty, the chat opens in the Cadence window and clicking the agent still opens your app.
 
+## See what happened today
+
+Click **Feed** in the Cadence window. **Today** shows, newest first, which agents finished, which stopped with an error and which asked you something, with the time. A finished agent has its short summary under its name. Click one to open it.
+
+At the top you see who waits for your answer, who stopped and what is ready to look at. You answer in the [Inbox](#/inbox). If Cadence has an idea what could come next, it stands below that. Nothing starts until you press **Start**.
+
+If an agent finished while Cadence was closed, it is listed without a time.
+
+Cadence keeps this list for 14 days, up to 1,000 entries, on this computer only. If you delete a chat, its lines there lose their words.
+
 ## Two ways to run Claude Code
 
 When you pick **Claude Code**, choose **Terminal** or **Cadence chat**:
