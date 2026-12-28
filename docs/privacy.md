@@ -32,7 +32,7 @@ These use the Claude Code login on your Mac, or the sign-in you set under **Clau
 | When | What is sent |
 |---|---|
 | **An agent works** | What you send it, and what it reads in your project. Codex, Gemini and other agents send this to their own provider, under your account with them. If you turn on **Let agents ask to see this screen** (off by default), also pictures of your screen, once you approve. |
-| **You message the Director** | Your message, and what it reads about your agents., and what it finds in your earlier conversations with it |
+| **You message the Director** | Your message, what it reads about your agents, and what it finds in your earlier conversations with it. |
 | **Cadence names an agent or sums up its work** | That agent's request and latest output. |
 | **Cadence guesses your answer** | The agent's question and what it wants to do, your rules, and your past answers to similar questions. |
 | **Cadence learns your rules** | Your corrections in Claude Code's memory notes, your `~/.claude/CLAUDE.md`, and what you type along with an answer, with the question. If you import a teammate's rules, that file. |
