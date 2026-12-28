@@ -173,7 +173,7 @@ Click **Feed** in the Cadence window. **Today** shows, newest first, which agent
 
 At the top you see who stopped, who may be stuck and what is ready to look at. While the sidebar is hidden, you also see how many agents wait for your answer. You answer in the [Inbox](#/inbox). If Cadence has an idea what could come next, it stands below that. Nothing starts until you press **Start**.
 
-For today and yesterday, the list also shows what Cadence answered for you and the work it started itself, with its commits.
+For today and yesterday, the list also shows what Cadence answered for you and the work it started itself: how many commits it made, and what of it you kept.
 
 If an agent finished while Cadence was closed, it is listed without a time.
 
