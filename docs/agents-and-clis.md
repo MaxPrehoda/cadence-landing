@@ -227,19 +227,20 @@ You can move the chats of these programs:
 
 - **Claude Code.** Only these chats can take their window's settings along.
 - **Codex**, if you started it with `codex --no-daemon`. A Codex started with plain `codex` has no **Move** button yet. If the chat may also be open in the Codex app, quit that app first. If Codex has an update waiting, it asks about that first in the new terminal: press `Esc` to go on with your chat.
-- **Gemini.** The chat stays if another Gemini in the same folder may have the same conversation open.
-- **Grok.** The chat stays after `/new`, `/resume` or `/fork`: Cadence can't tell then which conversation is open.
-- **Goose**, if its mode is `auto`. In the other modes Goose asks you before it acts, and might not once it is opened again, so the chat stays. It also stays while the Goose app or another Goose in the same folder is open, or if another Goose chat in the same folder has changed since you started this one.
+- **Gemini**, if it runs in Herdr Desktop. From other terminals it can't move yet. The chat stays if another Gemini in the same folder may have the same conversation open.
+- **Goose**, if it runs in Herdr Desktop and its mode is `auto`. From other terminals it can't move yet. In the other modes Goose asks you before it acts, and might not once it is opened again, so the chat stays. It also stays while the Goose app or another Goose in the same folder is open, or if another Goose chat in the same folder has changed since you started this one.
 - **OpenCode**, if it runs in Herdr Desktop. In other terminals Cadence can't tell which conversation is open. Its model and agent, such as Plan, come along. The chat stays if another one has the same title, or while OpenCode also runs outside a terminal, such as its app or a server.
 - **Pi**, if it runs in Herdr Desktop. In other terminals Cadence can't tell which conversation is open. The chat also stays while Pi runs outside a terminal, such as in an editor, or if you started Pi with options.
 
-A row has no **Move** button when its program can't open the conversation again, or when another program started the chat.
+A chat from the **Hermes** app doesn't move. Click **Open** on its row to have it in Cadence as well: it stays open in Hermes, and both show the same conversation. You see such a row only for chats that Hermes's background service runs, and Cadence needs the `hermes` command on your Mac to open them.
+
+Grok chats can't move yet. A row also has no **Move** button when its program can't open the conversation again, or when another program started the chat.
 
 Chats of a second Claude account, in a folder such as `~/.claude-work`, are in the sidebar too, but they can't move yet.
 
 A chat stays where it is while it works or waits for your answer, when it was started with an option that Cadence can't bring along, or when Cadence can't tell which conversation it is. Its **Move** button is dimmed then. Point at it to see why.
 
-Send or clear what you typed in the chat before you move it. If Cadence sees words you haven't sent, it doesn't move the chat and tells you. It can see them for Claude Code in Terminal, iTerm and herdr, for Gemini and Grok in herdr, and for Codex in Herdr Desktop. Everywhere else such words are lost when the chat moves, so it warns you each time.
+Send or clear what you typed in the chat before you move it. If Cadence sees words you haven't sent, it doesn't move the chat and tells you. It can see them for Claude Code in Terminal, iTerm and herdr, and for Gemini and Codex in Herdr Desktop. Everywhere else such words are lost when the chat moves, so it warns you each time.
 
 The first time you move a chat out of Terminal or iTerm, macOS asks whether Cadence may control that app. Cadence needs this to see whether you typed something you haven't sent. If you chose **Don't Allow**, Cadence can't see such words. You can still move the chat: Cadence then asks first and says that they would be lost. To let it look, turn it on in **System Settings → Privacy & Security → Automation**.
 
