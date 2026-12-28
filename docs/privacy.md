@@ -94,7 +94,7 @@ Cadence Pro includes replies from AI models inside Cadence, without your own acc
 
 The relay doesn't delete its records on its own. It also checks which country a request comes from, because some models aren't offered everywhere, and doesn't save that.
 
-A chat with one AI that runs on your own Claude or ChatGPT plan doesn't go through the relay. It goes from your Mac to Anthropic or OpenAI, through Claude Code or Codex. If your plan's limit is reached, the chat can go on with Pro. The whole chat then goes through the relay with your next message. Cadence does this only after you have said yes to it once on this Mac.
+A chat with one AI that runs on your own Claude or ChatGPT plan doesn't go through the relay. It goes from your Mac to Anthropic or OpenAI, through Claude Code or Codex. If your plan's limit is reached, the chat can go on with Pro. The whole chat then goes through the relay with your next message. The same goes when you bring Grok into it. Cadence does this only after you have said yes to it once on this Mac.
 
 ## Your iPhone
 

@@ -12,7 +12,7 @@ This chat can't read files, run commands or search the web. Paste the text you w
 
 1. If you use Claude Code or Codex with your own plan on this computer, **Claude** and **GPT** answer on that plan.
 2. When your plan's limit is reached, Cadence asks once whether your chats may go on with the AI usage in [Cadence Pro](/pricing). If you say **Yes, always**, it changes over by itself from then on. The chat says so, with the time your own plan is back. Then it goes back.
-3. Without a plan of your own, or if Claude Code or Codex isn't signed in on this computer, the chat uses Pro and says so. **Grok** always does.
+3. Without a plan of your own, or if Claude Code or Codex isn't signed in on this computer, the chat uses Pro and says so. **Grok** always does. If you bring Grok into a chat that ran on your own plan, Cadence asks first.
 
 On Pro a smaller model may answer than on your own plan. The chat names it when it changes over, and so does the button when you point at it.
 
