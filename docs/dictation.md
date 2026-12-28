@@ -79,6 +79,6 @@ To delete the list, press **Delete dictation history** at the end, then once mor
 
 Turn on **Settings → Dictation → Advanced → Save recordings** to keep the audio and text of your last 300 dictations. It's off by default. The files stay on your Mac, in `~/Library/Application Support/com.cadence.app/recordings/`.
 
-What you say on the **See every agent** screen is kept too, for 7 days or until it fills 500 MB, in `talk-recordings` next to it.
+What you say on the **See every agent** screen is kept too, with what your agents write and run meanwhile and what Cadence asks an AI there. That stays for 7 days or until it fills 500 MB, in `talk-recordings` next to it. None of these files is uploaded.
 
 Turning the setting off keeps nothing new, but doesn't delete what is there. The row says how many recordings there are and how big they are: press **Delete** twice to delete them all.

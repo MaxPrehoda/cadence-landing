@@ -11,7 +11,7 @@ You don't make a Cadence account. Plus and Pro use a license key.
 - **Cleaned-up dictation.** The **Cleaned up** style runs on your Mac. **Rewritten to fit the app** usually doesn't (see below).
 - **Built-in voice commands**, and the ones you make.
 - **Your last 50 dictations**, your notes and your settings.
-- **Saved recordings**, if you turn on **Save recordings**.
+- **Saved recordings**, if you turn on **Save recordings**: your last 300 dictations, and what you say on the **See every agent** screen, with what your agents write and run meanwhile. See [Dictation](#/dictation).
 - **What your terminals showed**, encrypted, so it can come back after a restart.
 - **The record of your answers** that Cadence learns from. Parts of it go to Claude when Cadence guesses an answer (see below).
 - **Agents' files and changes**, in your own Git repositories and `~/.cadence/worktrees/`.
