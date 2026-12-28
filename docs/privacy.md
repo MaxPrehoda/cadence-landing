@@ -21,7 +21,7 @@ With Pro, some things are also copied to your other computers. See **Your comput
 
 ## When the microphone is on
 
-The mic stays open while Cadence runs, so your first word isn't cut off. Cadence holds the last half second of sound in memory and throws it away unless you press your key or start Talk. Nothing is saved unless **Save recordings** is on. macOS shows its microphone indicator.
+The mic stays open while Cadence runs, so your first word isn't cut off. Cadence holds the last moment of sound, less than a second, in memory and throws it away unless you press your key or start Talk. Nothing is saved unless **Save recordings** is on. macOS shows its microphone indicator.
 
 If you turn on **Listen for "Hey Cadence"** (off by default), your Mac transcribes everything you say to look for commands.
 

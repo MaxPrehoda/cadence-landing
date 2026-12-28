@@ -59,7 +59,7 @@ On our own test recordings:
 
 - Commas, full stops and question marks come by themselves, from how you speak. Say "new line" or "comma" and Cadence writes those words. For a new line, let go of the key, press `Return` (in a chat `⇧Return`), and speak on.
 - Dictation works without the internet once its models are downloaded. Rewriting to fit the app and agents need it.
-- Cadence keeps the half second before you press the key, and listens for up to 600 ms after you let go. Your first and last words aren't cut off.
+- Cadence keeps the last moment before you press the key, less than a second, and listens for up to 600 ms after you let go. Your first and last words aren't cut off.
 - It pastes your words with `⌘V`, then puts your old clipboard back.
 - It needs the **Accessibility** permission to type. Without it, your words stay on the clipboard and you paste them yourself.
 - In a password field, nothing appears until you stop.

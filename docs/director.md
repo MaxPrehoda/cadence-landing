@@ -36,7 +36,7 @@ If a computer, another app or Cadence's own terminals don't answer, the chat say
 
 ### Begin a new conversation
 
-Press the line above the conversation, then **New conversation** at the end of the list. The Director keeps its notes and its teams. If it's still working or has asked you something, finish that first.
+Press **New conversation** at the top of the Director's chat, then **Begin**. The Director keeps its notes and its teams. If it's still working or has asked you something, finish that first.
 
 Your earlier conversations are kept on this Mac, and the Director can still look things up in them. To read one yourself, press `⇧⌘P` and type a word from it. **Back to now** takes you back to the chat.
 

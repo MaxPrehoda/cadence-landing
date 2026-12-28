@@ -125,4 +125,6 @@ Your Mac does the listening. Audio isn't saved unless you turn on **Save recordi
 
 Cadence reads your agents' updates aloud. Short messages are read in full. If one is over about 180 words, the AI you connected shortens it first. Without an AI, you only hear that the agent finished, and its question if the message ends with one.
 
+While your screen is locked, Cadence says only which agent finished, needs you or stopped with an error, never what it wrote. Nothing older than ten minutes is read aloud.
+
 Change the voice, the speed and the speaker in **Settings → AI → Spoken replies**. To mute it, click the speaker button at the top of the Inbox panel or say "computer, stop speaking".
