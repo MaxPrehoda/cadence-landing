@@ -13,7 +13,7 @@
     --line: rgba(255,255,255,.1);
     --text: #fff;
     --text-2: #b9b6b1;
-    --blue: #3080ff;
+    --blue: #3080ff; --blue-fill: #2068e0;
     --amber: #ffc75c;
     --green: #30d158;
     --sans: 'Inter', -apple-system, system-ui, sans-serif;
