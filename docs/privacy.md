@@ -98,9 +98,9 @@ The relay doesn't delete its records on its own. It also checks which country a 
 
 - **On the same Wi-Fi**, your phone and your Mac talk directly. Only phones you've paired can see your agents or answer them. What they send each other is encrypted with AES-256-GCM too, with a key made from your pairing, so nobody else on the network can read it. Only three things are open: that Cadence is running there, its version and your Mac's name.
 - **Anywhere else**, messages go through Cadence's relay, a server that passes them along. They're end-to-end encrypted with AES-256-GCM, with a key made from your pairing. The relay can't read them. If you send a message to one of these models from your phone, your Mac then sends that message to the relay again, in a form it can read (see **What goes through AI models in Cadence Pro** above).
-- **Notifications** go through the relay and Apple, also when you're on Wi-Fi. The agent's words are encrypted. The relay and Apple see only "An agent needs you" or "An agent finished".
+- **Notifications** are made on your iPhone, from what your Mac sends it encrypted. Sending them through the relay and Apple isn't switched on yet. Once it is, that also happens when you're on Wi-Fi. The agent's words are encrypted, and the relay and Apple see only "An agent needs you" or "An agent finished".
 - **Dictation on your iPhone** may use Apple's speech recognition: always in the keyboard, and in the app if you chose it or your other choice can't be reached. It runs on the phone in most languages. In the others, or if that fails, the audio goes to Apple's servers.
-- **The live status on your Lock Screen** can't be encrypted. The relay and Apple see how many agents are working, waiting and done, and the name and status of one agent.
+- **The live status on your Lock Screen** is also made on your iPhone for now. Once it goes through the relay and Apple, it can't be encrypted: they see how many agents are working, waiting and done, and the name and status of one agent.
 
 If you dictate on your phone with your Mac's speech model, the audio goes to your Mac the same way. If you turn on **Control this computer from my phone** (off by default), so do pictures of your screen.
 
@@ -109,7 +109,7 @@ If you dictate on your phone with your Mac's speech model, the audio goes to you
 This is off until you turn it on, and it needs Pro. While it's on:
 
 - Your Mac keeps an encrypted copy of each Claude Code agent on Cadence's relay. The copy holds the repository's current commit, your uncommitted changes, the conversation, `~/.claude/CLAUDE.md`, the project's memory folder, a few Claude Code settings, your Git name and email, and your cloud sign-in to Claude. Each agent has its own key, made from your pairing. The relay can't read the copy.
-- The copy also holds your iPhones' addresses for notifications, so the agent can tell you when it needs you. The relay passes the notification on to Apple. Besides your iPhone's address, both see only that an agent needs you or has finished, not its name or your words.
+- The copy also holds your iPhones' addresses for notifications. They aren't used yet. Once an agent there can call you, the relay will pass the notification on to Apple. Besides your iPhone's address, both will see only that an agent needs you or has finished, not its name or your words.
 - If you choose **Drive folders for cloud agents**, the copy also holds the text files in them, up to 20 MB. Files named like secrets stay on your Mac.
 - If you turn on **Start new agents while this Mac is off**, your Mac also keeps encrypted copies of the 5 folders you used last there. Turning it off removes them.
 - When you tap **Continue in the cloud** on your phone, or start a new agent there, the relay is given that one agent's key. It passes the key to a private Vercel Sandbox in San Francisco. This is the only time the relay handles a key that opens your encrypted data. The sandbox opens that agent's copy and runs it with Claude Code, on your own Claude plan. It works on the files unencrypted.
