@@ -110,6 +110,7 @@ Read any file and settle cards about clashing edits. In any app's share sheet, *
 - Drive leaves 1 GB free on your disk. Files that don't fit are listed and arrive once you've made room.
 - A document that's open in Word, Excel, PowerPoint or LibreOffice gets its newer version when you close it. The copies Word keeps beside it while it's open don't sync. Agents on this computer are told to wait with their changes until you close it.
 - A Mac can't keep two files in one folder if only the capitals in their names differ. Drive asks you to rename one.
+- If your Drive folder is in iCloud and iCloud puts files away to save space, Drive leaves them as they are and says so. It goes on with them once iCloud has brought them back.
 - Windows doesn't allow some names, such as one with a colon. Drive lists those files there, and they sync everywhere else.
 - Files over 100 MB are listed on your other computers and download when you open them.
 - One Cadence at a time syncs the folder on a computer. If you open a second copy of the app, Drive says so there and waits until you quit one of the two.
