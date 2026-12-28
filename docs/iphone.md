@@ -27,7 +27,7 @@ To remove a phone, open **Settings → iPhone & computers → Paired phones** on
 - **On the same Wi-Fi**, the phone talks straight to your Mac. Everything they say is encrypted with a key that only that phone and your Mac have.
 - **Anywhere else**, it goes through Cadence's relay, a server that passes messages between your phone and your Mac. Those messages are end-to-end encrypted, so the relay can't read them. Messages you send to AI models through Cadence Pro are the exception: your Mac sends them on through the relay, which reads them to pass them to the company behind the model.
 
-Notifications also pass through Apple. [Privacy](#/privacy) says what each one can see.
+Your iPhone makes its notifications itself, from what your Mac tells it. **If a notification doesn't come**, below, says when that works.
 
 ## What you can do
 
@@ -56,6 +56,12 @@ Your words stay in the chat. **Not delivered** under a message means your Mac di
 Your iPhone buzzes when an agent asks you something or has stopped. Finished work waits in your notifications without a buzz. To hear that too, turn on **Finished work buzzes too** in the app's **Settings**, under **Notifications**.
 
 If an answer from the Lock Screen can't be sent, a notification says **Couldn't answer**. If it says **Your answer may have arrived**, your Mac didn't reply: look at the chat before you send it again. If you typed a reply, your words are in the notification.
+
+## If a notification doesn't come
+
+Notifications come while Cadence runs on your iPhone, also in the background. If you swiped the app away, restarted your iPhone or iOS closed the app, none come until you open Cadence again. The status on your Lock Screen stands still then, too.
+
+Cadence's server can't wake the app through Apple yet.
 
 ## Use your Mac's screen from your phone
 
