@@ -78,7 +78,7 @@ The button shows one thing at a time, the most pressing first:
 
 Point at the button to read all of it.
 
-**Click it** to open a panel under it, with the update if there is one, your questions and all your agents. The row at the bottom starts the Director, dictation or a screenshot, and opens the Inbox, a new agent or your usage. **Open Cadence** opens the main window. **More** has **Keep this Mac awake**, **Put away**, **Clean up agents** and **Settings**.
+**Click it** to open a panel under it, with your questions, the update if there is one, and your agents. Those that need you or are at work come first. Scroll to see the rest. The row at the bottom starts the Director, dictation or a screenshot, and opens the Inbox, a new agent or your usage. **Open Cadence** opens the main window. **More** has **Keep this Mac awake**, **Put away**, **Clean up agents** and **Settings**.
 
 You keep typing in the app you're in until you click in the panel or press **↑** or **↓**. **Esc**, a second click on the button or a click anywhere else closes it.
 
