@@ -84,7 +84,7 @@ To change a key, open **Settings → Terminal → Keyboard shortcuts**.
 
 To copy text from a terminal, drag over it and press `⌘C`. If the program uses the mouse itself, like vim, tmux or Claude Code in full screen, hold `⇧` while you drag.
 
-If you drop something on an agent that isn't a file on your Mac yet, such as a picture from a web page, Cadence keeps a copy in `~/.cadence/drops/`. The copy goes to the Trash 30 days after that agent has ended. Files of your own are never touched. What you dropped anywhere else, such as on the Director, on a plain terminal or on an agent on a server, stays until you delete it.
+If you drop something on an agent that isn't a file on your Mac yet, such as a picture from a web page, Cadence keeps a copy in `~/.cadence/drops/`. The copy goes to the Trash 30 days after that agent has ended. Files of your own are never touched. What you dropped anywhere else, such as on the Director or on a plain terminal, stays until you delete it.
 
 To open a file whose path stands in a terminal, hold `⌘` and click the path. Nothing is started that way: scripts open as text, and programs are only shown in Finder. This works for files on this computer.
 
