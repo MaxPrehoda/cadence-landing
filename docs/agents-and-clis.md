@@ -213,7 +213,7 @@ On a Mac, chats you have open in other apps are in the sidebar too, each with it
 
 A card in the sidebar also says how many of them can come. **Bring them here** moves them all, one after another. **Not now** closes the card. The second time, it stays away.
 
-The chat opens in a new terminal. What you set only in the old window, such as a Python environment, your AWS account or an API key, isn't there. Move works at once. Cadence asks first only if it finds that something would be lost or change for that chat. If you want the question every time, right-click such a row and turn on **Ask before moving**.
+The chat opens in a new terminal. What you set only in the old window, such as a Python environment, your AWS account or an API key, isn't there. Move works at once and doesn't ask about that. Cadence only says so when you point at **Move**. It asks first only if words you typed there and didn't send could be lost, or if you move a project's chats from several apps, so that you can choose. If you want the question every time, right-click such a row and turn on **Ask before moving**.
 
 To take those settings along, right-click the row and choose **Move with that window's settings…**. Quit Claude in the old window, then paste the line Cadence gives you in that same window. The chat goes on in Cadence with what you set there. Cadence doesn't keep those settings. After a restart of its terminals, the chat doesn't start again by itself. Its terminal shows the line to continue it. If the chat needs those settings, set them there again first. It can't go to the cloud.
 
