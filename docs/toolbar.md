@@ -63,7 +63,28 @@ Rest the pointer on the dots for about half a second. A list opens with each age
 - **Edge of the screen**: **Top**, **Right**, **Bottom** or **Left**.
 - **Display**: which screen the toolbar is on, if you have more than one.
 - **Hide for a while**: **10 min**, **1 hour** or **8 hours**.
-- **Hide the toolbar**: hides it until you turn on **Settings → General → Show the toolbar**.
+- **Hide the toolbar**: hides it until you turn on **Settings → General → Show the toolbar**, or choose **Show toolbar** from [the button in the menu bar](#/toolbar#the-button-in-the-menu-bar).
+
+## The button in the menu bar
+
+Cadence's button in your Mac's menu bar works without the toolbar. Hide the toolbar and you can still see your agents, answer them and start new ones from there.
+
+The button shows one thing at a time, the most pressing first:
+
+1. Cadence is listening.
+2. How many questions are waiting, as a number.
+3. An update is ready, as a small dot.
+4. Agents are working.
+
+Point at the button to read all of it.
+
+**Click it** to open a panel under it, with the update if there is one, your questions and all your agents. The row at the bottom starts the Director, dictation or a screenshot, and opens the Inbox, a new agent or your usage. **Open Cadence** opens the main window. **More** has **Keep this Mac awake**, **Put away**, **Clean up agents** and **Settings**.
+
+You keep typing in the app you're in until you click in the panel or press **↑** or **↓**. **Esc**, a second click on the button or a click anywhere else closes it.
+
+**Right-click it** for a menu: Open Cadence, listening, a new agent, showing or hiding the toolbar, Check for Updates, Settings and Quit.
+
+On Windows, the button beside the clock has its own menu.
 
 ## When it shrinks
 

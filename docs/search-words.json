@@ -58,6 +58,7 @@
   "talk#what-claude-sees": "paste screenshot see my screen picture image send a picture to claude photo",
   "troubleshooting#cadence-shows-a-message": "error message failed",
   "toolbar#see-what-each-agent-is-doing": "several agents at once",
+  "toolbar#the-button-in-the-menu-bar": "menubar icon tray status bar top right hidden toolbar update dot number",
   "hotkeys#keys-in-the-main-window": "keyboard shortcuts list",
   "drive#limits": "symlink symbolic link dotfiles how much storage do i get space full gb free up make room quota",
   "agents-and-clis#carry-on-with-an-agent-that-has-ended": "continue resume reopen ended exited closed by mistake conversation again forgot everything yesterday's work",
