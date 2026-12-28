@@ -11,7 +11,7 @@ Cadence runs the coding agents you already use, like Claude Code and Codex, each
 
 There are faster ways:
 
-- Press `⌘N`, or click **New agent** above the sidebar in the Cadence window, for the agent you used last, in the folder you're in. The arrow beside it offers **New agent as a chat**, **New agent in a terminal**, **Group chat** and **New terminal**.
+- Press `⌘N`, or click **New agent** above the sidebar in the Cadence window, for the agent you used last, in the folder you're in. The arrow beside it offers **New agent as a chat**, **New agent in a terminal**, **Group chat** and **New terminal**. In a chat you can start writing before the agent is up.
 - To write the first message or choose another folder in the Cadence window, click the arrow beside **New agent**, then **More options…** and **Pick a folder or first message…**. Projects you have open are at the top of the list, and you can drag a folder onto the field.
 - Tap Option twice and say what you need. See [Talk](#/talk).
 - Rest the pointer on the toolbar's dots and click **New** for another agent of the same kind, in the folder you used last.
@@ -83,6 +83,8 @@ While the sidebar is open, it takes the place of the tabs. Hide it, and the tabs
 To change a key, open **Settings → Terminal → Keyboard shortcuts**.
 
 To copy text from a terminal, drag over it and press `⌘C`. If the program uses the mouse itself, like vim, tmux or Claude Code in full screen, hold `⇧` while you drag.
+
+To open a file whose path stands in a terminal, hold `⌘` and click the path. Nothing is started that way: scripts open as text, and programs are only shown in Finder. This works for files on this computer.
 
 Drop files from Finder on a terminal, a chat, your answer in the Inbox or a new agent's first message. Cadence adds their paths to the text. The agent reads them from there.
 

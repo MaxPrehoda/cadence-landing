@@ -38,7 +38,7 @@ To free the space sooner, open the **Trash** in the **Drive** tab and press **Ma
 
 A computer that was off the whole time loses nothing. When it's back, files you deleted go to its own Trash, and a file you changed there in the meantime stays.
 
-If many files vanish from the folder at once, or you put an older copy of it back from a backup, Drive deletes nothing on your other computers at first. It asks in the **Drive** tab: **Put them back** or **Delete everywhere**.
+If many files vanish from the folder at once, or you put an older copy of it back from a backup, Drive deletes nothing on your other computers at first. It asks in the **Drive** tab and in the Inbox: **Put them back** or **Delete everywhere**.
 
 ## Large files that keep changing
 
