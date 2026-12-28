@@ -25,6 +25,8 @@ Cadence combines edits to different lines. CSV and TSV files are combined row by
 
 If two agents changed the same lines, you get a card in the [Inbox](#/inbox) and on your iPhone. Keep Claude's combined version, keep one agent's version, or keep both as separate files. You have two seconds to undo. Both agents get the result. If the file has changed too much since the card came, your answer changes nothing, and the card comes back with the file as it is now. If you rename the file while the card waits, the card goes with it. In a very long file, or one that differs in very many places, the card shows the first lines that differ, and there is no combined version by Claude: **Combine them** then puts both versions one after the other. Until you choose, an agent that reads the file with `drive_read` is told that there are two versions, and which one it has.
 
+If a program here writes an older copy of a file, lines that came from another computer in the last two minutes would be missing from it. Drive puts them back and says so at the top of its window. In notes and tables it leaves the file as it is when something else was written at the same place, for example when you ticked off a task that had just come. If you did want the lines gone, delete them again, and they stay gone.
+
 ## Get an old version back
 
 - Cadence keeps up to 200 versions of every file. When an agent changes one all day, these are the newest hundred, and older ones spread over the last 30 days. Open a file, drag along the history bar and press **Restore this version**. A file you rename or move keeps its versions.
