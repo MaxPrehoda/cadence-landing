@@ -22,6 +22,8 @@ By itself, a chat uses only what Pro includes each month. If you bought extra us
 
 To hear a second opinion, press **Ask another AI too**. Both then answer in this chat, one after the other. Your group chat stays as it is.
 
+Your chats stand in the sidebar under **Chats**. A chat you close is kept under **Earlier chats**, which you see when you click **Chat**. To delete one for good, press the bin beside it there, then once more.
+
 Your chats are saved on this computer. They aren't in the search, in Drive or on your iPhone, and the Director doesn't read them.
 
 ## Group chat

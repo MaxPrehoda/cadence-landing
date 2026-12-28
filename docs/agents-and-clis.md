@@ -175,7 +175,7 @@ At the top you see who waits for your answer, who stopped and what is ready to l
 
 If an agent finished while Cadence was closed, it is listed without a time.
 
-Cadence keeps this list for 14 days, up to 1,000 entries, on this computer only. If you delete a chat, its lines there lose their words.
+Cadence keeps this list for 14 days, up to 1,000 entries, on this computer only. To empty it, press **Clear**, then once more.
 
 ## Two ways to run Claude Code
 
