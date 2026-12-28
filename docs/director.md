@@ -40,7 +40,7 @@ Press the line above the conversation, then **New conversation** at the end of t
 
 Your earlier conversations are kept on this Mac, and the Director can still look things up in them. To read one yourself, press `⇧⌘P` and type a word from it. **Back to now** takes you back to the chat.
 
-To delete one, open it and press **Delete**. It's then gone from Cadence for good. The Director's notes stay, and Claude Code keeps its own copy until it clears it.
+To delete one, open it and press **Delete**. It's then gone from Cadence for good. The Director's notes stay. If Claude Code has a copy, it stays until Claude Code clears it.
 
 ## What it can do
 
