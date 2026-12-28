@@ -95,7 +95,6 @@ See [Voice commands](#/voice-commands) for how to use these.
 | **Copy when you select** | Off | Copies text as soon as you select it. |
 | **Undo close time** | 60 seconds | How long a closed terminal keeps running, so you can bring it back. Up to 600. |
 | **Bell** | Mark the tab | Or nothing, or a beep. |
-| **Notices from programs** | On | Shows what a script or build sends as a notification while you look elsewhere. Agents have notifications of their own. |
 
 **Window**
 
