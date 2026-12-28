@@ -71,7 +71,7 @@ On our own test recordings:
 
 Open **Feed** in the Cadence window, then **Dictation**. It keeps your last 50 dictations, by day, with the time and the app each one went to. They're stored on your Mac. Point at one to copy it or to type it again at the cursor. With more than five, you can search them at the top.
 
-Messages to your agents that weren't sent stand below, under **Unsent messages**. Press that line to open them, then **Restore draft** to put one back in the box.
+Messages to your agents that weren't sent stand below, under **Unsent messages**. Press that line to open them, then **Restore** to put one back in the box.
 
 To delete the list, press **Delete dictation history** at the end, then once more. This doesn't delete saved recordings. For those, see below.
 

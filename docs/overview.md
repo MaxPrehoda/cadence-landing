@@ -51,6 +51,6 @@ When what you said sounds finished, a five-second countdown starts. Then it send
 - Turn off **Auto-send** to always send it yourself.
 - Click **Mute** to turn the mic off and only type.
 
-Threw one away by mistake? Click **Undo discard**. For an older one, open **Draft history**, or **Unsent messages** in **Feed** under **Dictation**, and click **Restore draft**. It goes back in the box, and the microphone is muted so nothing gets added.
+Threw one away by mistake? Click **Undo discard**. For an older one, open **Unsent messages** and click **Restore**. You also find them in **Feed**, under **Dictation**. **Restore** puts it back in the box, and the microphone is muted so nothing gets added.
 
-**Draft history** also lets you delete one draft, or all of them with **Delete all drafts**. Press twice, because a deleted draft can't be brought back.
+There you can also delete one message, or all of them with **Delete all**. Press twice, because a deleted message can't be brought back.
