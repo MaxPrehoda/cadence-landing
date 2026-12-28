@@ -1,6 +1,6 @@
 # Director
 
-Ask the Director what your agents are doing, or have it hand out work. The Director is a Claude session that sees all of your agents, on your own Claude Code sign-in.
+Ask the Director what your agents are doing, or have it manage them. The Director is a Claude session that sees all of your agents, on your own Claude Code sign-in.
 
 ## Ask it something
 
