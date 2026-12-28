@@ -28,11 +28,20 @@ The chat in the Cadence window opens with your agents: first the ones that need 
 - **Answer an agent** with the buttons under its question.
 - **Stop an agent** that is working, or click its name to open it.
 - **Type @** to pick an agent by name.
-- **Full width** gives the chat all the room beside the sidebar.
 
 Each agent the Director wrote to or started gets a card under the reply, with what the agent is doing now. A team shows its progress in one row.
 
 If a computer, another app or Cadence's own terminals don't answer, the chat says so. Their agents are listed under **Not answering**. In a team's row, an agent that Cadence hasn't heard from for a minute is marked **not heard from**.
+
+### Put it where you want it
+
+The buttons at the top right of the chat move it:
+
+- **Beside the terminals** or **Below the terminals.** Drag the edge between them to change the size.
+- **Float over the terminals.** Move it by its header, and drag its lower right corner to change the size. **Dock** puts it back. `⌥⌘F` does both while you type in the chat.
+- **Full width** gives the chat all the room beside the sidebar.
+
+Cadence remembers where you put it.
 
 ### Begin a new conversation
 

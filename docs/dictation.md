@@ -47,6 +47,8 @@ English works out of the box. If your computer is set to one of the 24 other lan
 
 Press **Download**, then **Use**. Models come from Hugging Face and are stored in `~/Library/Application Support/com.cadence.app/models/`.
 
+To free up space, press **Remove** beside a model, then once more. The model in use can't be removed. If you use Parakeet and a **Large v3 Turbo** says **Double-checks the names you added**, keep it: without it, Cadence no longer checks those names.
+
 ## How fast and accurate it is
 
 On our own test recordings:

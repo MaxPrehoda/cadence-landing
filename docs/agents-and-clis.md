@@ -209,9 +209,11 @@ Agents also have a short name, like `claude-2`. Say it in [Talk](#/talk) to pick
 
 On a Mac, chats you have open in other apps are in the sidebar too, each with its app's name. To go on with one in Cadence, point at its row and click **Move**. It closes in the other app and opens in Cadence, with the same conversation, title and project.
 
-The chat opens in a new terminal. What you set only in the old window, such as a Python environment, your AWS account or an API key, isn't there. Cadence says so before the chat closes, and nothing happens until you click **Move** in that question. You can turn it off with **Ask before moving**.
+A card in the sidebar also says how many of them can come. **Bring them here** moves them all, one after another. **Not now** closes the card. The second time, it stays away.
 
-To take those settings along, click **Move** and choose **Move with that window's settings…**. Quit Claude in the old window, then paste the line Cadence gives you in that same window. The chat goes on in Cadence with what you set there. Cadence doesn't keep those settings. After a restart of its terminals, the chat doesn't start again by itself. Its terminal shows the line to continue it. If the chat needs those settings, set them there again first. It can't go to the cloud.
+The chat opens in a new terminal. What you set only in the old window, such as a Python environment, your AWS account or an API key, isn't there. Move works at once. Cadence asks first only if it finds that something would be lost or change for that chat. If you want the question every time, right-click such a row and turn on **Ask before moving**.
+
+To take those settings along, right-click the row and choose **Move with that window's settings…**. Quit Claude in the old window, then paste the line Cadence gives you in that same window. The chat goes on in Cadence with what you set there. Cadence doesn't keep those settings. After a restart of its terminals, the chat doesn't start again by itself. Its terminal shows the line to continue it. If the chat needs those settings, set them there again first. It can't go to the cloud.
 
 You see this choice only where a shell stays open in that window after you quit Claude, and once Cadence's terminals have restarted since the update that brought it.
 
@@ -219,15 +221,15 @@ If Claude runs there through Amazon Bedrock or Google Vertex AI, and that was se
 
 To move several, point at the project's name and click **Move all**. The button says how many. You can also right-click a row to move all from its app. They move one after another.
 
-You can move Claude Code chats, and Codex chats if you started Codex with `codex --no-daemon`. A Codex started with plain `codex` has no **Move** button yet. Only Claude Code chats can take their window's settings along. If a Codex chat may also be open in the Codex app, quit that app first. If Codex has an update waiting, it asks about that first in the new terminal: press `Esc` to go on with your chat. A row has no **Move** button when its program can't open the conversation again, or when another program started the chat.
+You can move Claude Code, Gemini and Grok chats, and Codex chats if you started Codex with `codex --no-daemon`. A Codex started with plain `codex` has no **Move** button yet. Only Claude Code chats can take their window's settings along. If a Codex chat may also be open in the Codex app, quit that app first. If Codex has an update waiting, it asks about that first in the new terminal: press `Esc` to go on with your chat. A row has no **Move** button when its program can't open the conversation again, or when another program started the chat.
 
 Chats of a second Claude account, in a folder such as `~/.claude-work`, are in the sidebar too, but they can't move yet.
 
-A chat stays where it is while it works or waits for your answer, when it was started with an option that Cadence can't bring along, or when Cadence can't tell which conversation it is. Its **Move** button is dimmed then. Point at it to see why.
+A chat stays where it is while it works or waits for your answer, when it was started with an option that Cadence can't bring along, or when Cadence can't tell which conversation it is, as after `/new`, `/resume` or `/fork` in a running Grok. Its **Move** button is dimmed then. Point at it to see why.
 
 Send or clear what you typed in the chat before you move it. If Cadence sees words you haven't sent, it doesn't move the chat and tells you. In some apps it can't see them.
 
-The first time you move a chat out of Terminal or iTerm, macOS asks whether Cadence may control that app. Cadence needs this to see whether you typed something you haven't sent. If you chose **Don't Allow**, turn it on in **System Settings → Privacy & Security → Automation**, then move the chat again.
+The first time you move a chat out of Terminal or iTerm, macOS asks whether Cadence may control that app. Cadence needs this to see whether you typed something you haven't sent. If you chose **Don't Allow**, Cadence can't see such words. You can still move the chat: Cadence then asks first and says that they would be lost. To let it look, turn it on in **System Settings → Privacy & Security → Automation**.
 
 If a chat closes there and doesn't open in Cadence, nothing is lost. Cadence shows you the command that opens it again. It is usually in the new terminal already: press Return to run it.
 
