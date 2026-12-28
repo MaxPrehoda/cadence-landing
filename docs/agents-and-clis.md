@@ -239,11 +239,11 @@ Chats of a second Claude account, in a folder such as `~/.claude-work`, are in t
 
 A chat stays where it is while it works or waits for your answer, when it was started with an option that Cadence can't bring along, or when Cadence can't tell which conversation it is. Its **Move** button is dimmed then. Point at it to see why.
 
-Send or clear what you typed in the chat before you move it. If Cadence sees words you haven't sent, it doesn't move the chat and tells you. It can see them for Claude Code in Terminal, iTerm and herdr, for Gemini and Grok in herdr, and for Codex in Herdr Desktop. Everywhere else such words are lost when the chat moves, so it warns you each time, unless you turned off **Ask before moving** before 0.55.0.
+Send or clear what you typed in the chat before you move it. If Cadence sees words you haven't sent, it doesn't move the chat and tells you. It can see them for Claude Code in Terminal, iTerm and herdr, for Gemini and Grok in herdr, and for Codex in Herdr Desktop. Everywhere else such words are lost when the chat moves, so it warns you each time.
 
 The first time you move a chat out of Terminal or iTerm, macOS asks whether Cadence may control that app. Cadence needs this to see whether you typed something you haven't sent. If you chose **Don't Allow**, Cadence can't see such words. You can still move the chat: Cadence then asks first and says that they would be lost. To let it look, turn it on in **System Settings → Privacy & Security → Automation**.
 
-If a chat closes there and doesn't open in Cadence, nothing is lost. Cadence shows you the command that opens it again. It is usually in the new terminal already: press Return to run it.
+If a chat closes there and doesn't open in Cadence, nothing is lost. Cadence shows you the command that opens it again. It is usually in the new terminal already: press Return to run it. If Cadence crashed or was forced to quit at that moment, it tells you at the next start. Click **Show** to go to that terminal.
 
 ## Claude Code you started in another app
 

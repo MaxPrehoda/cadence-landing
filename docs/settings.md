@@ -165,7 +165,7 @@ Pick which connection each job tries first. **Automatic** uses Cadence's own ord
 | Setting | Default | What it does |
 |---|---|---|
 | **Read agents' updates aloud** | On | You hear when an agent finishes or needs you. |
-| **Voice and speed** | Samantha, 190 words a minute | Any voice on your Mac. 120 to 300 words a minute. |
+| **Voice and speed** | Samantha, 190 words a minute | Any English voice on your Mac. 120 to 300 words a minute. |
 | **Play replies on** | Same as your computer | Send them to headphones instead. While those aren't connected, replies play on your computer's own output. |
 
 **Advanced**
