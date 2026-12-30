@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cadence for agencies • Two-week pilot</title>
-<meta name="description" content="Run Claude Code and Codex in one Mac inbox. Try a two-week, founder-led Cadence pilot for two developers on one project for $500.">
+<title>Cadence for ecommerce agencies • Store launch checks</title>
+<meta name="description" content="We turn one promotion into a repeatable checkout test for your store. You keep the agent instructions, test cases and first report. $500 once.">
 <link rel="canonical" href="https://www.cadencevoice.ai/agencies">
 <link rel="icon" href="/icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Instrument+Serif&amp;display=swap">
@@ -33,35 +33,65 @@ footer{margin:auto;justify-content:center;flex-wrap:wrap;font-size:14px}
         .skip { position: fixed; left: 16px; top: 12px; z-index: 30; padding: 10px 16px; border-radius: 10px; background: #fff; color: #0b0b0c; font-weight: 600; text-decoration: none; }
 
         .skip:not(:focus) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.logo{font:400 32px 'Instrument Serif',Georgia,serif}
+h1{font:600 clamp(43px,4.6vw,68px)/1.03 Inter,system-ui,sans-serif;letter-spacing:-.052em}
+h2{font:600 clamp(35px,3.4vw,48px)/1.07 Inter,system-ui,sans-serif;letter-spacing:-.045em}
+.hero{grid-template-columns:1.06fr 1fr;padding:60px 0 90px}
+.hero p{max-width:520px}.hero .fine{font-size:15px}
+.receipt{background:#faf8f2!important;color:#161717;border-radius:18px;padding:clamp(18px,3vw,40px);box-shadow:0 24px 60px #0708178c;min-width:0;font-variant-numeric:tabular-nums}
+.receipt div{background:none;border-radius:0}
+.receipt .pair{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0}
+.receipt .pair strong{white-space:nowrap}
+.receipt .bar{padding:12px;background:#153f36;color:white;text-align:center;border-radius:7px;margin:16px 0}
+.receipt h2{font-size:22px;margin:0}.receipt img{width:68px;height:64px;object-fit:cover;border-radius:6px}
+.receipt .total{font-size:24px;font-weight:600;border-top:1px solid #25252745}
+.receipt .alert{color:#962c15;font-weight:600;font-size:16px;line-height:1.4;padding:14px 0;min-height:73px}
+.receipt .ok{color:#155339}.receipt .desc{flex:1}
+button{background:#151516;color:white;padding:15px 12px;border:none;font:600 16px Inter,system-ui;letter-spacing:-.01em;border-radius:10px;cursor:pointer;width:100%}button:hover{background:#373738}button:focus-visible{outline:3px solid #27767f;outline-offset:3px}
+article a{display:inline-block;margin-top:15px;color:white}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.receipt{font-size:15px}.hero{padding:32px 0 44px}.hero>div{background:none}.hero p{font-size:17px}.hero h1{font-size:clamp(38px,8.9vw,57px)}.logo{font-size:28px}.receipt img{width:50px;height:48px}}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the text</a>
-<nav aria-label="Main"><a href="/" class="logo"><img src="/icon.png" width="36" height="36" alt="">Cadence</a><a href="/docs">Docs</a><a href="/pricing">Pricing</a></nav>
+<nav aria-label="Main"><a href="/" class="logo">Cadence</a><a href="/docs">Docs</a><a href="/pricing">Pricing</a></nav>
 <main id="main">
 <header><section class="hero"><div>
-<small>For software agencies · Mac</small>
-<h1>Which agent is waiting on you?</h1>
-<p>Claude Code needs approval. Codex has a question on another project. Cadence puts both in one inbox so you can answer without hunting through terminals.</p>
-<a class="btn" href="#pilot">See the $500 pilot <span aria-hidden="true">↓</span></a>
+<small>For Shopify and Magento agencies</small>
+<h1>Catch checkout mistakes before your client does.</h1>
+<p>Your client lowers the free shipping threshold to $50. The banner changes. Checkout still charges $8 on a $62 order.</p>
+<p>I’ll set up Cadence with your developers and build a check they can run in Claude Code or Codex before every release.</p>
+<a class="btn" href="#pilot">What you get for $500 <span aria-hidden="true">↓</span></a>
+<p class="fine">One store. One rule. A one-time setup fee.</p>
 </div>
-<img class="shot" src="/art/app/needs-you.webp" alt="Cadence shows two waiting agents above the project list and a Claude Code request to run a development migration.">
+<div class="receipt" aria-label="Example order">
+<div class="pair"><h2>Test order</h2>US · Standard</div>
+<div class="bar">Free shipping on orders of $50 or more</div>
+<div class="pair"><img src="/art/evening.png" alt=""><span class="desc">Harbor print</span><strong>$62.00</strong></div>
+<div class="pair">Shipping <strong id="fee">$8.00</strong></div>
+<div class="pair total">Total <strong id="total">$70.00</strong></div>
+<div id="result" class="alert" aria-live="polite">Failed. Checkout still uses the old $75 minimum. This order should ship free.</div>
+<button type="button" id="compare">See the test after the fix</button>
+</div>
 </section></header>
 <section class="details" id="pilot">
-<div><h2>Two developers.<br>One project.<br>Two weeks.</h2>
-<p>$500 USD once, including setup and a review with Max, the founder of Cadence.</p></div>
+<div><h2>Pay once. Keep the test.</h2>
+<p>The $500 pays for my work setting up and running the check with your team. You keep the files and can run them again without me.</p>
+<p>— Max, founder of Cadence</p></div>
 <div>
-<article><h3>Start with a real delay</h3><p>Pick a repository your team can use for the pilot. We’ll look at when an agent asked for a decision and when someone answered. We only need the timestamps, never a copy of your repository.</p></article>
-<article><h3>Set up both Macs together</h3><p>Bring two Apple silicon Macs and your existing Claude Code or Codex accounts. We’ll set up each developer’s inbox, run parallel tasks and keep sensitive approvals manual.</p></article>
-<article><h3>Compare the wait times</h3><p>Log a few question and response times before and after setup. At the end of week two, we’ll review the results and leave you with a written workflow your team can reuse.</p></article>
-<article><h3>Decide whether to expand</h3><p>Stop there or apply the full $500 toward a $2,500 rollout for up to five developers, including five individual annual Pro plans. The remaining balance is $2,000. The pilot never renews automatically.</p></article>
-</div>
-</section>
-<aside><h2>Bring a project that got stuck.</h2>
-<p>Tell Max which agents you use and when you’d like to start. We’ll confirm fit and dates by email before invoicing. Please leave out client details and source code.</p>
-<a class="btn" id="apply" href="mailto:support@cadencevoice.ai?subject=Cadence%20agency%20pilot">Request a pilot <span aria-hidden="true">↗</span></a>
+<article><h3>We pick one offer on one test store</h3><p>Bring an approved promotion, a test product and a staging checkout. We agree on one shipping or discount rule, one market and the expected totals. We’ll confirm we can test it before you pay.</p></article>
+<article><h3>I build a reusable checkout check</h3><p>You get a reusable skill file for Claude Code or Codex and a small script that checks the fees you enter. For this example we test $49.99, exactly $50 and $62. The first cart should pay $8. The other two should ship free.</p>
+<a href="/examples/shipping-check/SKILL.md" download>Download the sample skill</a><br><a href="/examples/shipping-check/check.mjs" download>Download the sample fee checker</a></article>
+<article><h3>We run it together before you launch</h3><p>In a 60-minute screen share we set up Cadence on one developer’s Mac, load the skill and test your staging cart, record what passed, and write down how to reproduce any mismatch. Your developer runs it again on their own. You get the results and one follow-up retest within 14 days.</p></article>
+<article><h3>Where Cadence fits</h3><p>Cadence puts Claude Code and Codex in one window. If you use both on different Macs, Cadence Drive can sync your skill across your own devices once you approve it. Each developer can also keep the file in your existing project repository.</p>
+<p>The $500 covers the setup service only. The files work without a Cadence subscription. Drive requires <a style="display:inline" href="/pricing">Cadence Pro</a>. Agent plans, changes to your store and production deployments are separate.</p></article>
+</div></section>
+<aside><h2>Which offer goes live next?</h2>
+<p>Send me the platform, the rule and your launch date. I’ll reply with the test cases I’d use and confirm the scope before sending an invoice. Please leave out credentials and customer data.</p>
+<a class="btn" id="apply" href="mailto:support@cadencevoice.ai?subject=Store%20launch%20check">Ask Max about a store check <span aria-hidden="true">↗</span></a>
 <p><a href="mailto:support@cadencevoice.ai">support@cadencevoice.ai</a></p>
 </aside>
 </main>
@@ -70,7 +100,19 @@ footer{margin:auto;justify-content:center;flex-wrap:wrap;font-size:14px}
 const params=new URLSearchParams(location.search)
 const tags=['source','medium','campaign','content'].map(key=>params.get('utm_'+key)).filter(v=>v&&/^[a-z0-9_-]{1,48}$/i.test(v))
 const ref=tags.length?'\nReferral: '+tags.join(' / '):''
-document.querySelector('#apply').href+='&body='+encodeURIComponent('Hi Max,\n\nWe’re interested in the $500 pilot.\nAgency name: \nAgents we use: \nTwo Apple silicon Macs available: \nPreferred start date: \n'+ref)
+let fixed=false
+document.querySelector('#compare').onclick=function(){
+ fixed=!fixed
+ const fee=62>=(fixed?50:75)?0:8
+ document.querySelector('#fee').textContent=fee?'$8.00':'Free'
+ document.querySelector('#total').textContent='$'+(62+fee)+'.00'
+ const result=document.querySelector('#result')
+ result.classList.toggle('ok',fixed)
+ result.textContent=fixed?'Passed. The store now uses $50. Shipping is free and the total stays at $62.':'Failed. Checkout still uses the old $75 minimum. This order should ship free.'
+ this.textContent=fixed?'See the original mistake':'See the test after the fix'
+ window.va('event',{name:'store_check_demo'})
+}
+document.querySelector('#apply').href+='&body='+encodeURIComponent('Hi Max,\n\nWe’re interested in the $500 store check.\nPlatform: \nOffer: \nLaunch date: \nStaging checkout available: \n'+ref)
 document.querySelectorAll('a[href^="mailto:"]').forEach(a=>a.addEventListener('click',()=>window.va('event',{name:'pilot_email_click'})))
 </script>
 </body>
