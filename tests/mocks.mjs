@@ -33,6 +33,7 @@ export function install() {
     };
     const run = ([cmd, k, ...a]) => {
         switch (cmd) {
+            case 'GETDEL': {const v=live(k)??null; kv.delete(k); world.expires.delete(k); return v;}
             case 'GET': return live(k) ?? null;
             case 'SET': {
                 const nx = a.includes('NX');

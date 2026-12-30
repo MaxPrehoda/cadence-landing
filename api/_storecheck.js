@@ -24,7 +24,7 @@ async function requestCheck(req,res,body) {
     }
 }
 
-// Operator only. No incoming HTTP request can create a payment session.
+// Operator only. The operator approves one specific request before creating a link.
 async function scopedCheckout(id) {
     if (!isId(id)) throw Error('Invalid reference');
     const [lead,paid]=await kv([['GET','store:request:'+id],['GET','store:paid:'+id]]);
@@ -52,4 +52,21 @@ async function recordCheck(event) {
     await kv([['SET','store:paid:'+id,JSON.stringify({session:s.id,paidAt:event.created,amount:s.amount_total,live}),'NX']]);
     return true;
 }
-module.exports={requestCheck,scopedCheckout,recordCheck};
+async function prepareLink(req,res){
+    const token=req.headers['x-store-scope'];
+    if(typeof token!=='string'||!/^[a-f0-9]{64}$/.test(token))return res.status(403).json({ok:false});
+    try{
+        const [grant]=await kv([['GETDEL','store:scope:'+token]]);
+        if(!grant)return res.status(403).json({ok:false});
+        const {id,amount,mode}=JSON.parse(grant);
+        if(!isId(id)||amount!==50000||!['live','test'].includes(mode))return res.status(403).json({ok:false});
+        const production=process.env.VERCEL_ENV==='production';
+        if(production!==(mode==='live')||!new RegExp('^(sk|rk)_'+mode+'_').test(process.env.STRIPE_SECRET_KEY||'')){
+            return res.status(409).json({error:'mode_unavailable'});
+        }
+        const session=await scopedCheckout(id);
+        if(!session.id.startsWith('cs_'+mode+'_')||session.status!=='open'||!session.url)throw Error();
+        return res.status(200).json({url:session.url,mode});
+    }catch{return res.status(503).json({error:'checkout_not_ready'});}
+}
+module.exports={requestCheck,scopedCheckout,recordCheck,prepareLink};

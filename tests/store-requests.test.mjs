@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {install,call,signedEvent} from './mocks.mjs';
 import waitlist from '../api/waitlist.js';
 import webhook from '../api/stripe-webhook.js';
+import checkout from '../api/checkout.js';
 import service from '../api/_storecheck.js';
 const lead={list:'store-check',platform:'Shopify',email:'buyer@example.invalid',offer:'Free shipping at $50',launch:'2027-01-10',source:'agency09'};
 function submit(overrides={},headers={}){return call(waitlist,{method:'POST',headers:{'content-type':'application/json',...headers},body:{...lead,...overrides}})}
@@ -58,4 +59,21 @@ test('cash report excludes unrelated products and attributes refunds to their ow
  assert.deepEqual(data.issues,[]);assert.equal(data.completedSessions,1);
  assert.equal(data.days['2026-01-01'].receipts,2000);
  assert.equal(data.days['2026-01-02'].refunds,500);
+});
+
+test('only a one-use, scoped operator approval can create a payment link',async()=>{
+ const w=install();
+ delete process.env.VERCEL_ENV;process.env.STRIPE_SECRET_KEY='sk_test_fixture';
+ const token='a'.repeat(64);
+ const ask=()=>call(checkout,{method:'POST',headers:{'x-store-scope':token}});
+ assert.equal((await ask()).status,403);
+ await submit();
+ const key=[...w.kv.keys()].find(k=>k.startsWith('store:request:'));
+ const id=JSON.parse(w.kv.get(key)).id;
+ const grant=mode=>w.kv.set('store:scope:'+token,JSON.stringify({id,amount:50000,mode}));
+ grant('live');assert.equal((await ask()).status,409);
+ assert.equal(Object.keys(w.stripe.sessions).length,0);
+ grant('test');const r=await ask();assert.equal(r.status,200);
+ assert.equal(r.body.mode,'test');assert.match(r.body.url,/cs_test_/);
+ assert.equal((await ask()).status,403);
 });
