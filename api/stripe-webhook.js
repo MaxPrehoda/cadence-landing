@@ -125,6 +125,7 @@ module.exports = async function handler(req, res) {
     const obj = event.data?.object || {};
 
     try {
+        if (await require('./_storecheck').recordCheck(event)) return res.status(200).json({received:true});
         if (await require('./_credits').creditEvent(event.type, obj, invoiceForPayment)) {
             return res.status(200).json({ received: true });
         }

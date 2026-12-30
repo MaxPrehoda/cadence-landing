@@ -52,8 +52,11 @@ module.exports = async function handler(req, res) {
         return res.status(400).json({ error: 'bad_request' });
     }
 
+    if (!body || typeof body !== 'object') return res.status(400).json({error:'bad_request'});
     // Honeypot: real people never fill the hidden "company" field.
     if (body.company) return res.status(200).json({ ok: true });
+
+    if (body.list === 'store-check') return require('./_storecheck').requestCheck(req,res,body);
 
     const email = String(body.email || '').trim().toLowerCase();
     const list = LISTS.has(body.list) ? body.list : 'iphone';
