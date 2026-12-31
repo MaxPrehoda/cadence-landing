@@ -1,4 +1,4 @@
-// "Email me the Mac link."
+// "Email me the link."
 //
 //   GET  /api/send-link             ->  { enabled }   (is there anything to send with?)
 //   POST /api/send-link  { email }  ->  { ok: true }

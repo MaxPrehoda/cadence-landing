@@ -132,6 +132,17 @@
     </footer>
 
 
+<script>
+/* A phone or tablet can't run the installer: its button asks for the link by email instead. */
+(() => {
+    const ua = navigator.userAgent || '', touchMac = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+    if (!/iPhone|iPod|iPad|Android/.test(ua) && !touchMac) return;
+    document.querySelectorAll('a[href="/download/windows"], header a.btn').forEach((a) => {
+        a.href = '/?from=phone#maclink';
+        a.textContent = a.id === 'win-dl' ? 'Email me the link' : 'Get the link';
+    });
+})();
+</script>
 <script src="/art-anim.js" defer></script>
 </body>
 </html>

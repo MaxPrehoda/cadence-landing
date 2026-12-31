@@ -204,14 +204,21 @@ function resendEmail(email, found) {
     return { to: email, subject: 'Your Cadence license key', ...body };
 }
 
-// "Email me the Mac link": what a phone visitor asks for from the home page.
+// "Email me the link": what a phone visitor asks for from the home page.
 function macLinkEmail(email) {
-    const body = render("Here's the link you asked for. Open this email on your Mac and click the link to download Cadence.", [
+    const body = render("Here's the link you asked for. Open this email on your Mac or PC and click the link to download Cadence.", [
         [
             'Cadence for Mac',
             [
                 { text: 'Download Cadence for Mac', href: `${SITE}/download` },
                 'Free, no account. Needs macOS 13 or later on Apple Silicon.',
+            ],
+        ],
+        [
+            'Cadence for Windows',
+            [
+                { text: 'Get Cadence for Windows', href: `${SITE}/windows` },
+                'Free, no account. For Windows 11 on Intel and AMD. The installer is unsigned, so Windows may show a warning; the page says how to check the file.',
             ],
         ],
         [
@@ -222,7 +229,7 @@ function macLinkEmail(email) {
             ],
         ],
     ]);
-    return { to: email, subject: 'Your link to Cadence for Mac', ...body };
+    return { to: email, subject: 'Your link to Cadence', ...body };
 }
 
 // The code someone types on an iPhone that no Mac is paired with.

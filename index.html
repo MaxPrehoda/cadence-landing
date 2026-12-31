@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadence: Mac app for running Claude Code and Codex agents</title>
 
-    <meta name="description" content="Run Claude Code, Codex and ten other coding agents in one Mac app. See which are working and which need you, and give them jobs by voice. Free.">
+    <meta name="description" content="Run Claude Code, Codex and ten other coding agents in one app for Mac and Windows. See which are working and which need you, and give them jobs by voice. Free.">
     <meta name="author" content="Cadence Labs">
     <meta name="keywords" content="AI coding agents, Claude Code, Codex, agent inbox, multi-agent macOS, voice dictation Mac, on-device dictation, Parakeet, herdr, agent orchestration">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -16,7 +16,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Cadence">
     <meta property="og:title" content="Cadence · Your whole agent setup in one app">
-    <meta property="og:description" content="Run Claude Code, Codex and ten other coding agents in one Mac app. See which are working and which need you, and give them jobs by voice. Free.">
+    <meta property="og:description" content="Run Claude Code, Codex and ten other coding agents in one app for Mac and Windows. See which are working and which need you, and give them jobs by voice. Free.">
     <meta property="og:url" content="https://www.cadencevoice.ai/">
     <meta property="og:image" content="https://www.cadencevoice.ai/art/og.png">
     <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
     <meta property="og:locale" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Cadence · Your whole agent setup in one app">
-    <meta name="twitter:description" content="Run Claude Code, Codex and ten other coding agents in one Mac app. See which are working and which need you, and give them jobs by voice. Free.">
+    <meta name="twitter:description" content="Run Claude Code, Codex and ten other coding agents in one app for Mac and Windows. See which are working and which need you, and give them jobs by voice. Free.">
     <meta name="twitter:image" content="https://www.cadencevoice.ai/art/og.png">
 
     <link rel="icon" type="image/png" href="/icon.png">
@@ -264,7 +264,7 @@
         footer a { text-decoration: none; }
         @media (hover: hover) { footer a:hover { color: #fff; } }
 
-        /* Phones and tablets get "Email me the Mac link" instead of a download. */
+        /* Phones and tablets get "Email me the link" instead of a download. */
         .hand { display: none !important; }
         [data-device=handheld] .hand { display: flex !important; }
         [data-device=handheld] p.hand { display: block !important; }
@@ -309,7 +309,7 @@
     <script defer src="/_vercel/insights/script.js"></script>
     <script>
         /* Cadence runs on a Mac. On a phone or tablet the Download buttons become
-           "Email me the Mac link" (the form in the hero), set before first paint. */
+           "Email me the link" (the form in the hero), set before first paint. */
         (() => {
             const ua = navigator.userAgent || '';
             const touchMac = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;   // iPadOS
@@ -342,10 +342,10 @@
             <label class="sr" for="ml-email">Your email address</label>
             <input id="ml-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Your email" required>
             <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <button type="submit" class="btn" id="ml-btn">Email me the Mac link</button>
+            <button type="submit" class="btn" id="ml-btn">Email me the link</button>
         </form>
-        <p class="ml-msg hand" id="ml-msg" role="status" aria-live="polite">Cadence is a Mac app. We'll send the download link and nothing else.</p>
-        <button type="button" class="btn quiet ml-share" id="ml-share" hidden>Send to my Mac</button>
+        <p class="ml-msg hand" id="ml-msg" role="status" aria-live="polite">Cadence runs on Macs and <a href="/windows">Windows 11 PCs</a>. We'll send the download link and nothing else.</p>
+        <button type="button" class="btn quiet ml-share" id="ml-share" hidden>Send to my computer</button>
     </div>
     <div class="window">
         <div class="sky"><img src="/art/evening.png" alt="" width="1920" height="1623" data-loop="/art/evening.webp"></div>
@@ -555,7 +555,7 @@
 })();
 </script>
 <script>
-/* Phones and tablets: "Email me the Mac link" (POST /api/send-link). Every
+/* Phones and tablets: "Email me the link" (POST /api/send-link). Every
    other Download button on the page jumps to that form. If the email can't
    be sent, the visitor's own mail app opens with the link ready to send. */
 (() => {
@@ -568,7 +568,7 @@
     const track = how => { if (window.va) window.va('event', { name: 'maclink', data: { how } }); };
     document.querySelectorAll('a[href="/download"]').forEach(a => {
         a.setAttribute('href', '#maclink');
-        if (/Download for Mac/.test(a.textContent)) a.textContent = a.textContent.replace(/↓?\s*Download for Mac/, 'Email me the Mac link');
+        if (/Download for Mac/.test(a.textContent)) a.textContent = a.textContent.replace(/↓?\s*Download for Mac/, 'Email me the link');
         else if (a.textContent.trim() === 'Download') a.textContent = 'Get the link';
         a.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(() => email.focus({ preventScroll: true }), 450); });
     });
@@ -577,7 +577,7 @@
     const share = document.getElementById('ml-share');
     if (share && navigator.share) {
         share.hidden = false;
-        share.addEventListener('click', () => navigator.share({ title: 'Cadence for Mac', text: 'Cadence: run all your coding agents in one Mac app.', url: LINK }).then(() => track('share')).catch(() => {}));
+        share.addEventListener('click', () => navigator.share({ title: 'Cadence for Mac and Windows', text: 'Cadence: run all your coding agents in one app.', url: LINK }).then(() => track('share')).catch(() => {}));
     }
     form.addEventListener('submit', async e => {
         e.preventDefault();
@@ -593,7 +593,7 @@
                 body: JSON.stringify({ email: v, company: form.company.value }) });
             if (r.ok) {
                 form.classList.add('done');
-                say('Sent. Open the email on your Mac to download Cadence.', 'ok');
+                say('Sent. Open the email on your Mac or PC to download Cadence.', 'ok');
                 dispatchEvent(new Event('resize'));
                 return track('email');
             }
@@ -601,9 +601,9 @@
             if (r.status === 429) throw { shown: 'That’s a lot of tries. Give it a few minutes.' };
             throw { fallback: true };
         } catch (err) {
-            btn.disabled = false; btn.textContent = 'Email me the Mac link';
+            btn.disabled = false; btn.textContent = 'Email me the link';
             if (err && err.shown) return say(err.shown, 'err');
-            const href = 'mailto:' + encodeURIComponent(v) + '?subject=' + encodeURIComponent('Cadence for Mac') + '&body=' + encodeURIComponent('Download Cadence on your Mac:\n' + LINK);
+            const href = 'mailto:' + encodeURIComponent(v) + '?subject=' + encodeURIComponent('Cadence for Mac and Windows') + '&body=' + encodeURIComponent('Download Cadence on your Mac or PC:\n' + LINK);
             say('We couldn’t send it just now. <a href="' + href + '">Email it to yourself</a> instead.', 'err');
             track('fallback');
         }
