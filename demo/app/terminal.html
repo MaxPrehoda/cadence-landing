@@ -7,13 +7,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Cadence Terminal</title>
     <style>
-      html, body, #terminal-root { margin: 0; padding: 0; height: 100%; background: #0b0b0c; color: #ddd; }
+      /* --ground: the last theme's, from the app (termwin/prefs.rs). It holds until the settings are read (customize.svelte.ts). */
+      html:root { --bg-base: var(--ground, #0b0b0c); }
+      html, body, #terminal-root { margin: 0; padding: 0; height: 100%; background: var(--bg-base); color: #ddd; }
     </style>
-    <script type="module" crossorigin src="./assets/terminal-CfkezYEh.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/surfaces-CQeHtBbq.js">
-    <link rel="modulepreload" crossorigin href="./assets/event-DbZ7FkUA.js">
+    <script type="module" crossorigin src="./assets/terminal-CR7je8JE.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-D8_b-Rn0.js">
+    <link rel="modulepreload" crossorigin href="./assets/plain-B5St_Oq-.js">
+    <link rel="modulepreload" crossorigin href="./assets/event-DHT1G723.js">
+    <link rel="modulepreload" crossorigin href="./assets/agents.svelte-CDeLcn-k.js">
+    <link rel="modulepreload" crossorigin href="./assets/mockDirectorTerminal-pTXLSrY-.js">
+    <link rel="modulepreload" crossorigin href="./assets/chats-C6lvAU9y.js">
+    <link rel="modulepreload" crossorigin href="./assets/surfaces-BG0nnYQC.js">
     <link rel="stylesheet" crossorigin href="./assets/surfaces-DLuoa74B.css">
-    <link rel="stylesheet" crossorigin href="./assets/terminal-BEjr3YYP.css">
+    <link rel="stylesheet" crossorigin href="./assets/terminal-1bQkM3eK.css">
   </head>
   <body>
     <div id="terminal-root"></div>

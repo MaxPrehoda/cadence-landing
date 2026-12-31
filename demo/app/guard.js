@@ -14,6 +14,9 @@
   addEventListener("pointerdown", touch, true);
   addEventListener("keydown", touch, true);
 
+  // Claude's pane shows its chat; Codex and the tests stay terminals.
+  if (/terminal/.test(location.pathname)) try { localStorage.setItem("cadence.terminal.chats.v1", '["p1"]'); } catch {}
+
   // Windows that are see-through on a Mac are see-through here too.
   if (/agents-popover/.test(location.pathname)) {
     const s = document.createElement("style");

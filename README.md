@@ -73,7 +73,7 @@ Write like `/pricing`: say what the reader does and what happens next, in short 
 
 The homepage uses the new Cadence window's own colours, type and characters (`src/app.css` and `src/lib/characters/` in `voice-flow`). Keep it short: one window, the faces, five tiles, the price, a download button.
 
-The window in the hero is the real app on sample data, in an `<iframe>` that takes no input and starts over every 16 seconds. Phones and reduced motion get a still. Build it from a `voice-flow` checkout with its dependencies installed (the checkout is only read):
+The window in the hero is the real app on sample data, in an `<iframe>` that takes no input and starts over every 16 seconds. It shows Claude as a chat, Codex in its own terminal and the tests beside them (`demo/src/guard.js` turns the chat on, `demo/src/bridge.js` holds its conversation). Phones play `media/window-phone.*`, the same window 680 points wide, where the app hides its sidebar. Reduced motion gets a still. Build it from a `voice-flow` checkout with its dependencies installed (the checkout is only read):
 
 ```sh
 VOICE_FLOW=../voice-flow node demo/src/build.mjs

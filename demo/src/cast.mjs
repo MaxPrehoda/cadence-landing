@@ -6,7 +6,7 @@
 // Every swap must match. When the app's sample data changes, the build stops
 // and names the swap to fix, so nothing half-translated ships.
 
-export const FORBIDDEN = ["voice-flow", "cadence-ios", "jira", "oxygen", "mushies", "Pubba", "loudticity", "Maxwell", "relay-server", "spike/", "Wiring the terminal"];
+export const FORBIDDEN = ["voice-flow", "cadence-ios", "jira", "oxygen", "mushies", "Pubba", "loudticity", "Maxwell", "relay-server", "spike/", "Wiring the terminal", "api/telemetry"];
 
 const now = "now";
 const secs = (n) => `Math.floor(Date.now()/1000)-${n}`;
@@ -180,13 +180,13 @@ const TERMINAL = [
   "running 118 tests",
   " ✓ cart adds and removes cakes",
   " ✓ cart keeps a note to the baker",
-  " ✓ checkout shows Apple Pay on iPhone",
+  " ✓ checkout shows Apple Pay",
   " ✓ checkout falls back to a card",
   " ✓ delivery is free over 40",
-  " ✓ delivery refuses addresses past 8 km",
+  " ✓ delivery stops past 8 km",
   " ✓ gift cards pay part of an order",
   " ✓ gift cards never go below zero",
-  " ✓ order email leaves within 5 seconds",
+  " ✓ order email within 5 seconds",
   " ✓ order email retries three times",
   " ✓ search filters by allergen",
   " ✓ search finds cakes with a typo",
@@ -195,22 +195,30 @@ const TERMINAL = [
   " ✓ closed days take no orders",
 ];`],
   [/const CARGO = \[[\s\S]*?\n\]\.join\(nl\);/, `const CARGO = [
-  \`\${prompt("~/bakery", "saved-addresses")}pnpm test\`,
+  \`\${prompt("~/bakery")}pnpm test\`,
   "",
   ...CARGO_LINES.slice(0, 9).map((l) => l.replace("✓", c.green("✓"))),
 ].join(nl);`],
+  // The third pane is Codex in its terminal, beside Claude's chat.
   [/const SHELL = \[[\s\S]*?\n\]\.join\(nl\);/, `const SHELL = [
-  \`\${prompt("~/bakery", "saved-addresses")}git status --short\`,
-  \` \${c.red("M")} src/orders/schema.ts\`,
-  \` \${c.red("M")} src/checkout/Address.tsx\`,
-  \`\${c.red("??")} migrations/0007_saved_addresses.sql\`,
-  \`\${prompt("~/bakery", "saved-addresses")}git log --oneline -4\`,
-  \`\${c.yellow("8c1f2e4")} Apple Pay on the checkout\`,
-  \`\${c.yellow("41d0b9a")} Order emails leave within 5 seconds\`,
-  \`\${c.yellow("d7a3310")} Filter cakes by allergen\`,
-  \`\${c.yellow("a90e6c2")} Round invoices once\`,
-  prompt("~/bakery", "saved-addresses"),
-].join(nl);`],
+  box([\`\${c.bold(">_ OpenAI Codex")}\`, "", c.gray("directory: ~/bakery")], 34, c.gray),
+  "",
+  \`\${c.bold("›")} Suggest addresses as they type.\`,
+  "",
+  \`\${c.gray("•")} \${c.bold("Explored")}\`,
+  \`  \${c.gray("└")} \${c.cyan("Read")} Address.tsx, schema.ts\`,
+  "",
+  \`\${c.gray("•")} \${c.bold("Added")} AddressSearch.tsx \${c.green("+64")}\`,
+  \`    \${c.green("12 + const found =")}\`,
+  \`    \${c.green("13 +   useAddresses(typed)")}\`,
+].join(nl);
+/** What Codex goes on to do: when, and its lines. */
+const CODEX_WORKS: [number, string[]][] = [
+  [2200, ["", \`\${c.gray("•")} \${c.bold("Edited")} Address.tsx \${c.green("+9")} \${c.red("-2")}\`]],
+  [5200, ["", \`\${c.gray("•")} \${c.bold("Ran")} pnpm vitest run AddressSearch\`]],
+  [7000, [\`  \${c.gray("└ 6 passed, 0 failed")}\`]],
+  [9600, ["", \`\${c.gray("•")} They show up after 3 letters.\`, "  Return picks the first one."]],
+];`],
   [/const CODEX = \[[\s\S]*?\n\]\.join\(nl\);/, `const CODEX = [
   \`\${c.bold(">_ OpenAI Codex")}\`,
   "",
@@ -257,15 +265,20 @@ const TERMINAL = [
   c.gray("09:43:42") + " email    #2042 sent in 2.1 s",
 ].join(nl);`],
   // Panes
-  [`"Claude · decision card", "~/code/voice-flow-runtime"`, `"Claude · Saved addresses", "~/bakery"`],
+  [`"Claude · decision card", "~/code/voice-flow-runtime"`, `"Claude · Addresses", "~/bakery"`],
   [`summary: "Adding the table that records each decision. The schema is written; it is waiting on your OK to run the migration on dev.", recap: "Wrote the decisions table and its migration. Run it on dev?"`, `summary: "Letting customers save an address. The columns are written; it is waiting on your OK to run the migration on dev.", recap: "Wrote the address columns and their migration. Run it on dev?"`],
   [`"cargo test", "~/code/voice-flow-runtime/crates/cadence-runtime"`, `"pnpm test", "~/bakery"`],
-  [`mk("p3", "zsh", "~/code/voice-flow-runtime", "idle"), text: SHELL, shell: { cwd: "~/code/voice-flow-runtime", branch: "spike/cadence-runtime"`, `mk("p3", "zsh", "~/bakery", "idle"), text: SHELL, shell: { cwd: "~/bakery", branch: "saved-addresses"`],
+  [`mk("p3", "zsh", "~/code/voice-flow-runtime", "idle"), text: SHELL, shell: { cwd: "~/code/voice-flow-runtime", branch: "spike/cadence-runtime", line: "" }`, `mk("p3", "Codex · Address search", "~/bakery", "working", { agent: "codex", msg: "Editing the checkout" }), text: SHELL`],
   [`"runtime log", "~/code/voice-flow-runtime"`, `"store log", "~/bakery"`],
   [`"Codex · dictation pause", "~/code/voice-flow-dictation"`, `"Codex · Order emails", "~/bakery-emails"`],
-  [`summary: "Fixed dictation cutting off after a two-second pause. Tests pass and the change is in the Tray for you to look at."`, `summary: "Order emails now leave within 5 seconds. Tests pass and the change is ready for you to look at."`],
+  [`summary: "Fixed dictation cutting off after a two-second pause. Tests pass and the change is in the Inbox for you to look at."`, `summary: "Order emails now leave within 5 seconds. Tests pass and the change is ready for you to look at."`],
   [`"Pi · key bar", "~/code/cadence-ios", "idle", { agent: "pi" }`, `"Claude · Address form", "~/bakery", "working", { agent: "claude", machine: "Mac mini", msg: "Adding it to the checkout" }`],
   [`"Claude · push batching", "~/relay-server", "blocked", { agent: "claude", machine: "devbox"`, `"Claude · Delivery zones", "~/bakery", "blocked", { agent: "claude", machine: "Mac mini"`],
+  // Claude's chat on the left; Codex's terminal over the tests on the right.
+  [`ratio: 0.56, a: leaf("p1"), b: { type: "split", dir: "vertical", ratio: 0.55, a: leaf("p2"), b: leaf("p3") }`, `ratio: 0.54, a: leaf("p1"), b: { type: "split", dir: "vertical", ratio: 0.56, a: leaf("p3"), b: leaf("p2") }`],
+  [`    // Cadence's countdowns.\n`, `    for (const [at, lines] of CODEX_WORKS) setTimeout(() => this.emit({ type: "output", pane: "p3", data: nl + lines.join(nl) }), at);
+    setTimeout(() => this.emit({ type: "pane", pane: { ...this.model!.panes.p3, state: "done", msg: "Finished" } }), 9700);
+    // Cadence's countdowns.\n`],
   // One pane fewer on screen: the minimised log.
   [/floating: \[\{ pane_id: "p4"[^\]]*\]/, `floating: []`],
   // Sidebar
@@ -284,26 +297,26 @@ const TERMINAL = [
     },
     { id: "bakery-mini", name: "bakery", root: "Mac mini:~/bakery", machine: "Mac mini", worktrees: [{ id: "mini-addr", branch: "saved-addresses", path: "Mac mini:~/bakery", main: true }, { id: "mini-zones", branch: "delivery-zones", path: "Mac mini:~/bakery-zones", main: false }] },
   ];`],
-  [`label: "runtime",\n      project: "voice-flow",\n      worktree: "vf-runtime"`, `label: "Saved addresses",\n      project: "bakery",\n      worktree: "b-addr"`],
+  [`label: "runtime",\n      project: "voice-flow",\n      worktree: "vf-runtime"`, `label: "Addresses",\n      project: "bakery",\n      worktree: "b-addr"`],
   [`label: "dictation", project: "voice-flow", worktree: "vf-dictation"`, `label: "Order emails", project: "bakery", worktree: "b-mail"`],
   [`label: "ios", project: "cadence-ios", worktree: "ios-main"`, `label: "Address form", project: "bakery-mini", worktree: "mini-addr"`],
   [`label: "relay", project: "relay-server", worktree: "relay-main"`, `label: "Delivery zones", project: "bakery-mini", worktree: "mini-zones"`],
   [`why: "You said yes to db:migrate on dev 14 times out of 14. Never on prod.",\n      at: now + 9_000`, `why: "You said yes to this 14 times out of 14.",\n      at: now + 8_000`],
   [`CARGO_LINES[i].replace(" ok", \` \${c.green("ok")}\`)`, `CARGO_LINES[i].replace("✓", c.green("✓"))`],
-  [`\${nl}\${nl}test result: \${c.green("ok")}. 118 passed; 0 failed\${nl}\${prompt("~/code/voice-flow-runtime/crates/cadence-runtime", "spike/cadence-runtime")}`, `\${nl}\${nl} \${c.green("118 passed")}, 0 failed\${nl}\${prompt("~/bakery", "saved-addresses")}`],
+  [`\${nl}\${nl}test result: \${c.green("ok")}. 118 passed; 0 failed\${nl}\${prompt("~/code/voice-flow-runtime/crates/cadence-runtime", "spike/cadence-runtime")}`, `\${nl}\${nl} \${c.green("118 passed")}, 0 failed\${nl}\${prompt("~/bakery")}`],
   [`["Cargo.toml", "CONTEXT.md", "crates", "docs", "package.json", "src", "src-tauri"]`, `["README.md", "docs", "migrations", "package.json", "public", "src"]`],
+  [`project: at?.project ?? "voice-flow", worktree: at?.worktree ?? "vf-main"`, `project: at?.project ?? "bakery", worktree: at?.worktree ?? "b-main"`],
   [`from?.cwd ?? "~/code/voice-flow-runtime"`, `from?.cwd ?? "~/bakery"`],
   [`cwd.includes("runtime") ? "spike/cadence-runtime" : undefined`, `cwd === "~/bakery" ? "saved-addresses" : undefined`],
-  // After the migration the agent finishes, so the window ends a step further on.
+  // After the migration the agent finishes in its chat (bridge.js), so the window ends a step further on.
   [`      delete this.model!.decisions[pane];
       this.emit({ type: "decision", pane, decision: null });
     }, 1600);`, `      delete this.model!.decisions[pane];
       this.emit({ type: "decision", pane, decision: null });
     }, 1600);
-    if (yes && pane === "p1") setTimeout(() => {
-      this.emit({ type: "output", pane, data: \`\${nl}\${c.green("⏺")} Done. Customers can save an address and add a note to the baker.\${nl}  118 tests pass.\${nl}\` });
+    if (yes && pane === "p1") void (window as any).__demoAnswered().then(() => {
       this.emit({ type: "pane", pane: { ...this.model!.panes[pane], state: "done", msg: "Finished" } });
-    }, 2600);`],
+    });`],
   ["Applied 2 migrations (0007_decision_answered_by, 0008_index)", "Applied 2 migrations (0007_saved_addresses, 0008_index)"],
 ];
 
