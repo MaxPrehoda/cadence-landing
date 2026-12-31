@@ -37,7 +37,7 @@
 - macOS 13 (Ventura) or later, Apple Silicon only (no Intel build)
 - Claude Code installed and signed in for the agent features, plus any other agents the user wants to run. Dictation works without them
 - Signed and notarized by Apple from v0.5.0, so it opens normally on first launch
-- Windows: Cadence 0.61.2 is available for Windows 11 x64. The installer is unsigned. Details: https://www.cadencevoice.ai/windows
+- Windows: Cadence 0.61.3 is available for Windows 11 x64. The installer is unsigned. Details: https://www.cadencevoice.ai/windows
 
 ## Privacy
 

@@ -58,7 +58,7 @@ module.exports = async function handler(req, res) {
         // A newer Mac-only tag must not break Windows downloads.
         res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=300');
         res.statusCode = 302;
-        res.setHeader('Location', `https://github.com/${REPO}/releases/download/v0.61.2/Cadence_0.61.2_x64-setup.exe`);
+        res.setHeader('Location', `https://github.com/${REPO}/releases/download/v0.61.3/Cadence_0.61.3_x64-setup.exe`);
         return res.end();
     }
     const preview = os === 'windows-preview' && WINDOWS_PREVIEW && !WINDOWS_LIVE && !!WINDOWS_PREVIEW_TAG;
