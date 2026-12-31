@@ -21,6 +21,7 @@ const OURS = /^(?!compare\/(?:cmux|conductor-alternatives|conductor-vs-cmux)\.)/
 
 /** [what, value, where it is decided, how a page says it (the group is the value), which pages] */
 const FACTS = [
+    ['One-time team setup', '500', 'api/_storecheck.js', /\$(\d+) (?:once for the|is a one-time setup)/g, /^agencies\.html$/],
     ['Plus, a month', '5', 'pro.svelte.ts, Stripe', /(?<!ChatGPT |need )\bPlus(?: is|:| at)? \(?\$ ?(\d+)(?! a year)/g, OURS],
     ['Pro, a month', '20', 'pro.svelte.ts, Stripe', /\bPro(?: is|:| at)? \$ ?(\d+)(?! a year)/g, /^(?!compare|guides)/],
     ['Pro, a month, next to Plus', '20', 'pro.svelte.ts, Stripe', /\bPlus (?:is )?\(?\$\d+[^$]{0,60}\bPro (?:is )?\(?\$(\d+)/g, OURS],

@@ -77,3 +77,25 @@ test('only a one-use, scoped operator approval can create a payment link',async(
  assert.equal(r.body.mode,'test');assert.match(r.body.url,/cs_test_/);
  assert.equal((await ask()).status,403);
 });
+
+test('team intro uses the same operator inbox and a separate team description',async()=>{
+ const w=install();
+ const team={list:'team-setup',email:'owner@example.invalid',teamSize:'6',agents:'Both',first:'Jan 12 at 10 am',second:'Jan 13 at 2 pm',zone:'Pacific',campaign:'team'};
+ const post=extra=>call(waitlist,{method:'POST',headers:{'content-type':'application/json',origin:'https://www.cadencevoice.ai'},body:{...team,...extra}});
+ for(const bad of [{first:''},{second:team.first},{zone:' '},{zone:'a\nb'},{teamSize:'0'},{agents:'?'}])assert.equal((await post(bad)).status,422);
+ for(let i=0;i<2;i++)assert.deepEqual((await post()).body,{ok:true});
+ const keys=[...w.kv.keys()].filter(k=>k.startsWith('store:request:'));
+ assert.equal(keys.length,1);
+ const lead=JSON.parse(w.kv.get(keys[0]));
+ assert.equal(lead.platform,'Team setup');
+ for(const value of ['6',team.agents,team.first,team.second,team.zone])assert(lead.offer.includes(value));
+ assert.equal(lead.campaign,'team');
+ assert.equal(Object.keys(w.stripe.sessions).length,0);
+ const {request:r}=await service.scopedCheckout(lead.id);
+ const prefix='line_items[0][price_data]';
+ assert.equal(r[prefix+'[unit_amount]'],'50000');
+ assert.equal(r[prefix+'[product_data][name]'],'Cadence team setup');
+ assert.match(r[prefix+'[product_data][description]'],/90-minute/);
+ assert.equal(r['metadata[service]'],'team-setup');
+ assert.equal(w.emails.length,0);
+});

@@ -56,7 +56,7 @@ module.exports = async function handler(req, res) {
     // Honeypot: real people never fill the hidden "company" field.
     if (body.company) return res.status(200).json({ ok: true });
 
-    if (body.list === 'store-check') return require('./_storecheck').requestCheck(req,res,body);
+    if (body.list === 'store-check' || body.list === 'team-setup') return require('./_storecheck').requestCheck(req,res,body);
 
     const email = String(body.email || '').trim().toLowerCase();
     const list = LISTS.has(body.list) ? body.list : 'iphone';
