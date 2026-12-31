@@ -125,7 +125,8 @@
         .frame { position: relative; overflow: hidden; border-radius: 16px; background: #0b0b0c; aspect-ratio: 16 / 10; box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 50px 120px rgba(4,8,28,.65); }
         .frame img, .frame picture { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
         .frame iframe { position: absolute; left: 0; top: 0; width: 1280px; height: 800px; border: 0; transform-origin: 0 0; opacity: 0; pointer-events: none; }
-        .frame iframe.on { opacity: 1; }
+        .frame iframe.on, .frame video.on { opacity: 1; }
+        .frame video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
 
         .logos { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 30px; padding: 60px 0 0; font-size: 16px; color: var(--text-2); }
         .logos li { display: flex; align-items: center; gap: 9px; }
@@ -271,6 +272,8 @@
         .ml { gap: 8px; max-width: 440px; margin: 0 auto; }
         .ml input[type=email] { height: 54px; background: rgba(11,11,12,.72); border-color: rgba(255,255,255,.4); }
         .ml .btn { height: 54px; padding: 0 16px; font-size: 16px; }
+        .ml-share { height: 54px; margin-top: 14px; padding: 0 22px; font-size: 16px; }
+        .ml-share[hidden] { display: none; }
         .hero-copy > p.ml-msg { margin: 14px auto 0; font-size: 15px; }
 
         @media (min-width: 701px) { .phone-only { display: none; } }
@@ -342,6 +345,7 @@
             <button type="submit" class="btn" id="ml-btn">Email me the Mac link</button>
         </form>
         <p class="ml-msg hand" id="ml-msg" role="status" aria-live="polite">Cadence is a Mac app. We'll send the download link and nothing else.</p>
+        <button type="button" class="btn quiet ml-share" id="ml-share" hidden>Send to my Mac</button>
     </div>
     <div class="window">
         <div class="sky"><img src="/art/evening.png" alt="" width="1920" height="1623" data-loop="/art/evening.webp"></div>
@@ -471,7 +475,7 @@
                 <p class="for">Leave your desk. Includes everything in Plus.</p>
                 <ul>
                     <li><div><strong>Answer from anywhere.</strong> Your agents' questions reach your iPhone on any network. <small>private beta</small></div></li>
-                    <li><div><strong>Close your laptop mid-task.</strong> Tap once on your phone and Claude Code keeps going in the cloud.</div></li>
+                    <li><div><strong>Close your laptop mid-task.</strong> Tap once on your phone and Claude Code keeps going in the cloud. <small>private beta</small></div></li>
                     <li><div><strong>Switch computers mid-task.</strong> Type “keep going” on your other computer. The agent there already has the notes.</div></li>
                     <li><div><strong>Watch every computer from one.</strong> See the agents on your other computers and send them work.</div></li>
                     <li><div><strong>AI usage every month.</strong> Ask Claude, GPT or Grok, or put them all in <a href="/docs/group-chat">one chat</a>, without an account at each.</div></li>
@@ -514,10 +518,21 @@
 <script>
 /* The hero window runs: the real app (demo/) on sample data, scaled into the
    frame over a still of the same moment. It plays only on screen, starts over
-   when its little scene ends, and stays a still on phones or reduced motion. */
+   when its little scene ends, and stays a still for reduced motion. A phone
+   plays a recording of the same scene (media/window-phone), cut to its frame. */
 (() => {
     const box = document.getElementById('frame');
-    if (!box || matchMedia('(max-width: 700px), (prefers-reduced-motion: reduce)').matches) return;
+    if (!box || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (matchMedia('(max-width: 700px)').matches) {
+        if (navigator.connection && navigator.connection.saveData) return;
+        const v = document.createElement('video');
+        v.muted = v.loop = v.playsInline = true; v.preload = 'none'; v.tabIndex = -1;
+        v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+        for (const t of ['mp4', 'webm']) { const s = document.createElement('source'); s.src = '/media/window-phone.' + t; s.type = 'video/' + t; v.append(s); }
+        v.addEventListener('playing', () => v.classList.add('on'), { once: true });
+        addEventListener('load', () => { box.append(v); new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: .2 }).observe(box); });
+        return;
+    }
     const SCENE = 16000;
     let live = null, timer = 0, seen = false;
     const fit = () => { if (live) live.style.transform = 'scale(' + box.clientWidth / 1280 + ')'; };
