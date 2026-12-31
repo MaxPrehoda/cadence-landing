@@ -55,7 +55,7 @@
     </header>
     <main class="legal" id="main">
         <h1>Privacy policy</h1>
-        <p class="stamp">Last updated: December 28, 2026</p>
+        <p class="stamp">Last updated: December 31, 2026</p>
         <article class="prose">
             <p>
                 At Cadence, we believe privacy is a fundamental right. This policy explains how we handle your data.
@@ -71,7 +71,7 @@
                     <li><strong>Agent features use your own Claude Code login.</strong> Routing, titles, recaps, the Director, and Claude Code agents send text (and screenshots you attach) to Anthropic through the <code>claude</code> CLI you are signed in to. Other agent CLIs talk to their own providers.</li>
                     <li><strong>Optional features use your own API key.</strong> Cloud Polish and the Intent Engine contact Anthropic only if you add an Anthropic API key and turn them on.</li>
                     <li><strong>The relay can't read your data, with four exceptions.</strong> The rest of what your devices send through it is end-to-end encrypted. The exceptions are messages you send to AI models through Cadence Pro, an agent you choose to continue in the cloud, which runs in a private sandbox that can read that agent, words you have written in a style on the iPhone keyboard, and the live status on your iPhone's Lock Screen, which shows how many agents are working and one agent's name and status.</li>
-                    <li><strong>AI models in Cadence Pro go through our server.</strong> The relay reads each message you send to them and passes it to the company behind the model you choose: OpenAI, Anthropic, Google or xAI. It keeps a record of the usage, not the text.</li>
+                    <li><strong>AI models in Cadence Pro go through our server.</strong> The relay reads each message you send to them and passes it to the company behind the model you choose or another company that runs it, in many cases through Vercel's AI Gateway. It keeps a record of the usage, not the text.</li>
                     <li><strong>No account to make.</strong> Plus and Pro use a license key. We keep the email you bought with and what we need to run your plan.</li>
                     <li><strong>Anonymous usage counts, on by default.</strong> Which features were used and how often, never content and no ID. Turn it off in Settings → General.</li>
                     <li><strong>Minimal website analytics.</strong> This website uses Vercel Web Analytics (privacy-friendly, no cookies).</li>
@@ -138,9 +138,14 @@
             </p>
             <ul>
                 <li><strong>What is sent:</strong> your message, and the chat history, code and tool results that go with it</li>
-                <li><strong>Who gets it:</strong> the company behind the model you choose, which is OpenAI, Anthropic, Google or xAI.
-                    It goes there under Cadence's account with that company, not yours. Cadence doesn't add your name, email or
+                <li><strong>Who gets it:</strong> the company behind the model you choose, or another company that runs that
+                    model. Messages for OpenAI, Anthropic and xAI models can go straight to that company. All others go through
+                    Vercel's AI Gateway, which passes them on to the company that runs the model. That company can be in another
+                    country. It all goes there under Cadence's account, not yours. Cadence doesn't add your name, email or
                     license key.</li>
+                <li><strong>Training on what you write:</strong> when at least one company that runs a model promises not to train
+                    on your messages, Cadence uses only companies that do. A few models have none. What you write to those may be
+                    used for training.</li>
                 <li><strong>What the relay doesn't keep:</strong> the text. It doesn't store or log your messages or the replies. The
                     chat is saved on your Mac.</li>
                 <li><strong>When a chat on your own plan goes on with Pro:</strong> the whole chat then goes through our relay with your

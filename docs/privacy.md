@@ -88,7 +88,8 @@ Cadence Pro includes replies from AI models inside Cadence, without your own acc
 | | |
 |---|---|
 | **What is sent** | Your message, and the chat history, code and tool results that go with it |
-| **Who gets it** | The company behind the model you choose: OpenAI, Anthropic, Google or xAI. It goes there under Cadence's account, not yours. Cadence doesn't add your name, email or license key. |
+| **Who gets it** | The company behind the model you choose, or another company that runs that model. Messages for OpenAI, Anthropic and xAI models can go straight to that company. All others go through Vercel's AI Gateway, which passes them on to the company that runs the model. That company can be in another country. It all goes there under Cadence's account, not yours. Cadence doesn't add your name, email or license key. |
+| **Training on what you write** | When at least one company that runs a model promises not to train on your messages, Cadence uses only companies that do. A few models have none. What you write to those may be used for training. |
 | **What the relay keeps for each reply** | The model and the company that ran it, when it started and ended, the most it could cost, what it cost, whether you were charged, and reference numbers. One of those is a fingerprint, a code worked out from the request, so that the relay can tell a repeated request from a new one. It doesn't contain the text. |
 | **What the relay keeps for your license** | How much AI usage and extra usage you have left, your limits, purchases and refunds, and the name of each iPhone that can use it |
 | **What the relay doesn't keep** | The text of your messages and of the replies. The chat is saved on your Mac. |
