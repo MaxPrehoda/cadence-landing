@@ -4,7 +4,7 @@ async function loadDownloadLinks() {
 
     try {
         const windows = navigator.userAgentData?.platform === 'Windows' || /Windows NT/.test(navigator.userAgent);
-        const release = windows ? 'tags/v0.57.0' : 'latest';
+        const release = windows ? 'tags/v0.61.2' : 'latest';
         const response = await fetch(`https://api.github.com/repos/${REPO}/releases/${release}`);
         if (!response.ok) throw new Error('Release not found');
 
