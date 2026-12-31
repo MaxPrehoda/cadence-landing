@@ -17,7 +17,7 @@
 // The system is chosen by the URL, never by reading the User-Agent here: the
 // answer is cached per URL, so a guess from one visitor's browser would be
 // served to the next. vercel.json redirects a Windows browser from /download
-// to /download/windows before this runs.
+// to /windows, the page that explains the unsigned installer, before this runs.
 
 const REPO = 'MaxPrehoda/cadence-landing';
 const FALLBACK = `https://github.com/${REPO}/releases/latest`;

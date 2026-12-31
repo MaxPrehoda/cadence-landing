@@ -8,13 +8,15 @@
 //   WINDOWS_PREVIEW = true An untested preview is out. The buttons still lead
 //                          to /windows, which now has the preview download and
 //                          its warnings; nothing starts an installer directly.
-//   WINDOWS_LIVE = true    The buttons download the Windows installer.
+//   WINDOWS_LIVE = true    The buttons lead to /windows too: the installer is
+//                          unsigned, so that page says what Windows will ask
+//                          before its own button downloads it.
 //
 // Flip a flag only together with the same flag in api/download.js; the
 // scripts do both (scripts/windows-preview.mjs, scripts/windows-launch.mjs).
 // Without JavaScript
 // nothing is lost: vercel.json sends a Windows browser that asks for
-// /download to /download/windows, which answers the same way.
+// /download to /windows, the same page.
 (() => {
     const WINDOWS_LIVE = true;
     const WINDOWS_PREVIEW = false;
@@ -26,7 +28,7 @@
     if (!isWindows) return;
     if (WINDOWS_LIVE) document.documentElement.dataset.winLive = '1';
 
-    const href = WINDOWS_LIVE ? '/download/windows' : '/windows';
+    const href = '/windows';
     const label = WINDOWS_LIVE ? 'Download for Windows' : WINDOWS_PREVIEW ? 'Get the Windows preview' : 'Get notified for Windows';
 
     const apply = () => {

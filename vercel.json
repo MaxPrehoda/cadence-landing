@@ -19,7 +19,7 @@
     {
       "source": "/download",
       "has": [{ "type": "header", "key": "user-agent", "value": ".*Windows NT.*" }],
-      "destination": "/download/windows",
+      "destination": "/windows",
       "permanent": false
     },
     {
