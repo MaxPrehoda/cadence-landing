@@ -59,6 +59,7 @@ test('cash report excludes unrelated products and attributes refunds to their ow
  assert.deepEqual(data.issues,[]);assert.equal(data.completedSessions,1);
  assert.equal(data.days['2026-01-01'].receipts,2000);
  assert.equal(data.days['2026-01-02'].refunds,500);
+ assert.deepEqual(data.refundReasons,{unspecified:1});
 });
 
 test('only a one-use, scoped operator approval can create a payment link',async()=>{
