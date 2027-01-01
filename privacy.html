@@ -39,6 +39,7 @@
         document.addEventListener('click', (e) => { if (e.target.closest('a[href="/download"]')) window.va('event', { name: 'download', data: { arch: 'arm64' } }); });
     </script>
     <script defer src="/_vercel/insights/script.js"></script>
+    <script defer src="/outcomes.js"></script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Privacy policy", "url": "https://www.cadencevoice.ai/privacy", "description": "How Cadence handles your data: speech is transcribed on your Mac and audio never leaves it. Agent features use your own Claude Code login. No account.", "isPartOf": {"@type": "WebSite", "name": "Cadence", "url": "https://www.cadencevoice.ai/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Cadence", "item": "https://www.cadencevoice.ai/"}, {"@type": "ListItem", "position": 2, "name": "Privacy policy", "item": "https://www.cadencevoice.ai/privacy"}]}]}</script>
 </head>
 <body>
@@ -228,6 +229,7 @@
             </p>
             <ul>
                 <li>Which of these happened: the app was opened (once a day), first launch, finishing onboarding, dictating (at most once an hour), using Talk (once an hour, with the outcome such as "sent" or "started"), answering an Inbox card (once an hour, with the card type such as "plan"), and having agents running (once a day, as a range such as "2-3")</li>
+                <li>Daily counts of actions and failures such as starting an agent, sending a reply, blocked agents, time spent waiting in broad ranges, trials and activation. The app remembers first milestones and the first active day locally to count activity and features used one and seven days later. It does not send that date, an identifier or error messages.</li>
                 <li>The app version</li>
             </ul>
             <p>
@@ -243,7 +245,7 @@
                 Our website uses <strong>Vercel Web Analytics</strong>, which:
             </p>
             <ul>
-                <li>Collects anonymous page views and basic traffic data</li>
+                <li>Counts page views, download requests and retries, form interactions, video playback, checkout steps and page errors. These events exclude form values and error messages.</li>
                 <li>Does NOT use cookies or track you across sites</li>
                 <li>Does NOT collect personally identifiable information</li>
                 <li>Complies with GDPR, CCPA, and other privacy regulations</li>

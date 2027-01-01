@@ -307,6 +307,7 @@
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     </script>
     <script defer src="/_vercel/insights/script.js"></script>
+    <script defer src="/outcomes.js"></script>
     <script>
         /* Cadence runs on a Mac. On a phone or tablet the Download buttons become
            "Email me the link" (the form in the hero), set before first paint. */
@@ -577,14 +578,14 @@
     const share = document.getElementById('ml-share');
     if (share && navigator.share) {
         share.hidden = false;
-        share.addEventListener('click', () => navigator.share({ title: 'Cadence for Mac and Windows', text: 'Cadence: run all your coding agents in one app.', url: LINK }).then(() => track('share')).catch(() => {}));
+        share.addEventListener('click', () => navigator.share({ title: 'Cadence for Mac and Windows', text: 'Cadence: run all your coding agents in one app.', url: LINK }).then(() => track('share')).catch(e => { if (e?.name !== 'AbortError') window.cadenceOutcome?.('share_failed'); }));
     }
     form.addEventListener('submit', async e => {
         e.preventDefault();
         const v = email.value.trim();
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) {
             email.setAttribute('aria-invalid', 'true'); email.focus();
-            return say('That email doesn’t look right.', 'err');
+            window.cadenceOutcome?.('link_invalid'); return say('That email doesn’t look right.', 'err');
         }
         email.removeAttribute('aria-invalid');
         btn.disabled = true; btn.textContent = 'Sending…';
@@ -595,12 +596,13 @@
                 form.classList.add('done');
                 say('Sent. Open the email on your Mac or PC to download Cadence.', 'ok');
                 dispatchEvent(new Event('resize'));
-                return track('email');
+                window.cadenceOutcome?.('link_sent'); return track('email');
             }
             if (r.status === 422) { email.setAttribute('aria-invalid', 'true'); throw { shown: 'That email doesn’t look right.' }; }
             if (r.status === 429) throw { shown: 'That’s a lot of tries. Give it a few minutes.' };
             throw { fallback: true };
         } catch (err) {
+            window.cadenceOutcome?.('link_failed');
             btn.disabled = false; btn.textContent = 'Email me the link';
             if (err && err.shown) return say(err.shown, 'err');
             const href = 'mailto:' + encodeURIComponent(v) + '?subject=' + encodeURIComponent('Cadence for Mac and Windows') + '&body=' + encodeURIComponent('Download Cadence on your Mac or PC:\n' + LINK);
@@ -644,6 +646,7 @@
         } catch (err) {
             btn.disabled = false; btn.textContent = 'Notify me';
             if (err && err.shown) return say(err.shown, 'err');
+            window.cadenceOutcome?.('beta_failed');
             const href = 'mailto:support@cadencevoice.ai?subject=' + encodeURIComponent('iPhone waitlist') + '&body=' + encodeURIComponent('Please add ' + v + ' to the iPhone waitlist.');
             say('The waitlist is down for a moment. <a href="' + href + '">Email us</a> and we’ll add you by hand.', 'err');
         }

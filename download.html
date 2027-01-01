@@ -60,6 +60,7 @@
         })();
     </script>
     <script defer src="/_vercel/insights/script.js"></script>
+    <script defer src="/outcomes.js"></script>
 </head>
 <body>
     <header class="nav" id="nav">
@@ -158,6 +159,7 @@
             document.getElementById('d-lede').textContent = 'Free, no account. Press the button, then follow these three steps.';
             again.textContent = 'Download for Mac';
         }
+        again.addEventListener('click', () => { if (fresh) window.cadenceOutcome?.('download_retry'); });
         again.addEventListener('click', () => send('download_start', { how: fresh ? 'again' : 'button', from }));
 
         // Version and size of the newest build, from the release itself.

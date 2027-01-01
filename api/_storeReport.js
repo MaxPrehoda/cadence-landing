@@ -36,6 +36,7 @@ async function report(read,now=Math.floor(Date.now()/1000)) {
             else issues.push('non_intent_payment');
         }
     }
+    const refundReasons = {};
     const days={};const entry=ts=>days[new Date(ts*1000).toISOString().slice(0,10)]??={payments:0,receipts:0,refunds:0};
     for(const pi of payments){
         const intent=await read('payment_intents/'+pi,{expand:['latest_charge']});
@@ -46,11 +47,13 @@ async function report(read,now=Math.floor(Date.now()/1000)) {
         if(charge.amount_refunded){
             const refunds=await list('refunds',{charge:charge.id});
             let sum=0;
-            for(const r of refunds)if(r.status==='succeeded'){entry(r.created).refunds+=r.amount;sum+=r.amount;}
+            for(const r of refunds)if(r.status==='succeeded'){entry(r.created).refunds+=r.amount;sum+=r.amount;
+                const reason=['duplicate','fraudulent','requested_by_customer','expired_uncaptured_charge'].includes(r.reason)?r.reason:'unspecified';
+                refundReasons[reason]=(refundReasons[reason]||0)+1;}
             if(sum!==charge.amount_refunded)issues.push('refund_mismatch');
         }
     }
-    return {since,now,completedSessions:orders.length,invoices:scoped.length,days,issues};
+    return {since,now,completedSessions:orders.length,invoices:scoped.length,days,issues,refundReasons};
 }
 async function operator(req,res) {
     // The local sales job authorizes one aggregate refresh via a short-lived

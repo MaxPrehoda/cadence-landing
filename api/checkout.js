@@ -63,7 +63,7 @@ module.exports = async function handler(req, res) {
             mode: 'subscription',
             line_items: { 0: { price, quantity: 1 } },
             success_url: `${SITE}/pro/welcome?session_id={CHECKOUT_SESSION_ID}`,
-            cancel_url: `${SITE}/pricing`,
+            cancel_url: `${SITE}/pricing?checkout=cancel`,
             allow_promotion_codes: true,
             // Spore's account: head the page with Cadence's name and icon, not the account's.
             branding_settings: { display_name: 'Cadence', icon: { type: 'url', url: `${SITE}/icon.png` } },
