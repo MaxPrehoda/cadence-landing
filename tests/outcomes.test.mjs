@@ -21,3 +21,16 @@ test('rejects arbitrary app event names',async()=>{
     await handler({method:'POST',body:{name:'private'}},{setHeader(){},status(n){status=n;return this},end(){}});
     assert.equal(status,422);
 });
+test('email links identify only the channel and never the recipient', async()=>{
+    const {default: mail} = await import('../api/_email.js');
+    const body = mail.macLinkEmail('one@example.invalid');
+    assert.equal(body.html, mail.macLinkEmail('two@example.invalid').html);
+    for(const [pathname,expected] of [['/download','handoff_mac_page'],['/windows','handoff_win_page']]){
+        assert.ok(body.html.includes(pathname+'?via=handoff'));
+        const events=[];
+        const window={va:(_,event)=>events.push(event.name),addEventListener(){}};
+        const document={addEventListener(){},getElementById:()=>null};
+        vm.runInNewContext(source,{window,document,location:{pathname,search:'?via=handoff'},navigator:{userAgent:'desktop'},URLSearchParams});
+        assert.ok(events.includes(expected));
+    }
+});

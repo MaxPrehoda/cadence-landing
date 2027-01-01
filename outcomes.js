@@ -18,6 +18,11 @@
         if (['error','slow','cancel'].includes(result)) count('checkout_' + result);
     }
     if (path === '/download' || path === '/windows') count(path === '/download' ? 'mac_install_page' : 'win_install_page');
+    // Every email has the same link. No recipient information crosses devices.
+    if (!mobile && new URLSearchParams(location.search).get('via') === 'handoff') {
+        if (path === '/download') count('handoff_mac_page');
+        if (path === '/windows') count('handoff_win_page');
+    }
     window.addEventListener('error', () => count('web_error'));
     window.addEventListener('unhandledrejection', () => count('web_rejection'));
     document.addEventListener('click', e => {

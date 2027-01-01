@@ -210,14 +210,14 @@ function macLinkEmail(email) {
         [
             'Cadence for Mac',
             [
-                { text: 'Download Cadence for Mac', href: `${SITE}/download` },
+                { text: 'Download Cadence for Mac', href: `${SITE}/download?via=handoff` },
                 'Free, no account. Needs macOS 13 or later on Apple Silicon.',
             ],
         ],
         [
             'Cadence for Windows',
             [
-                { text: 'Get Cadence for Windows', href: `${SITE}/windows` },
+                { text: 'Get Cadence for Windows', href: `${SITE}/windows?via=handoff` },
                 'Free, no account. For Windows 10 or 11 on Intel and AMD. The installer is unsigned, so Windows may show a warning; the page says how to check the file.',
             ],
         ],
