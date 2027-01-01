@@ -5,7 +5,7 @@ Download Cadence, drag it to Applications and open it. Setup downloads a speech 
 ## What you need
 
 - macOS 13 (Ventura) or later.
-- A Mac with Apple Silicon (M1 or newer). There is no Intel version. On a PC, get [Cadence for Windows 11](/windows).
+- A Mac with Apple Silicon (M1 or newer). There is no Intel version. On a PC, get [Cadence for Windows 10 or 11](/windows).
 - About 1 GB of free space for the app and its speech model. The **Cleaned up** writing style downloads another 1.1 GB.
 
 To run agents you also need [Claude Code](https://docs.claude.com/en/docs/claude-code), installed and signed in. Setup can do both. Cadence uses that sign-in, so you don't need an API key. Any other agent, such as Codex or Gemini, must be installed and signed in too.

@@ -218,7 +218,7 @@ function macLinkEmail(email) {
             'Cadence for Windows',
             [
                 { text: 'Get Cadence for Windows', href: `${SITE}/windows` },
-                'Free, no account. For Windows 11 on Intel and AMD. The installer is unsigned, so Windows may show a warning; the page says how to check the file.',
+                'Free, no account. For Windows 10 or 11 on Intel and AMD. The installer is unsigned, so Windows may show a warning; the page says how to check the file.',
             ],
         ],
         [
