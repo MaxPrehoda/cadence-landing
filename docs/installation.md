@@ -45,6 +45,20 @@ Setup opens the first time you start Cadence. It asks what you want to use Caden
 
 To go through it again, open **Settings → General** and click **Set up again**.
 
+### Or let an agent do it with you
+
+On the first screen, click **Set up with an agent**. Claude Code or Codex opens in a tab and asks what you want, one question at a time. After each answer it does that part: it downloads the models, connects your AI, adds your server and opens the right page when a step is yours. At the end it offers to build you a [plugin](#/plugins).
+
+It runs on your own Claude or ChatGPT plan. If you have neither agent yet, Cadence installs one first. Allowing permissions, pairing devices, paying, and deciding what agents may do without asking are always up to you.
+
+For help later, open **Settings → General** and click **Get help** next to **Cadence helper**.
+
+You can also start before Cadence is installed. Add the skill to your agent, then tell it "set up Cadence":
+
+```bash
+npx skills add MaxPrehoda/cadence-plugins --skill cadence-setup
+```
+
 ## Permissions
 
 | Permission | Why Cadence needs it |
